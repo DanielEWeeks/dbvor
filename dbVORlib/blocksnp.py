@@ -136,7 +136,8 @@ class BlockSnp(Snp):
 ### dan
 # what changes when pedigree structure changes ??
             val = (options.project_id, options.experiment_id, options.tech_id, member, sampleid, chrm, blk, active, self._seqlock, content)
-            self._dbi_.execute(cmd + (fmt.format(val)))
+##          if not options.comdrop:
+##              self._dbi_.execute(cmd + (fmt.format(val)))
             
         if options.debug > 1:
             printnl("{0} {1} {2:d} {3:d} {4:d} {5:d} {6}".format(samplemapped, sample, chrm, blk, active, self._seqlock, content))
@@ -363,19 +364,19 @@ class BlockSnp(Snp):
         return member
 
 #   not currently used
-    def pedmap_read(self, dbi, options):
-        if options.pedmap is None:
-            raise Exception("pedmap not set")
-        FILE = options.dir + options.pedmap
-        File = gzopen(FILE)
-        head = File.readline().strip().split(options.sep)
-        labID  = len(head) - 1
-        for line in File:
-            subject = line.strip().split(options.sep)
-            if len(subject) == labID + 1 and int(subject[labID]) > 99:
-                self._subjects[subject[labID]] = subject
-                self._subject_count += 1
-                if options.debug:
-                    printnl("{0}: {1}".format(subject[labID], subject))
-        File.close()
-        printnl('File: {0}, {1:d} subjects'.format(FILE, self._subject_count))
+#4/1def pedmap_read(self, dbi, options):
+#4/1    if options.pedmap is None:
+#4/1        raise Exception("pedmap not set")
+#4/1    FILE = options.dir + options.pedmap
+#4/1    File = gzopen(FILE)
+#4/1    head = File.readline().strip().split(options.sep)
+#4/1    labID  = len(head) - 1
+#4/1    for line in File:
+#4/1        subject = line.strip().split(options.sep)
+#4/1        if len(subject) == labID + 1 and int(subject[labID]) > 99:
+#4/1            self._subjects[subject[labID]] = subject
+#4/1            self._subject_count += 1
+#4/1            if options.debug:
+#4/1                printnl("{0}: {1}".format(subject[labID], subject))
+#4/1    File.close()
+#4/1    printnl('File: {0}, {1:d} subjects'.format(FILE, self._subject_count))

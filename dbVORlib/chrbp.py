@@ -55,28 +55,28 @@ class ChrBp(Chrm):
         self._snp_cnt       = 0
 
     def add_options(self, config):
-        config.add_option("--gmi", action="store_true", default=False,
-                          help="recompute chromosome/position with gmi")
-        config.add_option("--gmi_file_output", action="store", type="string",
-                          help="write rs ids to file")
-        config.add_option("--snp_position", action="store", type="string",
-                          help="use snp block output to gen chr position info")
+#4/1    config.add_option("--gmi", action="store_true", default=False,
+#4/1                      help="recompute chromosome/position with gmi")
+#4/1    config.add_option("--gmi_file_output", action="store", type="string",
+#4/1                      help="write rs ids to file")
+#4/1    config.add_option("--snp_position", action="store", type="string",
+#4/1                      help="use snp block output to gen chr position info")
         config.add_option("--gmi_position", action="store", type="string",
                           help="use gmi output to gen chr position info")
         config.add_option("--build", action="store", type="string",
                           help="build name for marker_info")
 
-    def gmi_file_output(self, options):
-        if options.gmi_file_output is None:
-            raise Exception("The \"gmi_file_output\" parameter must be specified.")
-        FILE = options.dir + options.gmi_file_output
-        File = gzopen(FILE, 'w')
-        cnt  = 0
-        for lst in self._dbi_.select_all("select marker from markers"):
-            print >>File, lst[0].lower()
-            cnt += 1
-        File.close()
-        printnl("Wrote RS info ({0:d}) to \"{1}\" for position data".format(cnt, FILE))
+#4/1def gmi_file_output(self, options):
+#4/1    if options.gmi_file_output is None:
+#4/1        raise Exception("The \"gmi_file_output\" parameter must be specified.")
+#4/1    FILE = options.dir + options.gmi_file_output
+#4/1    File = gzopen(FILE, 'w')
+#4/1    cnt  = 0
+#4/1    for lst in self._dbi_.select_all("select marker from markers"):
+#4/1        print >>File, lst[0].lower()
+#4/1        cnt += 1
+#4/1    File.close()
+#4/1    printnl("Wrote RS info ({0:d}) to \"{1}\" for position data".format(cnt, FILE))
 
     def Ops(self):
         return self._ops_

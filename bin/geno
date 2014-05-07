@@ -124,4 +124,7 @@ def main():
     command = Main(Geno)
     command()
 
+#import cProfile
+#cProfile.run('main()')
+
 main()

@@ -214,10 +214,11 @@ class Output(object):
         ofs = options.separator
         sep = "{0}.{1}.1" + ofs + "{2}.{3}.2"
 
-        File.write(ofs.join(("Pedigree", "ID", "Father", "Mother", "Sex")) + ofs)
+        File.write(ofs.join(("Pedigree", "ID", "Father", "Mother", "Sex")) )
 
         for tname, ttype in (self._selected_traits_.traittype(trait_id) for trait_id in self._selected_traits_):
-            File.write(tname.replace('.', '') + '.' + ttype + ofs)
+            File.write(ofs + tname.replace('.', '') + '.' + ttype)
+        File.write(ofs )
 
         names = []
         for marker_id in self._selected_markers_:
@@ -243,9 +244,12 @@ class Output(object):
         if options.project == 'GARM':
             if self._GARM_hack.get(member_id, None) == '2':
                 linkage[0] = linkage[1] = linkage[1]
-        File.write(ofs.join(linkage) + ofs)
+        File.write(ofs.join(linkage) )
 
-        File.write(ofs.join(self._selected_traits_.mega2_values(member_id, options)) )
+#       File.write(ofs.join(self._selected_traits_.mega2_values(member_id, options)) )
+#       File.write(ofs)
+        for val in self._selected_traits_.mega2_values(member_id, options):
+            File.write(ofs + val)
         File.write(ofs)
 
         if ('0', '0') not in self._cache:

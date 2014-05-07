@@ -67,6 +67,8 @@ class GWAS(BlockSnp, Glob):
                           help="file for sample data")
         config.add_option("--commit", action="store_true", default=False,
                           help="commit changes to database")
+##      config.add_option("--comdrop", action="store_true", default=False,
+##                        help="build like commit but do not insert genotype changes to database")
         config.add_option("--active", action="store", type="int", default=1,
                           help="active flag for insertion or selection")
         config.add_option("--rollback", action="store_true", default=False,
@@ -83,6 +85,8 @@ class GWAS(BlockSnp, Glob):
 
 #   prolog() and hence init() is executed once to either create or load markers
     def prolog(self, dbi, options):    # prolog and hence init are done once per glob
+##      if options.comdrop:
+##          options.commit = True 
         self._validate_.validate_project(options)
         self._validate_.validate_technology(options, create=options.commit)
         self._validate_.validate_experiment(options, create=options.commit)
@@ -97,7 +101,8 @@ class GWAS(BlockSnp, Glob):
 
     def init(self, dbi, options):    # prolog and hence init are done once per glob
 #       import pdb;pdb.set_trace()
-        if options.make_snps or options.make_rs_file:
+#4/1    if options.make_snps or options.make_rs_file:
+        if options.make_snps:
             self.make_snps(dbi, options)
             return False    # terminate
 
@@ -135,15 +140,15 @@ class GWAS(BlockSnp, Glob):
 
         self.do_stat_remap()
 
-        if options.make_rs_file:
-            self.rs_file_output(options)
-            printnl("\nrun:\n\tgmi.pl {0} --outfile {1}".format(options.dir+options.rs_file_output, options.dir+options.rs_file_output.replace('.txt', '.out')))
-            return False
+#4/1    if options.make_rs_file:
+#4/1        self.rs_file_output(options)
+#4/1        printnl("\nrun:\n\tgmi.pl {0} --outfile {1}".format(options.dir+options.rs_file_output, options.dir+options.rs_file_output.replace('.txt', '.out')))
+#4/1        return False
 
-        if options.genmap == 'gmi':
-            if options.reposition:
-                self.reposition_read(options)
-                self.do_reposition(options)
+#4/1    if options.genmap == 'gmi':
+#4/1        if options.reposition:
+#4/1            self.reposition_read(options)
+#4/1            self.do_reposition(options)
 
         if options.snp_file_output:
             self.snp_file_output(options)

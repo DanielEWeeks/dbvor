@@ -142,7 +142,7 @@ class MemberSelect(Member):
             Time = time.time()
             printn("collecting distinct members from genotypes", tag=True)
             selsnps = dict(dbi.select_all(self._selsnps))
-            printnl("#{0}, {1:6.3f} sec".format(selspns, time.time()-Time), tag=True)
+            printnl("#{0}, {1:6.3f} sec".format(selsnps, time.time()-Time), tag=True)
 
             Time = time.time()
             printn("collecting distinct members from gwas", tag=True)

@@ -73,8 +73,8 @@ class Snp(Chrm):
 #       super(Snp, self).add_options(config)
         config.add_option("--make_snps", action="store_true", default=False,
                           help="recompute chromosome/position with gmi")
-        config.add_option("--make_rs_file", action="store_true", default=False,
-                          help="dump rs file and stop")
+#4/1    config.add_option("--make_rs_file", action="store_true", default=False,
+#4/1                      help="dump rs file and stop")
         config.add_option("--dedup", action="store_true", default=False,
                           help="make duplicate snps inactive")
         config.add_option("--probeid_remap", action="store", type="string",
@@ -84,8 +84,8 @@ class Snp(Chrm):
         config.add_option("--reposition", action="store", type="string",
                           help="new improved rs-> chr/bp")
 
-        config.add_option("--rs_file_output", action="store", type="string",
-                          help="write rs ids to file")
+#4/1    config.add_option("--rs_file_output", action="store", type="string",
+#4/1                      help="write rs ids to file")
         config.add_option("--snp_gclean_file_output", action="store", type="string",
                           help="write out snp data to file in geneva clean format")
 

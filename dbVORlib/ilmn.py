@@ -51,10 +51,10 @@ class Ilmn(GWAS):
         config.add_option("--ilmnmap", action="store", type="string",
                           help="file for Illumina map of SNP_A to data")
 
-        config.add_option("--genmap", action="store", type="string",
-                          help="genetic map choice: '0', '1'..'n', 'gmi'")
-        config.add_option("--genmapfield", action="store", type="int",
-                          help="Illumina genetic map column")
+#4/1    config.add_option("--genmap", action="store", type="string",
+#4/1                      help="genetic map choice: '0', '1'..'n', 'gmi'")
+#4/1    config.add_option("--genmapfield", action="store", type="int",
+#4/1                      help="Illumina genetic map column")
 
         config.add_option("--name", action="store", type="int", default=0,
                           help="snp name column")

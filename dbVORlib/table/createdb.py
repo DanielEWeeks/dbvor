@@ -52,7 +52,7 @@ class CreateDB(ValidateProject):
         config.add_option("--root", type="string", default="root", 
                           help="root name for database access")
 
-        config.add_option("--sqlpath", type="string", default="~/geno/sql", 
+        config.add_option("--sqlpath", type="string", default="~/dbvor/sql", 
                           help="path to sql to initialize database")
 
         config.add_option("--enablenetworklogin", action="store_true", default=False, 

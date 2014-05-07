@@ -50,8 +50,8 @@ class Affy(GWAS):
         config.add_option("--nocachefile", action="store_true", default=False,
                           help="re-read file to process every column pair")
 
-        config.add_option("--pedmap", action="store", type="string",
-                          help="file for pedigree data")
+#4/1    config.add_option("--pedmap", action="store", type="string",
+#4/1                      help="file for pedigree data")
         config.add_option("--samplemap", action="store", type="string",
                           help="file for sample to pedigree:person mapping")
         config.add_option("--make_samples", action="store_true", default=False,

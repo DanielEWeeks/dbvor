@@ -118,6 +118,8 @@ class Genotype(Validate):
 
         config.add_option("--commit", action="store_true", default=False,
                           help="commit changes to database")
+##      config.add_option("--comdrop", action="store_true", default=False,
+##                         help="build like commit but do not insert genotype changes to database")
         config.add_option("--replace", action="store_true", default=False,
                           help="remove previous matches from database during commit")
         config.add_option("--insert_many", type="int", default=100)
@@ -133,6 +135,8 @@ class Genotype(Validate):
                           help="do not show summaries/statistics at end of run")
 
     def prolog(self, dbi, options):
+##      if options.comdrop:
+##          options.commit = True 
         self._allele_map_geno = self._allele_.load_map(dbi, 1, options)
 
     def process_one(self, options, Id, marker_id, allele, pr_context):
@@ -183,7 +187,9 @@ class Genotype(Validate):
         if options.type == 'xlong':
             sel = self.get_cached_genotype(options, Id, marker_id)
         else:
-            sel = self.get_genotype(options, Id, marker_id)
+## 03/12/12
+##            sel = self.get_genotype(options, Id, marker_id)
+            sel = self.get_cached_genotype(options, Id, marker_id)
 
         if options.verify or options.verify_in:
             self.verify(options, Id, marker_id, allele, sel, pr_file_data)
@@ -227,7 +233,7 @@ class Genotype(Validate):
                 else:
 # do many the inserts ... should be faster this way; not as many packets on the wire
 #                    self._dbi_.insert(cmd, self._batch[4])
-                    self.insert_run(cmd, self._batch[4])
+                    self.insert_run(cmd, self._batch[4], options)
                     self._batch[3:] = (1, [tupl])
                 self._batch[2] += 1
 
@@ -265,7 +271,7 @@ class Genotype(Validate):
                                             from genotypes where
                                              member = ? and marker = ?""",
                                           Id, marker_id)
-        if self._allele_map_geno is None: return sel
+        if self._allele_map_geno is None or not sel: return sel
         selmap = []
         for alleles in sel:
             remap = self._allele_map_geno.get(alleles[4], self.MT_HASH).get(alleles[3], self.MT_HASH)
@@ -280,20 +286,41 @@ class Genotype(Validate):
     def get_cached_genotype(self, options, Id, marker_id):
         if Id != self._cache_id:
 # get all the markers for this member
-            sel = self._dbi_.select_all("""select id,
-                                             projectid, member, marker, experiment, technology,
-                                             allele1, allele2, quality_value, active
-                                          from genotypes where
-                                            projectid = ? and  member = ? and
-                                            experiment = ? and technology = ?""",
-                                      options.project_id, Id,
-                                      options.experiment_id, options.tech_id)
+            exact = False
+            if exact:
+                sel = self._dbi_.select_all("""select id,
+                                                 projectid, member, marker, experiment, technology,
+                                                 allele1, allele2, quality_value, active
+                                              from genotypes where
+                                                projectid = ? and  member = ? and
+                                                experiment = ? and technology = ?""",
+                                          options.project_id, Id,
+                                          options.experiment_id, options.tech_id)
+            else:
+                sel = self._dbi_.select_all("""select id,
+                                                 projectid, member, marker, experiment, technology,
+                                                 allele1, allele2, quality_value, active
+                                                from genotypes where
+                                                 member = ?""",
+                                              Id)
             self._cache_id = Id
             self._cache    = {}
             if len(sel):
                 for s in sel:
                     self._cache.setdefault(s[3], []).append(s)
-        return self._cache.get(marker_id, ())
+        sel = self._cache.get(marker_id, ())
+        if self._allele_map_geno is None or not sel: return sel
+## 03/12/12 add remapping code
+        selmap = []
+        for alleles in sel:
+            remap = self._allele_map_geno.get(alleles[4], self.MT_HASH).get(alleles[3], self.MT_HASH)
+            if remap:
+                alleles = alleles[0], alleles[1], alleles[2], alleles[3], alleles[4], \
+                          alleles[5], \
+                          remap.get(alleles[6], '0'), remap.get(alleles[7], '0'), \
+                          alleles[8], alleles[9]
+            selmap.append(alleles)
+        return selmap
 
     def verify(self, options, Id, marker_id, allele, sel, pr_context):
         name = 'verify' if options.verify else 'compare'
@@ -474,7 +501,7 @@ class Genotype(Validate):
                       allele1, allele2, quality_value, active)  VALUES
                     (?, ?, ?, ?, ?, ?, ?, ?, ?)"""
 #       if len(self._batch[4]): self._dbi_.insert(cmd, self._batch[4])
-        if len(self._batch[4]): self.insert_run(cmd, self._batch[4]) 
+        if len(self._batch[4]): self.insert_run(cmd, self._batch[4], options) 
 ## code below is confusing(possibly wrong).  If there is any error, we want everything to
 ## be rollback'ed.  do not commit "good" entries till the error.
 ## BUT we might as well rollback incrementally i don't think it is a linear process
@@ -487,13 +514,14 @@ class Genotype(Validate):
             printnl("insert: member {0}, snps {1:d}, sec {2:.3f}".format \
                         (self._batch[0], self._batch[2], time.time() - self._batch[1]), tag='insert')
 
-    def insert_run(self, cmd, tupls):
+    def insert_run(self, cmd, tupls, options):
         cmd = """insert into genotypes
                     (projectid, member, marker, experiment, technology,
                       allele1, allele2, quality_value, active)  VALUES """
 #  [(4L, 5069L, 2518L, 70L, 11L, 'A', 'A', -9.0, 1), (4L, 5069L, 2519L, 70L, 11L, 'A', 'A', -9.0, 1)        ... ]
         hfs1 = "({rec[0]:d}, {rec[1]:d}, {rec[2]:d}, {rec[3]:d}, {rec[4]:d}, '{rec[5]}', '{rec[6]}', {rec[7]:.2f}, {rec[8]:d})"
-        self._dbi_.execute(cmd + ', '.join([hfs1.format(rec=t) for t in tupls]))
+##      if not options.comdrop:
+##          self._dbi_.execute(cmd + ', '.join([hfs1.format(rec=t) for t in tupls]))
 
     def stat(self, options, cmd, member, marker, snp_stat):
         if options.stat or not options.nostat:

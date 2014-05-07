@@ -88,8 +88,8 @@ class Select(object):
                           help="allow inactive genotype for each memberXmarker")
         config.add_option("--filter_by_active", action="store", type="boolean", default=True,
                           help="only consider the highest active value(s) of genotype for each memberXmarker")
-        config.add_option("--active", action="store", type="int", default=1,
-                          help="specify active level for genotypeblocks")
+#4/1    config.add_option("--active", action="store", type="int", default=1,
+#4/1                      help="specify active level for genotypeblocks")
 
         config.add_option("--person_order", action="store", type="boolean", default=False,
                           help="have to generate all snps for one person at a time each memberXmarker")
@@ -266,10 +266,10 @@ class Select(object):
 
     _cmd = "select allele1, allele2, technology, experiment, active, member, marker from genotypes where member = ?"
 
-    cmdB = "select data, chromosome, block, technology, experiment, active from genotypeblocks where member = ? and chromosome = ? and block = ? and technology = ? and active = ?"
-    cmdM = "select data, chromosome, block, technology, experiment, active from genotypeblocks where member = ? and chromosome = ? and technology = ? and active = ?"
-    cmdX = "select data, chromosome, block, technology, experiment, active from genotypeblocks where member = ? and technology = ? and active = ? order by chromosome,block"
-    _cmdC = "select count(*) from genotypeblocks where member = ? and technology = ? and active = ?"
+    cmdB = "select data, chromosome, block, technology, experiment, active from genotypeblocks where member = ? and chromosome = ? and block = ? and technology = ?"
+    cmdM = "select data, chromosome, block, technology, experiment, active from genotypeblocks where member = ? and chromosome = ? and technology = ?"
+    cmdX = "select data, chromosome, block, technology, experiment, active from genotypeblocks where member = ? and technology = ? order by chromosome,block"
+    _cmdC = "select count(*) from genotypeblocks where member = ? and technology = ?"
 
 
     MT_LIST = []
@@ -334,7 +334,7 @@ class Select(object):
     def select_genotypes_from_gwas(self, dbi, member_id, memrec, gwas, markers, allehsh, membercnt, options):
 #       dbi.dbtable('snpblocks', options.db)
 
-        cnttupl = dbi.select_one(self._cmdC, member_id, gwas, options.active)
+        cnttupl = dbi.select_one(self._cmdC, member_id, gwas)
         if cnttupl == None:
             pass
         elif cnttupl[0] == 0:
@@ -343,7 +343,7 @@ class Select(object):
         else:
             db_block_hash = {}
             if cnttupl[0] <= 100:
-                for rec in dbi.select_all(self.cmdX, member_id, gwas, options.active):
+                for rec in dbi.select_all(self.cmdX, member_id, gwas):
                     db_block_hash.setdefault(rec[1], {})[rec[2]] = rec
 
             for chrm, mkrlst in enumerate(self._selected_markers_.chrm_list(tech=gwas)):
@@ -351,7 +351,7 @@ class Select(object):
                 db_block_hash = {}
 
                 if mkrlst:   # don't bother iff MT
-                    for rec in dbi.select_all(self.cmdM, member_id, chrm, gwas, options.active):
+                    for rec in dbi.select_all(self.cmdM, member_id, chrm, gwas):
                         db_block_hash.setdefault(rec[1], {})[rec[2]] = rec
 
                 for mkrrec in mkrlst:
@@ -375,12 +375,12 @@ class Select(object):
                                 printnl("Chrshift: now {0} was {1} marker {2}".format(chrm, mkrchrm, mkrrec[-1]))
                         dbr = db_block_hash.get(mkrchrm, {}).get(block, None)
                         if dbr == None:
-                            dbr = dbi.select_one(self.cmdB, member_id, mkrchrm, block, gwas, options.active)
+                            dbr = dbi.select_one(self.cmdB, member_id, mkrchrm, block, gwas)
                             if membercnt == 0 and options.debug:
                                 printnl("Chrshift: forced")
                             db_block_hash.setdefault(mkrchrm, {})[block] = dbr
                         elif self._batch_test: # check, for fun
-                            dbx = dbi.select_one(self.cmdB, member_id, mkrchrm, block, gwas, options.active)
+                            dbx = dbi.select_one(self.cmdB, member_id, mkrchrm, block, gwas)
                             if dbr != dbx:
                                 printnl("TILT: batch {}, single {}", dbr, dbx)
                         if dbr is None:
