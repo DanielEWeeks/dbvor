@@ -3,7 +3,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2013 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -46,5 +46,8 @@ from dbVORlib.ilmn     import Ilmn
 def main():
     command = Main(Ilmn)
     command()
+
+#import cProfile
+#cProfile.run('main()')
 
 main()

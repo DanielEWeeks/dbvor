@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2012 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -31,7 +31,7 @@
 #
 
 from   chrm     import Chrm
-from   util     import printnl, printn, gzopen, read_fields
+from   util     import NoTrace, printnl, printn, gzopen, read_fields
 
 class Snp(Chrm):
     cll = 0
@@ -64,8 +64,8 @@ class Snp(Chrm):
         self._rs_remap       = {}  # own class ??
         self._reposition     = {}  # own class ??
 
-        self._block_size     = 500 # used by derived class (BlockSnp)
-#new        self._block_size     = 1000 # used by derived class (BlockSnp)
+        self._block_size     = 0   # used by derived class (BlockSnp)
+#       self._block_size     = 1000 / 2   # used by derived class (BlockSnp)
 
         self._gmi_head       = ['Chromosome', 'Map.k.a', 'Name', 'Map.k.m', 'Map.k.f', 'Ensembl', 'X.Extrapolation']
 
@@ -129,6 +129,13 @@ class Snp(Chrm):
     def sort(self, options):
         def chr_bp_key(a, b):                     # sort on chr then bp
             return cmp(a[Snp.chr], b[Snp.chr]) or cmp(a[Snp.bp], b[Snp.bp])
+
+        COL_SZ = "select character_maximum_length from information_schema.columns where table_name = 'genotypeblocks' and column_name = 'data' and table_schema = '{0}'"
+        bs = self._dbi_.select_one(COL_SZ.format(options.db))
+        if bs is None:
+            raise NoTrace("length for {}.genotypeblocks.data could not be found\n".format(options.db))
+        self._block_size = bs[0] / 2
+        printnl("GWAS block size {0} alleles\n".format(bs[0]), tag=True)
 
         CNT = self.chrm_0()
         BLK = self.chrm_0()

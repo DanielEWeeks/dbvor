@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2012 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -142,12 +142,12 @@ class MemberSelect(Member):
             Time = time.time()
             printn("collecting distinct members from genotypes", tag=True)
             selsnps = dict(dbi.select_all(self._selsnps))
-            printnl(" {0:6.3f} sec".format(time.time()-Time), tag=True)
+            printnl("#{0}, {1:6.3f} sec".format(selspns, time.time()-Time), tag=True)
 
             Time = time.time()
             printn("collecting distinct members from gwas", tag=True)
             selgwas = dict(dbi.select_all(self._selgwas))
-            printnl(" {0:6.3f} sec".format(time.time()-Time), tag=True)
+            printnl("#{0}, {1:6.3f} sec".format(selgwas, time.time()-Time), tag=True)
 
         if not options.member:
             log.push(('exclmember', 'traitvalue', 'traitgender', 'traittype'))

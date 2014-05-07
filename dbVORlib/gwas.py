@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2013 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -53,6 +53,8 @@ class GWAS(BlockSnp, Glob):
         super(GWAS, self).add_options(config)
         config.add_option("--snp_exclude", action="append", type="string", default=[],
                           help="snp's in affymap to ignore")
+        config.add_option("--filter_samples", action="store", type="boolean", default=0,
+                          help="ignore unknown samples and samples that do not map or are inactive")
 
         config.add_option("--NoCall", action="store", type="boolean", default=False,
                           help="report NoCall events")
@@ -152,6 +154,23 @@ class GWAS(BlockSnp, Glob):
 
 #   run() is executed once for each sample file
     def run(self, dbi, options):
+
+        if options.filter_samples:
+            sample = options.input.lower()
+            sample_map = self.sample_map(sample, options)
+            member, active = sample_map[0:2]
+            printnl("Sample \"{0}\": member {1}, active {2}.".format(sample, member, active))
+
+            if sample_map[2][0] is None:
+                printnl("Sample \"{0}\" is not in the samples table. Ignored!\n".format(sample))
+                return True
+            elif member == 'Null':
+                printnl("Sample \"{0}\" is not mapped to a person. Ignored!\n".format(sample))
+                return True
+            elif active == 0:
+                printnl("Sample \"{0}\" is not active. Ignored!\n".format(sample))
+                return True
+
         FILE = input_dir(options)
 
         otime = time.time()
