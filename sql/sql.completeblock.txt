@@ -1,0 +1,297 @@
+DROP TABLE if EXISTS samples;
+DROP TABLE if EXISTS snpblocks;
+DROP TABLE if EXISTS genotypeblocks;
+
+DROP TABLE if EXISTS genotypes;
+
+DROP TABLE if EXISTS traits;
+DROP TABLE if EXISTS traitmeta;
+
+DROP TABLE if EXISTS member_aliases;
+DROP TABLE if EXISTS members;
+
+DROP TABLE if EXISTS allele_map;
+DROP TABLE if EXISTS marker_aliases;
+DROP TABLE if EXISTS marker_info;
+DROP TABLE if EXISTS builds;
+DROP TABLE if EXISTS markers;
+
+DROP TABLE if EXISTS experiments;
+DROP TABLE if EXISTS technologies;
+DROP TABLE if EXISTS projects;
+
+DROP TABLE if EXISTS notes;
+
+CREATE TABLE `projects` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(100) NOT NULL,
+  `time_stamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `active` tinyint(4) NOT NULL DEFAULT '1',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `name` (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE `technologies` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `technology` varchar(15) DEFAULT NULL,
+  `time_stamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `technology` (`technology`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE `experiments` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `projectid` int(10) unsigned NOT NULL,
+  `techid` int(10) unsigned NOT NULL,
+  `filename` varchar(255) DEFAULT NULL,
+  `generated` date NOT NULL DEFAULT '0000-00-00',
+  `technology` varchar(15) DEFAULT NULL,
+  `time_stamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `projectid` (`projectid`),
+  KEY `techid` (`techid`),
+  CONSTRAINT `experiments_ibfk_1` FOREIGN KEY (`projectid`) REFERENCES `projects` (`id`),
+  CONSTRAINT `experiments_ibfk_2` FOREIGN KEY (`techid`) REFERENCES `technologies` (`id`) ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE `markers` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `marker` varchar(30) NOT NULL,
+  `alias` int(10),
+  `active` tinyint(4) NOT NULL DEFAULT '1',
+  `time_stamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `marker` (`marker`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE `builds` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `build` varchar(30) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `build` (`build`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE `marker_info` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `marker` varchar(30) NOT NULL,
+  `build` int(10) unsigned NOT NULL,
+  `male` double,
+  `female` double,
+  `avg` double,
+  `pos` bigint,
+  `chromosome` tinyint,
+  `extrapolation` tinyint,
+  `time_stamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `active` tinyint(4) NOT NULL DEFAULT '1',
+  PRIMARY KEY (`id`),
+  KEY `marker` (`marker`),
+  KEY `build` (`build`),
+  KEY `markerbuild` (`marker`, `build`),
+  CONSTRAINT `marker_info_ibfk_1` FOREIGN KEY (`build`) REFERENCES `builds` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE `marker_aliases` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `projectid` int(10) unsigned NOT NULL,
+  `marker` int(10) unsigned NOT NULL,
+  `alias` varchar(30) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `marker` (`marker`,`alias`),
+  KEY `projectid` (`projectid`),
+  CONSTRAINT `marker_aliases_ibfk_1` FOREIGN KEY (`projectid`) REFERENCES `projects` (`id`),
+  CONSTRAINT `marker_aliases_ibfk_2` FOREIGN KEY (`marker`) REFERENCES `markers` (`id`) ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE `allele_map` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `marker` int(10) unsigned NOT NULL,
+  `experiment` int(10) unsigned,
+  `allelemap` varchar(128) NOT NULL,
+  `time_stamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `maptype` tinyint(4) NOT NULL DEFAULT '0',
+  `active` tinyint(4) NOT NULL DEFAULT '1',
+  PRIMARY KEY (`id`),
+  INDEX `maptype` (`maptype`),
+  CONSTRAINT `allele_map_ibfk_1` FOREIGN KEY (`marker`) REFERENCES `markers` (`id`),
+  CONSTRAINT `allele_map_ibfk_2` FOREIGN KEY (`experiment`) REFERENCES `experiments` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE `members` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `projectid` int(10) unsigned NOT NULL,
+  `pedigree` varchar(30) NOT NULL,
+  `person` varchar(30) NOT NULL,
+  `father` varchar(30) NOT NULL DEFAULT '0',
+  `mother` varchar(30) NOT NULL DEFAULT '0',
+  `gender` int(11) NOT NULL DEFAULT '0',
+  `type` char(1) NOT NULL DEFAULT 'U',
+  `variant` mediumint NOT NULL DEFAULT '1', /*new*/
+  `active` tinyint(4) NOT NULL DEFAULT '1', /*flush*/
+  `time_stamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `projectid` (`projectid`),
+  CONSTRAINT `members_ibfk_1` FOREIGN KEY (`projectid`) REFERENCES `projects` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE `member_aliases` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `projectid` int(10) unsigned NOT NULL,
+  `member` int(10) unsigned NOT NULL,
+  `alias` varchar(30) NOT NULL,
+  `ped_alias` varchar(30) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `member` (`member`,`alias`),
+  KEY `projectid` (`projectid`),
+  CONSTRAINT `member_aliases_ibfk_1` FOREIGN KEY (`projectid`) REFERENCES `projects` (`id`),
+  CONSTRAINT `member_aliases_ibfk_2` FOREIGN KEY (`member`) REFERENCES `members` (`id`) ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE `traitmeta` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `projectid` int(10) unsigned NOT NULL,
+  `name` varchar(255) DEFAULT NULL,
+  `type` varchar(15) DEFAULT NULL,
+  `time_stamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `projectid` (`projectid`),
+  UNIQUE KEY `name` (`name`),
+  CONSTRAINT `traitmeta_ibfk_1` FOREIGN KEY (`projectid`) REFERENCES `projects` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE `traits` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `projectid` int(10) unsigned NOT NULL,
+  `member` int(10) unsigned NOT NULL,
+  `trait` int(10) unsigned NOT NULL,
+  `value` varchar(255) DEFAULT NULL,
+  `time_stamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `projectid` (`projectid`),
+  KEY `member` (`member`),
+  KEY `trait` (`trait`),
+  CONSTRAINT `traits_ibfk_1` FOREIGN KEY (`projectid`) REFERENCES `projects` (`id`),
+  CONSTRAINT `traits_ibfk_2` FOREIGN KEY (`member`) REFERENCES `members` (`id`) ON UPDATE CASCADE,
+  CONSTRAINT `traits_ibfk_3` FOREIGN KEY (`trait`) REFERENCES `traitmeta` (`id`) ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE `genotypes` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `projectid` int(10) unsigned NOT NULL,
+  `member` int(10) unsigned NOT NULL,
+  `marker` int(10) unsigned NOT NULL,
+  `experiment` int(10) unsigned NOT NULL,
+  `technology` int(10) unsigned NOT NULL,
+  `allele1` varchar(4) DEFAULT '0',
+  `allele2` varchar(4) DEFAULT '0',
+  `quality_value` decimal(3,2) NOT NULL DEFAULT '-9.00',
+  `active` tinyint(4) NOT NULL DEFAULT '1',
+  `time_stamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `projectid` (`projectid`),
+  KEY `member` (`member`),
+  KEY `marker` (`marker`),
+  KEY `experiment` (`experiment`),
+/*KEY `exper` (`experiment`),*/
+  KEY `technology_ibfk` (`technology`),
+  KEY `mem_tech` (`member`,`technology`),
+  KEY `mem_mrk_exp` (`member`,`marker`,`experiment`),
+  KEY `mem_mrk_tech` (`member`,`marker`,`technology`),
+  CONSTRAINT `genotypes_ibfk_1` FOREIGN KEY (`projectid`) REFERENCES `projects` (`id`),
+  CONSTRAINT `genotypes_ibfk_2` FOREIGN KEY (`member`) REFERENCES `members` (`id`) ON UPDATE CASCADE,
+  CONSTRAINT `genotypes_ibfk_3` FOREIGN KEY (`marker`) REFERENCES `markers` (`id`) ON UPDATE CASCADE,
+  CONSTRAINT `genotypes_ibfk_4` FOREIGN KEY (`experiment`) REFERENCES `experiments` (`id`) ON UPDATE CASCADE,
+  CONSTRAINT `genotypes_ibfk_5` FOREIGN KEY (`technology`) REFERENCES `technologies` (`id`) ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE genotypeblocks (
+  id         int(10) unsigned NOT NULL AUTO_INCREMENT,
+  projectid  int(10) unsigned NOT NULL,
+  experiment int(10) unsigned NOT NULL,
+  technology int(10) unsigned NOT NULL,
+  sampleid   int(10) unsigned /* NOT NULL */,
+  member     int(10) unsigned,
+  chromosome tinyint,
+  block      mediumint,
+  data       varchar(1000),
+  seqlock    mediumint,
+  active     tinyint DEFAULT '1',
+  time_stamp timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY `projectid` (`projectid`),
+  KEY `experiment` (`experiment`),
+  KEY `technology_ibfk` (`technology`),
+  KEY `member` (`member`),
+  KEY `mem_tech` (`member`,`technology`),
+/*KEY  sampleid (sampleid), */
+  KEY  member_chr_block_act (member, chromosome, block, active),
+  CONSTRAINT `genotypeblocks_ibfk_1` FOREIGN KEY (`projectid`) REFERENCES `projects` (`id`),
+  CONSTRAINT `genotypeblocks_ibfk_2` FOREIGN KEY (`experiment`) REFERENCES `experiments` (`id`) ON UPDATE CASCADE,
+  CONSTRAINT `genotypeblocks_ibfk_3` FOREIGN KEY (`technology`) REFERENCES `technologies` (`id`) ON UPDATE CASCADE,
+  CONSTRAINT `genotypeblocks_ibfk_4` FOREIGN KEY (`member`) REFERENCES `members` (`id`) ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE snpblocks (
+  id         int(10) unsigned NOT NULL AUTO_INCREMENT,
+  projectid  int(10) unsigned NOT NULL,
+  technology int(10) unsigned NOT NULL,
+  experiment int(10) unsigned NOT NULL,
+  snp        varchar(30) NOT NULL,
+  rs         varchar(30) NOT NULL,
+  chromosome tinyint,
+  bp         int,
+  cm         float,
+  block      mediumint,
+  offset     int,
+  allele     varchar(20),
+  active     tinyint DEFAULT '1',
+  time_stamp timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY technology (technology),
+  KEY snp (snp),
+  KEY rs  (rs),
+  KEY chromosome (chromosome),
+  CONSTRAINT `snpblocks_ibfk_1` FOREIGN KEY (`projectid`) REFERENCES `projects` (`id`),
+  CONSTRAINT `snpblocks_ibfk_2` FOREIGN KEY (`technology`) REFERENCES `technologies` (`id`) ON UPDATE CASCADE,
+  CONSTRAINT `snpblocks_ibfk_3` FOREIGN KEY (`experiment`) REFERENCES `experiments` (`id`) ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE samples (
+  id         int(10) unsigned NOT NULL AUTO_INCREMENT,
+  projectid  int(10) unsigned NOT NULL,
+  techid     int(10) unsigned NOT NULL,
+  filename   varchar(255) DEFAULT NULL,
+  subject    varchar(30) NOT NULL,
+  pedigree   varchar(30) NOT NULL,
+  person     varchar(30) NOT NULL,
+  plate      varchar(30),
+  well       char(4),
+  misc       varchar(128),
+  sample     varchar(128) NOT NULL,
+  generated  date             NOT NULL DEFAULT '0000-00-00',
+  activefwd  tinyint DEFAULT '1',
+  active     tinyint DEFAULT '1',
+  time_stamp timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY `sample` (`sample`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE notes (
+    id integer unsigned NOT NULL AUTO_INCREMENT,
+    time_stamp timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    user       varchar(30)  NOT NULL,
+    project    varchar(30),
+    keywords   varchar(256),
+    comment    varchar(1024),
+
+    filedate   date         NOT NULL DEFAULT '0000-00-00',
+    filemd5    char(32),
+    filedata   mediumblob,
+    file       varchar(256),
+
+    notemd5    char(32),
+    notedata   mediumtext,
+    notefile   varchar(256),
+
+    PRIMARY KEY(id)
+)  ENGINE=InnoDB DEFAULT CHARSET=latin1;

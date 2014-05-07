@@ -1,0 +1,2 @@
+Chromosome	Map.k.a	Name	Map.k.m	Map.k.f	Ensembl72.p	X.Extrapolation
+1	91.1004	rs7418435	67.9806	116.2603	60343672	0

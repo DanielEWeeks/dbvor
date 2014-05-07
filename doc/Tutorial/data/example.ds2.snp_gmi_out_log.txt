@@ -1,0 +1,22 @@
+---------------------------------------------------
+   GMI version 1.2
+   Run date:        2 Sep 3 11:39:51 2013
+   Input file:      ./example.ds2.snp_MissingMarkers.txt
+   GMI options:
+      Output map files contain user's SNP names.
+      Graphical output files created.
+---------------------------------------------------
+
+Reading in data as per options to GMI:
+   Input SNP file does not have a header line.
+   Reading SNP IDs from column 1
+---------------------------------------------------
+
+First 1 lines of data read in from ./example.ds2.snp_MissingMarkers.txt:
+   SNP-name(column 1)
+   rs72921657
+---------------------------------------------------
+
+  WARNINGS FROM INTERPOLATION
+---------------------------------------------------
+---------------------------------------------------

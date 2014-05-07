@@ -1,0 +1,113 @@
+#!/usr/bin/python
+#
+# ===========================================================================
+#
+#   dbVOR: The Vor Genetic Database System
+#   Copyright (C) 2011-2013 Robert Baron, Daniel E. Weeks, and the 
+#   University of Pittsburgh
+#
+#   This file is part of the dbVOR package, which is free software; you
+#   can redistribute it and/or modify it under the terms of the GNU
+#   General Public License as published by the Free Software Foundation;
+#   either version 3 of the License, or (at your option) any later
+#   version.
+#
+#   dbVOR is distributed in the hope that it will be useful, but WITHOUT
+#   ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+#   FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+#   for more details.
+#
+#   You should have received a copy of the GNU General Public License along
+#   with this program; if not, write to the Free Software Foundation, Inc.,
+#   51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+#
+#   For further information contact:
+#       Robert Baron
+#       e-mail: rvb5@pitt.edu
+#       or
+#       Daniel E. Weeks
+#       e-mail: weeks@pitt.edu
+#
+# ===========================================================================
+#
+
+import sys
+
+from dbVORlib.main                import Main
+#from dbVORlib.table              import Trait
+from dbVORlib.table.allelemap     import AlleleMap
+from dbVORlib.table.createdb      import CreateDB
+from dbVORlib.table.traits        import TTrait
+from dbVORlib.table.newmarkers    import NewMMarker, MissingMarker
+from dbVORlib.table.markers       import MMarker, GMIMMarker
+from dbVORlib.table.markeraliases import MarkerAlias, GMIMarkerAlias
+from dbVORlib.table.samples       import SSample
+from dbVORlib.table.members       import MMember
+from dbVORlib.table.memberaliases import MemberAlias
+from dbVORlib.table.experiments   import DeleteExperiment, CreateExperiment, SetExperimentDate
+from dbVORlib.table.active        import Active
+
+def main():
+    if len(sys.argv) == 1 or (len(sys.argv) == 2 and sys.argv[1].lower() in ('help', '--help', '-h')):
+        print "sub-commands:"
+        print "\tnewmarker,", "missingmarkerinfo,", "allelemap,"
+        print "\tmarkerinfo,", "markeralias,", "gmimarker,", "gmimarkeralias,", "sample,"
+        print "\ttrait,", "member,", "memberalias,"
+        print "\tcreate_experiment(CreateExperiment),", "set_experiment_date(SetExperimentDate),"
+        print "\tdelete_experiment(DeleteExperiment),"
+        print "\tactive(set_active),", "createdb,"
+        sys.exit(0)
+
+    cmd = " ".join(sys.argv)
+    sysargv = sys.argv[:]    # copy; pop is destructive
+    try:
+        action = sys.argv.pop(1).lower() if sys.argv else None
+        mt     = len(sys.argv)
+        if action == 'trait':
+            command = Main(TTrait, cmd=cmd)
+        elif action == 'newmarker':
+            command = Main(NewMMarker, cmd=cmd)
+        elif action == 'missingmarkerinfo':
+            command = Main(MissingMarker, cmd=cmd)
+        elif action == 'markerinfo':
+            command = Main(MMarker, cmd=cmd)
+        elif action == 'gmimarker':
+            command = Main(GMIMMarker, cmd=cmd)
+        elif action == 'markeralias':
+            command = Main(MarkerAlias, cmd=cmd)
+        elif action == 'gmimarkeralias':
+            command = Main(GMIMarkerAlias, cmd=cmd)
+        elif action == 'allelemap':
+            command = Main(AlleleMap, cmd=cmd)
+        elif action == 'sample':
+            command = Main(SSample, cmd=cmd)
+        elif action == 'member':
+            command = Main(MMember, cmd=cmd)
+        elif action == 'memberalias':
+            command = Main(MemberAlias, cmd=cmd)
+        elif action in ('delete_experiment', 'deleteexperiment'):
+            command = Main(DeleteExperiment, cmd=cmd)
+        elif action in ('create_experiment', 'createexperiment'):
+            command = Main(CreateExperiment, cmd=cmd)
+        elif action in ('set_experiment_date', 'setexperimentdate'):
+            command = Main(SetExperimentDate, cmd=cmd)
+        elif action in ('set_active', 'setactive', 'active'):
+            command = Main(Active, cmd=cmd)
+        elif action in ('createdb'):
+            command = Main(CreateDB, cmd=cmd)
+        else:
+            raise Exception("dbVor: Unknown subcommand requested (\"{0}\").  Aborting!!".format(action))
+        if mt == 1:
+            command.hint()
+        else:
+            command()
+
+    except Exception, error:
+        sys.argv = sysargv    # for debuggung restart
+#        raise
+        print error
+
+#import cProfile
+#cProfile.run('main()')
+
+main()

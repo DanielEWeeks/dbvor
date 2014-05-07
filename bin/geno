@@ -1,0 +1,127 @@
+#!/usr/bin/python
+#
+# ===========================================================================
+#
+#   dbVOR: The Vor Genetic Database System
+#   Copyright (C) 2011-2013 Robert Baron, Daniel E. Weeks, and the 
+#   University of Pittsburgh
+#
+#   This file is part of the dbVOR package, which is free software; you
+#   can redistribute it and/or modify it under the terms of the GNU
+#   General Public License as published by the Free Software Foundation;
+#   either version 3 of the License, or (at your option) any later
+#   version.
+#
+#   dbVOR is distributed in the hope that it will be useful, but WITHOUT
+#   ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+#   FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+#   for more details.
+#
+#   You should have received a copy of the GNU General Public License along
+#   with this program; if not, write to the Free Software Foundation, Inc.,
+#   51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+#
+#   For further information contact:
+#       Robert Baron
+#       e-mail: rvb5@pitt.edu
+#       or
+#       Daniel E. Weeks
+#       e-mail: weeks@pitt.edu
+#
+# ===========================================================================
+#
+# Process a "long" or "wide" text file with pedigree/person/snip/allele info and
+# with major flag:
+#  --config      - merge parameters from a configuration file into the command line args.
+#                  format is "parameter: value"
+#  --output      - name for output file
+#  --input       - input file for file type=xlong
+#  --xlate       - file name for long xlate fmt input
+#  --translate   - output a long equivalent file with all ids replaced by database ids
+#  --verify      - compare file data to database data
+#  --commit      - insert file data into the database
+#                --flush flag allows existing data to be replaced otherwise it is an
+#                error to reinsert data.
+#                During commit iff there are any errors the changes are rolled back.
+#  --rollback    - with --commit even if there are no errors undo all the database changes.
+#
+# For other flag information, type
+#        geno -h
+#
+
+import os.path
+
+from dbVORlib.main     import Main
+from dbVORlib.genotype import Genotype
+from dbVORlib.input    import Input
+from dbVORlib.output   import Output
+from dbVORlib.util     import printnl
+
+
+class Geno(object):
+    def __init__(self, db):
+#       super(Geno, self).__init__(db)
+        self._genotype_ = Genotype(db)
+        self._input_    = Input(db)
+        self._output_   = Output(db)
+
+    def add_options(self, config):
+#       super(Geno, self).add_options(config)
+        self._genotype_.add_options(config)
+
+    def prolog(self, dbi, options):
+        self._genotype_.validate_project(options)
+        self._genotype_.validate_technology(options, create=options.commit)
+        if not options.input:
+            options.input = options.experiment
+        if options.experiment is None:
+            raise Exception("\n!! YOU MUST SPECIFY AN EXPERIMENT (FILE)NAME.  OPERATION ABORTED !!")
+        if options.experiment.endswith('.gz'):
+            options.experiment_type = '.gz'
+            options.experiment = options.experiment[:-3]
+        self._genotype_.validate_experiment(options, create=options.commit)
+
+        if options.error:
+            raise Exception("try again!")
+
+        self._genotype_.show_projtechexp(options)
+        self._genotype_.prolog(dbi, options)
+
+    def run(self, dbi, options):
+        if options.type == 'xlong':
+            if not options.input:
+                raise Exception("\n!! xlong requires an auxiliary input file be specified.  OPERATION ABORTED !!")
+        FILE = options.dir+options.input
+
+        if not os.path.isfile(FILE):
+            raise Exception("cannot find experiment file \"{0}\"".format(FILE))
+        printnl("file \"{0}\"".format(FILE))
+
+        if options.type not in ( 'half', 'wide', 'long', 'xlong' ):
+            raise Exception("\n!! YOU MUST SPECIFY A FILE TYPE OF half OR wide OR long OR xlong.  OPERATION ABORTED !!")
+
+        if options.person is None:
+            raise Exception("\n!! YOU MUST SPECIFY THE PERSON COLUMN.  OPERATION ABORTED !!")
+        if options.marker is None:
+            raise Exception( "\n!! YOU MUST SPECIFY THE MARKER COLUMN.  OPERATION ABORTED !!")
+
+        cmd = self._output_ if options.xlate else self._genotype_
+
+        error = options.error
+        if options.type == 'half':
+            self._input_.process_half(FILE, dbi, options, cmd)
+        elif options.type == 'wide':
+            self._input_.process_wide(FILE, dbi, options, cmd)
+        elif options.type == 'long':
+            self._input_.process_long(FILE, dbi, options, cmd)
+        elif options.type == 'xlong':
+            self._input_.process_xlong(FILE, dbi, options, cmd)
+
+    def epilog(self, dbi, options):
+        return True
+
+def main():
+    command = Main(Geno)
+    command()
+
+main()

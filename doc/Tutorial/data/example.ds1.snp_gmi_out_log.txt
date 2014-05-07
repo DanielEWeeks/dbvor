@@ -1,0 +1,33 @@
+---------------------------------------------------
+   GMI version 1.2
+   Run date:        2 Sep 3 11:20:37 2013
+   Input file:      ./example.ds1.snp_MissingMarkers.txt
+   GMI options:
+      Output map files contain user's SNP names.
+      Graphical output files created.
+---------------------------------------------------
+
+Reading in data as per options to GMI:
+   Input SNP file does not have a header line.
+   Reading SNP IDs from column 1
+---------------------------------------------------
+
+First 1 lines of data read in from ./example.ds1.snp_MissingMarkers.txt:
+   SNP-name(column 1)
+   rs7418435
+---------------------------------------------------
+
+  WARNINGS FROM INTERPOLATION
+---------------------------------------------------
+   Names of the following SNPs have merged:
+---------------------------------------------------
+Old	New
+rs7418435	rs1073516
+---------------------------------------------------
+ 
+---------------------------------------------------
+   SUMMARY OF WARNINGS FROM INTERPOLATION
+---------------------------------------------------
+  -> Some SNP names have changed in Ensembl.
+     Map files contain old SNP names.
+---------------------------------------------------

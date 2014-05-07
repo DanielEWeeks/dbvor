@@ -1,0 +1,5 @@
+pedigree  person father	mother    sex	
+3           1       0       0       M
+3           2       0       0       F 
+3           3       1       2       M 
+3           4       1       2       F 

@@ -1,0 +1,1 @@
+dataset3.txt rs1073516 1:G 2:A

@@ -1,0 +1,73 @@
+#!/usr/bin/python
+#
+# ===========================================================================
+#
+#   dbVOR: The Vor Genetic Database System
+#   Copyright (C) 2011-2013 Robert Baron, Daniel E. Weeks, and the 
+#   University of Pittsburgh
+#
+#   This file is part of the dbVOR package, which is free software; you
+#   can redistribute it and/or modify it under the terms of the GNU
+#   General Public License as published by the Free Software Foundation;
+#   either version 3 of the License, or (at your option) any later
+#   version.
+#
+#   dbVOR is distributed in the hope that it will be useful, but WITHOUT
+#   ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+#   FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+#   for more details.
+#
+#   You should have received a copy of the GNU General Public License along
+#   with this program; if not, write to the Free Software Foundation, Inc.,
+#   51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+#
+#   For further information contact:
+#       Robert Baron
+#       e-mail: rvb5@pitt.edu
+#       or
+#       Daniel E. Weeks
+#       e-mail: weeks@pitt.edu
+#
+# ===========================================================================
+#
+# Generate a "long" or "wide" (or "half") text file with pedigree/person/snip/allele info
+# and with major flag:
+#  --config      - merge parameters from a configuration file into the command line args.
+#                  format is "parameter: value"
+#
+# For other flag information, type
+#        genout -h
+#
+
+from   dbVORlib.main     import Main
+from   dbVORlib.chrbp    import ChrBp
+from   dbVORlib.util     import printnl
+
+from   dbVORlib.select.select   import Select
+
+
+class Genout(Select):
+    def __init__(self, db):
+        self._snp_ = ChrBp(db)
+        super(Genout, self).__init__(db, self._snp_)
+
+    def add_options(self, config):
+        super(Genout, self).add_options(config)
+        self._snp_.add_options(config)
+
+    def run(self, dbi, options):
+        if options.gmi:
+            self._snp_.gmi_file_output(options)
+            printnl("\nrun:\n\tgmi.pl {0} --outfile {1}".format(options.dir+options.gmi_file_output, options.dir+options.gmi_file_output.replace('.txt', '.out')))
+            return False
+
+        return super(Genout, self).run(dbi, options)
+
+def main():
+    command = Main(Genout)
+    command()
+
+#import cProfile
+#cProfile.run('main()')
+
+main()

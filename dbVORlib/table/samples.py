@@ -1,0 +1,102 @@
+#
+# ===========================================================================
+#
+#   dbVOR: The Vor Genetic Database System
+#   Copyright (C) 2011-2013 Robert Baron, Daniel E. Weeks, and the 
+#   University of Pittsburgh
+#
+#   This file is part of the dbVOR package, which is free software; you
+#   can redistribute it and/or modify it under the terms of the GNU
+#   General Public License as published by the Free Software Foundation;
+#   either version 3 of the License, or (at your option) any later
+#   version.
+#
+#   dbVOR is distributed in the hope that it will be useful, but WITHOUT
+#   ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+#   FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+#   for more details.
+#
+#   You should have received a copy of the GNU General Public License along
+#   with this program; if not, write to the Free Software Foundation, Inc.,
+#   51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+#
+#   For further information contact:
+#       Robert Baron
+#       e-mail: rvb5@pitt.edu
+#       or
+#       Daniel E. Weeks
+#       e-mail: weeks@pitt.edu
+#
+# ===========================================================================
+#
+
+#import re
+
+from dbVORlib.util             import printnl
+
+from dbVORlib.table.dbtable    import DBTable
+
+
+class SSample(DBTable):
+    def __init__(self, db):
+        super(SSample, self).__init__(db)
+        self._fields = None
+        self._name   = None
+        self._im     = None
+
+    def add_options(self, config):
+        super(SSample, self).add_options(config)
+        config.add_option("--active", type="int", default=1,
+                          help="value for active flag")
+
+    def hint(self):
+        print "\nINPUT FILE FORMAT: subject_id active_value pedigree person plate well misc sample_id"
+
+    def prolog(self, dbi, options):
+        super(SSample, self).prolog(dbi, options)
+        self.validate_technology(options, create=options.commit)
+        self.validate_experiment(options, create=options.commit)
+        if options.error == 0:
+            if options.commit:
+                cmd  = 'insert into samples (projectid, techid, active, subject, activefwd, pedigree, person, plate, well, misc, sample)'
+                fmt  = "({0:d}, {1:d}, {2:d}, ".format(options.project_id, options.tech_id, options.active)
+                fmt += "'{0}', {1}, '{2}', '{3}', '{4}', '{5}', '{6}', '{7}')"
+                self._im = self._dbi_.insert_many(cmd, fmt, 100)
+            return True
+        return False
+
+    def epilog(self, dbi_pylint, options):
+        if options.commit:
+            self._im()
+
+    def header(self, File, dbi, options):
+        header = File.readline().strip().split(options.sep)
+        self._fields = len(header)
+        if options.verbose:
+            printnl(header)
+
+    def do_row(self, fields, dbi, options):
+        self._name = fields[-1]
+        self.row_util(fields, fields[-1], dbi, options)
+
+    cmds = "select projectid, techid, active, subject, activefwd, pedigree, person, plate, well, misc, sample from samples where sample = ?"
+#   cmds = "select projectid, techid, subject, activefwd, pedigree, person, plate, well, misc, sample, active from samples where sample like '%{}%'"
+    def select(self, fields):
+        return self._dbi_.select_all(self.cmds, fields[-1])
+#       return self._dbi_.select_all(self.cmds.format(fields[-1]))
+
+    cmdd = "delete from samples where sample = ?"
+    def delete(self, fields_pylint, options):
+        self._dbi_.execute(self.cmdd, fields_pylint[-1])
+
+    def insert(self, fields_pylint, options):
+        self._im(fields_pylint)
+
+    def cmp(self, rec, fields):
+        return cmp(rec[3], fields[0]) or cmp(rec[4], int(fields[1])) or cmp(rec[5], fields[2]) \
+            or cmp(rec[6], fields[3]) or cmp(rec[7], fields[4]) \
+            or cmp(rec[8], fields[5]) or cmp(rec[9], fields[6]) or cmp(rec[10], fields[7])
+
+#   NUMBER = re.compile(r"^-?((\d+)|(\d+.\d+)|(.\d+))$")
+    def validate(self, fields, name, options):
+        return True
