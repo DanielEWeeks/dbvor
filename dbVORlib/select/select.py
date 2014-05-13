@@ -90,6 +90,8 @@ class Select(object):
                           help="only consider the highest active value(s) of genotype for each memberXmarker")
 #4/1    config.add_option("--active", action="store", type="int", default=1,
 #4/1                      help="specify active level for genotypeblocks")
+        config.add_option("--active", action="store", type="int", default=1,
+                          help="specify active level for genotypeblocks")
 
         config.add_option("--person_order", action="store", type="boolean", default=False,
                           help="have to generate all snps for one person at a time each memberXmarker")

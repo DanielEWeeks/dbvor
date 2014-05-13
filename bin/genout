@@ -56,10 +56,10 @@ class Genout(Select):
         self._snp_.add_options(config)
 
     def run(self, dbi, options):
-        if options.gmi:
-            self._snp_.gmi_file_output(options)
-            printnl("\nrun:\n\tgmi.pl {0} --outfile {1}".format(options.dir+options.gmi_file_output, options.dir+options.gmi_file_output.replace('.txt', '.out')))
-            return False
+#4/1    if options.gmi:
+#4/1        self._snp_.gmi_file_output(options)
+#4/1        printnl("\nrun:\n\tgmi.pl {0} --outfile {1}".format(options.dir+options.gmi_file_output, options.dir+options.gmi_file_output.replace('.txt', '.out')))
+#4/1        return False
 
         return super(Genout, self).run(dbi, options)
 

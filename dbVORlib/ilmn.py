@@ -92,8 +92,8 @@ class Ilmn(GWAS):
         Otime = time.time()
 
         self._Uchr = self.chrm2int('U')
-        if options.genmap in ('1', '2', '3'):
-            gmi = int(options.genmap) - 1
+#4/1    if options.genmap in ('1', '2', '3'):
+#4/1        gmi = int(options.genmap) - 1
         printnl("Illumina Genome File: {0}".format(options.ilmnmap))
         if FILE.endswith('zip'):
             File = zipopen(FILE)
