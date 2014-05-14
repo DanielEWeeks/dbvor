@@ -85,8 +85,10 @@ class GWAS(BlockSnp, Glob):
 
 #   prolog() and hence init() is executed once to either create or load markers
     def prolog(self, dbi, options):    # prolog and hence init are done once per glob
-##      if options.comdrop:
-##          options.commit = True 
+# remove line below iff config.add_options(--comdrop ...) is enabled
+        options.comdrop = False
+        if options.comdrop:
+            options.commit = True 
         self._validate_.validate_project(options)
         self._validate_.validate_technology(options, create=options.commit)
         self._validate_.validate_experiment(options, create=options.commit)

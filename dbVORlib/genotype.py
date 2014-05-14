@@ -135,8 +135,10 @@ class Genotype(Validate):
                           help="do not show summaries/statistics at end of run")
 
     def prolog(self, dbi, options):
-##      if options.comdrop:
-##          options.commit = True 
+# remove line below iff config.add_options(--comdrop ...) is enabled
+        options.comdrop = False
+        if options.comdrop:
+            options.commit = True 
         self._allele_map_geno = self._allele_.load_map(dbi, 1, options)
 
     def process_one(self, options, Id, marker_id, allele, pr_context):
@@ -520,8 +522,8 @@ class Genotype(Validate):
                       allele1, allele2, quality_value, active)  VALUES """
 #  [(4L, 5069L, 2518L, 70L, 11L, 'A', 'A', -9.0, 1), (4L, 5069L, 2519L, 70L, 11L, 'A', 'A', -9.0, 1)        ... ]
         hfs1 = "({rec[0]:d}, {rec[1]:d}, {rec[2]:d}, {rec[3]:d}, {rec[4]:d}, '{rec[5]}', '{rec[6]}', {rec[7]:.2f}, {rec[8]:d})"
-##      if not options.comdrop:
-##          self._dbi_.execute(cmd + ', '.join([hfs1.format(rec=t) for t in tupls]))
+        if not options.comdrop:
+            self._dbi_.execute(cmd + ', '.join([hfs1.format(rec=t) for t in tupls]))
 
     def stat(self, options, cmd, member, marker, snp_stat):
         if options.stat or not options.nostat:

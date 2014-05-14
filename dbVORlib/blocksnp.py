@@ -136,8 +136,8 @@ class BlockSnp(Snp):
 ### dan
 # what changes when pedigree structure changes ??
             val = (options.project_id, options.experiment_id, options.tech_id, member, sampleid, chrm, blk, active, self._seqlock, content)
-##          if not options.comdrop:
-##              self._dbi_.execute(cmd + (fmt.format(val)))
+            if not options.comdrop:
+                self._dbi_.execute(cmd + (fmt.format(val)))
             
         if options.debug > 1:
             printnl("{0} {1} {2:d} {3:d} {4:d} {5:d} {6}".format(samplemapped, sample, chrm, blk, active, self._seqlock, content))
