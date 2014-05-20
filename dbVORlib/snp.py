@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -36,7 +36,7 @@ from   util     import NoTrace, printnl, printn, gzopen, read_fields
 class Snp(Chrm):
     cll = 0
     qul = 1
-    pid = 2 
+    pid = 2
     rs  = 3
     chr = 4
     bp  = 5
@@ -299,7 +299,7 @@ class Snp(Chrm):
                 if options.build and r[Snp.rs] not in mi:
                     total3 += 1
                     im3((r[Snp.rs], r[Snp.cm], r[Snp.cm], r[Snp.cm], r[Snp.bp], r[Snp.chr], options.active))
-                    
+
         im()
         im2()
         if options.build:  # one more table ...

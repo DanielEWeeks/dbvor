@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -66,7 +66,7 @@ class ValidateProject(object):
         options.project_id = 0
 
     def commit_project(self, options):
-        self._dbi_.insert("""insert into projects (name, active) VALUES (?, ?)""", 
+        self._dbi_.insert("""insert into projects (name, active) VALUES (?, ?)""",
                           [(options.project, 1)])
         mid = self._dbi_.select_one("select id from projects where name = ?", options.project)
         if mid is None:
@@ -87,7 +87,7 @@ class Validate(ValidateProject):
         config.add_option("--experiment_date", type="string", default="0000-00-00",
                           help="experiment date MM/DD/YYYY; default=0000-00-00")
 
-        config.add_option("--type", "--file_type", type="string", 
+        config.add_option("--type", "--file_type", type="string",
                           help="prepDB experiment file type: xlong or long or wide")
 
     def validate_technology(self, options, required=False, create=False):
@@ -109,7 +109,7 @@ class Validate(ValidateProject):
         options.tech_id = 0
 
     def commit_technology(self, options):
-        self._dbi_.insert("""insert into technologies (technology) VALUES (?)""", 
+        self._dbi_.insert("""insert into technologies (technology) VALUES (?)""",
                           [(options.technology,)])
         mid = self._dbi_.select_one("select id from technologies where technology = ?", options.technology)
         if mid is None:
@@ -121,9 +121,9 @@ class Validate(ValidateProject):
             printnl("No experiment was specified")
             options.error += 1
             return
-        mid = self._dbi_.select_one("""select id from experiments where filename = ? and 
+        mid = self._dbi_.select_one("""select id from experiments where filename = ? and
                                          projectid = ? and techid = ?""",
-                                      options.experiment, options.project_id, options.tech_id)
+                                    options.experiment, options.project_id, options.tech_id)
         if mid is not None:
             options.experiment_id = mid[0]
             return
@@ -142,10 +142,10 @@ class Validate(ValidateProject):
 
         self._dbi_.insert("""insert into experiments
                                 (projectid, techid, filename, generated, technology) VALUES
-                                (?, ?, ?, ?, ?)""", 
-                            [(options.project_id, options.tech_id, options.experiment,
-                              date, options.technology)])
-        mid = self._dbi_.select_one("""select id from experiments where filename = ? and 
+                                (?, ?, ?, ?, ?)""",
+                          [(options.project_id, options.tech_id, options.experiment,
+                            date, options.technology)])
+        mid = self._dbi_.select_one("""select id from experiments where filename = ? and
                                          projectid = ? and techid = ?""",
                                     options.experiment, options.project_id, options.tech_id)
         if mid is None:

@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -141,7 +141,7 @@ class Marker(Chrm):
             options.error += 1
             Id = None
         else:
-            if (len(Ids) > 1):
+            if len(Ids) > 1:
                 self._multi.append((snp, Ids))
                 printnl("SNP ({0}) appears multiple times in the MARKERS table.  Error!".format(snp))
                 options.error += 1

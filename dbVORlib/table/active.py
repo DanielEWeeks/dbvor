@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -48,9 +48,9 @@ class Active(MemTable):
     def add_options(self, config):
         super(Active, self).add_options(config)
 
-        config.add_option("--marker", action="store", type="int", default=3, 
+        config.add_option("--marker", action="store", type="int", default=3,
                           help="choose columns to get marker string from input")
-        config.add_option("--active", action="store", type="int", default=4, 
+        config.add_option("--active", action="store", type="int", default=4,
                           help="active value for member; members with 0 are ignored")
 
     def prolog(self, dbi, options):

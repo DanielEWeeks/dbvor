@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -127,7 +127,7 @@ class MemberSelect(Member):
         self._member_iterrec = sorted(self._member_map.itervalues(), key=itemgetter(1, 2))
 
     selmem  = "select id, pedigree, person, father, mother, gender, active, type from members"
-    _selsnps = "select distinct(member), 1 from genotypes" 
+    _selsnps = "select distinct(member), 1 from genotypes"
     _selgwas = "select distinct(member), 1 from genotypeblocks"
     def Lookup_members(self, dbi, tech, options):
         if tech:

@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -52,9 +52,9 @@ class BaseMMarker(DBTable):
     def add_options(self, config):
         super(BaseMMarker, self).add_options(config)
         config.add_option("--build", action="store", type="string",
-                           help="build name")
+                          help="build name")
         config.add_option("--active", action="store", type="int", default=1,
-                           help="active value")
+                          help="active value")
 
     def prolog(self, dbi, options):
         super(BaseMMarker, self).prolog(dbi, options)
@@ -190,19 +190,19 @@ class MMarker(BaseMMarker):
 
     def add_options(self, config):
         super(MMarker, self).add_options(config)
-        config.add_option("--marker", action="store", type="int", default=None, 
+        config.add_option("--marker", action="store", type="int", default=None,
                           help="choose columns to get marker string from input")
-        config.add_option("--chromosome", action="store", type="int", default=None, 
+        config.add_option("--chromosome", action="store", type="int", default=None,
                           help="choose columns to get chromosome string from input")
-        config.add_option("--average", "--avg", action="store", type="int", default=None, 
+        config.add_option("--average", "--avg", action="store", type="int", default=None,
                           help="choose columns to get average genetic distance float number from input")
-        config.add_option("--male", action="store", type="int", default=None, 
+        config.add_option("--male", action="store", type="int", default=None,
                           help="choose columns to get male genetic distance float number from input")
-        config.add_option("--female", action="store", type="int", default=None, 
+        config.add_option("--female", action="store", type="int", default=None,
                           help="choose columns to get female genetic distance float number from input")
-        config.add_option("--position", "--pos", action="store", type="int", default=None, 
+        config.add_option("--position", "--pos", action="store", type="int", default=None,
                           help="choose columns to get absolute distance integer value from input")
-        config.add_option("--extrapolation", action="store", type="int", default=None, 
+        config.add_option("--extrapolation", action="store", type="int", default=None,
                           help="choose columns to get extrapolation integer value from input")
 
     def header(self, File, dbi, options):

@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -49,7 +49,7 @@ class Chrm(object):
 
     def chrm2int(self, chrm):
         ans = self.chrmint.get(chrm, None)
-        return (ans if ans is not None else int(chrm))
+        return ans if ans is not None else int(chrm)
 
     def int2chrm(self, chrmi):
         return str(chrmi) if chrmi < 23 else self.intchrm.get(chrmi, '0')

@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -83,7 +83,7 @@ class MarkerSelect(Marker):
 
     def sortedlist(self):
         return self.__iter__()
-        
+
     def len(self):
         return len(self._marker_map)
 
@@ -353,7 +353,7 @@ class MarkerSelect(Marker):
 
         self.Filter_markers(dbi, chr_list, named_marker, options)
 
-#       We have the set of markers (and details) self._marker2info that are requested. 
+#       We have the set of markers (and details) self._marker2info that are requested.
 #       But where are they: genotypes or gwas and for gwas what tech and do we even want them.
         self._snp_.Marker_classify(self._tech_chr_list,
                                    self._technology_ids, self._experiment_ids,
@@ -482,7 +482,7 @@ class MarkerSelect(Marker):
                     printnl("exclude_genotype: member {2[1]}:{2[2]} (#{2[0]}), [marker {0} (#{1})]".format(self.name(marker_id), marker_id, memrec), tag="exclude_person")
                 rec['genotype'][marker_id][0] += 1
                 return True
-                
+
         return False
 
     def Experiment_exclusion(self, dbi, options):
@@ -592,7 +592,7 @@ class MarkerSelect(Marker):
 
     def Filter_markers(self, dbi, chr_list_in, named_marker, options):
         chr_list   = self.chrm_mt()
-        
+
         if options.marker or options.chromosome or options.chrrange or options.chrCMrange or options.no_markers:
             if options.chromosome:
                 for chrm in options.chromosome:
@@ -626,7 +626,7 @@ class MarkerSelect(Marker):
             for snp in snps:
                 self._marker2info[snp[-1]] = snp
 
-    def Set_marker_ids(self, dbi, options): 
+    def Set_marker_ids(self, dbi, options):
         chr_list = self.chrm_mt()
         self._marker_map = {}
         for key, body in self._tech_chr_list.iteritems():

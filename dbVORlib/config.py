@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -29,7 +29,7 @@
 #
 # ===========================================================================
 #
-# This class is a shim around optparse, so that parameters can come from the 
+# This class is a shim around optparse, so that parameters can come from the
 # command line AND/OR a configuration file.  The config file format is:
 #    parameter : value
 # white space is discarded.  Empty lines and lines beginning with'#' are ignored.
@@ -166,7 +166,7 @@ class Config(object):
         if self._debug: print "action {0}, ".format(action),
         if action is None:
             pass
-        elif action in ('append'):        # viz. include & exclude lists
+        elif action in ('append', ):        # viz. include & exclude lists
             self._append[dest] = action
         elif action == 'store_true':
             self._conv[dest]    = 'true'
@@ -177,7 +177,7 @@ class Config(object):
         elif action == 'count':
             self._conv[dest]    = 'int'
             if self._debug: print "conversion int",
-        elif action in ('replay'):        # only for file read ...
+        elif action in ('replay', ):        # only for file read ...
             self._append[dest] = action
             if self._debug: print
             return

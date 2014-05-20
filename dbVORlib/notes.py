@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -239,7 +239,7 @@ class NotePgm(Note):
                     dataf.close()
             note = dbi.select_one(cmdn, dbid)
             if note is not None: note = note[0]
-            if note is not None: 
+            if note is not None:
                 if notefile == None: notefile = "note{0:04d}.txt".format(dbid)
                 printnl("notefile = {0}, md5 = {1}".format(notefile, notemd5))
                 if options.head:

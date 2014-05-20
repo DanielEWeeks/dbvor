@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -56,7 +56,7 @@ class MemberAlias(DBTable):
                           help="choose columns to get new person string from input")
 
         config.add_option("--active", action="store", type="int", default=1,
-                           help="active value")
+                          help="active value")
 
     def prolog(self, dbi, options):
         super(MemberAlias, self).prolog(dbi, options)
@@ -141,7 +141,7 @@ class MemberAlias(DBTable):
         if rec:
             Mid, = rec
             self._dbi_.insert(self.cmdi, [(fields[2], fields[3], Mid, options.project_id)])
-            
+
 
     def cmp(self, rec, fields):
         return cmp(rec[0], fields[0]) or cmp(rec[1], fields[1]) or cmp(rec[2], fields[2]) or cmp(rec[3], fields[3])

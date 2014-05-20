@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -51,16 +51,16 @@ class AlleleMap(DBTable):
 
     def add_options(self, config):
         super(AlleleMap, self).add_options(config)
-        config.add_option("--marker", action="store", type="int", default=None, 
+        config.add_option("--marker", action="store", type="int", default=None,
                           help="choose column to get marker name from input")
-        config.add_option("--experiment", action="store", type="int", default=None, 
+        config.add_option("--experiment", action="store", type="int", default=None,
                           help="choose column to get experiment name from input")
-        config.add_option("--allelemap", "--map", action="append", type="int", default=[], 
+        config.add_option("--allelemap", "--map", action="append", type="int", default=[],
                           help="choose columns to get allele mapping from input")
         config.add_option("--maptype", action="store", type="int", default=1,
-                           help="maptype to apply mapping: 1->genotypes, 2->gwas, 3->fin")
+                          help="maptype to apply mapping: 1->genotypes, 2->gwas, 3->fin")
         config.add_option("--active", action="store", type="int", default=1,
-                           help="active value")
+                          help="active value")
 
     def prolog(self, dbi, options):
         super(AlleleMap, self).prolog(dbi, options)
@@ -93,7 +93,7 @@ class AlleleMap(DBTable):
         name = "{0}/{1}".format(self._marker, self._expr)
         self._name = name
 
-        if not( 1 <= options.maptype <= 3):
+        if not 1 <= options.maptype <= 3:
             self.pr_context("bad --maptype value.  Line ignored. (1->genotypes, 2->gwas, 3->fin)")
             return
         allelemap = []

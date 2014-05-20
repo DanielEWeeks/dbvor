@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -169,7 +169,7 @@ class log(object):
 
     @classmethod
     def pop(cls, keys):
-        for key in (keys if type(keys) in (types.ListType, types.TupleType) else (keys, )):
+        for key in keys if type(keys) in (types.ListType, types.TupleType) else (keys, ):
             if key in cls.__keys__:
                 cls.__nrec__[key] = 0
                 cls.__keys__.remove(key)

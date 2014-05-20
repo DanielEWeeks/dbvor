@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -30,7 +30,7 @@
 # ===========================================================================
 #
 
-from dbVORlib.util             import printnl, log 
+from dbVORlib.util             import printnl, log
 
 from dbVORlib.table.dbtable    import DBTable
 
@@ -44,11 +44,11 @@ class NewMMarker(DBTable):
 
     def add_options(self, config):
         super(NewMMarker, self).add_options(config)
-        config.add_option("--marker", action="store", type="int", default=1, 
+        config.add_option("--marker", action="store", type="int", default=1,
                           help="choose columns to get marker string from input")
 
         config.add_option("--active", action="store", type="int", default=1,
-                           help="active value")
+                          help="active value")
 
     def do_row(self, fields, dbi, options):
         new = []
@@ -94,7 +94,7 @@ class MissingMarker(DBTable):
     def add_options(self, config):
         super(MissingMarker, self).add_options(config)
         config.add_option("--build", action="store", type="string",
-                           help="build name")
+                          help="build name")
 
     def prolog(self, dbi, options):
         super(MissingMarker, self).prolog(dbi, options)
@@ -122,7 +122,7 @@ class MissingMarker(DBTable):
 
         FILE = options.dir + stem + '.txt'
         out = open(FILE, "w")
-        
+
         log.push('marker_info_missing')
         printnl("\nThe following markers have no marker info {0}:".format(('for build ' + options.build) if options.build else ''))
         log.endheader()
@@ -140,7 +140,7 @@ class MissingMarker(DBTable):
                 (options.project, options.dir + stem + '_gmi_out_log.txt', options.db))
 
         printnl("\n	dbvor gmimarker --dir=. --project={0} --input={1} --build={2} --db={3} --commit\n".format \
-                (options.project, options.dir + stem + '_gmi_out_annot.txt', 
+                (options.project, options.dir + stem + '_gmi_out_annot.txt',
                  (options.build if options.build else '<marker_build_version>'), options.db))
 
         return True

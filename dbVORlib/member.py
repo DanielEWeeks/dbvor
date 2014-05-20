@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -197,7 +197,7 @@ class Member(object):
                 options.error += 1
                 Id = None
             else:                          # one or more
-                if (len(Ids) > 1):         # ... more
+                if len(Ids) > 1:         # ... more
                     self._multi.append(('', person, Ids))
                     pr_context("ERROR: :person :{0} appears multiple times in the MEMBERS table.".format(person))
                     for i in Ids: pr_context("\t\t{0}".format(i))
@@ -229,7 +229,7 @@ class Member(object):
                 options.error += 1
                 Id = None
             else:                          # one or more
-                if (len(Ids) > 1):         # ... more
+                if len(Ids) > 1:         # ... more
                     self._multi.append((pedigree, person, Ids))
                     pr_context("ERROR: pedigree:person {0}:{1} appears multiple times in the MEMBER table.".format(pedigree, person))
                     for i in Ids: pr_context("\t\t{0}".format(i))

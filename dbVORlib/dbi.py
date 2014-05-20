@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -116,7 +116,7 @@ class DBI(object):
         else:
             SQLdb = MySQLdb
 
-        try: 
+        try:
             self._dbd_ = SQLdb.connect(host=host, db=db, user=user, passwd=passwd, **k) # NOTE: ALL args are keyword
             return True                                                                 #       NOT positional
         except Exception, error:
@@ -129,7 +129,7 @@ class DBI(object):
 #       if options.host is None or options.db is None or \
 #          options.user is None or options.password is None:
 #           raise Exception, "Bad database connection parameters: host \"{0}\", database \"{1}\", user \"{2}\"".format(options.host, options.db, options.user)
-#       try: 
+#       try:
 #           self._dbd_ = SQLdb.connect(host=options.host, user=options.user,
 #                                          passwd=options.password, **k);
 #           self.execute("grant all privileges on {0}.* to '{1}'@'{2}';".format(options.db, options.user, options.host))
@@ -302,7 +302,7 @@ class DBI(object):
         cmd = cmdT.format(table, db)
         if columns:
             cmd += " and column_name in ('" + "', '".join(columns) + "')"
-                
+
         ans = {}
         for col in self.select_all(cmd):
             ans[col[0]] = {'data_type':col[1],

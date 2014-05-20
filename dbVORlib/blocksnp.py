@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -63,7 +63,7 @@ class BlockSnp(Snp):
         config.add_option("--seqlocklim", action="store", type="int",
                           help="upper bound for seqlock field")
 
-        config.add_option(      "--sep", "--file_separator", type="string", 
+        config.add_option("--sep", "--file_separator", type="string",
                           help="prepDB experiment file internal separator; default white space")
 
 #       config.add_option("--verify", action="store_true", default=False,
@@ -138,7 +138,7 @@ class BlockSnp(Snp):
             val = (options.project_id, options.experiment_id, options.tech_id, member, sampleid, chrm, blk, active, self._seqlock, content)
             if not options.comdrop:
                 self._dbi_.execute(cmd + (fmt.format(val)))
-            
+
         if options.debug > 1:
             printnl("{0} {1} {2:d} {3:d} {4:d} {5:d} {6}".format(samplemapped, sample, chrm, blk, active, self._seqlock, content))
         else:

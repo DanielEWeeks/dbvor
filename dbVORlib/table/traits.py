@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -49,18 +49,18 @@ class TTrait(MemTable):
     def add_options(self, config):
         super(TTrait, self).add_options(config)
 
-        config.add_option("--columns", action="append", type="int", default=[], 
+        config.add_option("--columns", action="append", type="int", default=[],
                           help="choose columns to get from input")
-        config.add_option("--titles", action="append", default=[], 
+        config.add_option("--titles", action="append", default=[],
                           help="database title for trait columns")
-        config.add_option("--types", action="append", default=[], 
+        config.add_option("--types", action="append", default=[],
                           help="type for trait columns")
         config.add_option("--record", action="replay",
                           default=['columns', 'titles', 'types'],
                           help="spread data out to column, titles, type")
-        config.add_option("--stat", action="store_true", default=False, 
+        config.add_option("--stat", action="store_true", default=False,
                           help="statistics for trait columns")
-        config.add_option("--nostat", action="store_true", default=False, 
+        config.add_option("--nostat", action="store_true", default=False,
                           help="no statistics for trait columns")
 
     def prolog(self, dbi, options):

@@ -3,7 +3,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -77,24 +77,24 @@ class Genotype(Validate):
         config.add_option("--input", action="store", type="string",
                           help="input file needed for xlong fmt; default: None")
 
-        config.add_option(      "--sep", "--file_separator", type="string", 
+        config.add_option("--sep", "--file_separator", type="string",
                           help="prepDB experiment file internal separator; default white space")
 
-        config.add_option(       "--pedigree", "--ped", type="int",
+        config.add_option("--pedigree", "--ped", type="int",
                           help="offset of pedigree value in data; origin is 1 [0 for not present]")
-        config.add_option(      "--person", type="int",
+        config.add_option("--person", type="int",
                           help="offset of person value in data; origin is 1")
-        config.add_option(      "--marker", type="int",
+        config.add_option("--marker", type="int",
                           help="offset of marker info in data; origin is 1")
 
-        config.add_option(      "--include", action="append",
+        config.add_option("--include", action="append",
                           help="persons only to be processed")
-        config.add_option(      "--exclude", action="append",
+        config.add_option("--exclude", action="append",
                           help="persons not to process")
 
-        config.add_option(      "--quality", type="float", default=-9.00,
+        config.add_option("--quality", type="float", default=-9.00,
                           help="genotypes table quality value; default: -9.00")
-        config.add_option(      "--active", type="int", default=1,
+        config.add_option("--active", type="int", default=1,
                           help="genotypes table active value; default: 1")
 
         config.add_option("--translate", action="store_true", default=False,
@@ -127,10 +127,10 @@ class Genotype(Validate):
         config.add_option("--rollback", action="store_true", default=False,
                           help="force all database operations to be aborted")
 
-        config.add_option("--stat", "--status", "--statistics", 
+        config.add_option("--stat", "--status", "--statistics",
                           action="store_true", default=False,
                           help="show summaries/statistics at end of run")
-        config.add_option("--nostat", "--nostatus", "--nostatistics", 
+        config.add_option("--nostat", "--nostatus", "--nostatistics",
                           action="store_true", default=False,
                           help="do not show summaries/statistics at end of run")
 
@@ -138,7 +138,7 @@ class Genotype(Validate):
 # remove line below iff config.add_options(--comdrop ...) is enabled
         options.comdrop = False
         if options.comdrop:
-            options.commit = True 
+            options.commit = True
         self._allele_map_geno = self._allele_.load_map(dbi, 1, options)
 
     def process_one(self, options, Id, marker_id, allele, pr_context):
@@ -173,7 +173,7 @@ class Genotype(Validate):
             return
 ### New Improved
         allele = allele[0], allele[1], options.tech_id, options.experiment_id, options.active
-                         
+
         if options.verbose > 1:
             pr_file_data()
 
@@ -264,15 +264,15 @@ class Genotype(Validate):
                                             from genotypes where
                                              projectid = ? and  member = ? and marker = ? and
                                              experiment = ? and technology = ?""",
-                                          options.project_id, Id, marker_id,
-                                          options.experiment_id, options.tech_id)
+                                        options.project_id, Id, marker_id,
+                                        options.experiment_id, options.tech_id)
         else:
             sel = self._dbi_.select_all("""select id,
                                              projectid, member, marker, experiment, technology,
                                              allele1, allele2, quality_value, active
                                             from genotypes where
                                              member = ? and marker = ?""",
-                                          Id, marker_id)
+                                        Id, marker_id)
         if self._allele_map_geno is None or not sel: return sel
         selmap = []
         for alleles in sel:
@@ -296,15 +296,15 @@ class Genotype(Validate):
                                               from genotypes where
                                                 projectid = ? and  member = ? and
                                                 experiment = ? and technology = ?""",
-                                          options.project_id, Id,
-                                          options.experiment_id, options.tech_id)
+                                            options.project_id, Id,
+                                            options.experiment_id, options.tech_id)
             else:
                 sel = self._dbi_.select_all("""select id,
                                                  projectid, member, marker, experiment, technology,
                                                  allele1, allele2, quality_value, active
                                                 from genotypes where
                                                  member = ?""",
-                                              Id)
+                                            Id)
             self._cache_id = Id
             self._cache    = {}
             if len(sel):
@@ -466,7 +466,7 @@ class Genotype(Validate):
         if flag & 0x8:
             m = m and (options.quality == float(s[8]) and options.active == s[9])
         return m
-        
+
 # commit already present
     def already_there(self, options, Id, marker_id, allele, sel, pr_context):
         if not options.replace:
@@ -492,8 +492,8 @@ class Genotype(Validate):
         self._dbi_.execute("""delete from genotypes where
                                      projectid = ? and  member = ? and marker = ? and
                                      experiment = ? and technology = ?""",
-                             options.project_id, Id, marker_id,
-                             options.experiment_id, options.tech_id)
+                           options.project_id, Id, marker_id,
+                           options.experiment_id, options.tech_id)
         return False
 
 # insert many tuples
@@ -503,7 +503,7 @@ class Genotype(Validate):
                       allele1, allele2, quality_value, active)  VALUES
                     (?, ?, ?, ?, ?, ?, ?, ?, ?)"""
 #       if len(self._batch[4]): self._dbi_.insert(cmd, self._batch[4])
-        if len(self._batch[4]): self.insert_run(cmd, self._batch[4], options) 
+        if len(self._batch[4]): self.insert_run(cmd, self._batch[4], options)
 ## code below is confusing(possibly wrong).  If there is any error, we want everything to
 ## be rollback'ed.  do not commit "good" entries till the error.
 ## BUT we might as well rollback incrementally i don't think it is a linear process
@@ -512,7 +512,7 @@ class Genotype(Validate):
 ##          pass
 ##      else:
 ##          self._dbi_.commit()
-        if len(self._batch[4]): 
+        if len(self._batch[4]):
             printnl("insert: member {0}, snps {1:d}, sec {2:.3f}".format \
                         (self._batch[0], self._batch[2], time.time() - self._batch[1]), tag='insert')
 

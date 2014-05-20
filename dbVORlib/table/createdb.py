@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -49,16 +49,16 @@ class CreateDB(ValidateProject):
         super(CreateDB, self).add_options(config)
         config.change_default("config", None)    # can operate w/o config file
 
-        config.add_option("--root", type="string", default="root", 
+        config.add_option("--root", type="string", default="root",
                           help="root name for database access")
 
-        config.add_option("--sqlpath", type="string", default="~/dbvor/sql", 
+        config.add_option("--sqlpath", type="string", default="~/dbvor/sql",
                           help="path to sql to initialize database")
 
-        config.add_option("--enablenetworklogin", action="store_true", default=False, 
+        config.add_option("--enablenetworklogin", action="store_true", default=False,
                           help="allow user to access the database from the network")
 
-        config.add_option("--revoke", action="store_true", default=False, 
+        config.add_option("--revoke", action="store_true", default=False,
                           help="revoke database access and drop database")
 
 
@@ -74,7 +74,7 @@ class CreateDB(ValidateProject):
         return True
 
     def run(self, dbi, options):
-        
+
         password = getpass.getpass("Password for {0}: ".format(options.root))
         printnl("")
 
@@ -83,7 +83,7 @@ class CreateDB(ValidateProject):
         if options.revoke:
             self.revoke(dbi, options)
             return
-            
+
         printnl("On server \"{0}\", we will create database \"{1}\" for user \"{2}\"".format( \
                 options.host, options.db, options.user))
         while True:

@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -91,7 +91,7 @@ class TraitSelect(object):
                 val = 'NA'
             vals.append(str(val))
         return vals
-                
+
     def first(self):
         return self.names().next()
 
@@ -169,8 +169,7 @@ class TraitSelect(object):
                 ttype = selected[2]
                 self._traitmeta_map[selected[0]] = (selected[1], ttype,
                                                     ('0' if  ttype == 'A' else '-9' if ttype == 'T' else ''),
-                                                    ('NA' if ttype == 'A' else 'NA' if ttype == 'T' else 'NA'),
-                                                    )
+                                                    ('NA' if ttype == 'A' else 'NA' if ttype == 'T' else 'NA') )
         else:
             self._traitmeta_map     = dict((item[0], item[1:]) for item in dbi.select_all("select id, name, type, ifnull(na_value,'NA'), ifnull(no_value,'NA') from traitmeta"))
         self._traitmeta_name2id = dict((v[0], k) for (k, v) in self._traitmeta_map.iteritems())
@@ -187,7 +186,7 @@ class TraitSelect(object):
         for trait in options.trait:
             constraint = trait.split('|')
 #           if constraint[0] in ('gender', 'type'):
-            if constraint[0] in ('gender'):
+            if constraint[0] in ('gender', ):
                 self.Linkage_constraint(constraint)
                 continue
             trait_id = self._traitmeta_name2id.get(constraint[0], None)

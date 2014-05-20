@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -133,7 +133,7 @@ class Input(object):
                 self._snp_stat[self._snp][ele] = self._snp_stat[self._snp].get(ele, 0) + 1
                 ele = ele.strip()
                 Len = len(ele)
-                if Len == 0 or ele in ('0'):
+                if Len == 0 or ele in ('0', ):
                     allele = ('0', '0')
                 elif Len == 1:
                     allele = (ele, ele)
@@ -151,7 +151,7 @@ class Input(object):
                             options.error += 1
                             self.pr_widesh("can not decode {0}".format(ele))
                             continue
-                    print ("map {0} to {1}".format(ele, allele))
+                    printnl("map {0} to {1}".format(ele, allele))
                 cmd.process_one(options, self._id, self._marker_id, allele, self.pr_widesh)
                 self._col += 1
         File.close()

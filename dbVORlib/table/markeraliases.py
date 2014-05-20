@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -47,13 +47,13 @@ class MarkerAlias(DBTable):
 
     def add_options(self, config):
         super(MarkerAlias, self).add_options(config)
-        config.add_option("--old", action="store", type="string", default="1", 
+        config.add_option("--old", action="store", type="string", default="1",
                           help="choose columns to get old marker string from input")
-        config.add_option("--new", action="store", type="string", default="2", 
+        config.add_option("--new", action="store", type="string", default="2",
                           help="choose columns to get new marker string from input")
 
         config.add_option("--active", action="store", type="int", default=1,
-                           help="active value")
+                          help="active value")
 
     def hint(self):
         print "\neither: dbvor markeralias --old=name --new=name"
@@ -131,7 +131,7 @@ class MarkerAlias(DBTable):
             self._dbi_.execute(self.cmdU, fields[1], fields[0])
         else:
             printnl("MarkerAlias: disappeared {0}".format(fields), tag=True)
-            
+
 
     def cmp(self, rec, fields):
         return cmp(rec[0], fields[0]) or cmp(rec[1], fields[1])
@@ -163,7 +163,7 @@ class GMIMarkerAlias(MarkerAlias):
                 printnl("{0:5d}: GMI merging markers: {1} (old) into {2} (merged)".format(self._line_no, fields[0], fields[1]), tag='verbose')
                 super(GMIMarkerAlias, self).row_util(fields, self._name, dbi, options)
         elif self._line == self.sentinel:
-            self._gmi_process = True        
+            self._gmi_process = True
 
     def pr_rec(self, fields, options, db=False):
         if options.verbose:

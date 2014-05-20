@@ -3,7 +3,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -105,7 +105,7 @@ class Output(object):
         printnl("Statistics by members")
         printnl("{0:>6} {1:>7} {2:>6} {3:>7}".format('member', 'markers', "(0,0)", 'missing'))
         for Id in Ids:
-            hit = zero = mt = 0 
+            hit = zero = mt = 0
             for marker_id in markers:
                 ab = self._Hash[Id].get(marker_id, None)
                 if ab is None:

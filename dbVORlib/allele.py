@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -62,7 +62,7 @@ class Allele(object):
                 cd.insert(0, [1, ab])
         else:                                           #find it
             for e in cd:
-                if (e[1][0] == ab[0] and e[1][1] == ab[1]):    # equal
+                if e[1][0] == ab[0] and e[1][1] == ab[1]:    # equal
                     e[0] += 1
                     return
             cd.append([1, ab])                                 # new  --> append
@@ -77,13 +77,13 @@ class Allele(object):
                 cd.insert(0, [1, ab])
         else:                                           #find it
             for e in cd:
-                if (e[1][0] == ab[0] and e[1][1] == ab[1]):    # equal
+                if e[1][0] == ab[0] and e[1][1] == ab[1]:    # equal
 ### new
                     e.append(ab)
                     e[0] += 1
                     return
 ### 12 == 21
-                if (e[1][0] == ab[1] and e[1][1] == ab[0]):    # cross
+                if e[1][0] == ab[1] and e[1][1] == ab[0]:    # cross
 ### new
                     e.append(ab)
                     e[0] += 1
@@ -120,7 +120,7 @@ class Allele(object):
         self._proj2name = dict(self._dbi_.select_all("select id, name from projects"))
         self._tech2name = dict(self._dbi_.select_all("select id, technology from technologies"))
         self._expr2name = dict(self._dbi_.select_all("select id, filename from experiments"))
-        if getattr(options, 'technology', None): 
+        if getattr(options, 'technology', None):
             self._proj2name[0] = options.project
             self._tech2name[0] = options.technology
             self._expr2name[0] = options.experiment
@@ -183,7 +183,7 @@ class Allele(object):
         else:
 #           return [x[0:1]+ [y[0:2] for y in x[1:]] for x in ab]
             return [x[0:1]+ ([x[1][0:2]] if x[0] > 1 else [y[0:2] for y in x[1:]]) for x in ab]
-            
+
 
     def concordance(self, Hash, hdr, fmtl, options):
         log.push('concordance')
@@ -366,7 +366,7 @@ class Allele(object):
 
                 self.marker_pair_loop(alleles, exper, marker_id, snp, options)
         log.pop('marker_allconcordance')
- 
+
     def allele_pair(self, allelelist, alleles, mexp): #, marker, Id):
         la = len(allelelist)
         for i in xrange(0, la):
@@ -489,18 +489,20 @@ class Allele(object):
 
                 printnl("transpose {0:5d}, rest {1:5d}".format(transposediag, Sum - transposediag))
             elif snp is not None:
-                printnl("diagonal  {0:5d}, rest {1:5d} [{2}:{3}, {4}:{5}], marker {6} ({7}), exp {8:d}:{9:d} ({10}:{11})".format(diag, Sum - diag, 
-                                                                    L0a[0],L1a[0], L0a[1],L1a[1],
-                                                                    marker_id, snp, expr1, expr2,
-                                                                    self._expr2name[expr1],
-                                                                    self._expr2name[expr2]
-                                                                                               ))
-                printnl("transpose {0:5d}, rest {1:5d} [{2}:{3}, {4}:{5}], marker {6} ({7}), exp {8:d}:{9:d} ({10}:{11})".format(transposediag, Sum - transposediag, 
-                                                                    L0a[0],L1a[1], L0a[1],L1a[0],
-                                                                    marker_id, snp, expr1, expr2,
-                                                                    self._expr2name[expr1],
-                                                                    self._expr2name[expr2]
-                                                                                               ))
+                ps = "diagonal  {0:5d}, rest {1:5d} [{2}:{3}, {4}:{5}], marker {6} ({7}), exp {8:d}:{9:d} ({10}:{11})"
+                printnl(ps.format(diag, Sum - diag,
+                                  L0a[0],L1a[0], L0a[1],L1a[1],
+                                  marker_id, snp, expr1, expr2,
+                                  self._expr2name[expr1],
+                                  self._expr2name[expr2] )
+                       )
+                sp = "transpose {0:5d}, rest {1:5d} [{2}:{3}, {4}:{5}], marker {6} ({7}), exp {8:d}:{9:d} ({10}:{11})"
+                printnl(sp.format(transposediag, Sum - transposediag,
+                                  L0a[0],L1a[1], L0a[1],L1a[0],
+                                  marker_id, snp, expr1, expr2,
+                                  self._expr2name[expr1],
+                                  self._expr2name[expr2] )
+                       )
 
 # for comparison
 #       self.marker_pairOld(expr1, expr2, lst)

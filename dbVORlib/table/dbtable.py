@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -57,7 +57,7 @@ class DBTable(Validate):
         super(DBTable, self).add_options(config)
         config.change_default("config", None)    # can operate w/o config file
 
-        config.add_option("--sep", "--file_separator", type="string", 
+        config.add_option("--sep", "--file_separator", type="string",
                           help="prepDB experiment file internal separator; default white space")
         config.add_option("--input", action="store", type="string",
                           help="input file needed for xlong fmt; default: None")
@@ -105,7 +105,7 @@ class DBTable(Validate):
         return True
 
     tags = ('verbose', 'update', 'compare', 'misc')
-    def run(self, dbi, options): 
+    def run(self, dbi, options):
         FILE = options.input
         if FILE == '-':
             File = sys.stdin
@@ -213,7 +213,7 @@ class DBTable(Validate):
 
                 msg = "\"{0}\" has a different value than database:\n  new\t{1} vs \n   db\t{2}".format(name, xfields, self.pr_rec(rec, options, db=True))
                 self.pr_context(msg, tag='compare')
-                   
+
             else:
                 if options.debug:
                     msg = "\"{0}\" has the same value as database:\n  new\t{1} vs\n   db\t{2}".format(name, xfields, self.pr_rec(rec, options, db=True))
@@ -237,7 +237,7 @@ class DBTable(Validate):
         for rec in check:
             if self.cmp(rec, fields):
                 if not options.delete:
-                    self.pr_context('IGNORING NEW VALUE' if not options.replace else 'REPLACING EXISTING VALUE', 
+                    self.pr_context('IGNORING NEW VALUE' if not options.replace else 'REPLACING EXISTING VALUE',
                                     " new value = {0}\ndatabase value = {1}\n".format(self.pr_rec(fields, options), self.pr_rec(rec, options, db=True)), tag='update')
                 if options.replace or options.delete:
                     self.delete(rec, options)

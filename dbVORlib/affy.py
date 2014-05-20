@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -80,7 +80,7 @@ class Affy(GWAS):
         config.add_option("--extra_hdr", action="append", type="string", default=[],
                           help="Affymetrix data; extra \"unused\" columns")
 
-        config.add_option("--subsample", action="append", type="string", default=[], 
+        config.add_option("--subsample", action="append", type="string", default=[],
                           help="Affymetrix data: pull some samples")
         config.add_option("--subsampleall", action="store", type="string",
                           help="directory for all sample data")
@@ -193,7 +193,7 @@ class Affy(GWAS):
                 pass
             elif options.genmap in ('1', '2', '3'):
                 gmf = line[options.genmapfield]
-                try: 
+                try:
                     if gmf != '---':
                         gml = gmf.split('///')
                         gm = round(float(gml[gmi].split(None, 1)[0]), 3)
@@ -254,7 +254,7 @@ class Affy(GWAS):
                 if call.endswith(Call): break
             for Conf in options.qual_sfx:
                 if call.endswith(Conf): break
-        
+
             j += 1
             if call.endswith(Call):
                 i = j-1
@@ -298,7 +298,7 @@ class Affy(GWAS):
                 Line += 1
 
             cnti = cnto = 0
-            for line in (File if options.nocachefile else self._sample_file_cache):
+            for line in File if options.nocachefile else self._sample_file_cache:
                 data = self.get_line(line, Line, len(self._sample_file_header), options.sep) if options.nocachefile else line
                 if options.extra_lines:
                     ID = data[0]

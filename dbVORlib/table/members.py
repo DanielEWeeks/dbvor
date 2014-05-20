@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -47,13 +47,13 @@ class MMember(MemTable):
     def add_options(self, config):
         super(MMember, self).add_options(config)
 
-        config.add_option("--father", action="store", type="int", default=None, 
+        config.add_option("--father", action="store", type="int", default=None,
                           help="choose columns to get father string from input")
-        config.add_option("--mother", action="store", type="int", default=None, 
+        config.add_option("--mother", action="store", type="int", default=None,
                           help="choose columns to get mother string from input")
-        config.add_option("--gender", action="store", type="int", default=None, 
+        config.add_option("--gender", action="store", type="int", default=None,
                           help="choose columns to get gender value from input")
-        config.add_option("--active", action="store", type="int", default=1, 
+        config.add_option("--active", action="store", type="int", default=1,
                           help="active value for member; members with 0 are ignored")
 
 

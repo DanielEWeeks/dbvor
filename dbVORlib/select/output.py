@@ -3,7 +3,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -49,9 +49,9 @@ class Output(object):
         self._GARM_hack         = {}
 
     def add_options(self, config):
-        config.add_option("--output", type="string", 
+        config.add_option("--output", type="string",
                           help="output file name (or prefix)")
-        config.add_option("--type", "--file_type", type="string", 
+        config.add_option("--type", "--file_type", type="string",
                           help="output file type: long, wide, half, ped, tped, lgen, bed or mega2")
         config.add_option("--short", action="store", type="boolean", default=False,
                           help="for long type omit empty samples")

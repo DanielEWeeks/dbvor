@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -68,13 +68,13 @@ class Select(object):
                                                       self._member_X_marker)
 
         self._batch_test                = False
-        self._total                     = 0 
-        self._possible_conflicts        = 0 
-        self._conflicts                 = 0 
-        self._dups                      = 0 
-        self._zeros                     = 0 
-        self._actives                   = 0 
-        self._sanity                    = 0 
+        self._total                     = 0
+        self._possible_conflicts        = 0
+        self._conflicts                 = 0
+        self._dups                      = 0
+        self._zeros                     = 0
+        self._actives                   = 0
+        self._sanity                    = 0
 
 
     def add_options(self, config):
@@ -129,7 +129,7 @@ class Select(object):
         printnl("project {0}, id {1:d}"   .format(options.project, options.project_id))
         printnl('')
         return True
-                                      
+
     def run(self, dbi, options):
         self._selected_traits_.run(dbi, options)
 
@@ -171,7 +171,7 @@ class Select(object):
 
         if options.type in ('ped', 'tped', 'lgen', 'bed'):
             self._output_.output_plink(options)
-        elif options.type in ('mega2'):
+        elif options.type in ('mega2', ):
             self._output_.output_mega2(options)
         elif options.type in ('long', 'wide', 'half'):
             self._output_.output_local(options)
@@ -261,8 +261,8 @@ class Select(object):
 
                 for allele in alleles:
                     printnl("\t{0} {1} {2}/{3}/{4}".format(allele[0], allele[1],
-                                                  self._selected_markers_.technology_name(allele[2]),
-                                                  self._selected_markers_.experiment_name(allele[3]), allele[4]), tag="resolve")
+                                                           self._selected_markers_.technology_name(allele[2]),
+                                                           self._selected_markers_.experiment_name(allele[3]), allele[4]), tag="resolve")
 
             return MT, 3
 
@@ -452,8 +452,7 @@ class Select(object):
                     log.newrecord(tag='resolve')
                     pedper = self._selected_members_.name(member_id)
                     printn("member {0}:{1} ({2:d}) marker {3} (id {4}): ".format(pedper[0], pedper[1], member_id, self._selected_markers_.name(marker_id), marker_id), tag='resolve')
-                    printnl("Using Active (#{0}) {1} from {2}".format(
-                            most_active, alleles[0], olleles), tag='resolve')
+                    printnl("Using Active (#{0}) {1} from {2}".format(most_active, alleles[0], olleles), tag='resolve')
                 else:
                     ans = self.resolve_conflict(member_id, marker_id, alleles, options)
                     if   ans[1] == 1:    self._dups      += 1
@@ -586,9 +585,9 @@ class Select(object):
                 self._output_.output_person_order_member(member_id, BEDfile, options)
 
             membercnt += 1
-            printnl("{5:4d}/{6:d}: member {0:>6}:{1:<6} (#{2:4d}) {3:7d} snps {4:6.3f} sec".format(
-                    memrec[1], memrec[2], member_id, len(self._member_X_marker[member_id]),
-                    time.time()-Time, membercnt, lmem), tag='memberXmarker')
+            sumry = "{5:4d}/{6:d}: member {0:>6}:{1:<6} (#{2:4d}) {3:7d} snps {4:6.3f} sec"
+            printnl(sumry.format(memrec[1], memrec[2], member_id, len(self._member_X_marker[member_id]),
+                                 time.time()-Time, membercnt, lmem), tag='memberXmarker')
             if self._member_X_marker[member_id]: trumem += 1
 ##          if membercnt >= 5: break
 ##          if trumem >= 100: import pdb; pdb.set_trace()
@@ -602,7 +601,7 @@ class Select(object):
             log.pop('badSNP')
             log.pop('resolve')
             log.pop('exclude_person')
-            log.pop('exclude_marker') 
+            log.pop('exclude_marker')
             log.pop('memberXmarker')
             log.pop(('inactive', 'notrequested', 'techfilter', 'exprfilter', 'TECHFILTER', 'EXPRFILTER'))
 
@@ -633,16 +632,15 @@ class Select(object):
                 continue
             elif allelecopy_len == 0:
                 log.newrecord(tag='noallele')
-                printn("no alleles for snp {0} ({1:d})\n".format(
-                        self._selected_markers_.name(marker_id), marker_id), tag='noallele')
+                printn("no alleles for snp {0} ({1:d})\n".format(self._selected_markers_.name(marker_id), marker_id), tag='noallele')
                 self._allele_order[marker_id] = ('?', '!')
                 continue
             elif allelecopy_len != 2:
                 log.newrecord(tag='greater2')
-                printn("unexpected allele count {0:d} ({1}) for snp {2} ({3:d})".format(len(allelecopy),
-                                                                            allelecopy if len(allelecopy) else '',
-                                                                            self._selected_markers_.name(marker_id),
-                                                                            marker_id), tag='greater2')
+                sumry = "unexpected allele count {0:d} ({1}) for snp {2} ({3:d})"
+                printn(sumry.format(len(allelecopy), allelecopy if len(allelecopy) else '',
+                                    self._selected_markers_.name(marker_id),
+                                    marker_id), tag='greater2')
                 if options.allelestat:
                     printnl(" ... {0}".format(self._allele_stat[marker_id]), tag='greater2')
                 else:
@@ -735,8 +733,8 @@ class Select(object):
                         other -= v
                         tple.append(v)
 
-                    printn("{0:9d}  {1:>2} {2:6.4f} {3:>2} {4:6.4f}".format(len(alset), allab[0], float(2*tple[0]+tple[1])/observed/2, 
-                                                        allab[1], float(2*tple[2]+tple[1])/observed/2))
+                    printn("{0:9d}  {1:>2} {2:6.4f} {3:>2} {4:6.4f}".format(len(alset), allab[0], float(2*tple[0]+tple[1])/observed/2,
+                                                                            allab[1], float(2*tple[2]+tple[1])/observed/2))
 #                   observed = alset[allab[0]] + alset[allab[1]]
 #                   printn("[{0:d} {1:6.4f} {2:6.4f}]".format(observed, float(alset[allab[0]])/observed, float(alset[allab[1]])/observed))
                     printn("{0:6d}".format(zero))
@@ -916,7 +914,7 @@ class Select(object):
         for m, cnt in mk0.iteritems():
             chrm = self._selected_markers_.chrm(m)
             chhh[chrm] = chhh.get(chrm, 0) + cnt
-        
+
         printnl(" {0} members, {1} markers, {2} untyped markers".format(memc, len(mks), (len(mks)-len(mk0)) ))
         printnl(" {0} observed genotypes, {1} database genotypes".format(sum(mk0.itervalues()), alscdb))
         printnl(" {0} discordant genotypes tuples".format(disc))

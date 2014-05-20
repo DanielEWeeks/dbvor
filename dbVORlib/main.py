@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -222,7 +222,7 @@ class Main(object):
             FILE = directory + logname
             options.logroot = FILE
             self._LogName = FILE
-            return file(FILE, "w")    
+            return file(FILE, "w")
         prefix = expr if expr is not None else 'Log'
 #       z = time.strftime("_%Y%m%d_%H:%M.log.txt")    # sigh ...
         z = time.strftime("_%Y%m%d_%H_%M_%S")

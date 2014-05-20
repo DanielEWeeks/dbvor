@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -127,31 +127,31 @@ class ChrBp(Chrm):
             marker_id += 1
             if chrm == 0 or fields[5] == 'NA':
                 printnl("marker {0:{4:}} has missing gmi chr/bp == {2:}/{3:}".format(marker, -1, chrm, fields[5],
-                                                                                             log.snp_name_length, log.marker_length))
+                                                                                     log.snp_name_length, log.marker_length))
                 BP += 1
                 rec = (0, BP, 0.0, 0.0, 0.0, marker_id, marker)
             else:
-                rec = (chrm, 
+                rec = (chrm,
                        int(pos),
                        (float(avg) if avg != 'NA' else 0.0),
                        (float(male) if male != 'NA' else 0.0),
                        (float(female) if female != 'NA' else 0.0),
                        marker_id, marker)
 
-            if   not markers and not chrms: 
+            if   not markers and not chrms:
                 Gchrm = rec[0]
                 chr_list[Gchrm].append(rec)
 
-            elif not markers and     chrms: 
+            elif not markers and     chrms:
                 Gchrm = rec[0]
                 if Gchrm in chrms:
                     chr_list[Gchrm].append(rec)
 
-            elif     markers and not chrms: 
+            elif     markers and not chrms:
                 if rec[-1] in markers:
                     named_marker[rec[-1]] = rec
 
-            elif     markers and     chrms: 
+            elif     markers and     chrms:
                 if rec[0] in chrms:
                     if rec[-1] not in markerhash:
                         Gchrm = rec[0]
@@ -240,13 +240,13 @@ class ChrBp(Chrm):
                 cmdi += " where build = ?"
             else:
                 cmdi += " where 0 = ?"
-            if   not markers and not chrms: 
+            if   not markers and not chrms:
                 marker_info = self._dbi_.select_all(cmdi, options.build_id)
                 for rec in marker_info:
                     Gchrm = rec[0]
                     chr_list[Gchrm].append(rec)
 
-            elif not markers and     chrms: 
+            elif not markers and     chrms:
                 cmdi += ' and chromosome in '
                 cmdi += '(' + ", ".join((str(x) for x in chrms)) + ')'
                 marker_info = self._dbi_.select_all(cmdi, options.build_id)
@@ -254,14 +254,14 @@ class ChrBp(Chrm):
                     Gchrm = rec[0]
                     chr_list[Gchrm].append(rec)
 
-            elif     markers and not chrms: 
+            elif     markers and not chrms:
                 cmdi += ' and marker in '
                 cmdi += "('" + "', '".join(x for x in markers) + "')"
                 marker_info = self._dbi_.select_all(cmdi, options.build_id)
                 for rec in marker_info:
                     named_marker[rec[-1]] = rec
 
-            elif     markers and     chrms: 
+            elif     markers and     chrms:
                 cmdm = cmdi
                 markerhash = {}
                 for marker in markers:
@@ -368,7 +368,7 @@ class ChrBp(Chrm):
                     log.snp_name_length, log.marker_length))
             self._BP += 1
             Gchrm = 0
-            rec = ((Gchrm or 0, Gpos or self._BP, Gavg or 0.0, Gavg or 0.0, Gavg or 0.0, 
+            rec = ((Gchrm or 0, Gpos or self._BP, Gavg or 0.0, Gavg or 0.0, Gavg or 0.0,
                     0, 0, '', 0, 0, marker_id, marker))
         else:
             rec = ((Gchrm or 0, Gpos or 0, Gavg or 0.0, Gmale or 0.0, Gfemale or 0.0,

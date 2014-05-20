@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the 
+#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -81,14 +81,14 @@ class GWAS(BlockSnp, Glob):
         pass
     def sample_file(self, FILE, options):
         pass
-## end virtual fns 
+## end virtual fns
 
 #   prolog() and hence init() is executed once to either create or load markers
     def prolog(self, dbi, options):    # prolog and hence init are done once per glob
 # remove line below iff config.add_options(--comdrop ...) is enabled
         options.comdrop = False
         if options.comdrop:
-            options.commit = True 
+            options.commit = True
         self._validate_.validate_project(options)
         self._validate_.validate_technology(options, create=options.commit)
         self._validate_.validate_experiment(options, create=options.commit)
