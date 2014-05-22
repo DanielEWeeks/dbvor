@@ -51,6 +51,7 @@
 
 import re
 import MySQLdb
+import string
 
 from   util     import NoTrace, printnl
 
@@ -64,6 +65,8 @@ class DBI(object):
 
             self._cnt   = 0
             self._tupls = []
+            self._mt    = {}
+            self._fmtr  = string.Formatter()
 
         def __call__(self, *tupls):
             if tupls:
@@ -76,11 +79,16 @@ class DBI(object):
                         self._cnt += 1
                     else:
 #                       self._dbi_.insert_many(self._sql, self._fmt, self._tupls)
-                        self._dbi_.execute(self._sql + ' VALUES ' + ', '.join([self._fmt.format(*t) for t in self._tupls]))
+#6/1                    self._dbi_.execute(self._sql + ' VALUES ' + ', '.join([self._fmt.format(*t) for t in self._tupls]))
+                        vals = (self._fmtr.vformat(self._fmt, t, self._mt) for t in self._tupls)
+                        self._dbi_.execute(self._sql + 'VALUES' + ', '.join(vals))
                         self._tupls = [tupl]
                         self._cnt = 1
             elif self._cnt > 0:
-                self._dbi_.execute(self._sql + 'VALUES' + ', '.join([self._fmt.format(*t) for t in self._tupls]))
+#6/1            self._dbi_.execute(self._sql + 'VALUES' + ', '.join([self._fmt.format(*t) for t in self._tupls]))
+
+                vals = (self._fmtr.vformat(self._fmt, t, self._mt) for t in self._tupls)
+                self._dbi_.execute(self._sql + 'VALUES' + ', '.join(vals))
 
         def pylint(self):
             pass
@@ -107,12 +115,13 @@ class DBI(object):
 
     def connect(self, host, db, user, passwd, options, **k):
         if options.oursql:
-            try:
-                import oursql
-                SQLdb = oursql
-                self._MySQL  = False
-            except:
-                raise NoTrace("ERROR: python oursql module is not available")
+            raise NoTrace("ERROR: python oursql module is not available")
+#6/1        try:
+#6/1            import oursql ... check this for 2.7
+#6/1            SQLdb = oursql
+#6/1            self._MySQL  = False
+#6/1        except:
+#6/1            raise NoTrace("ERROR: python oursql module is not available")
         else:
             SQLdb = MySQLdb
 

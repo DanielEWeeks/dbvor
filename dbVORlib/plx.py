@@ -117,8 +117,10 @@ class Plx(object):
         printnl("experiment \"{0}\", id {1:d}".format(options.experiment, options.experiment_id))
         printnl('')
 
-        options.include_samples = map(lambda s: s.lower(), options.include_samples)
-        options.exclude_samples = map(lambda s: s.lower(), options.exclude_samples)
+#6/1    options.include_samples = map(lambda s: s.lower(), options.include_samples)
+#6/1    options.exclude_samples = map(lambda s: s.lower(), options.exclude_samples)
+        options.include_samples = [s.lower() for s in options.include_samples]
+        options.exclude_samples = [s.lower() for s in options.exclude_samples]
 
         if options.quality_file:
             QFILE = options.dir + options.quality_file

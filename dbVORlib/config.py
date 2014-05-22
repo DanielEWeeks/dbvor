@@ -118,7 +118,8 @@ class Config(object):
                 self.read(os.path.join(DIR, FILE))
 
             oops = self.read(FILE)
-            if oops and not self._check_home_dir:    raise Exception, oops
+#6/1        if oops and not self._check_home_dir:    raise Exception, oops
+            if oops and not self._check_home_dir:    raise Exception(oops)
 
         self.source_files(options)
         self.merge_options(options)
@@ -196,7 +197,8 @@ class Config(object):
     def read(self, FILE):
         if FILE is None: return None
         try:
-            File = file(FILE, 'Ur')
+#6/1        File = file(FILE, 'Ur')
+            File = file(FILE, 'rU')
         except Exception, error:
             return "{0}\nunable to open file '{1}'".format(error, FILE)
 
@@ -219,7 +221,8 @@ class Config(object):
                     if error is None:
                         print >>sys.stderr, "Config: sourced {0} for more options".format(FILE1)
                     else:
-                        raise Exception, error
+#6/1                    raise Exception, error
+                        raise Exception(error)
                     continue
                 elif key.lower() == 'end':
                     appnd = False
@@ -249,13 +252,15 @@ class Config(object):
                     value = value.strip()
                     if value != '': self.parse(key, value)
             else:
-                raise Exception, "Orphan value \"{0}\" is only allowed for an append parameter in the config file.".format(kv[0])
+#6/1            raise Exception, "Orphan value \"{0}\" is only allowed for an append parameter in the config file.".format(kv[0])
+                raise Exception("Orphan value \"{0}\" is only allowed for an append parameter in the config file.".format(kv[0]) )
         File.close()
         return None
 
     def parse_key(self, key):
         if key not in self._options:
-            raise Exception, "Parameter \"{0}\" is not an allowed key in the config file.".format(key)
+#6/1            raise Exception, "Parameter \"{0}\" is not an allowed key in the config file.".format(key)
+            raise Exception("Parameter \"{0}\" is not an allowed key in the config file.".format(key) )
 
 #1127
         if key not in self._show:    self._show.append(key)
@@ -323,7 +328,8 @@ class Config(object):
             if error is None:
                 print >>sys.stderr, "Config: sourced {0} for more options".format(FILE)
             else:
-                raise Exception, error
+#6/1            raise Exception, error
+                raise Exception(error)
 
     def merge_options(self, options):
         keys = sorted(self._conv.keys())

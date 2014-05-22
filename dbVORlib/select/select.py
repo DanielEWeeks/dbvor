@@ -403,7 +403,8 @@ class Select(object):
                     if allekey in allehsh:
                         alleles = allehsh[allekey]
                     else:
-                        k1, k2 = allekey
+#6/1                    k1, k2 = allekey
+                        k1, k2 = allekey[0:2]
                         if options.onetwo:
                             if k1 != '0' and k2 != '0':
                                 if k1 != 'W' and k2 != 'W':
@@ -445,7 +446,8 @@ class Select(object):
                 if options.filter_by_active:
                     most_active = max((tupl[-1] for tupl in alleles))
                     olleles = alleles
-                    alleles = filter(lambda(x): x[-1] == most_active, alleles)
+#6/1                alleles = filter(lambda(x): x[-1] == most_active, alleles)
+                    alleles = [x for x in alleles if x[-1] == most_active]
                 if len(alleles) == 1:
                     self._member_X_marker[member_id][marker_id] = alleles[0]
                     self._actives += 1

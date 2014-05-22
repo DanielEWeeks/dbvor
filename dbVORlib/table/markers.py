@@ -129,7 +129,8 @@ class BaseMMarker(DBTable):
 
     def insert(self, fields, options):
         fields[1] = self._builds[fields[1].lower()]
-        self._im(map(lambda x:(x if x is not None else 'NULL'), fields))
+#6/1    self._im(map(lambda x:(x if x is not None else 'NULL'), fields))
+        self._im([x if x is not None else 'NULL' for x in fields])
 
 # defunct
     cmdi = "insert into marker_info (marker, build, chromosome, avg, male, female, pos, extrapolation, active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"

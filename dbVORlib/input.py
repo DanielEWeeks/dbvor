@@ -94,7 +94,8 @@ class Input(object):
 
         self._line_no = 1
         header = File.readline().rstrip().split(options.sep)
-        snps = map(lambda(x):x.strip(), header[(options.marker-ORIGIN):])
+#6/1    snps = map(lambda(x):x.strip(), header[(options.marker-ORIGIN):])
+        snps = [x.strip() for x in header[(options.marker-ORIGIN):] ]
         self._snp_stat = dict((snp, {}) for snp in snps)
         error = options.error
         marker_ids = self._marker_.kers(snps, options)
@@ -109,11 +110,13 @@ class Input(object):
             if options.debug:
                 printnl("error converting markers to marker ids; aborting")
             self._marker_.stat({}, options)
-            raise NoTrace, "aborting!!"
+#6/1        raise NoTrace, "aborting!!"
+            raise NoTrace("aborting!!")
 
         if options.commit: log.push('insert', clear='genotypehalf')
         log.push('genotypehalf', newrecord=True)
-        cmd._log_push = 'genotypehalf'
+#6/1    cmd._log_push = 'genotypehalf'
+        self._log_push = 'genotypehalf'
         for self._line in File:
             data = self.get_line(self._line, field_cnt, self.pr_widesh, options)
             if data is None: continue
@@ -165,7 +168,8 @@ class Input(object):
         File = gzopen(FILE)
         self._line_no = 1
         header = File.readline().rstrip().split(options.sep)
-        snps  = map(lambda(x):x.strip(), header[(options.marker-ORIGIN):])
+#6/1    snps  = map(lambda(x):x.strip(), header[(options.marker-ORIGIN):])
+        snps  = [x.strip() for x in header[(options.marker-ORIGIN):] ]
         usnps = set(snp[:-2] for snp in snps)
         self._snp_stat = dict((snp, {}) for snp in usnps)
         error = options.error
@@ -180,11 +184,13 @@ class Input(object):
             if options.debug:
                 printnl("Error converting markers to marker ids; aborting")
             self._marker_.stat({}, options)
-            raise NoTrace, "aborting!!"
+#6/1        raise NoTrace, "aborting!!"
+            raise NoTrace("aborting!!")
 
         if options.commit: log.push('insert', clear='genotypewide')
         log.push('genotypewide', newrecord=True)
-        cmd._log_push = 'genotypewide'
+#6/1    cmd._log_push = 'genotypewide'
+        self._log_push = 'genotypewide'
         for self._line in File:
             data = self.get_line(self._line, field_cnt, self.pr_widesh, options)
             if data is None: continue
@@ -241,7 +247,8 @@ class Input(object):
 
         if options.commit: log.push('insert', clear='genotypelong')
         log.push('genotypelong', newrecord=True)
-        cmd._log_push = 'genotypelong'
+#6/1    cmd._log_push = 'genotypelong'
+        self._log_push = 'genotypelong'
         for self._line in File:
             data = self.get_line(self._line, field_cnt, self.pr_long, options)
             if data is None: continue

@@ -53,7 +53,7 @@ class AlleleMap(DBTable):
         super(AlleleMap, self).add_options(config)
         config.add_option("--marker", action="store", type="int", default=None,
                           help="choose column to get marker name from input")
-        config.add_option("--experiment", action="store", type="int", default=None,
+        config.add_option("--experiments", action="store", type="int", default=None,
                           help="choose column to get experiment name from input")
         config.add_option("--allelemap", "--map", action="append", type="int", default=[],
                           help="choose columns to get allele mapping from input")
