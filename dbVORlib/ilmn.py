@@ -67,6 +67,8 @@ class Ilmn(GWAS):
         config.add_option("--alleles", action="store", type="int", default=0,
                           help="allele values column")
 
+        config.add_option("--multi", action="store_true", default=False,
+                          help="input file has multiple samples")
         config.add_option("--sample", action="store", type="int", default=0,
                           help="sample name column")
         config.add_option("--call", action="store", type="int", default=0,
@@ -132,6 +134,8 @@ class Ilmn(GWAS):
             if line[0] == '':             continue
             if line[0].startswith('#'):   continue
 
+            if options.debug:
+                printnl("Line {0}:{1}".format(Line, line))
             self._snp_count += 1
 
             if options.alleles == 0:
@@ -175,9 +179,7 @@ class Ilmn(GWAS):
         self.sort(options)
         log.pop("plate mapping")
 
-    def sample_file(self, FILE, options):
-        Sample = FILE.rsplit('.', 1)[0].lower()
-        File = gzopen(FILE)
+    def sample_hdr_file(self, File, options):
         Line = self.sample_headers(File, options)
 #       for line in csv.reader(File):
         for line in File:
@@ -192,11 +194,23 @@ class Ilmn(GWAS):
                 for i, inf in enumerate(self._sample_file_header):
                     printnl("{0:8d}:  {1}".format(i, inf))
             break
+        return Line
+
+    def sample_file(self, FILE, options):
+        sampled = {}
+
+        File = gzopen(FILE)
+        Line = self.sample_hdr_file(File, options)
+
+        if options.multi:
+            Sample = None
+        else:
+            Sample = FILE.rsplit('.', 1)[0].lower()
 
         self._process_count += 1
-
         cnti = cnto = 0
         stime = time.time()                    # showtime
+
 #       for line in csv.reader(File):
         for line in File:
             line = line.strip().split(options.sep)
@@ -210,10 +224,27 @@ class Ilmn(GWAS):
             allele1 = line[options.allele1 - self.ORIGIN]
             allele2 = line[options.allele2 - self.ORIGIN]
 
-            if not Sample.endswith(sample.lower()):
-                printnl("Line {0} sample {1} does not belong in file {2}".format(Line, sample, options.input))
-                printnl("{0} {1} {2} {3} {4}".format(name, sample, call, allele1, allele2))
-                continue
+            if options.multi:
+                samplel = sample.lower()
+                if Sample != samplel:
+                    if Sample is not None:
+                        self.store_sample(Sample, options)
+                        if options.verbose:
+                            printnl("#{0:2d} Sample {1}: defined snps {2:d}; unknown snps {3:d}; {4:.3f} sec".format(self._process_count, Sample, cnti, cnto, time.time()-stime))
+                        if samplel in sampled:
+                            err = "ALL MARKERS for a sample must be contiguous.  First marker for {0} seen on line {1} and now on {2}.".format(Sample, sampled[samplel], Line)
+                            raise Exception(err)
+                        else:
+                            sampled[samplel] = Line
+                        self._process_count += 1
+                        cnti = cnto = 0
+                        stime = time.time()                    # showtime
+                    Sample = samplel
+            else:
+                if not Sample.endswith(sample.lower()):
+                    printnl("Line {0} sample {1} does not belong in file {2}".format(Line, sample, options.input))
+                    printnl("{0} {1} {2} {3} {4}".format(name, sample, call, allele1, allele2))
+                    continue
 
             if options.debug >= 3:
                 printnl("{0} {1} {2} {3} {4}".format(name, sample, call, allele1, allele2))
@@ -236,9 +267,15 @@ class Ilmn(GWAS):
                 cnto += 1
             Line += 1
         File.close()
-        self.store_sample(options.input.lower(), options)
-        if options.verbose:
-            printnl("Defined snps {0:d}; unknown snps {1:d}; {2:.3f} sec".format(cnti, cnto, time.time()-stime))
+
+        if options.multi:
+            self.store_sample(Sample, options)
+            if options.verbose:
+                printnl("#{0:2d} Sample {1}: defined snps {2:d}; unknown snps {3:d}; {4:.3f} sec".format(self._process_count, Sample, cnti, cnto, time.time()-stime))
+        else:
+            self.store_sample(options.input.lower(), options)
+            if options.verbose:
+                printnl("Defined snps {0:d}; unknown snps {1:d}; {2:.3f} sec".format(cnti, cnto, time.time()-stime))
 
     def sample_headers(self, File, options):
         Line = 0

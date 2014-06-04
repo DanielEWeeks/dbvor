@@ -48,7 +48,7 @@ class Chrm(object):
         return [ 0 for i in range(0, cnt) ]
 
     def chrm2int(self, chrm):
-        ans = self.chrmint.get(chrm, None)
+        ans = self.chrmint.get(chrm.upper(), None)
         return ans if ans is not None else int(chrm)
 
     def int2chrm(self, chrmi):

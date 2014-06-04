@@ -73,7 +73,7 @@ class MMember(MemTable):
         if options.father is None:
             f = value("father")
             printnl("father default value is \"{0}\"".format(f))
-            self._mother = f
+            self._father = f
         if options.mother is None:
             m = value("mother")
             printnl("mother default value is \"{0}\"".format(m))
