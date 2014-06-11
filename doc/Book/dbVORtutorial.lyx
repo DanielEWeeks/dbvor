@@ -512,6 +512,15 @@ Creating a database
 \end_layout
 
 \begin_layout Standard
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+database!initialization
+\end_layout
+
+\end_inset
+
 We must start by creating a MySQL database
 \begin_inset Foot
 status collapsed
@@ -671,6 +680,16 @@ on.
 dbvor createdb
 \series default
 .)
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor createdb
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -1477,6 +1496,26 @@ dbvor member
 \series default
 , will load the pedigree data.
  Let us type on the command line:
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor member
+\end_layout
+
+\end_inset
+
+
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+input!pedigree data
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Quote
@@ -3074,7 +3113,37 @@ The trait data come from the same file as the pedigree data,
 dataset1.txt
 \emph default
 .
- The command to enter the data is 
+ The command to enter the data is:
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor trait
+\end_layout
+
+\end_inset
+
+
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+input!trait data
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+trait data!input
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Quote
@@ -3778,6 +3847,36 @@ geno
 \series default
 .
  We are going to use the command: 
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+geno
+\end_layout
+
+\end_inset
+
+
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+input!marker data
+\end_layout
+
+\end_inset
+
+
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+marker data!input
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Quote
@@ -4673,6 +4772,26 @@ genout
 \series default
  program retrieves data from the database.
  A simple invocation would be:
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+genout
+\end_layout
+
+\end_inset
+
+
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+export data
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Quote
@@ -5282,6 +5401,36 @@ dbvor markerinfo
  program to load these data (or a subset) into the marker_info table in
  dbVOR.
  This program and a related one will be explained in the next section.
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor markerinfo
+\end_layout
+
+\end_inset
+
+
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+input!map data
+\end_layout
+
+\end_inset
+
+
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+map data!input
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -5507,6 +5656,16 @@ dbvor
 
 \series default
  
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor gmimarker
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Quote
@@ -5955,9 +6114,19 @@ The
 \series bold
 dbvor missingmarkerinfo
 \series default
- command is designed to peek at the list of valid markers and the marker_info
- table and print out a list of markers that need additional description
- and the sample code to get it.
+ command
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor missingmarkerinfo
+\end_layout
+
+\end_inset
+
+ is designed to peek at the list of valid markers and the marker_info table
+ and print out a list of markers that need additional description and the
+ sample code to get it.
  The program requires a single argument (which is optional):
 \end_layout
 
@@ -6455,6 +6624,26 @@ dbvor markerinfo
 , you must also supply information to indicate which markers have been merged,
  preferably sooner than later.
  The program to do this is:
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor markeralias
+\end_layout
+
+\end_inset
+
+
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+aliases!markers
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Quote
@@ -6764,7 +6953,17 @@ status collapsed
  argument.
  I will let you make this change and run 
 \series bold
-geno member
+dbvor member
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor member!adding data
+\end_layout
+
+\end_inset
+
+
 \series default
  yourself.
  The correct configuration file is supplied with the tutorial.
@@ -7210,6 +7409,16 @@ example.ds2.snp.cfg
 
 \begin_layout Subsection
 Member Aliases
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+aliases!members
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -7380,6 +7589,16 @@ We have prefixed a line number followed by
 
 \series bold
 dbvor memberalias
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor memberalias
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -13082,6 +13301,16 @@ genout
 
 \begin_layout Section
 Data Extraction: genout
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+genout
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
@@ -13697,6 +13926,26 @@ active
 \end_inset
 
  flag 
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor active
+\end_layout
+
+\end_inset
+
+
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+active flag!setting
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -14399,6 +14648,16 @@ A Selection Example
 
 \series bold
 genout
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+genout!selection
+\end_layout
+
+\end_inset
+
+
 \series default
  selects different subsets of the data from the dbVOR database.
  This is done by specifying patterns for which to select the genotype data.
@@ -16944,6 +17203,16 @@ as above, but selects by the experiment of the marker.
 
 \begin_layout Subsection
 Filtering Experiment Data
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Filtering
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -18521,6 +18790,16 @@ person
 
 \begin_layout Subsection
 genout Statistics
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+genout!statistics
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -19431,6 +19710,16 @@ column names
 
 \begin_layout Subsection
 Simple GWAS Data (Illumina)
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Illumina
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -19460,6 +19749,16 @@ The program,
 \series bold
 genoi
 \series default
+
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+genoi
+\end_layout
+
+\end_inset
+
 , handles both steps for Illumina/simple data.
  The flag, 
 \series bold
@@ -21269,6 +21568,16 @@ snp_db_input:
 
 \begin_layout Subsection
 GWAS Data (Affymetrix)
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Affymetrix
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -21330,6 +21639,16 @@ reference "sub:Affymetrtix-GWAS-Data"
 
 \begin_layout Subsubsection
 Affymetrix GWAS Markers
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+genoa
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -23140,9 +23459,40 @@ filename "dbVORmanual.lyx"
 
 \end_layout
 
+\begin_layout Standard
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Chapter
+Index
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset index_print
+LatexCommand printindex
+type "idx"
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Chapter
 \start_of_appendix
 Installing dbVOR
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Installation
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -23339,7 +23689,17 @@ doc
 \end_layout
 
 \begin_layout Chapter
-MySQL mini tutorial
+MySQL mini-tutorial
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+MySQL mini-tutorial
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -23360,6 +23720,16 @@ example
  If you want to look more deeply at how this was done, look at the 
 \series bold
 dbvor creatdb
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor creatdb
+\end_layout
+
+\end_inset
+
+
 \series default
  code, look for the expression 
 \begin_inset Quotes eld

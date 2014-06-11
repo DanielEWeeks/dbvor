@@ -134,7 +134,17 @@ General Arguments
 \end_layout
 
 \begin_layout Standard
-Arguments on the command line are introduced with two 
+Arguments
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+arguments
+\end_layout
+
+\end_inset
+
+ on the command line are introduced with two 
 \begin_inset Quotes eld
 \end_inset
 
@@ -1954,6 +1964,16 @@ dbVOR Commands
 
 \begin_layout Subsection
 dbvor active
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor active
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -2751,6 +2771,16 @@ geno
 
 \begin_layout Subsection
 dbvor allelemap
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor allelemap
+\end_layout
+
+\end_inset
+
+
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:dbvor-allelemap"
@@ -3134,6 +3164,16 @@ A
 
 \begin_layout Subsection
 dbvor createdb
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor createdb
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -3638,6 +3678,16 @@ the user name
 
 \begin_layout Subsection
 dbvor create_experiment
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor create_experiment
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -3803,6 +3853,16 @@ name of the technology
 
 \begin_layout Subsection
 dbvor delete_experiment
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor delete_experiment
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -3981,6 +4041,16 @@ name of the technology
 
 \begin_layout Subsection
 dbvor gmimarker
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor gmimarker
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -4201,6 +4271,16 @@ dbvor marker_info
 
 \begin_layout Subsection
 dbvor gmimarkeralias
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor gmimarkeralias
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -4371,6 +4451,16 @@ gmi.pl
 
 \begin_layout Subsection
 dbvor markeralias
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor markeralias
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -4673,6 +4763,16 @@ column number
 
 \begin_layout Subsection
 dbvor markerinfo
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor markerinfo
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -5092,6 +5192,16 @@ column number
 
 \begin_layout Subsection
 dbvor missingmarkerinfo
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor missingmarkerinfo
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -5251,6 +5361,16 @@ fo table for the chosen build.
 
 \begin_layout Subsection
 dbvor member
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor member
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -5864,6 +5984,16 @@ column number
 
 \begin_layout Subsection
 dbvor newmarker
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor newmarker
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -6037,6 +6167,16 @@ column number
 
 \begin_layout Subsection
 dbvor sample
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor sample
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -6529,6 +6669,16 @@ the name of the lab sample
 
 \begin_layout Subsection
 dbvor set_experiment_date
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor set_experiment_date
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -6727,6 +6877,16 @@ name of the technology
 
 \begin_layout Subsection
 dbvor trait
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor trait
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -7239,6 +7399,16 @@ experiment
 
 \begin_layout Subsection
 Geno
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+geno
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -9209,6 +9379,16 @@ status collapsed
 
 \begin_layout Subsection
 Genoi
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+genoi
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -11377,6 +11557,16 @@ ilmn (This constant is required.)
 
 \begin_layout Subsection
 Genoa
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+genoa
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -13843,6 +14033,16 @@ Output Command
 
 \begin_layout Subsection
 Genout
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+genout
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -17481,6 +17681,26 @@ Miscellaneous Commands
 
 \begin_layout Subsection
 Genote
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+genote
+\end_layout
+
+\end_inset
+
+
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+notes
+\end_layout
+
+\end_inset
+
+
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:Genote"
