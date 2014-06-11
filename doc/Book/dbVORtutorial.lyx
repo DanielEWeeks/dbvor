@@ -90,16 +90,8 @@
 \begin_body
 
 \begin_layout Title
-dbVOR: 
-\begin_inset Quotes eld
-\end_inset
-
-A database system for importing pedigree, phenotype and genotype data and
- exporting selected subsets
-\begin_inset Quotes erd
-\end_inset
-
-
+dbVOR: A database system for importing pedigree, phenotype and genotype
+ data and exporting selected subsets
 \end_layout
 
 \begin_layout Standard
@@ -107,7 +99,8 @@ A database system for importing pedigree, phenotype and genotype data and
 \align center
 
 \emph on
-Daniel E.
+Robert V.
+ Baron and Daniel E.
  Weeks
 \emph default
  
@@ -191,8 +184,40 @@ LatexCommand tableofcontents
 
 \end_layout
 
+\begin_layout Chapter*
+Preface
+\end_layout
+
+\begin_layout Standard
+This document is broken into two complementary parts: a Tutorial in Chapter
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Tutorial"
+
+\end_inset
+
+, and a Manual in Chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Manual"
+
+\end_inset
+
+.
+ We recommend starting learning how to use dbVOR by going through the Tutorial.
+ 
+\end_layout
+
 \begin_layout Chapter
 Tutorial
+\begin_inset CommandInset label
+LatexCommand label
+name "chap:Tutorial"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Section
@@ -292,19 +317,19 @@ and formatted to produced output in several styles:
 \begin_layout Itemize
 \paragraph_spacing single
 \noindent
-simple listings
+simple tabular listings
 \end_layout
 
 \begin_layout Itemize
 \paragraph_spacing single
 \noindent
-mega2
+Mega2
 \end_layout
 
 \begin_layout Itemize
 \paragraph_spacing single
 \noindent
-plink: lgen, ped, bed
+PLINK: lgen, ped, bed
 \end_layout
 
 \begin_layout Standard
@@ -318,7 +343,7 @@ The current implementation of dbVOR uses the Python language for all the
 \end_layout
 
 \begin_layout Standard
-This document is a tutorial.
+This chapter is a tutorial.
  The tutorial works through a small, toy example to illustrate the features
  of dbVOR.
  Some of the features of most of the dbVOR commands are shown.
