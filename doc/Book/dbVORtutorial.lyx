@@ -3,6 +3,13 @@
 \begin_document
 \begin_header
 \textclass extbook
+\begin_preamble
+\newcommand{\dwcomment}[1]{{\color{red}[DW: #1]}}
+
+\newcommand{\rvb}[1]{{\color{orange}[rvb: #1]}}
+
+\newcommand{\rcheck}[1]{}
+\end_preamble
 \use_default_options true
 \maintain_unincluded_children false
 \language english
@@ -65,8 +72,8 @@
 \topmargin 1in
 \rightmargin 1in
 \bottommargin 1in
-\secnumdepth 3
-\tocdepth 3
+\secnumdepth 4
+\tocdepth 4
 \paragraph_separation skip
 \defskip medskip
 \quotes_language english
@@ -193,62 +200,110 @@ Introduction
 \end_layout
 
 \begin_layout Standard
-The dbVOR system was initially developed to import pedigree, phenotype and
- genotype data into a database.
- It is designed to be robust and handle the varieties of problems that occur
- with typical lab data such as:
-\end_layout
-
-\begin_layout Itemize
-...
+When studying the genetics of a human trait, we typically have to manage
+ both genome-wide and targeted genotype data.
+ There can be overlap of both people and markers from different genotyping
+ experiments; the overlap can introduce several kinds of problems.
+ Most times the overlapping genotypes are the same, but sometimes they are
+ different.
+ Occasionally, the lab will return genotypes using a different allele labeling
+ scheme (for example 1/2 vs A/C).
+ Sometimes, the genotype for a person/marker index is unreliable or missing.
+ Further, over time some markers are merged and bad samples are re-run under
+ a different sample name.
+ We need a consistent picture of the subset of data we have chosen to work
+ with even though there might possibly be conflicting measurements from
+ multiple data sources.
 \end_layout
 
 \begin_layout Standard
+Genetic studies of complex human diseases typically involve multiple iterations
+ of genetic marker generation.
+ For example, a set of individuals may first be assayed with a genome-wide
+ chip that measures genotypes at hundreds of thousands of markers.
+ Then a subset of interesting signals may be followed up by custom genotyping
+ using a different technology.
+ If there are technical problems, yet another round of custom genotyping
+ using a third technology might be carried out on a subset of the samples.
+ Managing and reconciling these multiple sources of data, often with different
+ sample IDs, allele labels, and marker names, is best managed using a database
+ system.
+ The dbVOR system was initially developed to import pedigree, phenotype
+ and genotype data into a database.
+ It is designed to be robust and handle the varieties of problems that occur
+ with typical lab.
+\end_layout
+
+\begin_layout Standard
+\paragraph_spacing single
+\noindent
 Once the data are in the database, they can be extracted using a number
  of selection criterion:
 \end_layout
 
 \begin_layout Itemize
+\paragraph_spacing single
+\noindent
 chosen pedigrees
 \end_layout
 
 \begin_layout Itemize
+\paragraph_spacing single
+\noindent
 chosen pedigree/persons
 \end_layout
 
 \begin_layout Itemize
+\paragraph_spacing single
+\noindent
 chosen markers
 \end_layout
 
 \begin_layout Itemize
+\paragraph_spacing single
+\noindent
 chosen chromosomes
 \end_layout
 
 \begin_layout Itemize
+\paragraph_spacing single
+\noindent
 chosen ranges on chromosomes
 \end_layout
 
 \begin_layout Itemize
+\paragraph_spacing single
+\noindent
 chosen experiments
 \end_layout
 
 \begin_layout Itemize
+\paragraph_spacing single
+\noindent
 chosen technologies
 \end_layout
 
 \begin_layout Standard
+\paragraph_spacing single
+\noindent
 and formatted to produced output in several styles:
 \end_layout
 
 \begin_layout Itemize
+\paragraph_spacing single
+\noindent
 simple listings
 \end_layout
 
 \begin_layout Itemize
+\paragraph_spacing single
+\noindent
 mega2
 \end_layout
 
 \begin_layout Itemize
+\paragraph_spacing single
+\noindent
 plink: lgen, ped, bed
 \end_layout
 
@@ -23050,10 +23105,6 @@ no_cache_file:
 
 \end_layout
 
-\begin_layout Chapter
-Manual
-\end_layout
-
 \begin_layout Standard
 \begin_inset CommandInset include
 LatexCommand include
@@ -23066,18 +23117,14 @@ filename "dbVORmanual.lyx"
 
 \begin_layout Chapter
 \start_of_appendix
-Appendices
-\end_layout
-
-\begin_layout Section
-Appendix A: Installing dbVOR
+Installing dbVOR
 \end_layout
 
 \begin_layout Standard
 dbVOR is currently in Alpha test.
  It is being distributed as a tar.gz format archive file named, 
 \series bold
-dbvor.55.tgz
+dbvor.81.tgz
 \series default
 .
  You should extract this file into an empty directory:
@@ -23086,7 +23133,7 @@ dbvor.55.tgz
 \begin_layout Quote
 
 \series bold
-tar xvzf dbvor.55.tgz
+tar xvzf dbvor.81.tgz
 \end_layout
 
 \begin_layout Standard
@@ -23221,7 +23268,7 @@ site-packages
  directory will be included.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Section
 Python version 2 vs Python version 3
 \end_layout
 
@@ -23237,7 +23284,37 @@ A few years ago Python introduced an incompatible code development path.
 \end_layout
 
 \begin_layout Section
-Appendix II: MySQL help
+MySQLdb
+\end_layout
+
+\begin_layout Standard
+The MySQLdb Python package allows access to the MySQL database from Python.
+ You must have this packaged loaded into your Python library.
+ Source and documentation is provided on Sourceforge.
+ Visit http://sourceforge.net/projects/mysql-python.
+ Click on the download button on that page and expand the 
+\begin_inset Quotes eld
+\end_inset
+
+tar.gz
+\begin_inset Quotes erd
+\end_inset
+
+ file.
+ In the 
+\begin_inset Quotes eld
+\end_inset
+
+doc
+\begin_inset Quotes erd
+\end_inset
+
+ directory, read and follow the README file.
+ 
+\end_layout
+
+\begin_layout Chapter
+MySQL mini tutorial
 \end_layout
 
 \begin_layout Standard
@@ -23841,36 +23918,6 @@ quit;
 
 \begin_layout Standard
 will exit the mysql shell.
-\end_layout
-
-\begin_layout Subsection
-MySQLdb
-\end_layout
-
-\begin_layout Standard
-The MySQLdb Python package allows access to the MySQL database from Python.
- You must have this packaged loaded into your Python library.
- Source and documentation is provided on Sourceforge.
- Visit http://sourceforge.net/projects/mysql-python.
- Click on the download button on that page and expand the 
-\begin_inset Quotes eld
-\end_inset
-
-tar.gz
-\begin_inset Quotes erd
-\end_inset
-
- file.
- In the 
-\begin_inset Quotes eld
-\end_inset
-
-doc
-\begin_inset Quotes erd
-\end_inset
-
- directory, read and follow the README file.
- 
 \end_layout
 
 \end_body

@@ -3,8 +3,15 @@
 \begin_document
 \begin_header
 \textclass extbook
+\begin_preamble
+\newcommand{\dwcomment}[1]{{\color{red}[DW: #1]}}
+
+\newcommand{\rvb}[1]{{\color{orange}[rvb: #1]}}
+
+\newcommand{\rcheck}[1]{}
+\end_preamble
 \use_default_options true
-\master dbVortutorial.lyx
+\master dbVORtutorial.lyx
 \maintain_unincluded_children false
 \language english
 \language_package default
@@ -55,7 +62,7 @@
 \use_bibtopic false
 \use_indices false
 \paperorientation portrait
-\suppress_date true
+\suppress_date false
 \justification true
 \use_refstyle 0
 \index Index
@@ -83,97 +90,8 @@
 
 \begin_body
 
-\begin_layout Title
-dbVOR: Manual
-\end_layout
-
-\begin_layout Standard
-\noindent
-\align center
-
-\emph on
-Daniel E.
- Weeks
-\emph default
- 
-\end_layout
-
-\begin_layout Standard
-\noindent
-\align center
-Department of Human Genetics, University of Pittsburgh 
-\end_layout
-
-\begin_layout Standard
-\noindent
-\align center
-Copyright 
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-{
-\end_layout
-
-\end_inset
-
-
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-copyright
-\end_layout
-
-\end_inset
-
-
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-}
-\end_layout
-
-\end_inset
-
- 2010-2014 by the University of Pittsburgh 
-\end_layout
-
-\begin_layout Standard
-\noindent
-\align center
-Current Programmer: 
-\shape italic
-Robert V.
- Baron
-\end_layout
-
-\begin_layout Standard
-\noindent
-\begin_inset CommandInset line
-LatexCommand rule
-offset "0.5ex"
-width "100line%"
-height "1pt"
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset toc
-LatexCommand tableofcontents
-
-\end_inset
-
-
+\begin_layout Chapter
+Manual
 \end_layout
 
 \begin_layout Section
@@ -202,8 +120,6 @@ dbvor
  the database.
  That section is followed by the program that extracts data from the database.
  Then a section covers a few programs missing from the previous discussion.
- Finally, there are appendices that explain agreement matrices, log data,
- and sample statistics that can be generated.
 \end_layout
 
 \begin_layout Section
@@ -1094,7 +1010,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(present/true) checks whether the data from the 
+(present/true) rchecks whether the data from the 
 \series bold
 -
 \begin_inset ERT
@@ -1625,7 +1541,19 @@ status collapsed
 \end_layout
 
 \begin_layout Plain Layout
-CCCCC verify that replace will enter new records
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+rcheck{CCCCC verify that replace will enter new records}
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -2143,7 +2071,19 @@ status collapsed
 \end_layout
 
 \begin_layout Standard
-CCCCC verify.
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+rcheck{CCCCC verify.}
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsubsection
@@ -2549,7 +2489,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of the marker name
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the marker name
 \end_layout
 
 \end_inset
@@ -2584,7 +2530,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of the pedigree field
+the
+\series bold
+\noun on
+ column number
+\series default
+\noun default
+ of the pedigree field
 \end_layout
 
 \end_inset
@@ -2619,7 +2571,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of the person field
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the person field
 \end_layout
 
 \end_inset
@@ -2875,7 +2833,19 @@ active
 \end_layout
 
 \begin_layout Plain Layout
-CCCCC tru?
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+rcheck{CCCCC tru?}
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -2910,7 +2880,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of the experiment name field
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the experiment name field
 \end_layout
 
 \end_inset
@@ -2980,7 +2956,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(list) the column number of an allele mapping field.
+(list) the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of an allele mapping field.
  Repeat for as many mappings that appear on a line.
  A mapping is represented as <given_allele>:<new_allele>.
  The character separating the two alleles is a 
@@ -3075,7 +3057,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of the marker name field
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the marker name field
 \end_layout
 
 \end_inset
@@ -3425,6 +3413,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (present/true) create a user login that allows the user to connect to the
  server from any machine on the internet.
 \end_layout
@@ -3474,6 +3464,7 @@ the database server machine
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -3496,6 +3487,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (present/true) disconnect access and then destroy the user and/or database.
  This operation is reference counted so that if the database is still in
  use or the user still accesses other databases, only the access permissions
@@ -4079,7 +4072,19 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(int) CCCCC tru?
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+rcheck{(int) CCCCC tru?}
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -4285,7 +4290,19 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(int) CCCCC tru?
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+rcheck{(int) CCCCC tru?}
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -4420,7 +4437,19 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(int) CCCCC tru?
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+rcheck{(int) CCCCC tru?}
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -4564,7 +4593,15 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of the merged marker
+the 
+\series bold
+\emph on
+\noun on
+column number
+\series default
+\emph default
+\noun default
+ of the merged marker
 \end_layout
 
 \end_inset
@@ -4599,7 +4636,15 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of the original marker
+the 
+\series bold
+\emph on
+\noun on
+column number
+\series default
+\emph default
+\noun default
+ of the original marker
 \end_layout
 
 \end_inset
@@ -4728,7 +4773,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-column number of the average genetic distance (cM) 
+
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the average genetic distance (cM) 
 \end_layout
 
 \end_inset
@@ -4807,7 +4858,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-column number of the chromosome name
+
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the chromosome name
 \end_layout
 
 \end_inset
@@ -4842,7 +4899,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-column number of female genetic distance
+
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of female genetic distance
 \end_layout
 
 \end_inset
@@ -4912,7 +4975,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-column number of the male genetic distance
+
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the male genetic distance
 \end_layout
 
 \end_inset
@@ -4947,7 +5016,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-column number of the marker name
+
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the marker name
 \end_layout
 
 \end_inset
@@ -4982,7 +5057,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-column number of the base pair position on the chromosome
+
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the base pair position on the chromosome
 \end_layout
 
 \end_inset
@@ -5248,6 +5329,7 @@ active
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -5270,7 +5352,15 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of the gender field (optional).
+
+\emph on
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the gender field (optional).
  If unspecified, use default value of the database 
 \series bold
 gender
@@ -5323,6 +5413,7 @@ the input file
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -5345,7 +5436,15 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of the father field (optional).
+
+\emph on
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the father field (optional).
  If unspecified, use default value of the database 
 \series bold
 father
@@ -5363,6 +5462,7 @@ father
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -5385,7 +5485,15 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of the mother field (optional).
+
+\emph on
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the mother field (optional).
  If unspecified, use default value of the database 
 \series bold
 mother
@@ -5425,7 +5533,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of the pedigree field
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the pedigree field
 \end_layout
 
 \end_inset
@@ -5460,7 +5574,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of the person field
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the person field
 \end_layout
 
 \end_inset
@@ -5586,7 +5706,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of the alias pedigree name
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the alias pedigree name
 \end_layout
 
 \end_inset
@@ -5621,7 +5747,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of the alias person name
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the alias person name
 \end_layout
 
 \end_inset
@@ -5656,7 +5788,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of the original pedigree name
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the original pedigree name
 \end_layout
 
 \end_inset
@@ -5691,7 +5829,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of the original person name
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the original person name
 \end_layout
 
 \end_inset
@@ -5856,7 +6000,15 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of marker name in the input file
+the 
+\series bold
+\emph on
+\noun on
+column number
+\series default
+\emph default
+\noun default
+ of marker name in the input file
 \end_layout
 
 \end_inset
@@ -6639,7 +6791,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(list) the column number of a trait field.
+(list) the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of a trait field.
  This field can be repeated as many times as necessary.
 \end_layout
 
@@ -6688,6 +6846,7 @@ the input file
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -6710,6 +6869,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (present/true) do not print trait value statistics
 \end_layout
 
@@ -6745,7 +6906,11 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of the pedigree field
+the 
+\series bold
+column number
+\series default
+ of the pedigree field
 \end_layout
 
 \end_inset
@@ -6780,7 +6945,11 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of the person field
+the 
+\series bold
+column number
+\series default
+ of the person field
 \end_layout
 
 \end_inset
@@ -6828,6 +6997,7 @@ DEFUNCT!
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -6850,6 +7020,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (present/true) print trait value statistics
 \end_layout
 
@@ -6917,6 +7089,7 @@ NA's 0, ""'s 0
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -6939,6 +7112,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (list) the name of the trait column.
  If not specified the name is taken from the header of the specified column
  in the 
@@ -7095,6 +7270,66 @@ geno
 ARGUMENTS
 \end_layout
 
+\begin_layout Standard
+The arguments: 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-compare, -
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-delete, -
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-replace, and -
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-verify
+\series default
+ are mutually exclusive.
+\end_layout
+
 \begin_layout Quote
 \begin_inset Tabular
 <lyxtabular version="3" rows="22" columns="2">
@@ -7211,7 +7446,7 @@ experiment
  file to select what person/pedigree/markers to look at.
  It will indicate what conflicts there are in the genotype values already
  in the database.
- If you want to check what data conflicts there are between the 
+ If you want to rcheck what data conflicts there are between the 
 \series bold
 experiment
 \series default
@@ -7397,6 +7632,7 @@ experiment
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -7419,7 +7655,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(list) pedigree and persons NOT to include from those otherwise being included.
+
+\emph on
+(list) pedigree and 
+\emph default
+persons
+\emph on
+ NOT to include from those otherwise being included.
  The records will be ignored.
  The 
 \begin_inset Quotes eld
@@ -7489,6 +7731,8 @@ status collapsed
 \end_layout
 
 \begin_layout Plain Layout
+
+\emph on
 This argument can be followed by multiple person-pedigree pairs separated
  by commas (
 \begin_inset Quotes eld
@@ -7588,6 +7832,7 @@ the name of the file that contains the experiment data.
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -7610,6 +7855,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (list) explicit pedigree and persons proposed for inclusion from the 
 \series bold
 experiment
@@ -7672,6 +7919,8 @@ status collapsed
 \end_layout
 
 \begin_layout Plain Layout
+
+\emph on
 This argument can be followed by multiple person-pedigree pairs separated
  by commas (
 \begin_inset Quotes eld
@@ -7734,6 +7983,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -7756,6 +8006,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (int) the number of genotype records to collect before a single database
  insert operation is performed.
  Default is 100 records.
@@ -7793,7 +8045,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of the first marker field.
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the first marker field.
  Each column starting with the 
 \series bold
 -
@@ -7869,6 +8127,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -7891,6 +8150,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (present/true) inhibits the generation of statistics during the run
 \end_layout
 
@@ -7926,7 +8187,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of the pedigree field
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the pedigree field
 \end_layout
 
 \end_inset
@@ -7961,7 +8228,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the column number of the person field
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the person field
 \end_layout
 
 \end_inset
@@ -7974,9 +8247,10 @@ the column number of the person field
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
-status collapsed
+status open
 
 \begin_layout Plain Layout
 
@@ -7996,6 +8270,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (float) value for 
 \series bold
 -
@@ -8056,7 +8332,19 @@ experiment
 \end_layout
 
 \begin_layout Plain Layout
-CCCCC what does this do
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+rcheck{CCCCC what does this do}
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -8069,6 +8357,7 @@ CCCCC what does this do
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -8091,6 +8380,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 the column separator for multi column files.
  The default separator is any kind of white space.
  Comma separated files (.csv) should use 
@@ -8115,6 +8406,7 @@ the column separator for multi column files.
 
 \begin_layout Plain Layout
 
+\series bold
 \emph on
 If the file is tab separated and there are empty values it is very important
  to indicate the separator is 
@@ -8138,6 +8430,7 @@ If the file is tab separated and there are empty values it is very important
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -8160,6 +8453,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (present/true) print statistics at the end of the run
 \end_layout
 
@@ -8532,6 +8827,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -8554,6 +8850,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (present/true) 
 \series bold
 -
@@ -8621,6 +8919,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -8663,6 +8962,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (present/true) 
 \series bold
 -
@@ -9118,7 +9419,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-column number of combined alleles.
+
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of combined alleles.
  This is used to capture the special 5 character allele format [A/B]; where
  A and B are the two alleles.
  This format is used in place of the two allele options below.
@@ -9156,7 +9463,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-column number of SNP first allele.
+
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of SNP first allele.
  This indicates the reference allele value.
 \end_layout
 
@@ -9192,7 +9505,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-column number of SNP second allele.
+
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of SNP second allele.
  This indicates the other allele value.
 \end_layout
 
@@ -9282,7 +9601,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-column number of SNP chromosome 
+
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of SNP chromosome 
 \end_layout
 
 \end_inset
@@ -9330,6 +9655,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -9352,6 +9678,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  (present/true) special invocation that causes the 
 \series bold
@@ -9388,6 +9716,8 @@ flag to be set to 0, for all but the first instance of all the SNPs sampled
 \end_layout
 
 \begin_layout Plain Layout
+
+\emph on
 The program will terminate after performing this request.
 \end_layout
 
@@ -9580,7 +9910,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-column number of plate assay name for the wells
+
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of plate assay name for the wells
 \end_layout
 
 \end_inset
@@ -9615,7 +9951,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-column number of chromosome position
+
+\series bold
+\emph on
+column number
+\series default
+\emph default
+ of chromosome position
 \end_layout
 
 \end_inset
@@ -9628,6 +9970,7 @@ column number of chromosome position
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -9650,6 +9993,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  file containing a remapping for assay names.
  Superseded by marker_info table.
@@ -9700,6 +10045,7 @@ project name
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -9713,6 +10059,8 @@ status collapsed
 
 \end_inset
 
+
+\emph default
 -reposition
 \end_layout
 
@@ -9722,6 +10070,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  update chromosome, physical and genetic position data from 
 \series bold
@@ -9741,6 +10091,7 @@ gmi.pl
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -9763,6 +10114,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  file containing a remapping for SNP names.
  Superseded by marker_info table.
@@ -9778,6 +10131,7 @@ DEPRECATED.
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -9800,6 +10154,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (int) DEPRECATED.
  Sequence bound.
  Each index block contains an integer value from 0 to this value; an equal
@@ -9838,7 +10194,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-column number of marker name if available and different from 
+
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of marker name if available and different from 
 \series bold
 -
 \begin_inset ERT
@@ -9866,6 +10228,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -9908,6 +10271,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  file name for external file.
  SNP data will be written to this file in Geneva data cleaning format.
@@ -9945,8 +10310,11 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(boolean) True (True must be specified,) The index should be written to
- the database.
+(boolean) True (
+\series bold
+True must be specified,
+\series default
+) The index should be written to the database.
 \end_layout
 
 \end_inset
@@ -9959,6 +10327,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -9981,6 +10350,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (list) list of assay names to exclude from the database.
  Multiple names separated by comma and/or multiple statements may be used.
 \end_layout
@@ -9995,6 +10366,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -10017,6 +10389,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 file name to store records into for debugging.
  This puts the index in an external file.
  If this argument is not present, the index is not written.
@@ -10163,7 +10537,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-column number of SNP first allele
+
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of SNP first allele
 \end_layout
 
 \end_inset
@@ -10198,7 +10578,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-column number of SNP second allele
+
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of SNP second allele
 \end_layout
 
 \end_inset
@@ -10233,7 +10619,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-column number of call quality value for SNPs.
+
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of call quality value for SNPs.
  Note: This information is stored in the database but not otherwise used.
 \end_layout
 
@@ -10304,7 +10696,11 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(present/true) required to be set.
+(present/true) 
+\series bold
+required to be set.
+
+\series default
  This value indicates that the genotype data blocks should be written to
  the database.
 \end_layout
@@ -10389,6 +10785,7 @@ experiment name
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -10411,6 +10808,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (boolean) 0/1.
  If true, then a data sample that is not in the samples table or does not
  map to a valid pedigree/person or is not active, is not stored in the database.
@@ -10426,6 +10825,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -10448,6 +10848,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 file name to store records into for debugging.
  This value indicates that the genotype data blocks should be written to
  an external file.
@@ -10592,7 +10994,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-column number of plate assay name
+
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of plate assay name
 \end_layout
 
 \end_inset
@@ -10605,6 +11013,7 @@ column number of plate assay name
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -10627,6 +11036,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (boolean) 0/1.
  Print markers that could not be called.
 \end_layout
@@ -10641,6 +11052,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -10663,6 +11075,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (boolean) 0/1.
  Print markers that were not sampled in the input file(s).
 \end_layout
@@ -10734,7 +11148,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-column number of sample name core.
+
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of sample name core.
  The 
 \series bold
 -
@@ -10811,7 +11231,11 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(present/true) required to be set.
+(present/true) 
+\series bold
+required to be set
+\series default
+.
  This value indicates that the assay to block/offset mapping should be read
  from the database.
 \end_layout
@@ -10826,6 +11250,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -10848,6 +11273,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  external file.
  This value indicates that the assay to block/offset mapping should be read
@@ -10980,6 +11407,12 @@ command.
 \end_layout
 
 \begin_layout Subsubsection
+
+\series bold
+NAME
+\end_layout
+
+\begin_layout Quote
 
 \series bold
 genoa -
@@ -11172,6 +11605,7 @@ the input file
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -11194,6 +11628,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 the input file format Xba132 or default
 \end_layout
 
@@ -11207,6 +11643,7 @@ the input file format Xba132 or default
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -11229,6 +11666,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 build id to use in marker_info table for markers.
  If 
 \series bold
@@ -11296,9 +11735,10 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
-status collapsed
+status open
 
 \begin_layout Plain Layout
 
@@ -11318,6 +11758,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  (present/true) special invocation that causes the 
 \series bold
@@ -11354,6 +11796,8 @@ flag to be set to 0, for all but the first instance of all the SNPs sampled
 \end_layout
 
 \begin_layout Plain Layout
+
+\emph on
 The program will terminate after performing this request.
 \end_layout
 
@@ -11454,6 +11898,7 @@ experiment name
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -11476,6 +11921,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  item in 
 \series bold
@@ -11507,7 +11954,19 @@ dbvor markerinfo
 \end_layout
 
 \begin_layout Plain Layout
-CCCCC type?
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+rcheck{CCCCC type?}
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -11520,6 +11979,7 @@ CCCCC type?
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -11542,6 +12002,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  (int) field in the input record that specifies the average genetic distance
  items.
@@ -11566,6 +12028,7 @@ dbvor markerinfo
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -11588,6 +12051,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  (present/true) make sample table.
  The file data is provided in by the 
@@ -11661,6 +12126,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -11683,6 +12149,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  (present/true) augment sample table.
  The file data is provided in by the 
@@ -11721,6 +12189,7 @@ dbvor samples
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -11743,6 +12212,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  file containing a remapping for assay names.
  Superseded by marker_info table.
@@ -11758,6 +12229,7 @@ DEPRECATED.
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -11780,6 +12252,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  file containing a remapping for one particular use case, too idiosyncratic
  to describe.
@@ -11830,6 +12304,7 @@ project name
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -11852,6 +12327,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  update chromosome, physical and genetic position data from 
 \series bold
@@ -11871,6 +12348,7 @@ gmi.pl
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -11893,6 +12371,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  file containing a remapping for SNP names.
  Superseded by marker_info table.
@@ -11908,6 +12388,7 @@ DEPRECATED.
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -11930,6 +12411,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  file that maps sample to pedigree person and provides additional sample
  meta data.
@@ -11980,6 +12463,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -12002,6 +12486,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  (int) Sequence bound.
  Each index block contains an integer value from 0 to this value; an equal
@@ -12018,6 +12504,7 @@ DEPRECATED.
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -12060,6 +12547,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  file name for external file.
  SNP data will be written to this file in Geneva data cleaning format.
@@ -12097,8 +12586,11 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(boolean) True (True must be specified,) The index should be written to
- the database.
+(boolean) True (
+\series bold
+True must be specified,
+\series default
+) The index should be written to the database.
 \end_layout
 
 \end_inset
@@ -12111,6 +12603,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -12133,6 +12626,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (list) list of assay names to exclude from the database.
  Multiple names separated by comma and/or multiple statements may be used.
 \end_layout
@@ -12147,6 +12642,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -12169,6 +12665,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 file name to store records into for debugging.
  This puts the index in an external file.
  If this argument is not present, the index is not written.
@@ -12438,7 +12936,11 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(present/true) required to be set.
+(present/true) 
+\series bold
+required to be set
+\series default
+.
  This value indicates that the genotype data blocks should be written to
  the database.
 \end_layout
@@ -12523,6 +13025,7 @@ experiment name
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -12545,6 +13048,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (list) column headers that should be ignored during processing.
  Values may be separated by 
 \begin_inset Quotes eld
@@ -12567,6 +13072,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -12589,6 +13095,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (int) additional lines of commentary in the header in addition to the column
  header line.
  These lines will be ignored.
@@ -12604,6 +13112,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -12626,6 +13135,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (boolean) 0/1.
  If true, a data sample that is not in the samples table or does not map
  to a valid pedigree/person or is not active, is not stored in the database.
@@ -12641,6 +13152,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -12663,6 +13175,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 file name to store records into for debugging.
  This value indicates that the genotype data blocks should be written to
  an external file.
@@ -12785,6 +13299,7 @@ the input file (pattern) We allow the standard Unix shell file name expansion
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -12807,6 +13322,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (present/true) do not cache the input file in memory even if it has multiple
  data columns.
  If there are multiple samples on each line of the file, multiple scans
@@ -12853,6 +13370,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -12875,6 +13393,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (boolean) 0/1.
  Print markers that could not be called.
 \end_layout
@@ -12889,6 +13409,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -12911,6 +13432,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (boolean) 0/1.
  Print markers that were not sampled in the input file.
 \end_layout
@@ -13018,7 +13541,11 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(present/true) required to be set.
+(present/true) 
+\series bold
+required to be set
+\series default
+.
  This value indicates that the assay to block/offset mapping should be read
  from the database.
 \end_layout
@@ -13033,6 +13560,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -13055,6 +13583,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  external file.
  This value indicates that the assay to block/offset mapping should be read
@@ -13071,6 +13601,7 @@ DEPRECATED.
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -13093,6 +13624,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  (list) list of sample names.
  The specified samples are selected from the input files and stored in individua
@@ -13109,6 +13642,7 @@ l files.
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -13131,6 +13665,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  directory name.
  All the samples from the input files are located and stored in individual
@@ -13147,6 +13683,7 @@ DEPRECATED.
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -13169,6 +13706,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 DEPRECATED.
  (int) number of columns in a sample.
  (default 5).
@@ -13763,7 +14302,19 @@ status collapsed
 \end_layout
 
 \begin_layout Plain Layout
-CCCCC
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+rcheck{CCCCC}
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -13803,7 +14354,19 @@ status collapsed
 \end_layout
 
 \begin_layout Plain Layout
-CCCCC
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+rcheck{CCCCC}
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -14321,7 +14884,19 @@ person
 \end_layout
 
 \begin_layout Plain Layout
-CCCCC (check format)
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+rcheck{CCCCC check format}
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -15305,7 +15880,19 @@ d (above).
 \end_layout
 
 \begin_layout Plain Layout
-CCCCC verify
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+rcheck{CCCCC verify}
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -16233,7 +16820,19 @@ values
 \end_layout
 
 \begin_layout Plain Layout
-CCCCC verify
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+rcheck{CCCCC verify}
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -16358,7 +16957,19 @@ values
 \end_layout
 
 \begin_layout Plain Layout
-CCCCC verify
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+rcheck{CCCCC verify}
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -16465,7 +17076,19 @@ values
 \end_layout
 
 \begin_layout Plain Layout
-CCCCC verify
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+rcheck{CCCCC verify}
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -18545,1680 +19168,19 @@ note
 \end_layout
 
 \begin_layout Plain Layout
-CCCCC is 
-\series bold
--
 \begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--commit
-\series default
- necessary
-\end_layout
-
-\end_inset
-</cell>
-</row>
-</lyxtabular>
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Section
-Appendix
-\end_layout
-
-\begin_layout Subsection
-Appendix I: Agreement Matrices
-\end_layout
-
-\begin_layout Standard
-An example agreement matrix between two experiments, exp1 and exp2 follows.
- The genotypes from the first experiment label the rows and those from the
- second label the columns.
- The header and row labels show the genotypes.
- 
-\series bold
-0/0
-\series default
- is a 
-\begin_inset Quotes eld
-\end_inset
-
-reserved genotype
-\begin_inset Quotes erd
-\end_inset
-
- to indicate that the measurement was not successful.
- Thus we see below that exp2 was not able to measure many genotypes that
- had values in exp1.
- Counts shown on the diagonal represent agreement, while off diagonal values
- represent conflict: viz.
- exp1 indicated 
-\series bold
-1/1
-\series default
- while exp2 indicated 
-\series bold
-1/2
-\series default
- in one instance.
- While exp1 indicated 
-\series bold
-1/2
-\series default
- and exp2 
-\series bold
-1/1
-\series default
- twice.
-\end_layout
-
-\begin_layout Quotation
-\begin_inset Tabular
-<lyxtabular version="3" rows="5" columns="5">
-<features rotate="0" tabularvalignment="middle">
-<column alignment="center" valignment="top">
-<column alignment="right" valignment="top">
-<column alignment="right" valignment="top">
-<column alignment="right" valignment="top">
-<column alignment="right" valignment="top">
-<row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-\color black
-0/0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-\color black
-1/1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-\color black
-1/2
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-\color black
-2/2
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-0/0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-2
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-1/1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-19
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-194
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-1/2
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-58
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-2
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-549
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-2/2
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-53
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-534
-\end_layout
-
-\end_inset
-</cell>
-</row>
-</lyxtabular>
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-Another example agreement matrix between two experiments, exp3 and exp4
- follows.
- The genotypes from the first experiment label the rows and those from the
- second label the columns.
- Here the labels are different but the counts along the diagonal suggest
- very clearly that exp1 used allele 
-\series bold
-1
-\series default
- while exp2 used 
-\series bold
-A
-\series default
-.
- Similarly, exp1 used allele 
-\series bold
-2
-\series default
- and exp2 used 
-\series bold
-C
-\series default
-.
- 
-\end_layout
-
-\begin_layout Quotation
-\begin_inset Tabular
-<lyxtabular version="3" rows="5" columns="5">
-<features rotate="0" tabularvalignment="middle">
-<column alignment="right" valignment="top">
-<column alignment="right" valignment="top">
-<column alignment="right" valignment="top">
-<column alignment="right" valignment="top">
-<column alignment="right" valignment="top">
-<row>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-0/0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-A/A
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-A/C
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-C/C
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-0/0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-1/1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-190
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-1/2
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-504
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-2/2
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-359
-\end_layout
-
-\end_inset
-</cell>
-</row>
-</lyxtabular>
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-Note: The genotype labels are listed in ascending order.
- So consider a different matrix:
-\end_layout
-
-\begin_layout Quotation
-\begin_inset Tabular
-<lyxtabular version="3" rows="5" columns="5">
-<features rotate="0" tabularvalignment="middle">
-<column alignment="right" valignment="top">
-<column alignment="right" valignment="top">
-<column alignment="right" valignment="top">
-<column alignment="right" valignment="top">
-<column alignment="right" valignment="top">
-<row>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-0/0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-A/A
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-A/C
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-C/C
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-0/0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-1/1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-190
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-1/2
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-504
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-2/2
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-359
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="right" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0
-\end_layout
-
-\end_inset
-</cell>
-</row>
-</lyxtabular>
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-Here the counts are on the transpose diagonal, indicating that 
-\series bold
-2
-\series default
- maps to 
-\series bold
-A
-\series default
- and 
-\series bold
-1
-\series default
- maps to 
-\series bold
-C
-\series default
-.
- Note: These allele mapping data can be used with 
-\series bold
-dbvor allelemap
-\series default
- (section 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:dbvor-allelemap"
-
-\end_inset
-
-) to reconcile this inconsequential difference.
-\end_layout
-
-\begin_layout Subsection
-Appendix II: Abbreviated Log File
-\end_layout
-
-\begin_layout Standard
-A 
-\series bold
-\emph on
-log
-\series default
- 
-\emph default
-file contains all the information that is generated during dbVOR program
- execution.
- The default 
-\series bold
-\emph on
-log
-\series default
-\emph default
- file name is 
-\emph on
-<config file prefix>_<date>.log.txt
-\emph default
-, for example
-\emph on
- ConfigFile_20110815_16_04_37.log.txt
-\emph default
- could be generated for the 
-\emph on
-Configuration File
-\emph default
- <
-\emph on
-config file prefix
-\emph default
->.cfg .
- Not all the generated information is displayed on the screen; see the next
- section (
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:Log-File-Subsections"
-
-\end_inset
-
-).
-\end_layout
-
-\begin_layout Standard
-The log listing (below) shows a small sample.
- First, there is the start time and last, the end time and duration of the
- run.
- The log echoes the command typed and the directory the command is running
- in.
- It summarizes the arguments that are present in the configuration file
- (merged with the ~/
-\series bold
-.dbvorrc
-\series default
- configuration file).
- The listing does not show arguments that are not changed from their default
- value.
- The pronouncement SUCCESS: towards the end of the printout indicates that
- there were no errors during processing (as opposed to a FAILURE: notice.)
- 
-\end_layout
-
-\begin_layout Standard
-\begin_inset listings
-inline false
 status open
 
 \begin_layout Plain Layout
 
-Config: parsed ~/.dbvorrc for config options
-\end_layout
 
-\begin_layout Plain Layout
-
-START 08/15/2011 16:04:37, dbVOR version 0.55
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-cmd: /Users/me/bin/dbvor example.ds1.ped.cfg 
-\end_layout
-
-\begin_layout Plain Layout
-
-cwd: /Users/me/dbVOR/doc/Tutorial/data
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-              config: 'example.ds1.ped.cfg'
-\end_layout
-
-\begin_layout Plain Layout
-
-                host: 'localhost'
-\end_layout
-
-\begin_layout Plain Layout
-
-                user: 'example'
-\end_layout
-
-\begin_layout Plain Layout
-
-                  db: 'exampledb'
-\end_layout
-
-\begin_layout Plain Layout
-
-                 dir: './'
-\end_layout
-
-\begin_layout Plain Layout
-
-             project: 'project'
-\end_layout
-
-\begin_layout Plain Layout
-
-               input: 'dataset1.txt'
-\end_layout
-
-\begin_layout Plain Layout
-
-            pedigree: 1
-\end_layout
-
-\begin_layout Plain Layout
-
-              person: 2
-\end_layout
-
-\begin_layout Plain Layout
-
-              father: 3
-\end_layout
-
-\begin_layout Plain Layout
-
-              mother: 4
-\end_layout
-
-\begin_layout Plain Layout
-
-              gender: 5
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-SUCCESS: dbVOR version 0.55
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-END 08/15/2011 16:04:37, DURATION 0.057 sec
+\backslash
+rcheck{CCCCC is --commit necessary}
 \end_layout
 
 \end_inset
 
 
-\end_layout
-
-\begin_layout Subsubsection
-Log File Subsections
-\begin_inset CommandInset label
-LatexCommand label
-name "sub:Log-File-Subsections"
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-Each potentially large run of log data output is called a 
-\emph on
-subsection
-\emph default
-; it is introduced in the log with 
-\begin_inset Quotes eld
-\end_inset
-
-
-\series bold
-=====
-\series default
-
-\begin_inset Quotes erd
-\end_inset
-
- and has a name.
- If the number of entries (not necessarily lines) printed in the subsection
- exceeds 10, output to the screen will be suspended and a summary line eventuall
-y printed indicating the true number of entries generated.
- 
-\emph on
-Note: All the entries will be available in the 
-\series bold
-log
-\series default
- file.
-\end_layout
-
-\begin_layout Standard
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-Appendix III: Annotated Statistics Log (for geno and/or genout)
-\end_layout
-
-\begin_layout Subsubsection
-Basic Log Output
-\end_layout
-
-\begin_layout Standard
-Issues can arise when there are multiple allele pairs present for some markers.
- The 
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--verify
-\series default
- argument requests that the new data be logically 
-\begin_inset Quotes eld
-\end_inset
-
-merged
-\begin_inset Quotes erd
-\end_inset
-
- into the database data and any issues reported.
- The relevant part of the log is shown below:
-\end_layout
-
-\begin_layout Standard
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
- 1 
-\backslash
-
-\backslash
- ===== Starting the "marker_allconcordance" subsection
-\end_layout
-
-\begin_layout Plain Layout
-
- 2 
-\backslash
-
-\backslash
- Summary by marker:
-\end_layout
-
-\begin_layout Plain Layout
-
- 3 
-\backslash
-
-\backslash
- ===== "marker_allconcordance" record 1
-\end_layout
-
-\begin_layout Plain Layout
-
- 4 
-\backslash
-
-\backslash
-
-\end_layout
-
-\begin_layout Plain Layout
-
- 5 
-\backslash
-
-\backslash
-                                            missing or
-\end_layout
-
-\begin_layout Plain Layout
-
- 5 
-\backslash
-
-\backslash
- marker snp name     dup missing concordant concordant discordant
-\end_layout
-
-\begin_layout Plain Layout
-
- 6 
-\backslash
-
-\backslash
-     1 rs1073516      9       1          5          3       0      
-\end_layout
-
-\begin_layout Plain Layout
-
- 7 
-\backslash
-
-\backslash
-     1 rs1073516  VS: exp 0 (cnt 9) & exp 1 (cnt 9): below 9;
-\end_layout
-
-\begin_layout Plain Layout
-
- 8 
-\backslash
-
-\backslash
-    exp 0 == dataset2.txt,  exp 1 == dataset1.txt
-\end_layout
-
-\begin_layout Plain Layout
-
- 9 
-\backslash
-
-\backslash
-                                             00   AA   AG   GG
-\end_layout
-
-\begin_layout Plain Layout
-
-10 
-\backslash
-
-\backslash
-                                        00    1    1    2    0
-\end_layout
-
-\begin_layout Plain Layout
-
-11 
-\backslash
-
-\backslash
-                                        AA    0    1    0    0
-\end_layout
-
-\begin_layout Plain Layout
-
-12 
-\backslash
-
-\backslash
-                                        AG    0    0    3    0
-\end_layout
-
-\begin_layout Plain Layout
-
-13 
-\backslash
-
-\backslash
-                                        GG    0    0    0    1
-\end_layout
-
-\begin_layout Plain Layout
-
-14 
-\backslash
-
-\backslash
- diagonal      5, rest     0
-\end_layout
-
-\begin_layout Plain Layout
-
-15 
-\backslash
-
-\backslash
- transpose     3, rest     2
-\end_layout
-
-\begin_layout Plain Layout
-
-16 
-\backslash
-
-\backslash
-
-\end_layout
-
-\begin_layout Plain Layout
-
-17 
-\backslash
-
-\backslash
- Conflicts by members: end
-\end_layout
-
-\begin_layout Plain Layout
-
-18 
-\backslash
-
-\backslash
-
-\end_layout
-
-\begin_layout Plain Layout
-
-19 
-\backslash
-
-\backslash
- genotypes 26, present 9, match 6, zero 3, conflict 0, not present 17
-\end_layout
-
-\begin_layout Plain Layout
-
-20 
-\backslash
-
-\backslash
-
-\end_layout
-
-\begin_layout Plain Layout
-
-21 
-\backslash
-
-\backslash
-
-\end_layout
-
-\begin_layout Plain Layout
-
-22 
-\backslash
-
-\backslash
- SUCCESS: dbVOR version 0.55
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-It is best to first look at line 19.
- It is a summary of the processing.
-\end_layout
-
-\begin_layout Quote
-\begin_inset Tabular
-<lyxtabular version="3" rows="7" columns="3">
-<features rotate="0" islongtable="true" longtabularalignment="center">
-<column alignment="left" valignment="top" width="0.8in">
-<column alignment="left" valignment="top" width="1in">
-<column alignment="left" valignment="top" width="4in">
-<row>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-lines
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-field
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-explanation
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-19
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" bottomline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-genotypes
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" bottomline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-The total number of genotypes in the new input 
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-19
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" bottomline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-present
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" bottomline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-The number of markers that are already in the database.
- Call this set the overlap.
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-19
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" bottomline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-match
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" bottomline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-The number of markers in the overlap that are identical in the database
- and new data.
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-19
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" bottomline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-zero
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" bottomline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-The number of markers in the overlap that were not measured in either the
- database or in the new data (but only measured in one).
- Thus there is one useful data value for the marker.
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-19
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" bottomline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-conflicts
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" bottomline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-The number of markers that have different allele pairs in the database versus
- the new data.
- The database after a 
-\series bold
-commit
-\series default
- will have both values.
- But by default, when data is pulled from the database with
-\series bold
- genout
-\series default
-, the allele value of 0/0 may be supplied, indicating no measurement.
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-19
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" bottomline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-not present
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" bottomline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-The number of new entries in the input data file not already in the database.
 \end_layout
 
 \end_inset
@@ -20229,1196 +19191,6 @@ The number of new entries in the input data file not already in the database.
 \end_inset
 
 
-\end_layout
-
-\begin_layout Standard
-The start of the listing shows the concordance of each marker and shows
- an agreement matrix for each pair of experiments in which the marker has
- been measured.
- 
-\end_layout
-
-\begin_layout Quote
-\begin_inset Tabular
-<lyxtabular version="3" rows="8" columns="3">
-<features rotate="0" islongtable="true" longtabularalignment="center">
-<column alignment="left" valignment="top" width="0.8in">
-<column alignment="left" valignment="top" width="1.2in">
-<column alignment="left" valignment="top" width="4in">
-<row>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-lines
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-field
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-explanation
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-5, 6
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-marker
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Internal database id for marker
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-5, 6
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-snp name
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-marker name for the marker
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-5, 6
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-dup
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-number of persons for this marker that have more than one measurement
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-5, 6
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-missing
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-number of persons for this marker that have only zero (not measured) entries
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-5, 6
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-concordant
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-number of persons with the same allele pairs for this marker
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-5, 6
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-missing or concordant
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-number of persons with the same or zero (not measured) values for this marker
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-5, 6
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-discordant
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-number of persons that have conflicting measurements for this marker
-\end_layout
-
-\end_inset
-</cell>
-</row>
-</lyxtabular>
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-An agreement matrix is generated for each pair of experiments.
- It has a two line heading illustrated below:
-\end_layout
-
-\begin_layout Quote
-\begin_inset Tabular
-<lyxtabular version="3" rows="6" columns="3">
-<features rotate="0" islongtable="true" longtabularalignment="center">
-<column alignment="left" valignment="top" width="0.8in">
-<column alignment="left" valignment="top" width="1.2in">
-<column alignment="left" valignment="top" width="4in">
-<row>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-lines
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-field
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-explanation
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-7, 8
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-marker
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Internal database id for marker
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-7, 8
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-snp name
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-marker name for the marker
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-7, 8
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-exp 0 (cnt #)
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-The count of measurements for this marker (i.e.
- persons) from experiment 0.
- The experiment name is shown on the second line.
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-7, 8
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-exp 1 (cnt #)
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-The count of measurements for this marker (i.e.
- persons) from experiment 1.
- The experiment name is shown on the second line.
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-7, 8
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-below #
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-The number of entries in the agreement matrix
-\end_layout
-
-\end_inset
-</cell>
-</row>
-</lyxtabular>
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-The rows of the agreement matrix come from experiment 0 and the columns
- come from experiment 1.
- The dimensions are labeled by the allele pairs and include an extra value
- 
-\begin_inset Quotes eld
-\end_inset
-
-00
-\begin_inset Quotes erd
-\end_inset
-
- is used to represent an unmeasured allele value.
- Its pretty easy to see that there are 5 elements on the diagonal -- representin
-g agreement between allele values from each experiment.
- Off diagonal elements would indicate disagreement.
- The 
-\begin_inset Quotes eld
-\end_inset
-
-00
-\begin_inset Quotes erd
-\end_inset
-
- row shows there are a total of four non measured values from experiment
- 0 that are measured in experiment 1.
- The (
-\begin_inset Quotes eld
-\end_inset
-
-00
-\begin_inset Quotes erd
-\end_inset
-
-, 
-\begin_inset Quotes eld
-\end_inset
-
-00
-\begin_inset Quotes erd
-\end_inset
-
-) position shows that there is one person that has no measurement for this
- marker in either experiment.
-\end_layout
-
-\begin_layout Standard
-Finally looking just at the measured entries (not 
-\begin_inset Quotes eld
-\end_inset
-
-00
-\begin_inset Quotes erd
-\end_inset
-
-), two summary lines (lines 14 & 15) indicate the number of elements along
- the diagonal vs the rest of the matrix and the transpose vs the rest of
- the matrix.
-\end_layout
-
-\begin_layout Subsubsection
-More details: verify -v
-\end_layout
-
-\begin_layout Standard
-Adding the 
-\series bold
--v
-\series default
- flag to the above 
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--verify
-\series default
- argument shows still more data added to the output.
- Only the new data are shown below.
- There are three new sections, the first to report on concordance for all
- measurements, the second to report on concordance for valid (non-zero)
- measurements and the third to report on conflicts.
-\end_layout
-
-\begin_layout Standard
-\begin_inset listings
-lstparams "basicstyle={\footnotesize}"
-inline false
-status open
-
-\begin_layout Plain Layout
-
- 1 
-\backslash
-
-\backslash
- ===== Starting the "concordance" subsection
-\end_layout
-
-\begin_layout Plain Layout
-
- 2 
-\backslash
-
-\backslash
- Concordance across all multiple observed genotypes:
-\end_layout
-
-\begin_layout Plain Layout
-
- 3 
-\backslash
-
-\backslash
- pedigree  person  snp name    genotypes
-\end_layout
-
-\begin_layout Plain Layout
-
- 4 
-\backslash
-
-\backslash
-        1       1  rs1073516   
-\end_layout
-
-\begin_layout Plain Layout
-
-                                 [[2, '0/0 project/exampletech2/dataset2.txt@1'],
-\end_layout
-
-\begin_layout Plain Layout
-
-                                      '0/0 project/exampletech1/dataset1.txt@1']]
-\end_layout
-
-\begin_layout Plain Layout
-
- 5 
-\backslash
-
-\backslash
-        2   2_101  rs1073516
-\end_layout
-
-\begin_layout Plain Layout
-
-                                 [[2, 'A/G project/exampletech2/dataset2.txt@1'],
-\end_layout
-
-\begin_layout Plain Layout
-
-                                      'A/G project/exampletech1/dataset1.txt@1']]
-\end_layout
-
-\begin_layout Plain Layout
-
- 6 
-\backslash
-
-\backslash
-        2   2_201  rs1073516
-\end_layout
-
-\begin_layout Plain Layout
-
-                                 [[2, 'A/G project/exampletech2/dataset2.txt@1'],
-\end_layout
-
-\begin_layout Plain Layout
-
-                                      'A/G project/exampletech1/dataset1.txt@1']]
-\end_layout
-
-\begin_layout Plain Layout
-
- 7 
-\backslash
-
-\backslash
-        2   2_301  rs1073516
-\end_layout
-
-\begin_layout Plain Layout
-
-                                 [[2, 'A/A project/exampletech2/dataset2.txt@1'],
-\end_layout
-
-\begin_layout Plain Layout
-
-                                      'A/A project/exampletech1/dataset1.txt@1']]
-\end_layout
-
-\begin_layout Plain Layout
-
- 8 
-\backslash
-
-\backslash
-        2   2_401  rs1073516
-\end_layout
-
-\begin_layout Plain Layout
-
-                                 [[2, 'A/G project/exampletech2/dataset2.txt@1'],
-\end_layout
-
-\begin_layout Plain Layout
-
-                                      'A/G project/exampletech1/dataset1.txt@1']]
-\end_layout
-
-\begin_layout Plain Layout
-
- 9 
-\backslash
-
-\backslash
-        2   2_501  rs1073516
-\end_layout
-
-\begin_layout Plain Layout
-
-                                 [[2, 'G/G project/exampletech2/dataset2.txt@1'],
-\end_layout
-
-\begin_layout Plain Layout
-
-                                      'G/G project/exampletech1/dataset1.txt@1']]
-\end_layout
-
-\begin_layout Plain Layout
-
-10 
-\backslash
-
-\backslash
- Concordance count = 6
-\end_layout
-
-\begin_layout Plain Layout
-
-11 
-\backslash
-
-\backslash
-
-\end_layout
-
-\begin_layout Plain Layout
-
-12 
-\backslash
-
-\backslash
- ===== Starting the "concordmissing" subsection
-\end_layout
-
-\begin_layout Plain Layout
-
-13 
-\backslash
-
-\backslash
- Missing in some but concordance otherwise:
-\end_layout
-
-\begin_layout Plain Layout
-
-14 
-\backslash
-
-\backslash
- pedigree  person  snp name    genotypes
-\end_layout
-
-\begin_layout Plain Layout
-
-15 
-\backslash
-
-\backslash
-        1       2  rs1073516
-\end_layout
-
-\begin_layout Plain Layout
-
-                                 [[1, '0/0 project/exampletech2/dataset2.txt@1']]
-,
-\end_layout
-
-\begin_layout Plain Layout
-
-                                  [1, 'A/G project/exampletech1/dataset1.txt@1']]
-\end_layout
-
-\begin_layout Plain Layout
-
-16 
-\backslash
-
-\backslash
-        1       3  rs1073516
-\end_layout
-
-\begin_layout Plain Layout
-
-                                 [[1, '0/0 project/exampletech2/dataset2.txt@1']]
-,
-\end_layout
-
-\begin_layout Plain Layout
-
-                                  [1, 'A/A project/exampletech1/dataset1.txt@1']]
-\end_layout
-
-\begin_layout Plain Layout
-
-17 
-\backslash
-
-\backslash
-        1       4  rs1073516
-\end_layout
-
-\begin_layout Plain Layout
-
-                                 [[1, '0/0 project/exampletech2/dataset2.txt@1']]
-,
-\end_layout
-
-\begin_layout Plain Layout
-
-                                  [1, 'A/G project/exampletech1/dataset1.txt@1']]
-\end_layout
-
-\begin_layout Plain Layout
-
-18 
-\backslash
-
-\backslash
- Missing in some but concordance otherwise count = 3
-\end_layout
-
-\begin_layout Plain Layout
-
-19 
-\backslash
-
-\backslash
-
-\end_layout
-
-\begin_layout Plain Layout
-
-20 
-\backslash
-
-\backslash
- ===== Starting the "discordance" subsection
-\end_layout
-
-\begin_layout Plain Layout
-
-21 
-\backslash
-
-\backslash
- Discordant genotypes:
-\end_layout
-
-\begin_layout Plain Layout
-
-22 
-\backslash
-
-\backslash
- pedigree  person  snp name    genotypes
-\end_layout
-
-\begin_layout Plain Layout
-
-23 
-\backslash
-
-\backslash
- Discordant genotypes count = 0
-\end_layout
-
-\begin_layout Plain Layout
-
-24 
-\backslash
-
-\backslash
-  
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-The new sub-sections are grouped on several lines:
-\end_layout
-
-\begin_layout Quote
-\begin_inset Tabular
-<lyxtabular version="3" rows="4" columns="2">
-<features rotate="0" islongtable="true" longtabularalignment="center">
-<column alignment="left" valignment="top" width="1.2in">
-<column alignment="left" valignment="top" width="4.6in">
-<row>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-lines
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-observations
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-2-10
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-concordance report details
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-12-18
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-concordance report details for measured (non-zero) values only
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-20-23
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-discordance report details
-\end_layout
-
-\end_inset
-</cell>
-</row>
-</lyxtabular>
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-The lines in each section are interpreted as:
-\end_layout
-
-\begin_layout Quote
-\begin_inset Tabular
-<lyxtabular version="3" rows="5" columns="3">
-<features rotate="0" islongtable="true" longtabularalignment="center">
-<column alignment="left" valignment="top" width="0.8in">
-<column alignment="left" valignment="top" width="1.2in">
-<column alignment="left" valignment="top" width="4in">
-<row>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-lines
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-field
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-explanation
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-15-17
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-pedigree
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-pedigree being displayed
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-15-17
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-person
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-person being displayed
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-15-17
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-snp name
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-marker being displayed
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-15-17
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-genotypes
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-A list of lists: The inner list has a count of the number of entries followed
- by the allele data for the next 
-\begin_inset Quotes eld
-\end_inset
-
-count
-\begin_inset Quotes erd
-\end_inset
-
- measurements.
- The allele data are: letter alleles indicated as 
-\begin_inset Quotes eld
-\end_inset
-
-x/y
-\begin_inset Quotes erd
-\end_inset
-
-, followed by the project, the technology, and the experiment separated
- by 
-\begin_inset Quotes eld
-\end_inset
-
-/
-\begin_inset Quotes erd
-\end_inset
-
- and then an 
-\begin_inset Quotes eld
-\end_inset
-
-@
-\begin_inset Quotes erd
-\end_inset
-
- followed by the active value.
- All items in the inner list have the same alleles, but different technology
- or experiments.
-\end_layout
-
-\end_inset
-</cell>
-</row>
-</lyxtabular>
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsubsection
-Most details: verify -d
-\end_layout
-
-\begin_layout Standard
-produces a more database centric view of the above data.
 \end_layout
 
 \end_body
