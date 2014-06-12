@@ -176,6 +176,66 @@ height "1pt"
 \end_layout
 
 \begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+hrule
+\end_layout
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+\shape italic
+Note:
+\series default
+ This document is available in PDF form from 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+http://watson.hgen.pitt.edu/register/docs/dbvor.pdf
+\end_layout
+
+\end_inset
+
+ and it is also included in the doc/Book folder of the dbVOR distribution.
+ HTML files may also be found in the same directories with the .html suffix.
+\end_layout
+
+\begin_layout Standard
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+hrule
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 \begin_inset CommandInset toc
 LatexCommand tableofcontents
 
@@ -184,61 +244,12 @@ LatexCommand tableofcontents
 
 \end_layout
 
-\begin_layout Chapter*
-Preface
-\end_layout
-
-\begin_layout Standard
-This document is broken into two complementary parts: a Tutorial in Chapter
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "chap:Tutorial"
-
-\end_inset
-
-, and a Manual in Chapter 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "chap:Manual"
-
-\end_inset
-
-.
- We recommend starting learning how to use dbVOR by going through the Tutorial.
- 
-\end_layout
-
 \begin_layout Chapter
-Tutorial
-\begin_inset CommandInset label
-LatexCommand label
-name "chap:Tutorial"
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Section
 Introduction
 \end_layout
 
-\begin_layout Standard
-When studying the genetics of a human trait, we typically have to manage
- both genome-wide and targeted genotype data.
- There can be overlap of both people and markers from different genotyping
- experiments; the overlap can introduce several kinds of problems.
- Most times the overlapping genotypes are the same, but sometimes they are
- different.
- Occasionally, the lab will return genotypes using a different allele labeling
- scheme (for example 1/2 vs A/C).
- Sometimes, the genotype for a person/marker index is unreliable or missing.
- Further, over time some markers are merged and bad samples are re-run under
- a different sample name.
- We need a consistent picture of the subset of data we have chosen to work
- with even though there might possibly be conflicting measurements from
- multiple data sources.
+\begin_layout Section
+Motivation
 \end_layout
 
 \begin_layout Standard
@@ -250,9 +261,24 @@ Genetic studies of complex human diseases typically involve multiple iterations
  using a different technology.
  If there are technical problems, yet another round of custom genotyping
  using a third technology might be carried out on a subset of the samples.
- Managing and reconciling these multiple sources of data, often with different
+ There can be overlap of both people and markers from different genotyping
+ experiments; the overlap can introduce several kinds of problems.
+ Most times the overlapping genotypes are the same, but sometimes they are
+ different.
+ Occasionally, the lab will return genotypes using a different allele labeling
+ scheme (for example 1/2 vs A/C).
+ Sometimes, the genotype for a person/marker index is unreliable or missing.
+ Further, over time some markers are merged and bad samples are re-run under
+ a different sample name.
+\end_layout
+
+\begin_layout Standard
+Managing and reconciling these multiple sources of data, often with different
  sample IDs, allele labels, and marker names, is best managed using a database
  system.
+ We need a consistent picture of the subset of data we have chosen to work
+ with even though there might possibly be conflicting measurements from
+ multiple data sources.
  The dbVOR system was initially developed to import pedigree, phenotype
  and genotype data into a database.
  It is designed to be robust and handle the varieties of problems that occur
@@ -260,7 +286,6 @@ Genetic studies of complex human diseases typically involve multiple iterations
 \end_layout
 
 \begin_layout Standard
-\paragraph_spacing single
 \noindent
 Once the data are in the database, they can be extracted using a number
  of selection criterion:
@@ -333,8 +358,8 @@ PLINK: lgen, ped, bed
 \end_layout
 
 \begin_layout Standard
-The current implementation of dbVOR uses the Python language for all the
- executable code.
+The current implementation of dbVOR is coded in the Python language version
+ 2.x.
  The data are stored in a MySQL database.
  dbVOR was developed on a Mac computer running OS X 10.6 (aka Snow Leopard).
  Since Python and MySQL are supported on many platforms, it is expected
@@ -342,45 +367,20 @@ The current implementation of dbVOR uses the Python language for all the
  
 \end_layout
 
-\begin_layout Standard
-This chapter is a tutorial.
- The tutorial works through a small, toy example to illustrate the features
- of dbVOR.
- Some of the features of most of the dbVOR commands are shown.
- There is a separate technical document that explains all the options, the
- operations and the commands in detail.
+\begin_layout Section
+Prerequisites
 \end_layout
 
 \begin_layout Standard
-We will also assume that you have downloaded and installed:
+We will assume that you have downloaded and installed:
 \end_layout
 
 \begin_layout Quote
 \begin_inset Tabular
-<lyxtabular version="3" rows="5" columns="2">
+<lyxtabular version="3" rows="4" columns="2">
 <features rotate="0" tabularvalignment="middle">
 <column alignment="center" valignment="top">
 <column alignment="left" valignment="top" width="5in">
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-dbVOR
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-See Appendix A
-\end_layout
-
-\end_inset
-</cell>
-</row>
 <row>
 <cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
@@ -419,7 +419,8 @@ MySQL
 \begin_layout Plain Layout
 MySQL is a popular open source database package.
  See http://www.mysql.com/downloads/mysql.
- We assume that you have also established a root password for the database.
+ We assume that you have created a databaes and also established a root
+ password for the database.
 \end_layout
 
 \end_inset
@@ -440,8 +441,31 @@ MySQLdb
 
 \begin_layout Plain Layout
 This Python package allows access to the MySQL database from Python.
- See http://sourceforge.net/projects/mysql-python/, click download and read
- the README in the 
+ The simplest way to install this package is to use the Python 
+\begin_inset Quotes eld
+\end_inset
+
+pip
+\begin_inset Quotes erd
+\end_inset
+
+ installer, viz.
+ 
+\end_layout
+
+\begin_layout LyX-Code
+pip install MySQL-python
+\end_layout
+
+\begin_layout Plain Layout
+In necessary, you can load the installer from https://pip.pypa.io/en/latest/instal
+ling.html.
+ 
+\end_layout
+
+\begin_layout Plain Layout
+For more information about the MySQLdb software, see http://sourceforge.net/proje
+cts/mysql-python/, click download and read the README in the 
 \begin_inset Quotes eld
 \end_inset
 
@@ -501,9 +525,315 @@ Registered Users
 
 \end_layout
 
+\begin_layout Section
+Download and Install dbVOR
+\end_layout
+
 \begin_layout Standard
-Appendix A explains how to install the dbVOR package.
+dbVOR can be obtained from 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+http://watson.hgen.pitt.edu/register/
+\end_layout
+
+\end_inset
+
+ as a .tar.gz file.
+ A more recent but potentially less stable version of dbVOR can be cloned
+ from 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+https://bitbucket.org/dweeks/dbvor
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Detailed installation instructions for the
+\series bold
+ dbVOR
+\series default
+ tar.gz can be found in Appendix A.
+\end_layout
+
+\begin_layout Section
+Citing dbVOR
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Citing-dbVOR"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+If you use dbVOR as part of a published work, please remember to reference
+ dbVOR.
+ You may reference it by citing the following: 
+\end_layout
+
+\begin_layout Quote
+Baron RV, Conley YC, Gorin MB, Weeks DE (2014)
+\begin_inset Newline newline
+\end_inset
+
+dbVOR: A database system for importing pedigree, phenotype and genotype
+ data and exporting selected subsets.
+\begin_inset Newline newline
+\end_inset
+
+Bioinformatics.
+ 
+\begin_inset Newline newline
+\end_inset
+
+PMID: xxx
+\end_layout
+
+\begin_layout Standard
+as well as citing the web site and the version that you used.
+ For example, the web site citation for version .81 should be: 
+\end_layout
+
+\begin_layout Quote
+Baron RV, Conley YC, Gorin MB, Weeks DE (2014) dbVOR (Version .81).
+ 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+http://watson.hgen.pitt.edu
+\end_layout
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Section
+Support, bug reports, and feedback
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Support-bugreports-feedback"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+dbVOR Google Group
+\end_layout
+
+\begin_layout Standard
+dbVOR users are invited to participate in our dbVOR Google Group at 
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+
+https://groups.google.com/forum/#!forum/dbVOR-users
+\end_layout
+
+\end_inset
+
+.
+ Support questions should be posted there.
+\end_layout
+
+\begin_layout Subsection
+Bug reports
+\end_layout
+
+\begin_layout Standard
+If you encounter a bug in dbVOR, please send us a detailed bug report, including
+ the following information:
+\end_layout
+
+\begin_layout Itemize
+Program Name: dbVOR
+\end_layout
+
+\begin_layout Itemize
+Program Version: [dbVOR prints out a version number when you first start
+ it up.]
+\end_layout
+
+\begin_layout Itemize
+Platform: [Windows, Macintosh, Linux, etc.]
+\end_layout
+
+\begin_layout Itemize
+Description:
+\end_layout
+
+\begin_layout Itemize
+Example files: [If you can, please send us example files that will allow
+ us to try to re-create the bug on our own computers.]
+\end_layout
+
+\begin_layout Standard
+Please send your bug reports and feedback to: Daniel E.
+ Weeks at weeks@pitt.edu
+\end_layout
+
+\begin_layout Section
+Contact information
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Contact-information"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout LyX-Code
+Daniel E.
+ Weeks, Ph.D.
+        
+\end_layout
+
+\begin_layout LyX-Code
+Professor of Human Genetics and Biostatistics 
+\end_layout
+
+\begin_layout LyX-Code
+Department of Human Genetics
+\end_layout
+
+\begin_layout LyX-Code
+Graduate School of Public Health   
+\end_layout
+
+\begin_layout LyX-Code
+University of Pittsburgh        
+\end_layout
+
+\begin_layout LyX-Code
+Crabtree Hall, Room A303     
+\end_layout
+
+\begin_layout LyX-Code
+130 DeSoto Street             
+\end_layout
+
+\begin_layout LyX-Code
+Pittsburgh, PA 15261          
+\end_layout
+
+\begin_layout LyX-Code
+USA                         
+\end_layout
+
+\begin_layout LyX-Code
+                              
+\end_layout
+
+\begin_layout LyX-Code
+1 412 624-5388              
+\end_layout
+
+\begin_layout LyX-Code
+FAX: 1 412 624-3020         
+\end_layout
+
+\begin_layout LyX-Code
+E-mail: weeks@pitt.edu 
+\end_layout
+
+\begin_layout LyX-Code
+Web page: 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+http://watson.hgen.pitt.edu
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Organization of this Document
+\end_layout
+
+\begin_layout Standard
+This document is divided into two complementary parts: a Tutorial in Chapter
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Tutorial"
+
+\end_inset
+
+, and a Manual in Chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Manual"
+
+\end_inset
+
+.
+ We recommend reading the dbVOR Tutorial first to better understand its
+ use and to see a typical work flow.
+ Appendix A explains how to install the dbVOR package.
  Appendix B presents some of the operational details using a MySQL database.
+ 
+\end_layout
+
+\begin_layout Section
+Acknowledgements
+\end_layout
+
+\begin_layout Standard
+This work was supported by the National Institutes of Health grants R01
+ GM076667 (P.I.
+ Daniel E.
+ Weeks), R01 EY009859 (P.I.
+ Michael B.
+ Gorin), and American Recovery and Reinvestment Act supplement R01 EY009859-14S1
+ (P.I.
+ Michael B.
+ Gorin), and the University of Pittsburgh.
+\end_layout
+
+\begin_layout Chapter
+Tutorial
+\begin_inset CommandInset label
+LatexCommand label
+name "chap:Tutorial"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Introduction
+\end_layout
+
+\begin_layout Standard
+This chapter is a tutorial.
+ The tutorial works through a small, toy example to illustrate the features
+ of dbVOR.
+ Some of the features of most of the dbVOR commands are shown.
+ The next chapter explains all the options and all the commands in excruciating
+ detail.
  
 \end_layout
 
@@ -23532,7 +23862,7 @@ doc
 \series bold
 doc
 \backslash
-Tutorial
+Book
 \backslash
 
 \series default
@@ -23549,7 +23879,7 @@ html
 \series bold
 doc
 \backslash
-Tutorial
+Book
 \backslash
 data
 \backslash
@@ -23644,28 +23974,48 @@ site-packages
 \end_layout
 
 \begin_layout Section
-Python version 2 vs Python version 3
-\end_layout
-
-\begin_layout Standard
-A few years ago Python introduced an incompatible code development path.
- Python version 3.0 had both new features and new syntax compared with Python
- version 2.
- We have made a major step in the 3.0 direction by using the new style string
- formatting.
- Unfortunately, the new string formatting was back ported only to Python
- version 2.6.
- Thus Python 2.6 (or 2.7) is necessary for dbVOR.
-\end_layout
-
-\begin_layout Section
 MySQLdb
 \end_layout
 
 \begin_layout Standard
 The MySQLdb Python package allows access to the MySQL database from Python.
- You must have this packaged loaded into your Python library.
- Source and documentation is provided on Sourceforge.
+ You must have this package in your Python library.
+ The simplest way to install this package is to use the Python 
+\begin_inset Quotes eld
+\end_inset
+
+pip
+\begin_inset Quotes erd
+\end_inset
+
+ installer that is available on most modern Python releases, viz.
+ 
+\end_layout
+
+\begin_layout LyX-Code
+pip install MySQL-python
+\end_layout
+
+\begin_layout Standard
+If 
+\begin_inset Quotes eld
+\end_inset
+
+pip
+\begin_inset Quotes erd
+\end_inset
+
+ is not available, you can load the 
+\begin_inset Quotes eld
+\end_inset
+
+pip
+\begin_inset Quotes erd
+\end_inset
+
+ installer from https://pip.pypa.io/en/latest/installing.html and then procede
+ as shown above.
+ Alternatively, source and documentation for MySQLdb is provided on Sourceforge.
  Visit http://sourceforge.net/projects/mysql-python.
  Click on the download button on that page and expand the 
 \begin_inset Quotes eld
@@ -23684,8 +24034,24 @@ doc
 \begin_inset Quotes erd
 \end_inset
 
- directory, read and follow the README file.
+ directory, read and follow the README file to install MySQLdb from the
+ latest sources.
  
+\end_layout
+
+\begin_layout Section
+Python version 2 vs Python version 3
+\end_layout
+
+\begin_layout Standard
+A few years ago Python introduced an incompatible code development path.
+ Python version 3.0 had both new features and new syntax compared with Python
+ version 2.
+ We have made a major step in the 3.0 direction by using the new style string
+ formatting.
+ Unfortunately, the new string formatting was back ported only to Python
+ version 2.6.
+ Thus Python 2.6 (or 2.7) is necessary for dbVOR.
 \end_layout
 
 \begin_layout Chapter

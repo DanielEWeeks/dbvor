@@ -1,7 +1,7 @@
-tar cvzfn dbvor.tgz -s %^%dbvor.55/% \
---exclude *.pyc  --exclude doc/Tutorial/dbVORtutorial.toc.html \
+/usr/bin/tar cvzfn dbvor.tgz -s "%^%dbvor.81/%" \
+--exclude *.pyc  --exclude doc/Book/dbVORtutorial.toc.html \
 bin/dbvor bin/geno bin/geno{i,a,x} bin/genout bin/genote \
 dbVORlib/*py dbVORlib/select/*py dbVORlib/table/*py \
 sql/sql.completeblock.txt \
-doc/Tutorial/{dbVortutorial.{pdf,lyx},*.html,*.jpg} \
-doc/Tutorial/data/{active*,allelemap*,cmd_notes.txt,dataset*,example*,out*,pedigree3.txt,trait*}
+doc/Book/{dbVORtutorial.{pdf,lyx},dbVORmanual.lyx,*.html,*.jpg,mkhtml} \
+doc/Book/data/{active*,allelemap*,cmd_notes.txt,dataset*,example*,out*,pedigree3.txt,trait*}
