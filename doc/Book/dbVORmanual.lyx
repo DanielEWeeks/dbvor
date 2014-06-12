@@ -13817,12 +13817,11 @@ The
 \series bold
 genout
 \series default
- program pulls target experiment and GWAS experiment data from the relevant
- database tables.
+ program selects target experiment and GWAS experiment genotype data from
+ the relevant database tables.
  It resolves inconsistencies if there are more than one measurement for
  a given pedigree/person/marker.
- It also allows you to select a subset of people and markers to fetch data
- for.
+ It also allows you to select only a subset of people and markers.
 \end_layout
 
 \begin_layout Subsubsection
@@ -13916,7 +13915,7 @@ status collapsed
 \begin_layout Plain Layout
 the genome build from which to extract the chromosome, physical positions
  and genetic positions.
- This information is stored in the database.
+ This information is kept in the database.
 \end_layout
 
 \begin_layout Plain Layout
@@ -13934,6 +13933,7 @@ If there is only one build in the database, we do not require you to specify
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -13956,12 +13956,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(boolean) only consider the highest 
+
+\emph on
+(boolean) only fetch the genotype's alleles with the highest 
 \series bold
 active
 \series default
- value(s) of the genotype's alleles when there is more than one measurement
- available.
+ value(s) when there is more than one measurement available.
  (The default value is True.)
 \end_layout
 
@@ -13975,6 +13976,7 @@ active
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -13997,19 +13999,27 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (boolean) use special characters to indicate data problems, for wide/half/long
  output formats:
 \end_layout
 
 \begin_layout Plain Layout
+
+\emph on
 Q indicates no trait value found.
 \end_layout
 
 \begin_layout Plain Layout
+
+\emph on
 Z indicates no samples measured.
 \end_layout
 
 \begin_layout Plain Layout
+
+\emph on
 F indicates conflicting allele pairs found.
 \end_layout
 
@@ -14023,6 +14033,7 @@ F indicates conflicting allele pairs found.
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -14045,6 +14056,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 indicates how to order individual alleles in the heterozygous case.
  (see table below) (Default is 
 \begin_inset Quotes eld
@@ -14067,6 +14080,7 @@ lexical
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -14089,6 +14103,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 file of 
 \series bold
 gmi.pl
@@ -14098,19 +14114,19 @@ gmi.pl
 \end_layout
 
 \begin_layout Plain Layout
-This data will be used for the genetic information rather than selecting
- the data from the marker_info table for the chosen 
+
+\emph on
+These data will be used for the genetic information rather than data from
+ the marker_info table for the chosen 
 \series bold
 build.
 \end_layout
 
 \begin_layout Plain Layout
-For Mega2 format output, lines of this file will be copied to the map file
- instead of using the internal 
+
 \emph on
-marker_info
-\emph default
- table information.
+For Mega2 format output, lines of this file will be copied to the created
+ map file instead of using the database marker_info table.
 \end_layout
 
 \end_inset
@@ -14123,6 +14139,7 @@ marker_info
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -14145,6 +14162,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (list) a list of pedigree,
 \begin_inset Quotes eld
 \end_inset
@@ -14209,6 +14228,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 value to be used for PLINK style output (
 \series bold
 bed
@@ -14247,6 +14268,7 @@ tped
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -14269,13 +14291,17 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(present/true) ignore marker request in the config file.
- In addition, if there is no marker request listed, do not default to all
+
+\emph on
+(present/true) ignore markers listed in the config file.
+ In addition, if there are no marker names listed, do not default to all
  markers, default to NO markers.
- With this flag, it is valid to have no marker data in the output.
+ With this flag, it is not an error to have no genotype data in the output.
 \end_layout
 
 \begin_layout Plain Layout
+
+\emph on
 \begin_inset ERT
 status open
 
@@ -14301,6 +14327,7 @@ rcheck{CCCCC}
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -14323,11 +14350,15 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (present/true) ignore any available trait data.
- With this flag, it is valid to have no trait data in the output.
+ With this flag, it is not an error to have no trait data in the output.
 \end_layout
 
 \begin_layout Plain Layout
+
+\emph on
 \begin_inset ERT
 status open
 
@@ -14353,6 +14384,7 @@ rcheck{CCCCC}
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -14375,6 +14407,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (boolean) code the output alleles as 
 \begin_inset Quotes eld
 \end_inset
@@ -14441,6 +14475,7 @@ indicates the stem of the output file.
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -14463,6 +14498,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 is an alternate name for the 
 \series bold
 -
@@ -14491,6 +14528,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -14513,11 +14551,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (boolean) turns off statistics and other processing so as to minimize the
  memory footprint during processing.
  After all the markers for each person are processed, all data and meta
- data is purged.
- It is compatible with bed, ped, lgen, and mega2 formats.
+ data are purged.
+ This request is compatible with bed, ped, lgen, and mega2 formats.
  It will cause plink bed to produce a 
 \begin_inset Quotes eld
 \end_inset
@@ -14547,6 +14587,7 @@ snp major
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -14569,6 +14610,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 supplies the output file column separator for wide/half/long
 \end_layout
 
@@ -14582,6 +14625,7 @@ supplies the output file column separator for wide/half/long
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -14604,7 +14648,9 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(boolean) do not print out unknown/unmeasured marker values, for long format.
+
+\emph on
+(boolean) do not print out unmeasured marker values in long format output.
  The long format needs no place holders like wide format does, since every
  line contains the person, marker and allele info.
 \end_layout
@@ -14619,6 +14665,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -14641,12 +14688,11 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(present/true) produces statistics, concordance matrix, etc.
- derived from merging multiple experiments while the data filtered by 
-\series bold
-genout
-\series default
- is being processed.
+
+\emph on
+(present/true) produces statistics, agreement matrix, etc.
+ derived from merging multiple experiments while the data are filtered and
+ processed.
  This feature is not on by default because there may not be enough memory
  to save the statistics for a GWAS size 
 \series bold
@@ -14665,6 +14711,7 @@ dbVOR
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -14687,6 +14734,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (present/true) is the same as 
 \series bold
 -
@@ -14715,6 +14764,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -14737,6 +14787,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (boolean) 0/1/ restrict pedigree:persons for analysis to be those that are
  measured in the technologies explicitly selected (later).
 \end_layout
@@ -14787,6 +14839,7 @@ indicates the output format desired.
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -14809,8 +14862,11 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(present/true) counts the number of missing markers per person.
- The only output from 
+
+\emph on
+ALMOST DEPRECATED(present/true) counts the number of missing markers per
+ person.
+ This inhibits all other output processing and the output from 
 \series bold
 genout
 \series default
@@ -14820,44 +14876,18 @@ genout
 \begin_layout Plain Layout
 
 \emph on
-person
-\emph default
- 
-\emph on
-pedigree
-\emph default
- <
-\emph on
-total markers
-\emph default
-> <
-\emph on
-missing markers
-\emph default
-> <
-\emph on
-found markers
-\emph default
->
+person pedigree <total markers> <missing markers> <found markers>
 \end_layout
 
 \begin_layout Plain Layout
-The table is sorted by <
+
 \emph on
-missing markers
-\emph default
-> then 
-\emph on
-pedigree
-\emph default
- and 
-\emph on
-person
-\emph default
-.
+The table is sorted by <missing markers> then pedigree and person.
 \end_layout
 
 \begin_layout Plain Layout
+
+\emph on
 \begin_inset ERT
 status open
 
@@ -14883,6 +14913,7 @@ rcheck{CCCCC check format}
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -14905,11 +14936,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (boolean) allow genotypes with 
 \series bold
 active
 \series default
- value of 0 to be counted.
+ value of 0 to be selected from the database.
  (The default value is False.)
 \end_layout
 
@@ -14971,7 +15004,24 @@ bed
 \begin_inset Text
 
 \begin_layout Plain Layout
-plink binary format, snp-major order
+PLINK binary format, normally snp-major order but 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-person_order
+\series default
+ forces individual-major order
 \end_layout
 
 \end_inset
@@ -15011,7 +15061,7 @@ lgen
 \begin_inset Text
 
 \begin_layout Plain Layout
-plink lgen format: one pedigree/person/marker allele per line
+PLINK lgen format: one pedigree/person/marker allele per line
 \end_layout
 
 \end_inset
@@ -15031,7 +15081,7 @@ long
 \begin_inset Text
 
 \begin_layout Plain Layout
-like plink lgen format, each line specifies a pedigree/person/marker and
+like PLINK lgen format, each line specifies a pedigree/person/marker and
  one allele pair
 \end_layout
 
@@ -15052,7 +15102,7 @@ mega2
 \begin_inset Text
 
 \begin_layout Plain Layout
-mega2 file format
+Mega2 file format
 \end_layout
 
 \end_inset
@@ -15072,7 +15122,7 @@ ped
 \begin_inset Text
 
 \begin_layout Plain Layout
-plink ped format
+PLINK ped format
 \end_layout
 
 \end_inset
@@ -15092,7 +15142,7 @@ tped
 \begin_inset Text
 
 \begin_layout Plain Layout
-plink tped format
+PLINK tped format
 \end_layout
 
 \end_inset
@@ -15175,7 +15225,7 @@ allsubjects
 \begin_layout Plain Layout
 place allele with lower minor allele frequency first.
  Frequency computed over all subjects.
- This option performs exactly like the same named plink option.
+ This option performs exactly like the same named PLINK option.
 \end_layout
 
 \end_inset
@@ -15197,7 +15247,7 @@ founders
 \begin_layout Plain Layout
 place allele with lower minor allele frequency first.
  Frequency computed over just the founders.
- This option performs exactly like the same named plink option.
+ This option performs exactly like the same named PLINK option.
 \end_layout
 
 \end_inset
@@ -15218,7 +15268,7 @@ keep-allele-order
 
 \begin_layout Plain Layout
 use allele order of first person in the database that has this marker.
- This option performs exactly like the same named plink option.
+ This option performs exactly like the same named PLINK option.
 \end_layout
 
 \end_inset
@@ -15273,6 +15323,13 @@ use order presented from the database
 
 \begin_layout Subsubsection
 Filters
+\end_layout
+
+\begin_layout Standard
+
+\emph on
+Note: Since all filter are optional, we will not make all the text below
+ italic to indicate an optional argument.
 \end_layout
 
 \begin_layout Paragraph
