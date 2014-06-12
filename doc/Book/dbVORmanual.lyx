@@ -107,7 +107,7 @@ Introduction
 
 \begin_layout Standard
 The first section gives the syntax for arguments and lists the required
- arguments and the commonly occurring arguments.
+ arguments and then the commonly occurring arguments.
  The next section describes all the 
 \begin_inset Quotes eld
 \end_inset
@@ -121,12 +121,44 @@ subprograms
 dbvor
 \series default
  program.
- These programs are used to enter all the data into the database tables
+ These programs are used to enter the data into all the database tables
  except for the genotype data.
  The subsequent section shows the programs that enter genotype data into
  the database.
  That section is followed by the program that extracts data from the database.
- Then a section covers a few programs missing from the previous discussion.
+ The final section covers a few programs missing from the previous discussion.
+\end_layout
+
+\begin_layout Standard
+Below, we use a typographic convention for describing 
+\series bold
+dbvor
+\series default
+ commands.
+ Arguments (and their descriptions) are presented in italic when they are
+ optional.
+ When the descriptions are in a conventional type face, a value is required.
+ (Note: the argument name, itself, will be in
+\series bold
+\emph on
+ bold italic
+\series default
+\emph default
+ and 
+\series bold
+bold
+\series default
+, respectively, for these two cases.) Some arguments indicate the column
+ number of the input file that contains data, while other arguments provide
+ data directly.
+ This is distinction is emphasized by embedding the phrase 
+\series bold
+\noun on
+column number 
+\series default
+\noun default
+in the argument description with the typeface shown for the column number
+ argument values.
 \end_layout
 
 \begin_layout Section
@@ -144,7 +176,7 @@ arguments
 
 \end_inset
 
- on the command line are introduced with two 
+ that appear on the command line are introduced with two 
 \begin_inset Quotes eld
 \end_inset
 
@@ -153,8 +185,8 @@ arguments
 \end_inset
 
  characters followed by the argument name.
- The value of the argument, if necessary, comes next, either appended to
- the argument name separated with an 
+ The value of the argument, if necessary, is either appended to the argument
+ name separated with an 
 \begin_inset Quotes eld
 \end_inset
 
@@ -162,7 +194,7 @@ arguments
 \begin_inset Quotes erd
 \end_inset
 
- or as the next argument.
+ or appears as the next argument.
 \begin_inset Foot
 status collapsed
 
@@ -181,11 +213,11 @@ Note: Some arguments do not need values and some arguments only have a single
 
 \end_inset
 
- Arguments may also be specified in a 
+ Arguments may also be appear in a 
 \emph on
 Configuration File;
 \emph default
- in which case the argument name is not preceded by 
+ in which case, the,argument name is not preceded by 
 \begin_inset Quotes eld
 \end_inset
 
@@ -216,8 +248,8 @@ By convention, we label the first column of the input file: column 1 and
 \end_inset
 
 .
- And in all other cases, we will indicate the type of the argument at the
- start of its definition.
+ In all other cases, we will indicate the exact type of the argument at
+ the start of its definition.
  The additional value types are:
 \end_layout
 
@@ -265,8 +297,8 @@ boolean
 \begin_inset Text
 
 \begin_layout Plain Layout
-true or 1 is boolean true, while false or 0 is boolean false.
- The case for the letters does not matter; vis.
+true or 1 is boolean true; false or 0 is boolean false.
+ The case for the true/false does not matter; vis.
  True, TRUE, or TruE are the same.)
 \end_layout
 
@@ -347,7 +379,7 @@ present/true
 \begin_inset Text
 
 \begin_layout Plain Layout
-when the argument is present, the value is considered to be boolean true
+when the argument is present, the value though unspecified is boolean true
 \end_layout
 
 \end_inset
@@ -367,7 +399,7 @@ present/false
 \begin_inset Text
 
 \begin_layout Plain Layout
-when the argument is present, the value is considered to be boolean false
+when the argument is present, the value though unspecified is boolean false
 \end_layout
 
 \end_inset
@@ -387,8 +419,12 @@ list
 \begin_inset Text
 
 \begin_layout Plain Layout
-is in addition to the type and indicates that the argument can appear multiple
- times and have multiple values
+indicates that the argument can appear multiple times and have multiple
+ values.
+\end_layout
+
+\begin_layout Plain Layout
+It is in addition to the basic type.
 \end_layout
 
 \end_inset
@@ -460,10 +496,8 @@ name "dbvorrc"
 .dbvorrc
 \series default
 \emph default
- can contain the value for any argument, but if the argument is encountered
- in a later configuration file or on the command line, the latest value
- is used.
- Command line values are processed after all arguments from 
+ can contain the value for any argument; command line values are processed
+ after all arguments from 
 \emph on
 Configuration Files
 \emph default
@@ -471,7 +505,7 @@ Configuration Files
 \end_layout
 
 \begin_layout Standard
-Note: Any 
+Note: A 
 \emph on
 Configuration File
 \emph default
@@ -482,7 +516,7 @@ Configuration File
 .dbvorrc
 \series default
 \emph default
- file) should only allow the user to read the file.
+ file) should have permissions set to only allow the owner to read the file.
 \end_layout
 
 \begin_layout Subsection
@@ -501,9 +535,8 @@ Every
 \series bold
 dbVOR
 \series default
- program needs to able to find its data file(s) and the database.
- This is accomplished by requiring the following arguments/information by
- all programs.
+ program requires the following arguments.
+ They point to data file(s) and indicate the database connection.
 \end_layout
 
 \begin_layout Quote
@@ -824,12 +857,14 @@ Common Arguments
 \end_layout
 
 \begin_layout Standard
-These arguments can be supplied to any program and have the specified affect.
+These arguments are generally available for all programs and have the specified
+ affect but are not necessary.
+ We will not repeat them in the later program descriptions.
 \end_layout
 
 \begin_layout Quote
 \begin_inset Tabular
-<lyxtabular version="3" rows="17" columns="2">
+<lyxtabular version="3" rows="16" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
 <column alignment="left" valignment="top" width="1.2in">
 <column alignment="left" valignment="top" width="4.6in">
@@ -1027,7 +1062,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(present/true) rchecks whether the data from the 
+(present/true) checks whether the data from the 
 \series bold
 -
 \begin_inset ERT
@@ -1084,8 +1119,8 @@ status collapsed
 \end_layout
 
 \begin_layout Plain Layout
-In the general case, we might have entered some data and do not remember
- that we did.
+Rational: We might have intended to entered some data and do not remember
+ if we did.
  Someone else may have entered the data or some of the data.
  We may be curious whether the a particular data file was actually what
  was used to populate the database.
@@ -1138,8 +1173,8 @@ status collapsed
 \series bold
 dbVOR
 \series default
- internals for debugging.
- The data is determined by the program that is running.
+ internal operations for debugging.
+ The data are determined by the program that is running.
  Information displayed will have database identifiers useful for debugging.
 \end_layout
 
@@ -1346,7 +1381,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-shows all the possible arguments and a brief synopsis for the program
+shows all possible arguments and a brief synopsis for the specified program
 \end_layout
 
 \end_inset
@@ -1421,41 +1456,6 @@ status collapsed
 
 \end_inset
 
--oursql
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-(present/true) is used for debugging and should not be specified
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row interlinespace="10pt">
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
 -pdb
 \series default
  (or)
@@ -1482,7 +1482,7 @@ caught
 \end_inset
 
 .
- This is used for debugging with the python debugger.
+ This is used for debugging with the Python debugger.
  Most users will not have need for this feature.
 \end_layout
 
@@ -1679,22 +1679,23 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(list) lists log subsections (section 
+(list) lists log printout sections (section 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Log-File-Subsections"
 
 \end_inset
 
-) that will be printed in their entirety on standard output.
- The default is to print the first 10 records from each subsection.
- This argument can appear multiple times with different values.
+) that are not truncated on standard output.
+ The default is to print the first 10 records from each section.
+ This argument can appear multiple times with different section names.
  The special value, 
 \series bold
 all
 \series default
-, means that all subsections will be printed in their entirety on standard
+, means that all sections will be printed in their entirety on standard
  out.
+ Note: All sections are printed in their entirety in the log file.
 \end_layout
 
 \end_inset
@@ -1729,9 +1730,9 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-indicates the column separator for multi column files.
+indicates the column separator for multi column input files.
  The default separator is any kind of white space.
- But, comma separated files (.csv) should use 
+ Comma separated files (.csv) should use 
 \begin_inset Quotes eld
 \end_inset
 
@@ -1740,7 +1741,7 @@ indicates the column separator for multi column files.
 \end_inset
 
  for the separator.
- Tab separated files will use 
+ Tab separated files should use 
 \begin_inset Quotes eld
 \end_inset
 
@@ -1804,7 +1805,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(list) specifies additional file(s) to be read for configuration arguments.
+(list) specifies additional file(s) to be read for configuration data.
  This argument may be specified several times in a 
 \emph on
 Configuration File.
@@ -1860,7 +1861,8 @@ status collapsed
 -replace
 \series default
  which removes the old database records and creates a new database record.
- This is necessary if there are existing constraints in place in the database.
+ This is necessary if there are enabled database constraints that might
+ be violated.
 
 \series bold
  -
@@ -1998,7 +2000,7 @@ active
 \series bold
 active
 \series default
- value is considered.
+ value are considered.
  (This processing is controlled by the flag 
 \series bold
 -
@@ -2018,7 +2020,7 @@ status collapsed
 \series default
 which is True by default.) If there is only one measurement, then there is
  no conflict in the measurements (by definition) even though there may be
- differences in the other measured values.
+ differences with the other less trusted measured values.
  If there are multiple different values at the highest 
 \series bold
 active
@@ -2058,8 +2060,7 @@ status collapsed
 
 \series bold
 \noun on
-Note: Many other tables as seen in the description of the programs below,
- store an 
+Note: Many other tables populated by the programs below, store an 
 \series default
 -
 \begin_inset ERT
@@ -2077,7 +2078,7 @@ status collapsed
 -active
 \series bold
  value to indicate the confidence of the measurement.
- Except for genotype conflict resolution as described above, the other 
+ Currently the 
 \series default
 -
 \begin_inset ERT
@@ -2094,7 +2095,7 @@ status collapsed
 
 -active
 \series bold
- values are not currently used.
+ values are only used for genotype conflict resolution (described above).
 \end_layout
 
 \begin_layout Standard
@@ -2183,7 +2184,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(int) the column number of the active value.
+(int) the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the active value.
  If there is no specified 
 \series bold
 -
@@ -2288,79 +2295,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the input file.
- The pedigree/person/markers for the specified 
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--experiment
-\series default
- and 
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--technology
-\series default
- are set to the specified 
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--active
-\series default
- value as dictated by lines in the 
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--input
-\series default
- file.
-\end_layout
-
-\begin_layout Plain Layout
 The input file is optional; if it is mising, the 
 \series bold
 -
@@ -2432,22 +2366,9 @@ status collapsed
 \series default
  value is assigned to the 
 \series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--active
+active
 \series default
- field of all genotypes for the specified
+ column of all genotypes for the specified
 \series bold
  -
 \begin_inset ERT
@@ -2482,6 +2403,80 @@ status collapsed
 -technology
 \series default
 .
+\end_layout
+
+\begin_layout Plain Layout
+If there is an the input file, each genotype for pedigree/person/marker
+ specified by lines in the 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-input
+\series default
+ file is given the corresponding 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-active
+\series default
+ value.
+ Only genotypes of the specified 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-experiment
+\series default
+ and 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-technology
+\series default
+ are affected.
 \end_layout
 
 \end_inset
@@ -2796,9 +2791,10 @@ The command,
 dbvor allelemap
 \series default
 , loads allele mapping data.
+ The mappings indicate a replacement allele value for a given value.
  Whenever the alleles for the specified markers in the specified experiments
  are fetched, the allele values will be transformed according to the mapping.
- The mappings indicate a replacement allele value for a given value.
+ 
 \end_layout
 
 \begin_layout Subsubsection
@@ -3000,7 +2996,7 @@ column number
 \series default
 \noun default
  of an allele mapping field.
- Repeat for as many mappings that appear on a line.
+ Repeat for as many mappings that appear on an input line.
  A mapping is represented as <given_allele>:<new_allele>.
  The character separating the two alleles is a 
 \begin_inset Quotes eld
@@ -3058,8 +3054,8 @@ status collapsed
 \begin_inset Newline newline
 \end_inset
 
-3 -> indicates that the mapping should be use for the marker after the genotype
- conflicts are resolved.
+3 -> indicates that the mapping should be applied to the allele value after
+ the genotype conflicts are resolved.
 \end_layout
 
 \end_inset
@@ -3251,7 +3247,7 @@ dbvor createdb
 \end_layout
 
 \begin_layout Standard
-This program is the ONE exception to needing all the required arguments
+This program is the ONE exception to needing the list of required arguments
  in Section 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -3464,6 +3460,7 @@ status collapsed
 \emph on
 (present/true) create a user login that allows the user to connect to the
  server from any machine on the internet.
+ The default only allows access from a user on the server machine.
 \end_layout
 
 \end_inset
@@ -3498,7 +3495,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the database server machine
+the database server machine name
 \end_layout
 
 \end_inset
@@ -3691,9 +3688,9 @@ dbvor create_experiment
 \end_layout
 
 \begin_layout Standard
-This program is seldom needed.
- The program that commonly is used to enter a file of data in the database
- will enter the filename as the experiment name into the database.
+This program is seldom needed now.
+ The program that enters a file of data in the database will enter the filename
+ as the experiment name into the database.
 \end_layout
 
 \begin_layout Subsubsection
@@ -3949,7 +3946,7 @@ status collapsed
 \series bold
 experiment
 \series default
- data records and the experiment from the database
+ genotype data records and the experiment name from the database
 \end_layout
 
 \end_inset
@@ -4069,23 +4066,23 @@ htttp://watson.hugen.pitt.edu/register/doc/gmi.html
 
 \end_inset
 
-) retrieves the genetic positions for the markers (or physical positions)
- specified from the latest Ensembl build.
- Its output file (<name>_gmi_out_annot.txt) provides all the information
+) retrieves the genetic and physical positions for the markers specified
+ from the latest Ensembl build.
+ The output file (<name>_gmi_out_annot.txt) provides all the information
  needed by 
 \series bold
 dbvor marker_info 
 \series default
-in a fixed order.
+in a set order.
  This program internally invokes 
 \series bold
 dbvor marker_info
 \series default
- feeding it the order for the data in the 
+ providing it the data in the 
 \series bold
 gmi.pl
 \series default
- output.
+ output file.
 \end_layout
 
 \begin_layout Subsubsection
@@ -4197,10 +4194,10 @@ status collapsed
 
 \begin_layout Plain Layout
 the genome build to which the positions and chromosome apply.
- All the marker information that is stored in the database has an indicator
- of the build the information came from.
- Thus it is possible to have data from multiple builds in the database at
- the same time and it is necessary to select the desired build for output.
+ All the marker information that is stored in the database indicates the
+ build the information came from.
+ It is possible to have data from multiple builds in the database at the
+ same time and it may be necessary to select the desired build for output.
 \end_layout
 
 \begin_layout Plain Layout
@@ -4245,11 +4242,10 @@ the input file.
 \series bold
 gmi.pl
 \series default
- utility program which contains all the marker data that 
+ utility program.
+ If you have the same data in a different order, see 
 \series bold
-dbvor marker_info
-\series default
- uses.
+dbvor marker_info.
 \end_layout
 
 \end_inset
@@ -4299,11 +4295,10 @@ htttp://watson.hugen.pitt.edu/register/doc/gmi.html
 
 \end_inset
 
-) retrieves the genetic positions for the markers (or physical positions)
- specified from the latest Ensembl build.
- Its log file (<name>_gmi_out_log.txt) provides a history of the program's
- operation which includes a list of markers that were discovered to be aliased
- to other markers.
+) retrieves the genetic and physical positions for the markers specified
+ from the latest Ensembl build.
+ The log file (<name>_gmi_out_log.txt) includes a list of markers that were
+ discovered to be aliased to other markers.
  
 \series bold
 dbvor gmimarkeralias
@@ -4429,7 +4424,7 @@ the input file.
 \series bold
 gmi.pl
 \series default
- utility program which contains a section describing how markers were remapped.
+ utility program; it contains a section describing how markers were remapped.
 \end_layout
 
 \end_inset
@@ -4776,8 +4771,8 @@ dbvor markerinfo
 \end_layout
 
 \begin_layout Standard
-This program loads the genetic and physical positions from a specified build
- for a set of markers.
+This program loads the genetic and physical positions for a set of markers
+ and stores the corresponding build name.
 \end_layout
 
 \begin_layout Subsubsection
@@ -4846,6 +4841,22 @@ active
 active
 \series default
  flag value to store in database for this entry
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+rcheck{???}
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -4921,11 +4932,11 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the genome build to which the positions and chromosome apply.
- All the marker information that is stored in the database has an indicator
- of the build the information came from.
- Thus it is possible to have data from multiple builds in the database at
- the same time and it is necessary to select the desired build for output.
+the genome build to which the positions and chromosome number apply.
+ All the marker information that is stored in the database indicates the
+ build the information came from.
+ It is possible to have data from multiple builds in the database at the
+ same time and it may be necessary to select the desired build for output.
 \end_layout
 
 \begin_layout Plain Layout
@@ -4965,10 +4976,10 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+the
 \series bold
 \noun on
-column number
+ column number
 \series default
 \noun default
  of the chromosome name
@@ -5006,10 +5017,10 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+the
 \series bold
 \noun on
-column number
+ column number
 \series default
 \noun default
  of female genetic distance
@@ -5082,10 +5093,10 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+the
 \series bold
 \noun on
-column number
+ column number
 \series default
 \noun default
  of the male genetic distance
@@ -5123,10 +5134,10 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+the
 \series bold
 \noun on
-column number
+ column number
 \series default
 \noun default
  of the marker name
@@ -5164,10 +5175,10 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+the
 \series bold
 \noun on
-column number
+ column number
 \series default
 \noun default
  of the base pair position on the chromosome
@@ -5220,8 +5231,8 @@ NAME
 \series bold
 dbvor missingmarkerinfo -
 \series default
- print out a list of markers that need additional position data and suggest
- code to get it.
+ print out a list of markers that need position data and suggests code to
+ get the (genetic) position information.
 \end_layout
 
 \begin_layout Subsubsection
@@ -5331,14 +5342,19 @@ status collapsed
 \series bold
 dbvor missingmarkerinfo
 \series default
- will list the subset of markers for which have no genetic data in the marker_in
-fo table for the chosen build.
+ will generate a list of markers which have no genetic data in the 
+\series bold
+\emph on
+marker_info
+\series default
+\emph default
+ table for the chosen build.
  It will place the list in the file
 \emph on
  MissingMarkerInfo_<build name>.txt
 \emph default
- and proceed to generate all the sample code to get marker data for this
- build.
+ and proceed to generate all the sample code to get marker genetic data
+ for this build.
  
 \end_layout
 
@@ -5375,7 +5391,7 @@ dbvor member
 
 \begin_layout Standard
 This program loads the pedigree and person data including the father, mother,
- and gender of a list of persons.
+ and gender for a list of people.
 \end_layout
 
 \begin_layout Subsubsection
@@ -5444,6 +5460,22 @@ status collapsed
 active
 \series default
  flag value to store in database for this entry
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+rcheck{???}
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5732,8 +5764,9 @@ dbvor memberalias
 \end_layout
 
 \begin_layout Standard
-Perhaps the lab as reprocessed a blood sample and given it a new id.
- But the id corresponds to a person already in the database.
+Sometimes a lab processes a new blood sample with new id, not the original
+ id of the person.
+ Thus the new id corresponds to a person already in the database.
  We want genotyping for either id of the person to map to the same data.
 \end_layout
 
@@ -6070,6 +6103,22 @@ status collapsed
  flag value to store in database for this entry
 \end_layout
 
+\begin_layout Plain Layout
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+rcheck{???}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \end_inset
 </cell>
 </row>
@@ -6182,12 +6231,14 @@ dbvor sample
 \begin_layout Standard
 The sample table is used to relate a laboratory sample to its meta data
  and ultimately to the pedigree:person to whom the measurements belong.
- A data record that does not have a sample record in the database, will
- not be processed.
+ An attempt to process data that does not have a sample record in the database
+ will fail; it will not be processed.
  If the pedigree and person are both NULL, the data record will be stored
  in the database, but currently such a record can not be accessed and its
  data will not appear in any output request.
- This mechanism is currently only used for GWAS data.
+ 
+\emph on
+This mechanism is currently only used for GWAS data.
 \end_layout
 
 \begin_layout Subsubsection
@@ -6256,6 +6307,22 @@ status collapsed
 active
 \series default
  flag value to store in database for this entry
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+rcheck{???}
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -6473,7 +6540,7 @@ active_value
 \begin_inset Text
 
 \begin_layout Plain Layout
-active flag value for data records generated for this sample
+active flag value for genotype records generated for this sample
 \end_layout
 
 \end_inset
@@ -6502,7 +6569,7 @@ pedigree
 \begin_inset Text
 
 \begin_layout Plain Layout
-matching pedigree value for the sample
+corresponding pedigree value for the sample
 \end_layout
 
 \end_inset
@@ -6531,7 +6598,7 @@ person
 \begin_inset Text
 
 \begin_layout Plain Layout
-matching person value for sample
+corresponding person value for sample
 \end_layout
 
 \end_inset
@@ -6647,7 +6714,7 @@ sample_id
 \begin_inset Text
 
 \begin_layout Plain Layout
-the name of the lab sample
+the laboratory name of the sample
 \end_layout
 
 \end_inset
@@ -6698,7 +6765,7 @@ NAME
 \series bold
 dbvor set_experiment_date -
 \series default
- set experiment record's date field
+ set experiment's date field
 \end_layout
 
 \begin_layout Subsubsection
@@ -6717,45 +6784,10 @@ ARGUMENTS
 
 \begin_layout Quote
 \begin_inset Tabular
-<lyxtabular version="3" rows="4" columns="2">
+<lyxtabular version="3" rows="3" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
 <column alignment="left" valignment="top" width="1.6in">
 <column alignment="left" valignment="top" width="4.2in">
-<row interlinespace="10pt">
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--commit
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-makes the change in the experiment's recorded date
-\end_layout
-
-\end_inset
-</cell>
-</row>
 <row interlinespace="10pt">
 <cell alignment="left" valignment="top" usebox="none">
 \begin_inset Text
@@ -6894,7 +6926,8 @@ dbvor trait
 \series bold
 dbvor trait 
 \series default
-enters trait names and types and enters and validate values.
+enters trait names and values and validates the values based on the trait
+ types
 \end_layout
 
 \begin_layout Subsubsection
@@ -7372,7 +7405,8 @@ Genotype Entry
 \end_layout
 
 \begin_layout Standard
-We call the SNP data associated with some markers for some people an 
+We call a collection of SNP data associated with some markers and some people
+ an 
 \emph on
 experiment
 \emph default
@@ -7416,7 +7450,7 @@ geno
 \series bold
 geno
 \series default
- loads genotype data from target experiments into the database; it stores
+ loads genotype data from targetted experiments into the database; it stores
  each genotype as a separate table row.
  It should not be used for GWAS data.
 \end_layout
@@ -7509,7 +7543,7 @@ status collapsed
 
 \begin_layout Quote
 \begin_inset Tabular
-<lyxtabular version="3" rows="22" columns="2">
+<lyxtabular version="3" rows="21" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
 <column alignment="left" valignment="top" width="1.2in">
 <column alignment="left" valignment="top" width="4.6in">
@@ -7572,6 +7606,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -7594,12 +7629,15 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (present/true)
 \end_layout
 
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -7623,7 +7661,7 @@ experiment
  file to select what person/pedigree/markers to look at.
  It will indicate what conflicts there are in the genotype values already
  in the database.
- If you want to rcheck what data conflicts there are between the 
+ If you want to check what data conflicts there are between the 
 \series bold
 experiment
 \series default
@@ -7649,12 +7687,10 @@ status collapsed
 
 \begin_layout Plain Layout
 
-\series bold
-geno 
 \emph on
-Config.cfg 
-\emph default
--
+running 
+\series bold
+geno Config.cfg -
 \begin_inset ERT
 status collapsed
 
@@ -7671,6 +7707,8 @@ status collapsed
 \end_layout
 
 \begin_layout Plain Layout
+
+\emph on
 after a 
 \series bold
 -
@@ -7705,59 +7743,7 @@ status collapsed
 
 -verify
 \series default
- does before because the data are now in the database.
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row interlinespace="10pt">
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--dir
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-directory of the input file (which is 
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--experiment
-\series default
-) and also the directory used to store logs, etc
+ did before because the data are now in the database.
 \end_layout
 
 \end_inset
@@ -7844,7 +7830,7 @@ persons
 \begin_inset Quotes eld
 \end_inset
 
-otherwise
+normally
 \begin_inset Quotes erd
 \end_inset
 
@@ -8186,7 +8172,7 @@ status collapsed
 
 \emph on
 (int) the number of genotype records to collect before a single database
- insert operation is performed.
+ insert of the genotypes is performed.
  Default is 100 records.
 \end_layout
 
@@ -8289,7 +8275,7 @@ status collapsed
 
 -marker
 \series default
- column is for the first allele and the next column for the second.
+ column contains the first allele and the next column the second.
  If there were more markers on the line, the next marker would take the
  next pair of columns, etc
 \end_layout
@@ -8702,7 +8688,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-description of how the markers are arranged in the file 
+description of how the alleles are presented in the file 
 \begin_inset Tabular
 <lyxtabular version="3" rows="4" columns="2">
 <features rotate="0" tabularvalignment="middle">
@@ -8764,7 +8750,10 @@ status collapsed
 -experiment
 \series default
  file.
- For each marker, the column headers contain the marker name followed by
+\end_layout
+
+\begin_layout Plain Layout
+For each marker, the column headers contain the marker name followed by
  a 
 \begin_inset Quotes eld
 \end_inset
@@ -8862,6 +8851,7 @@ like plink lgen format, each line specifies a pedigree/person/marker and
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -8884,12 +8874,15 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 (present/true)
 \end_layout
 
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -8910,14 +8903,14 @@ status collapsed
 experiment
 \series default
  file was added to the database.
- It will indicate what conflicts there are in the genotype values already
- in the database versus the new values in the 
+ It will indicate what conflicts there would be with the genotype values
+ already in the database versus the new values in the 
 \series bold
 experiment
 \series default
  file.
  Conflicts arise when a given person/pedigree/markers already has a value
- in the database but has a different value in the 
+ in the database but has a different value an the 
 \series bold
 experiment
 \series default
@@ -8926,44 +8919,8 @@ experiment
 
 \begin_layout Plain Layout
 
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--verify 
-\series default
-does not 
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--commit
-\series default
- the data and change the database.
-\end_layout
-
-\begin_layout Plain Layout
-If you want to check what data conflicts there are already in the existing
+\emph on
+If you want to check what genotype data conflicts there are already in a
  database, for the values to be entered by an 
 \series bold
 experiment
@@ -8974,11 +8931,8 @@ experiment
 \begin_layout Plain Layout
 
 \series bold
-geno 
 \emph on
-Config.cfg 
-\emph default
--
+geno Config.cfg -
 \begin_inset ERT
 status collapsed
 
@@ -9063,7 +9017,7 @@ status collapsed
 
 -compare
 \series default
-) is used to show conflicts driven by the 
+) is used to show conflicts between the database and the 
 \series bold
 -
 \begin_inset ERT
@@ -9082,8 +9036,8 @@ status collapsed
 \series default
 .
  If there are no matching genotypes in the database, there can be no conflict.
- If this mismatch indicates an actual error for the protocol you are using,
- this option will print a notice that the element is not in the database.
+ If not having a match indicates an actual error for the protocol you are
+ using, this option will print each element that is not in the database.
 \end_layout
 
 \end_inset
@@ -9175,7 +9129,7 @@ status collapsed
 
 -compare
 \series default
-) is used to show conflicts driven by the 
+) is used to show conflicts between the database and the 
 \series bold
 -
 \begin_inset ERT
@@ -9488,8 +9442,24 @@ ARGUMENTS
 \end_layout
 
 \begin_layout Standard
-This program invocation indicates how to find the marker information in
- the 
+
+\series bold
+genoi -
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-make-snps 
+\series default
+program invocation indicates how to find the marker information in the 
 \series bold
 -
 \begin_inset ERT
@@ -9511,8 +9481,8 @@ status collapsed
 \series bold
 ilmnmap
 \series default
- is historical but the program can be used for any type of GWAS marker data
- that is easily describable in this columnar format.
+ is historical now the program can be used for any type of GWAS marker data
+ that is easily describable in a columnar format.
 \end_layout
 
 \begin_layout Paragraph
@@ -9521,7 +9491,7 @@ make-snps marker data
 
 \begin_layout Quote
 \begin_inset Tabular
-<lyxtabular version="3" rows="27" columns="2">
+<lyxtabular version="3" rows="25" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
 <column alignment="left" valignment="top" width="1.5in">
 <column alignment="left" valignment="top" width="4.3in">
@@ -9606,7 +9576,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+the 
 \series bold
 \noun on
 column number
@@ -9650,7 +9620,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+the 
 \series bold
 \noun on
 column number
@@ -9692,7 +9662,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+the 
 \series bold
 \noun on
 column number
@@ -9712,6 +9682,7 @@ column number
 \begin_layout Plain Layout
 
 \series bold
+\emph on
 -
 \begin_inset ERT
 status collapsed
@@ -9734,6 +9705,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 build id to use in marker_info table for markers.
  If 
 \series bold
@@ -9752,8 +9725,25 @@ status collapsed
 
 -build
 \series default
- is present the available chromosome and position data will be copied into
- the marker_info table.
+ is present, the available chromosome and position data will be copied from
+ the 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-ilmnmap
+\series default
+ file into the marker_info table.
 \end_layout
 
 \end_inset
@@ -9788,48 +9778,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+the 
 \series bold
 \noun on
 column number
 \series default
 \noun default
  of SNP chromosome 
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row interlinespace="10pt">
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--commit
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-(present/true) put data into the database
 \end_layout
 
 \end_inset
@@ -9906,58 +9861,6 @@ flag to be set to 0, for all but the first instance of all the SNPs sampled
 
 \emph on
 The program will terminate after performing this request.
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row interlinespace="10pt">
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--dir
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-directory of the 
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--ilmnmap
-\series default
- file
 \end_layout
 
 \end_inset
@@ -10097,7 +10000,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+the 
 \series bold
 \noun on
 column number
@@ -10138,12 +10041,12 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+the 
 \series bold
-\emph on
+\noun on
 column number
 \series default
-\emph default
+\noun default
  of chromosome position
 \end_layout
 
@@ -10499,9 +10402,9 @@ status collapsed
 \begin_layout Plain Layout
 (boolean) True (
 \series bold
-True must be specified,
+True must be specified
 \series default
-) The index should be written to the database.
+.) The SNP to block index should be written to the database.
 \end_layout
 
 \end_inset
@@ -10578,8 +10481,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \emph on
-file name to store records into for debugging.
- This puts the index in an external file.
+file name to store SNP to block index into for debugging.
  If this argument is not present, the index is not written.
 \end_layout
 
@@ -10669,7 +10571,11 @@ genotype data
 \end_layout
 
 \begin_layout Standard
-This program will read all the genotype data from the 
+
+\series bold
+genoi 
+\series default
+program will read all the genotype data from the 
 \series bold
 -
 \begin_inset ERT
@@ -10686,12 +10592,12 @@ status collapsed
 
 -input
 \series default
- file pattern and load it into the GWAS blocks.
+ files and load it into the GWAS blocks.
 \end_layout
 
 \begin_layout Quote
 \begin_inset Tabular
-<lyxtabular version="3" rows="20" columns="2">
+<lyxtabular version="3" rows="19" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
 <column alignment="left" valignment="top" width="1.5in">
 <column alignment="left" valignment="top" width="4.3in">
@@ -10724,7 +10630,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+the 
 \series bold
 \noun on
 column number
@@ -10765,7 +10671,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+the 
 \series bold
 \noun on
 column number
@@ -10806,49 +10712,15 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+the 
 \series bold
 \noun on
 column number
 \series default
 \noun default
  of call quality value for SNPs.
- Note: This information is stored in the database but not otherwise used.
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row interlinespace="10pt">
-<cell alignment="center" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--commit
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-(present/true) put data into the database
+ Note: This information is NOT stored in the database currently, but is
+ could be.
 \end_layout
 
 \end_inset
@@ -10890,41 +10762,6 @@ required to be set.
 \series default
  This value indicates that the genotype data blocks should be written to
  the database.
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row interlinespace="10pt">
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--dir
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-directory for reading auxiliary files and writing logs.
 \end_layout
 
 \end_inset
@@ -11038,8 +10875,6 @@ status collapsed
 
 \emph on
 file name to store records into for debugging.
- This value indicates that the genotype data blocks should be written to
- an external file.
  If this argument is not present, the data is not written.
 \end_layout
 
@@ -11146,7 +10981,43 @@ the input file (pattern) We allow the standard Unix shell file name expansion
 
  in the file name.
  Note: Samples may not span multiple files.
+ One sample per file is preferred.
  
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-multi
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+(present/true) the input file contains multiple blocks of contiguous samples
 \end_layout
 
 \end_inset
@@ -11181,7 +11052,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+the 
 \series bold
 \noun on
 column number
@@ -11335,14 +11206,43 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+the 
 \series bold
 \noun on
 column number
 \series default
 \noun default
- of sample name core.
- The 
+ of sample name.
+\end_layout
+
+\begin_layout Plain Layout
+If 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-multi
+\series default
+ is set, this column contains the sample name which is used to look up the
+ name in the 
+\emph on
+Sample
+\emph default
+ database table.
+\end_layout
+
+\begin_layout Plain Layout
+Otherwise, the 
 \series bold
 -
 \begin_inset ERT
@@ -11383,7 +11283,7 @@ mydata_123_456.csv
 \emph on
 Sample
 \emph default
- database table
+ database table.
 \end_layout
 
 \end_inset
@@ -11674,8 +11574,25 @@ ARGUMENTS
 \end_layout
 
 \begin_layout Standard
-This program invocation indicates how to find the marker information in
- the 
+
+\series bold
+genoa -
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-make-snps
+\series default
+ program invocation indicates how to find the marker information in the
+ 
 \series bold
 -
 \begin_inset ERT
@@ -11695,7 +11612,7 @@ status collapsed
  file.
  Note: This program processes several different Affymetrix plates.
  The code is general enough to serve as a template for additional plates
- of Affymetrix or other manufacturers.
+ from Affymetrix and could be extended to other vendors.
 \end_layout
 
 \begin_layout Paragraph
@@ -11704,7 +11621,7 @@ make-snps marker data
 
 \begin_layout Quote
 \begin_inset Tabular
-<lyxtabular version="3" rows="27" columns="2">
+<lyxtabular version="3" rows="25" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
 <column alignment="left" valignment="top" width="1.5in">
 <column alignment="left" valignment="top" width="4.3in">
@@ -11897,41 +11814,6 @@ status collapsed
 \begin_layout Plain Layout
 
 \series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--commit
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-(present/true) put data into the database
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row interlinespace="10pt">
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
 \emph on
 -
 \begin_inset ERT
@@ -11996,58 +11878,6 @@ flag to be set to 0, for all but the first instance of all the SNPs sampled
 
 \emph on
 The program will terminate after performing this request.
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row interlinespace="10pt">
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--dir
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-directory of the 
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--affymap
-\series default
- file
 \end_layout
 
 \end_inset
@@ -12787,7 +12617,7 @@ status collapsed
 \series bold
 True must be specified,
 \series default
-) The index should be written to the database.
+) The SNP to block index should be written to the database.
 \end_layout
 
 \end_inset
@@ -12865,7 +12695,11 @@ status collapsed
 
 \emph on
 file name to store records into for debugging.
- This puts the index in an external file.
+ This puts the 
+\emph default
+SNP to block
+\emph on
+ index in an external file.
  If this argument is not present, the index is not written.
 \end_layout
 
@@ -12957,7 +12791,7 @@ status collapsed
 
 -affymap
 \series default
- file where the marker and assay names and positions are.
+ file; it knows where the marker and assay names and positions are.
 \end_layout
 
 \end_inset
@@ -12975,7 +12809,11 @@ genotype data
 \end_layout
 
 \begin_layout Standard
-This program will read all the genotype data from the 
+
+\series bold
+genoa
+\series default
+ program will read all the genotype data from the 
 \series bold
 -
 \begin_inset ERT
@@ -12997,7 +12835,7 @@ status collapsed
 
 \begin_layout Quote
 \begin_inset Tabular
-<lyxtabular version="3" rows="23" columns="2">
+<lyxtabular version="3" rows="21" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
 <column alignment="left" valignment="top" width="1.5in">
 <column alignment="left" valignment="top" width="4.3in">
@@ -13089,41 +12927,6 @@ status collapsed
 
 \end_inset
 
--commit
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-(present/true) put data into the database
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row interlinespace="10pt">
-<cell alignment="center" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
 -db_output
 \end_layout
 
@@ -13140,41 +12943,6 @@ required to be set
 .
  This value indicates that the genotype data blocks should be written to
  the database.
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row interlinespace="10pt">
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--dir
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-directory for reading auxiliary files and writing logs.
 \end_layout
 
 \end_inset
@@ -13375,8 +13143,6 @@ status collapsed
 
 \emph on
 file name to store records into for debugging.
- This value indicates that the genotype data blocks should be written to
- an external file.
  If this argument is not present, the data is not written.
 \end_layout
 
@@ -13482,7 +13248,8 @@ the input file (pattern) We allow the standard Unix shell file name expansion
 \end_inset
 
  in the file name.
- Note: Samples may not span multiple files.
+ Note: Samples may not span multiple files, but a file often has multiple
+ samples in disjoint columns.
  
 \end_layout
 
@@ -13522,15 +13289,15 @@ status collapsed
 
 \emph on
 (present/true) do not cache the input file in memory even if it has multiple
- data columns.
+ samples.
  If there are multiple samples on each line of the file, multiple scans
  through the file are necessary.
  If the number of markers is small, 
 \series bold
 genoa
 \series default
- can cache all the lines so as to not have to re-read and re-parse the file
- to get the next sample.
+ can cache all the lines and not have to re-read and re-parse the file to
+ get the next sample.
  (Note: 
 \series bold
 genoa
@@ -13703,7 +13470,7 @@ status collapsed
 
 \begin_layout Plain Layout
 (list) suffix of column header that contains the call quality.
- We store but do not currently process call quality.
+ We do not currently process call quality.
 \end_layout
 
 \end_inset
