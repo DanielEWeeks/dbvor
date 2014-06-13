@@ -197,19 +197,19 @@ hrule
 \shape italic
 Note:
 \series default
- This document is available in PDF form from 
+ The page 
 \begin_inset Flex URL
 status open
 
 \begin_layout Plain Layout
 
-http://watson.hgen.pitt.edu/register/docs/dbvor.pdf
+http://watson.hgen.pitt.edu/register/docs/dbvor.html
 \end_layout
 
 \end_inset
 
- and it is also included in the doc/Book folder of the dbVOR distribution.
- HTML files may also be found in the same directories with the .html suffix.
+ contains this document in PDF as well as in HTML format and it also contains
+ other dbVOR specific materials.
 \end_layout
 
 \begin_layout Standard
@@ -598,11 +598,11 @@ Submitted.
 
 \begin_layout Standard
 as well as citing the web site and the version that you used.
- For example, the web site citation for version .95 should be: 
+ For example, the web site citation for version 0.95 should be: 
 \end_layout
 
 \begin_layout Quote
-Baron RV, Conley YC, Gorin MB, Weeks DE (2014) dbVOR (Version .95).
+Baron RV, Conley YC, Gorin MB, Weeks DE (2014) dbVOR (Version 0.95).
  
 \begin_inset Flex URL
 status open
@@ -23825,7 +23825,7 @@ Installation
 dbVOR is currently in Alpha test.
  It is being distributed as a tar.gz format archive file named, 
 \series bold
-dbvor.95.tgz
+dbvor.0.95.tgz
 \series default
 .
  You should extract this file into an empty directory:
@@ -23834,7 +23834,7 @@ dbvor.95.tgz
 \begin_layout Quote
 
 \series bold
-tar xvzf dbvor.95.tgz
+tar xvzf dbvor.0.95.tgz
 \end_layout
 
 \begin_layout Standard
