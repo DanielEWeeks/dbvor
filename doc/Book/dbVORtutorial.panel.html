@@ -4,7 +4,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 <meta name="generator" content="http://www.nongnu.org/elyxer/"/>
-<meta name="create-date" content="2014-06-12"/>
+<meta name="create-date" content="2014-06-13"/>
 <link rel="stylesheet" href="http://elyxer.nongnu.org/lyx.css" type="text/css" media="all"/>
 <style type="text/css">
 </style>
@@ -817,13 +817,13 @@ Table of Contents
 </div>
 <div class="tocindent">
 <div class="toc">
-<a class="Link" href="#toc-Paragraph-3.6.1.3.1">Paragraph 3.6.1.3.1: Insert</a>
+<a class="Link" href="#toc-Paragraph-3.6.1.3.1">Paragraph 3.6.1.3.1: Insert mode</a>
 </div>
 <div class="toc">
-<a class="Link" href="#toc-Paragraph-3.6.1.3.2">Paragraph 3.6.1.3.2: Automatic</a>
+<a class="Link" href="#toc-Paragraph-3.6.1.3.2">Paragraph 3.6.1.3.2: Automatic insertion mode</a>
 </div>
 <div class="toc">
-<a class="Link" href="#toc-Paragraph-3.6.1.3.3">Paragraph 3.6.1.3.3: Fetch</a>
+<a class="Link" href="#toc-Paragraph-3.6.1.3.3">Paragraph 3.6.1.3.3: Fetch mode</a>
 </div>
 <div class="toc">
 <a class="Link" href="#toc-Paragraph-3.6.1.3.4">Paragraph 3.6.1.3.4: Administrative</a>
@@ -992,14 +992,13 @@ If you use dbVOR as part of a published work, please remember to reference dbVOR
 <blockquote class="Quote">
 Baron RV, Conley YC, Gorin MB, Weeks DE (2014)<br/>
 dbVOR: A database system for importing pedigree, phenotype and genotype data and exporting selected subsets.<br/>
-Bioinformatics. <br/>
-PMID: xxx
+Submitted. 
 </blockquote>
 <div class="Standard">
-as well as citing the web site and the version that you used. For example, the web site citation for version .81 should be: 
+as well as citing the web site and the version that you used. For example, the web site citation for version .95 should be: 
 </div>
 <blockquote class="Quote">
-Baron RV, Conley YC, Gorin MB, Weeks DE (2014) dbVOR (Version .81). <a class="FlexURL" href="http://watson.hgen.pitt.edu">http://watson.hgen.pitt.edu</a> 
+Baron RV, Conley YC, Gorin MB, Weeks DE (2014) dbVOR (Version .95). <a class="FlexURL" href="http://watson.hgen.pitt.edu">http://watson.hgen.pitt.edu</a> 
 </blockquote>
 <h2 class="Section">
 <a class="toc" name="toc-Section-1.5">1.5</a> Support, bug reports, and feedback<a class="Label" name="sec:Support-bugreports-feedback"> </a>
@@ -1008,7 +1007,7 @@ Baron RV, Conley YC, Gorin MB, Weeks DE (2014) dbVOR (Version .81). <a class="Fl
 <a class="toc" name="toc-Subsection-1.5.1">1.5.1</a> dbVOR Google Group
 </h3>
 <div class="Standard">
-dbVOR users are invited to participate in our dbVOR Google Group at <a class="FlexURL" href="https://groups.google.com/forum/#!forum/dbVOR-users">https://groups.google.com/forum/#!forum/dbVOR-users</a>. Support questions should be posted there.
+dbVOR users are invited to participate in our dbVOR Google Group at <a class="FlexURL" href="https://groups.google.com/d/forum/dbvor">https://groups.google.com/d/forum/dbvor</a>. Support questions should be posted there.
 </div>
 <h3 class="Subsection">
 <a class="toc" name="toc-Subsection-1.5.2">1.5.2</a> Bug reports
@@ -6329,13 +6328,7 @@ specifies an explicit name for the <b>log</b> file. The default is &lt;ConfigFil
 <b>-<span class="unknown">\/</span>-replace</b>
 </td>
 <td align="left" valign="top" style="width: 4.6in;">
-<div class="PlainVisible">
-(present/true) enters new records into the database and will replace existing records in the database<b>. -<span class="unknown">\/</span>-replace </b>requires that <b>-<span class="unknown">\/</span>-commit</b> also be specified.
-</div>
-<div class="PlainVisible">
-
-</div>
-
+(present/true) enters records into the database<b>. -<span class="unknown">\/</span>-replace</b> removes (i.e. <b>-<span class="unknown">\/</span>-delete</b>s) matching old database records and creates new database records. This may violate database constraints and not be allowed. See <b>-<span class="unknown">\/</span>-update -<span class="unknown">\/</span>-replace </b>requires that <b>-<span class="unknown">\/</span>-commit</b> also be specified.
 </td>
 
 </tr>
@@ -6426,9 +6419,6 @@ The <b>active</b> field value for a genotype is a reflection of the confidence o
 </div>
 <div class="Standard">
 <b><span class="versalitas">Note: Many other tables populated by the programs below, store an </span></b>-<span class="unknown">\/</span>-active<b> value to indicate the confidence of the measurement. Currently the </b>-<span class="unknown">\/</span>-active<b> values are only used for genotype conflict resolution (described above).</b>
-</div>
-<div class="Standard">
-
 </div>
 <h4 class="Subsubsection">
 <a class="toc" name="toc-Subsubsection-3.3.1.1">3.3.1.1</a> NAME 
@@ -6574,13 +6564,7 @@ dbvor allelemap  <i>{ConfigFile.cfg and/or arguments}</i>
 <b>-<span class="unknown">\/</span>-active</b>
 </td>
 <td align="left" valign="top" style="width: 4.6in;">
-<div class="PlainVisible">
 (int) <b>active</b> flag value to store in database for this entry
-</div>
-<div class="PlainVisible">
-
-</div>
-
 </td>
 
 </tr>
@@ -6921,7 +6905,7 @@ dbvor gmimarker <i> {ConfigFile.cfg and/or arguments}</i>
 <b>-<span class="unknown">\/</span>-active</b>
 </td>
 <td align="left" valign="top" style="width: 4.6in;">
-
+(int) <b>active</b> flag value to store in database for this entry
 </td>
 
 </tr>
@@ -6984,15 +6968,6 @@ dbvor gmimarkeralias <i>{ConfigFile.cfg and/or arguments}</i>
 <table>
 <tr>
 <td align="left" valign="top" style="width: 1.2in;">
-<b>-<span class="unknown">\/</span>-active</b>
-</td>
-<td align="left" valign="top" style="width: 4.6in;">
-
-</td>
-
-</tr>
-<tr>
-<td align="left" valign="top" style="width: 1.2in;">
 <b>-<span class="unknown">\/</span>-input</b>
 </td>
 <td align="left" valign="top" style="width: 4.6in;">
@@ -7032,15 +7007,6 @@ dbvor makeralias  <i>{ConfigFile.cfg and/or arguments}</i>
 </h4>
 <blockquote class="Quote">
 <table>
-<tr>
-<td align="left" valign="top" style="width: 1.2in;">
-<b>-<span class="unknown">\/</span>-active</b>
-</td>
-<td align="left" valign="top" style="width: 4.6in;">
-
-</td>
-
-</tr>
 <tr>
 <td align="left" valign="top" style="width: 1.2in;">
 <b>-<span class="unknown">\/</span>-input</b>
@@ -7111,13 +7077,7 @@ dbvor markerinfo <i> {ConfigFile.cfg and/or arguments}</i>
 <b>-<span class="unknown">\/</span>active</b>
 </td>
 <td align="left" valign="top" style="width: 4.6in;">
-<div class="PlainVisible">
 (int) <b>active</b> flag value to store in database for this entry
-</div>
-<div class="PlainVisible">
-
-</div>
-
 </td>
 
 </tr>
@@ -7287,13 +7247,7 @@ dbvor member <i> {ConfigFile.cfg and/or arguments}</i>
 <b>-<span class="unknown">\/</span>-active</b>
 </td>
 <td align="left" valign="top" style="width: 4.6in;">
-<div class="PlainVisible">
 (int) <b>active</b> flag value to store in database for this entry
-</div>
-<div class="PlainVisible">
-
-</div>
-
 </td>
 
 </tr>
@@ -7465,13 +7419,7 @@ dbvor newmarker  <i>{ConfigFile.cfg and/or arguments}</i>
 <b>-<span class="unknown">\/</span>-active</b>
 </td>
 <td align="left" valign="top" style="width: 4.6in;">
-<div class="PlainVisible">
 (int)<b> active</b> flag value to store in database for this entry
-</div>
-<div class="PlainVisible">
-
-</div>
-
 </td>
 
 </tr>
@@ -7530,13 +7478,7 @@ dbvor sample  <i>{ConfigFile.cfg and/or arguments}</i>
 <b>-<span class="unknown">\/</span>-active</b>
 </td>
 <td align="left" valign="top" style="width: 4.6in;">
-<div class="PlainVisible">
 (int) <b>active</b> flag value to store in database for this entry
-</div>
-<div class="PlainVisible">
-
-</div>
-
 </td>
 
 </tr>
@@ -8081,13 +8023,7 @@ the <b><span class="versalitas">column number</span></b> of the person field
 <b>-<span class="unknown">\/</span>-replace</b>
 </td>
 <td align="left" valign="top" style="width: 4.6in;">
-<div class="PlainVisible">
 (present/true) reloads the genotype entries from the <b>experiment</b> file
-</div>
-<div class="PlainVisible">
-
-</div>
-
 </td>
 
 </tr>
@@ -8867,13 +8803,7 @@ experiment name
 <b><i>-<span class="unknown">\/</span>-genmap</i></b>
 </td>
 <td align="left" valign="top" style="width: 4.3in;">
-<div class="PlainVisible">
-<i>DEPRECATED. item in <b>-<span class="unknown">\/</span>-genmapfield</b> of chosen genetic average distance. Replaced by <b>dbvor gmimarker</b> and <b>dbvor markerinfo</b>.</i>
-</div>
-<div class="PlainVisible">
-
-</div>
-
+<i>DEPRECATED. (int) item in <b>-<span class="unknown">\/</span>-genmapfield</b> of chosen genetic average distance. Replaced by <b>dbvor gmimarker</b> and <b>dbvor markerinfo</b>.</i>
 </td>
 
 </tr>
@@ -9391,14 +9321,7 @@ If there is only one build in the database, we do not require you to specify the
 <b><i>-<span class="unknown">\/</span>-no_markers</i></b>
 </td>
 <td align="left" valign="top" style="width: 4.3in;">
-<div class="PlainVisible">
-
-</div>
-<div class="PlainVisible">
-<i>(present/true) ignore markers listed in the config file. In addition, if there are no marker names listed, do not default to all markers, default to NO markers. With this flag, it is not an error to have no genotype data in the output.</i><br/>
-<i></i>
-</div>
-
+<i>(present/true) ignore markers listed in the config file. In addition, if there are no marker names listed, do not default to all markers, default to NO markers. </i>
 </td>
 
 </tr>
@@ -9407,14 +9330,7 @@ If there is only one build in the database, we do not require you to specify the
 <b><i>-<span class="unknown">\/</span>-no_traits</i></b>
 </td>
 <td align="left" valign="top" style="width: 4.3in;">
-<div class="PlainVisible">
-
-</div>
-<div class="PlainVisible">
-<i>(present/true) ignore any available trait data. With this flag, it is not an error to have no trait data in the output.</i><br/>
-<i></i>
-</div>
-
+<i>(present/true) ignore any available trait data. </i>
 </td>
 
 </tr>
@@ -9520,13 +9436,9 @@ indicates the output format desired. (see table below)
 
 </div>
 <div class="PlainVisible">
-
-</div>
-<div class="PlainVisible">
-<i>ALMOST DEPRECATED(present/true) counts the number of missing markers per person. This inhibits all other output processing and the output from <b>genout</b> is a table showing:</i><br/>
+<i>ALMOST DEPRECATED (present/true) counts the number of missing markers per person. This inhibits all other output processing and the output from <b>genout</b> is a table showing:</i><br/>
 <i>person pedigree &lt;total markers&gt; &lt;missing markers&gt; &lt;found markers&gt;</i><br/>
-<i>The table is sorted by &lt;missing markers&gt; then pedigree and person.</i><br/>
-<i></i>
+<i>The table is sorted by &lt;missing markers&gt; then pedigree and person.</i>
 </div>
 
 </td>
@@ -9729,7 +9641,7 @@ use order presented from the database
 <i>chr</i>:<i>start</i>..<i>end</i>
 </td>
 <td align="left" valign="top" style="width: 3.2in;">
-(list) include all markers on chromosome <i>chr</i> between average genetic positions <i>start</i> thru <i>end</i>. Note: <i>chr</i> is followed by a &ldquo;:&rdquo; and <i>start</i> and <i>end</i> are separated by &ldquo;..&rdquo;. Either <i>start</i> or <i>end</i> can be missing, in which case <i>start</i> is 0 and <i>end</i> is &ldquo;the end&rdquo;. Note: The numbers are decimal fractions.
+(list) include all markers on chromosome <i>chr</i> between average genetic positions <i>start</i> thru <i>end</i>. Note: <i>chr</i> is followed by a &ldquo;:&rdquo; and <i>start</i> and <i>end</i> are separated by &ldquo;..&rdquo;. Either <i>start</i> or <i>end</i> can be missing, in which case <i>start</i> is 0 and <i>end</i> is &ldquo;the end&rdquo;. Note: The values are decimal fractions. Note: All marker positions are chosen from the selected genome build.
 </td>
 
 </tr>
@@ -9741,7 +9653,7 @@ use order presented from the database
 1
 </td>
 <td align="left" valign="top" style="width: 3.2in;">
-(list) includes all markers in the database on a given chromosome
+(list) includes all markers in the database on a given chromosome.
 </td>
 
 </tr>
@@ -9753,7 +9665,7 @@ use order presented from the database
 <i>chr</i>:<i>start</i>..<i>end</i>
 </td>
 <td align="left" valign="top" style="width: 3.2in;">
-(list) include all markers on chromosome <i>chr</i> between physical positions <i>start</i> thru <i>end</i>. Note: <i>chr</i> is followed by a &ldquo;:&rdquo; and <i>start</i> and <i>end</i> are separated by &ldquo;..&rdquo;. Either <i>start</i> or <i>end</i> can be missing, in which case <i>start</i> is 0 and <i>end</i> is &ldquo;the end&rdquo;
+(list) include all markers on chromosome <i>chr</i> between physical positions <i>start</i> thru <i>end</i>. Note: <i>chr</i> is followed by a &ldquo;:&rdquo; and <i>start</i> and <i>end</i> are separated by &ldquo;..&rdquo;. Either <i>start</i> or <i>end</i> can be missing, in which case <i>start</i> is 0 and <i>end</i> is &ldquo;the end&rdquo;. Note: All marker positions are chosen from the selected genome build.
 </td>
 
 </tr>
@@ -9765,7 +9677,7 @@ use order presented from the database
 rs1073516
 </td>
 <td align="left" valign="top" style="width: 3.2in;">
-(list) lists of markers to include. Note: If no marker_info data (i.e. physical or genetic position) exist for the marker, the only way to select it for output is to list it explicitly.
+(list) lists of markers to output. Note: If no marker_info data (i.e. physical or genetic position) exist for the marker, the only way to select it for output is to list it explicitly.
 </td>
 
 </tr>
@@ -9802,7 +9714,7 @@ pedigree:person
 (list) excludes those people with the indicated pedigree and/or person from the list of otherwise included persons.
 </div>
 <div class="PlainVisible">
-A &ldquo;:&rdquo; is used to separate the two parts: the pedigree and the person. Specifying both a pedigree and person will identify a unique individual. You may also specify just the pedigree to select all members in the pedigree (Indicated as &ldquo;pedigree:&rdquo;, viz. omit the person specifier) or specify just the person to select that person id in any and all pedigrees that have the id (indicated as &ldquo;:person&rdquo;, viz. omit the pedigree specifier, You can also omit the &ldquo;:&rdquo; in the latter case.)
+A &ldquo;:&rdquo; is used to separate the two parts: the pedigree and the person. Specifying both a pedigree and person identifies a unique individual. You may also specify just the pedigree to select all members in the pedigree (Indicated as &ldquo;pedigree:&rdquo;, viz. omit the person) or specify just the person to select that person id in all pedigrees that have the id (indicated as &ldquo;:person&rdquo;, viz. omit the pedigree specifier, You can also omit the &ldquo;:&rdquo; in this case.)
 </div>
 
 </td>
@@ -9816,13 +9728,7 @@ A &ldquo;:&rdquo; is used to separate the two parts: the pedigree and the person
 
 </td>
 <td align="left" valign="top" style="width: 3.2in;">
-<div class="PlainVisible">
-(boolean) after persons are selected by the other mechanisms explained in this table (and the trait selection below), add all the other persons in each of the selected pedigrees unless they are explicitly <b>-<span class="unknown">\/</span>-exclude</b>d (above).
-</div>
-<div class="PlainVisible">
-
-</div>
-
+(boolean) after persons are selected by the mechanisms explained in this section (and the trait section below), add all persons in each of the pedigrees that have at least one person selected unless these persons are explicitly <b>-<span class="unknown">\/</span>-exclude</b>d (above).
 </td>
 
 </tr>
@@ -9835,10 +9741,10 @@ pedigree:person
 </td>
 <td align="left" valign="top" style="width: 3.2in;">
 <div class="PlainVisible">
-(list) includes only those people with the indicated pedigree and/or person as explained below. 
+(list) includes only those people with the indicated pedigree and/or person. 
 </div>
 <div class="PlainVisible">
-A &ldquo;:&rdquo; is used to separate the two parts: the pedigree and the person. Specifying both a pedigree and person will identify a unique individual. You may also specify just the pedigree to select all members in the pedigree (Indicated as &ldquo;pedigree:&rdquo;, viz. omit the person specifier) or just the person to select that person id in any and all pedigrees that have the id (indicated as &ldquo;:person&rdquo;, viz. omit the pedigree specifier, You can also omit the &ldquo;:&rdquo; in the latter case.)
+A &ldquo;:&rdquo; is used to separate the pedigree and the person. Specifying both a pedigree and person identifies a unique individual. You may specify just the pedigree to select all members in the pedigree (Indicated as &ldquo;pedigree:&rdquo;, viz. omit the person specifier) or just the person to select that person id in all pedigrees that have the id (indicated as &ldquo;:person&rdquo;, viz. omit the pedigree specifier, You can also omit the &ldquo;:&rdquo; in the latter case.)
 </div>
 
 </td>
@@ -9898,10 +9804,10 @@ or
 </td>
 <td align="left" valign="top" style="width: 3.2in;">
 <div class="PlainVisible">
-(list) includes persons where the corresponding trait <i>name</i> has the values <i>v1</i> or <i>v2.</i> You may indicate multiple values as done here by having them on the same line and separating them with &ldquo;|&rdquo;. Or you can have one value specified on each of several lines as shown in the box to the left.
+(list) includes persons where the indicated trait <i>name</i> has the values <i>v1</i> or <i>v2.</i> You may indicate multiple values as done in the first example by having them on the same line and separating them with &ldquo;|&rdquo;. Or you can have one value specified on each of several lines.
 </div>
 <div class="PlainVisible">
-If at least one trait is selected, only selected traits will be output. Otherwise, the default is to show all traits.
+If at least one trait is selected, only selected traits will appear in the output. Otherwise, the default is to output all traits values.
 </div>
 
 </td>
@@ -9927,7 +9833,7 @@ If at least one trait is selected, only selected traits will be output. Otherwis
 <i>name</i>
 </td>
 <td align="left" valign="top" style="width: 3.2in;">
-(list) selects <i>name</i> to appear in the output. Its value is not constrained in any way. 
+(list) selects trait <i>name</i> to appear in the output. It does not filter the members to output.
 </td>
 
 </tr>
@@ -9984,7 +9890,7 @@ dataset3.txt
 
 </td>
 <td align="left" valign="top" style="width: 3.2in;">
-(list) is a specialization of selecting a marker. It selects marker <i>name</i> measured with the technology <i>T1</i>. You may list multiple technology values, by separating them with &ldquo;|&rdquo; or using separate lines.
+(list) selects genotypes of marker <i>name</i> that were measured with the technology <i>T1</i>. You may list multiple technology names, by separating them with &ldquo;|&rdquo; or using separate lines; the same choices that were explained for <b>trait</b> above.
 </td>
 
 </tr>
@@ -10008,7 +9914,7 @@ dataset3.txt
 
 </td>
 <td align="left" valign="top" style="width: 3.2in;">
-(list) as above, but selects by the experiment of the marker.
+(list) as above, but selects genotypes of the marker coming from the selected experiment. You may list multiple experiment names, by separating them with &ldquo;|&rdquo; or using separate lines; the same choices that were explained for <b>technology</b> above.
 </td>
 
 </tr>
@@ -10030,6 +9936,9 @@ exampletech1
 </blockquote>
 <div class="Paragraph">
 <a class="toc" name="toc-Paragraph-3.5.1.4.5">3.5.1.4.5</a> Filtering Experiment Data
+</div>
+<div class="Standard">
+These options are useful when cleaning reports that some measurements are unreliable. They always specify at least an experiment name.
 </div>
 <blockquote class="Quotation">
 <table>
@@ -10068,9 +9977,6 @@ exampletech1
 <div class="PlainVisible">
 You may list multiple <b>values</b>, by separating them with &ldquo;|&rdquo; or using separate lines.
 </div>
-<div class="PlainVisible">
-
-</div>
 
 </td>
 
@@ -10093,13 +9999,10 @@ You may list multiple <b>values</b>, by separating them with &ldquo;|&rdquo; or 
 </td>
 <td align="left" valign="top" style="width: 3.2in;">
 <div class="PlainVisible">
-(list) as above, but only exclude markers with base pair position between <i>start</i> and <i>end </i>inclusive on chromosome <i>Chr</i>. <i>start</i> may be omitted and defaults to 0, while <i>end</i>, if omitted defaults to a really large number.
+(list) as above, but only exclude markers with base pair position between <i>start</i> and <i>end </i>inclusive on chromosome <i>Chr</i> for the selected person. <i>start</i> may be omitted and defaults to 0, while <i>end</i>, if omitted defaults to the end of the particular chromosome.
 </div>
 <div class="PlainVisible">
 You may list multiple <b>values</b>, by separating them with &ldquo;|&rdquo; or using separate lines.
-</div>
-<div class="PlainVisible">
-
 </div>
 
 </td>
@@ -10123,13 +10026,10 @@ You may list multiple <b>values</b>, by separating them with &ldquo;|&rdquo; or 
 </td>
 <td align="left" valign="top" style="width: 3.2in;">
 <div class="PlainVisible">
-(list) as above, but only exclude the given marker, <i>marker</i> for the indicated person.
+(list) as above, but only exclude a specific marker, <i>marker</i> for the indicated person.
 </div>
 <div class="PlainVisible">
 You may list multiple <b>values</b>, by separating them with &ldquo;|&rdquo; or using separate lines.
-</div>
-<div class="PlainVisible">
-
 </div>
 
 </td>
@@ -10183,7 +10083,7 @@ You may list multiple <b>values</b>, by separating them with &ldquo;|&rdquo; or 
 (list) excludes all markers for person <i>Pped:Pper </i>in experiment, <i>exp.</i> Both <i>Pped</i> and <i>Pper</i> must be specified.
 </div>
 <div class="PlainVisible">
-You may list multiple <b>values</b>, by separating them with &ldquo;|&rdquo; or using separate lines.
+You may list multiple people, by separating them with &ldquo;|&rdquo; or using separate lines.
 </div>
 
 </td>
@@ -10216,10 +10116,10 @@ You may list multiple <b>values</b>, by separating them with &ldquo;|&rdquo; or 
 </td>
 <td align="left" valign="top" style="width: 3.2in;">
 <div class="PlainVisible">
-(boolean) This is a filtering operation but different from those above. It removes all those members from output that have no markers, e.g. founders might not be labeled.
+(boolean) This is a filtering operation but different from those above. It removes all those members from the output that have no markers measured, e.g. founders might not be labeled or the sample may be severely contaminated.
 </div>
 <div class="PlainVisible">
-Note: If <b>-<span class="unknown">\/</span>-fill_pedigree</b> is also set, members are not removed if at least one other member of the pedigree has some markers.
+Note: If <b>-<span class="unknown">\/</span>-fill_pedigree</b> is also set, members of a pedigree are not removed if at least one other member of the pedigree has some measured markers.
 </div>
 
 </td>
@@ -10262,10 +10162,10 @@ genote <b>-<span class="unknown">\/</span>-</b>db &lt;where&gt; <b>-<span class=
 <a class="toc" name="toc-Subsubsection-3.6.1.3">3.6.1.3</a> ARGUMENTS
 </h4>
 <div class="Paragraph">
-<a class="toc" name="toc-Paragraph-3.6.1.3.1">3.6.1.3.1</a> Insert
+<a class="toc" name="toc-Paragraph-3.6.1.3.1">3.6.1.3.1</a> Insert mode
 </div>
 <div class="Standard">
-Insert mode of note entry is requested explicitly by the command <b>genote</b> followed by any of the arguments defined below.
+Insert mode of note entry is requested explicitly by the command <b>genote</b> followed by at least one of the arguments described below. Note: No particular field listed below is required, but typically the note file is specified. (It is possible to carry the note information in the <b>-<span class="unknown">\/</span>-comment</b> or <b>-<span class="unknown">\/</span>-keywords</b>.) Note: This program automatically <b>-<span class="unknown">\/</span>-commit</b>s its data to the database <b><i>note</i></b> table.
 </div>
 <blockquote class="Quotation">
 <table>
@@ -10296,13 +10196,25 @@ comment lines field for the note
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.3in;">
+<b>-<span class="unknown">\/</span>-date</b>
+</td>
+<td align="left" valign="top" style="width: 0.5in;">
+
+</td>
+<td align="left" valign="top" style="width: 4in;">
+a date in MM/DD/YYYY or YYYY-MM-DD format
+</td>
+
+</tr>
+<tr>
+<td align="left" valign="top" style="width: 1.3in;">
 <b>-<span class="unknown">\/</span>-file</b>
 </td>
 <td align="left" valign="top" style="width: 0.5in;">
 <b>-f</b>
 </td>
 <td align="left" valign="top" style="width: 4in;">
-an <i>external file</i> name that the note describes
+an <i>external file</i> name that the note references
 </td>
 
 </tr>
@@ -10326,7 +10238,7 @@ an <i>external file</i> name that the note describes
 <b>-n</b>
 </td>
 <td align="left" valign="top" style="width: 4in;">
-the <i>note file</i> to store in the database
+a <i>note file</i> to store in the database
 </td>
 
 </tr>
@@ -10359,7 +10271,7 @@ the <i>note file</i> to store in the database
 
 </blockquote>
 <div class="Paragraph">
-<a class="toc" name="toc-Paragraph-3.6.1.3.2">3.6.1.3.2</a> Automatic
+<a class="toc" name="toc-Paragraph-3.6.1.3.2">3.6.1.3.2</a> Automatic insertion mode
 </div>
 <div class="Standard">
 Automatic mode of note entry is requested by adding the argument <b>-<span class="unknown">\/</span>-genote</b> to any <b>dbVOR</b> command. 
@@ -10381,10 +10293,10 @@ Automatic mode of note entry is requested by adding the argument <b>-<span class
 </td>
 <td align="left" valign="top" style="width: 4in;">
 <div class="PlainVisible">
-adds one record to the database with the config file as the <i>note file</i> and the log file contents (which is stored) as the <i>external file<b></b></i>. 
+adds one record to the <b><i>note</i></b> table with the <i>Configuration File</i> as the <i>note file</i> and the log file contents of the program becomes the <i>external file</i> (and the file is stored).
 </div>
 <div class="PlainVisible">
-If a <b>-<span class="unknown">\/</span>-genote_note</b> or <b>-<span class="unknown">\/</span>-genote_text</b> field is explicitly given, then the first <i>note</i> record is created with the argument values as the <i>note file </i>and the log contents stored as the <i>external file</i>. A second record is created with the config file as the <i>note file</i> and the log file name as the <i>external file</i>. (The contents are not stored this time.)
+If a <b>-<span class="unknown">\/</span>-genote_note</b> or <b>-<span class="unknown">\/</span>-genote_text</b> field is specified with the program, then two records are added to the <b><i>note</i></b> table. The first <i>note</i> record is created with the argument <b>-<span class="unknown">\/</span>-genote_note</b> values as the <i>note file </i>and the log contents stored as the <i>external file</i>. A second record is created with the <i>Configuration File</i> as the <i>note file</i> and the log file name as the <i>external file</i>. (The contents are not stored a second time.)
 </div>
 
 </td>
@@ -10413,7 +10325,7 @@ a <i>note file</i> to be added to database
 <b>-<span class="unknown">\/</span>-genote_summary</b>
 </td>
 <td align="left" valign="top" style="width: 4in;">
-(list) additional lines to the <b>comment</b> field (may appear multiple times)
+(list) additional lines added to the <b>comment</b> field (may appear multiple times)
 </td>
 
 </tr>
@@ -10422,7 +10334,7 @@ a <i>note file</i> to be added to database
 <b>-<span class="unknown">\/</span>-genote_text</b>
 </td>
 <td align="left" valign="top" style="width: 4in;">
-(list) text to use as the contents of an anonymous <i>note<b> </b>file</i> to be added to the database. The argument may appear multiple times in which case all the text is concatenated.
+(list) text to use as the contents of an anonymous <i>note<b> </b>file</i> to be added to the <b><i>note</i></b> table. If the argument appears multiple times, all the text is concatenated.
 </td>
 
 </tr>
@@ -10431,10 +10343,73 @@ a <i>note file</i> to be added to database
 
 </blockquote>
 <div class="Paragraph">
-<a class="toc" name="toc-Paragraph-3.6.1.3.3">3.6.1.3.3</a> Fetch
+<a class="toc" name="toc-Paragraph-3.6.1.3.3">3.6.1.3.3</a> Fetch mode
 </div>
 <div class="Standard">
-Fetch mode retrieves information from the <i>note</i> table. One argument will indicate how much information is returned and another will serve as a key for retrieving matching records. Note: below &ldquo;date&rdquo; refers to a month, day, year in traditional format mm/dd/yyyy. &ldquo;time&rdquo; has two components: first a &ldquo;date&rdquo; and then the clock time. Clock time is indicated hh:mm:sec.
+Fetch mode retrieves information from the <b><i>note</i></b> table. One argument will indicate how much information is returned and another will serve as a filter for retrieving matching records. 
+</div>
+<div class="Subparagraph">
+Selection:
+</div>
+<div class="Standard">
+One of these note selection modes must be specified.
+</div>
+<blockquote class="Quotation">
+<table>
+<tr>
+<td align="left" valign="top" style="width: 1.2in;">
+<b>argument</b>
+</td>
+<td align="left" valign="top" style="width: 4.6in;">
+<b>meaning</b>
+</td>
+
+</tr>
+<tr>
+<td align="left" valign="top" style="width: 1.2in;">
+<b>-<span class="unknown">\/</span>-fetch</b>
+</td>
+<td align="left" valign="top" style="width: 4.6in;">
+(present/true) print the non-file data for the note entries matching a search and copy the <i>note file</i> and <i>external file</i> data from the database for these entries
+</td>
+
+</tr>
+<tr>
+<td align="left" valign="top" style="width: 1.2in;">
+<b>-<span class="unknown">\/</span>-head</b>
+</td>
+<td align="left" valign="top" style="width: 4.6in;">
+(present/true) for fetch, show only the first 5 lines of the <i>note file</i>
+</td>
+
+</tr>
+<tr>
+<td align="left" valign="top" style="width: 1.2in;">
+<b>-<span class="unknown">\/</span>-list</b>
+</td>
+<td align="left" valign="top" style="width: 4.6in;">
+(present/true) print the non-file data for the note entries matching a search
+</td>
+
+</tr>
+<tr>
+<td align="left" valign="top" style="width: 1.2in;">
+<b>-<span class="unknown">\/</span>-view</b>
+</td>
+<td align="left" valign="top" style="width: 4.6in;">
+(present/true) print the non-file data for the note entries matching a search and print the <i>note file</i> and <i>external file</i> data from the database for these entries
+</td>
+
+</tr>
+
+</table>
+
+</blockquote>
+<div class="Subparagraph">
+Filters:
+</div>
+<div class="Standard">
+One of these filters should be chosen. Note: below &ldquo;date&rdquo; refers to a month, day, year in traditional format mm/dd/yyyy (or yyyy-mm-dd). &ldquo;time&rdquo; has two components: first a &ldquo;date&rdquo; and then the clock time. Clock time is indicated hh:mm:sec.
 </div>
 <blockquote class="Quotation">
 <table>
@@ -10503,24 +10478,6 @@ match note entries with specified <i>external file</i> in <b>filename</b> field
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.2in;">
-<b>-<span class="unknown">\/</span>-fetch</b>
-</td>
-<td align="left" valign="top" style="width: 4.6in;">
-(present/true) print the non-file data for the note entries matching a search and copy the <i>note file</i> and <i>external file</i> data from the database for these entries
-</td>
-
-</tr>
-<tr>
-<td align="left" valign="top" style="width: 1.2in;">
-<b>-<span class="unknown">\/</span>-head</b>
-</td>
-<td align="left" valign="top" style="width: 4.6in;">
-(present/true) for fetch, show only the first 5 lines of the <i>note file</i>
-</td>
-
-</tr>
-<tr>
-<td align="left" valign="top" style="width: 1.2in;">
 <b>-<span class="unknown">\/</span>-id</b>
 </td>
 <td align="left" valign="top" style="width: 4.6in;">
@@ -10534,15 +10491,6 @@ match note entries with specified <i>external file</i> in <b>filename</b> field
 </td>
 <td align="left" valign="top" style="width: 4.6in;">
 match note entries with given word in <b>keywords</b> field
-</td>
-
-</tr>
-<tr>
-<td align="left" valign="top" style="width: 1.2in;">
-<b>-<span class="unknown">\/</span>-list</b>
-</td>
-<td align="left" valign="top" style="width: 4.6in;">
-(present/true) print the non-file data for the note entries matching a search
 </td>
 
 </tr>
@@ -10564,15 +10512,6 @@ specify a time and match note entries with <b>time_stamp</b> &lt;= this time
 </td>
 
 </tr>
-<tr>
-<td align="left" valign="top" style="width: 1.2in;">
-<b>-<span class="unknown">\/</span>-view</b>
-</td>
-<td align="left" valign="top" style="width: 4.6in;">
-(present/true) print the non-file data for the note entries matching a search and print the <i>note file</i> and <i>external file</i> data from the database for these entries
-</td>
-
-</tr>
 
 </table>
 
@@ -10581,7 +10520,7 @@ specify a time and match note entries with <b>time_stamp</b> &lt;= this time
 <a class="toc" name="toc-Paragraph-3.6.1.3.4">3.6.1.3.4</a> Administrative
 </div>
 <div class="Standard">
-These operations can destroy data so be careful.
+These operations do not ask for confirmation and can destroy data; so be careful. In addition, they all imply that a database <b>-<span class="unknown">\/</span>-commit</b> should happen.
 </div>
 <blockquote class="Quotation">
 <table>
@@ -10617,13 +10556,7 @@ These operations can destroy data so be careful.
 <b>-<span class="unknown">\/</span>-drop</b>
 </td>
 <td align="left" valign="top" style="width: 4.6in;">
-<div class="PlainVisible">
 (present/true) drop the database <i>note</i> table
-</div>
-<div class="PlainVisible">
-
-</div>
-
 </td>
 
 </tr>
@@ -10814,10 +10747,10 @@ These operations can destroy data so be careful.
 <a class="toc" name="toc-Appendix-A">A</a> Installing dbVOR<a class="IndexReference" name="entry-Installation-0" href="#index-Installation">↓</a>
 </h1>
 <div class="Standard">
-dbVOR is currently in Alpha test. It is being distributed as a tar.gz format archive file named, <b>dbvor.81.tgz</b>. You should extract this file into an empty directory:
+dbVOR is currently in Alpha test. It is being distributed as a tar.gz format archive file named, <b>dbvor.95.tgz</b>. You should extract this file into an empty directory:
 </div>
 <blockquote class="Quote">
-<b>tar xvzf dbvor.81.tgz</b>
+<b>tar xvzf dbvor.95.tgz</b>
 </blockquote>
 <div class="Standard">
 This will create a dbVOR source tree in the current directory. Several directories will be created. The <b>bin\</b> directory should be put on your execution path. The <b>doc\</b> directory contains useful information. <b>doc\Book\</b> contains this tutorial document in postscript (<b>pdf</b>) and <b>html</b>. And <b>doc\Book\data\</b> contains all the data files refereed to in this tutorial. The <b>sql\</b> directory contains specialized database code for defining the tables in the database. You will need to make a note of the path to the <b>sql\</b> directory for later use. We will refer to it as SQLPATH and use it in section 2.0 of this tutorial. Finally, the <b>dbVORlib\</b> directory should be put on your Python library path. My preference is to locate the Python <b>site-packages\</b> directory on your machine and then create a symbolic link there. Name the link <b>dbVORlib</b> point it to <b>dbVORlib\</b> just extracted from the <b>tar</b> archive, viz.
@@ -11023,7 +10956,7 @@ will exit the mysql shell.
 
 <hr class="footer"/>
 <div class="footer" id="generated-by">
-Document generated by <a href="http://elyxer.nongnu.org/">eLyXer 1.2.2 (2011-06-12)</a> on <span class="create-date">2014-06-12T17:13:00.291404</span>
+Document generated by <a href="http://elyxer.nongnu.org/">eLyXer 1.2.2 (2011-06-12)</a> on <span class="create-date">2014-06-13T12:45:48.597589</span>
 </div>
 </div>
 </body>

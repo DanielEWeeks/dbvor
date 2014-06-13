@@ -1518,11 +1518,60 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(present/true) enters new records into the database and will replace existing
- records in the database
+(present/true) enters records into the database
 \series bold
 .
  -
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-replace
+\series default
+ removes (i.e.
+ 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-delete
+\series default
+s) matching old database records and creates new database records.
+ This may violate database constraints and not be allowed.
+ See 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-update -
 \begin_inset ERT
 status collapsed
 
@@ -1541,7 +1590,7 @@ requires that
 \series bold
 -
 \begin_inset ERT
-status collapsed
+status open
 
 \begin_layout Plain Layout
 
@@ -1555,22 +1604,6 @@ status collapsed
 -commit
 \series default
  also be specified.
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-rcheck{CCCCC verify that replace will enter new records}
-\end_layout
-
-\end_inset
-
-
 \end_layout
 
 \end_inset
@@ -2096,22 +2129,6 @@ status collapsed
 -active
 \series bold
  values are only used for genotype conflict resolution (described above).
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-rcheck{CCCCC verify.}
-\end_layout
-
-\end_inset
-
-
 \end_layout
 
 \begin_layout Subsubsection
@@ -2863,22 +2880,6 @@ status collapsed
 active
 \series default
  flag value to store in database for this entry
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-rcheck{CCCCC tru?}
-\end_layout
-
-\end_inset
-
-
 \end_layout
 
 \end_inset
@@ -4146,19 +4147,11 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-rcheck{(int) CCCCC tru?}
-\end_layout
-
-\end_inset
-
-
+(int) 
+\series bold
+active
+\series default
+ flag value to store in database for this entry
 \end_layout
 
 \end_inset
@@ -4339,57 +4332,10 @@ ARGUMENTS
 
 \begin_layout Quote
 \begin_inset Tabular
-<lyxtabular version="3" rows="2" columns="2">
+<lyxtabular version="3" rows="1" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
 <column alignment="left" valignment="top" width="1.2in">
 <column alignment="left" valignment="top" width="4.6in">
-<row interlinespace="10pt">
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--active
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-rcheck{(int) CCCCC tru?}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
 <row interlinespace="10pt">
 <cell alignment="center" valignment="top" usebox="none">
 \begin_inset Text
@@ -4496,57 +4442,10 @@ ARGUMENTS
 
 \begin_layout Quote
 \begin_inset Tabular
-<lyxtabular version="3" rows="4" columns="2">
+<lyxtabular version="3" rows="3" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
 <column alignment="left" valignment="top" width="1.2in">
 <column alignment="left" valignment="top" width="4.6in">
-<row interlinespace="10pt">
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--active
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-rcheck{(int) CCCCC tru?}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
 <row interlinespace="10pt">
 <cell alignment="center" valignment="top" usebox="none">
 \begin_inset Text
@@ -4841,22 +4740,6 @@ active
 active
 \series default
  flag value to store in database for this entry
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-rcheck{???}
-\end_layout
-
-\end_inset
-
-
 \end_layout
 
 \end_inset
@@ -5460,22 +5343,6 @@ status collapsed
 active
 \series default
  flag value to store in database for this entry
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-rcheck{???}
-\end_layout
-
-\end_inset
-
-
 \end_layout
 
 \end_inset
@@ -6103,22 +5970,6 @@ status collapsed
  flag value to store in database for this entry
 \end_layout
 
-\begin_layout Plain Layout
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-rcheck{???}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
 \end_inset
 </cell>
 </row>
@@ -6307,22 +6158,6 @@ status collapsed
 active
 \series default
  flag value to store in database for this entry
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-rcheck{???}
-\end_layout
-
-\end_inset
-
-
 \end_layout
 
 \end_inset
@@ -8492,22 +8327,6 @@ status collapsed
 experiment
 \series default
  file
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-rcheck{CCCCC what does this do}
-\end_layout
-
-\end_inset
-
-
 \end_layout
 
 \end_inset
@@ -11951,7 +11770,7 @@ status collapsed
 
 \emph on
 DEPRECATED.
- item in 
+ (int) item in 
 \series bold
 -
 \begin_inset ERT
@@ -11978,22 +11797,6 @@ dbvor gmimarker
 dbvor markerinfo
 \series default
 .
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-rcheck{CCCCC type?}
-\end_layout
-
-\end_inset
-
-
 \end_layout
 
 \end_inset
@@ -14296,25 +14099,7 @@ status collapsed
 (present/true) ignore markers listed in the config file.
  In addition, if there are no marker names listed, do not default to all
  markers, default to NO markers.
- With this flag, it is not an error to have no genotype data in the output.
-\end_layout
-
-\begin_layout Plain Layout
-
-\emph on
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-rcheck{CCCCC}
-\end_layout
-
-\end_inset
-
-
+ 
 \end_layout
 
 \end_inset
@@ -14353,25 +14138,7 @@ status collapsed
 
 \emph on
 (present/true) ignore any available trait data.
- With this flag, it is not an error to have no trait data in the output.
-\end_layout
-
-\begin_layout Plain Layout
-
-\emph on
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-rcheck{CCCCC}
-\end_layout
-
-\end_inset
-
-
+ 
 \end_layout
 
 \end_inset
@@ -14864,7 +14631,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \emph on
-ALMOST DEPRECATED(present/true) counts the number of missing markers per
+ALMOST DEPRECATED (present/true) counts the number of missing markers per
  person.
  This inhibits all other output processing and the output from 
 \series bold
@@ -14883,24 +14650,6 @@ person pedigree <total markers> <missing markers> <found markers>
 
 \emph on
 The table is sorted by <missing markers> then pedigree and person.
-\end_layout
-
-\begin_layout Plain Layout
-
-\emph on
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-rcheck{CCCCC check format}
-\end_layout
-
-\end_inset
-
-
 \end_layout
 
 \end_inset
@@ -15913,22 +15662,6 @@ status collapsed
 d (above).
 \end_layout
 
-\begin_layout Plain Layout
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-rcheck{CCCCC verify}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
 \end_inset
 </cell>
 </row>
@@ -16874,22 +16607,6 @@ values
  or using separate lines.
 \end_layout
 
-\begin_layout Plain Layout
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-rcheck{CCCCC verify}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
 \end_inset
 </cell>
 </row>
@@ -17011,22 +16728,6 @@ values
  or using separate lines.
 \end_layout
 
-\begin_layout Plain Layout
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-rcheck{CCCCC verify}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
 \end_inset
 </cell>
 </row>
@@ -17128,22 +16829,6 @@ values
 \end_inset
 
  or using separate lines.
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-rcheck{CCCCC verify}
-\end_layout
-
-\end_inset
-
-
 \end_layout
 
 \end_inset
