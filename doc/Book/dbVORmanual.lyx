@@ -15493,7 +15493,8 @@ the end
 \end_inset
 
 .
- Note: The numbers are decimal fractions.
+ Note: The values are decimal fractions.
+ Note: All marker positions are chosen from the selected genome build.
 \end_layout
 
 \end_inset
@@ -15537,7 +15538,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(list) includes all markers in the database on a given chromosome
+(list) includes all markers in the database on a given chromosome.
 \end_layout
 
 \end_inset
@@ -15657,7 +15658,8 @@ the end
 \begin_inset Quotes erd
 \end_inset
 
-
+.
+ Note: All marker positions are chosen from the selected genome build.
 \end_layout
 
 \end_inset
@@ -15701,7 +15703,7 @@ rs1073516
 \begin_inset Text
 
 \begin_layout Plain Layout
-(list) lists of markers to include.
+(list) lists of markers to output.
  Note: If no marker_info data (i.e.
  physical or genetic position) exist for the marker, the only way to select
  it for output is to list it explicitly.
@@ -15815,7 +15817,7 @@ A
 \end_inset
 
  is used to separate the two parts: the pedigree and the person.
- Specifying both a pedigree and person will identify a unique individual.
+ Specifying both a pedigree and person identifies a unique individual.
  You may also specify just the pedigree to select all members in the pedigree
  (Indicated as 
 \begin_inset Quotes eld
@@ -15826,8 +15828,8 @@ pedigree:
 \end_inset
 
 , viz.
- omit the person specifier) or specify just the person to select that person
- id in any and all pedigrees that have the id (indicated as 
+ omit the person) or specify just the person to select that person id in
+ all pedigrees that have the id (indicated as 
 \begin_inset Quotes eld
 \end_inset
 
@@ -15844,7 +15846,7 @@ pedigree:
 \begin_inset Quotes erd
 \end_inset
 
- in the latter case.)
+ in this case.)
 \end_layout
 
 \end_inset
@@ -15888,9 +15890,10 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(boolean) after persons are selected by the other mechanisms explained in
- this table (and the trait selection below), add all the other persons in
- each of the selected pedigrees unless they are explicitly 
+(boolean) after persons are selected by the mechanisms explained in this
+ section (and the trait section below), add all persons in each of the pedigrees
+ that have at least one person selected unless these persons are explicitly
+ 
 \series bold
 -
 \begin_inset ERT
@@ -15967,8 +15970,7 @@ pedigree:person
 \begin_inset Text
 
 \begin_layout Plain Layout
-(list) includes only those people with the indicated pedigree and/or person
- as explained below.
+(list) includes only those people with the indicated pedigree and/or person.
  
 \end_layout
 
@@ -15981,9 +15983,9 @@ A
 \begin_inset Quotes erd
 \end_inset
 
- is used to separate the two parts: the pedigree and the person.
- Specifying both a pedigree and person will identify a unique individual.
- You may also specify just the pedigree to select all members in the pedigree
+ is used to separate the pedigree and the person.
+ Specifying both a pedigree and person identifies a unique individual.
+ You may specify just the pedigree to select all members in the pedigree
  (Indicated as 
 \begin_inset Quotes eld
 \end_inset
@@ -15994,7 +15996,7 @@ pedigree:
 
 , viz.
  omit the person specifier) or just the person to select that person id
- in any and all pedigrees that have the id (indicated as 
+ in all pedigrees that have the id (indicated as 
 \begin_inset Quotes eld
 \end_inset
 
@@ -16198,7 +16200,7 @@ v2
 \begin_inset Text
 
 \begin_layout Plain Layout
-(list) includes persons where the corresponding trait 
+(list) includes persons where the indicated trait 
 \emph on
 name
 \emph default
@@ -16211,8 +16213,8 @@ v1
 v2.
 
 \emph default
- You may indicate multiple values as done here by having them on the same
- line and separating them with 
+ You may indicate multiple values as done in the first example by having
+ them on the same line and separating them with 
 \begin_inset Quotes eld
 \end_inset
 
@@ -16221,13 +16223,13 @@ v2.
 \end_inset
 
 .
- Or you can have one value specified on each of several lines as shown in
- the box to the left.
+ Or you can have one value specified on each of several lines.
 \end_layout
 
 \begin_layout Plain Layout
-If at least one trait is selected, only selected traits will be output.
- Otherwise, the default is to show all traits.
+If at least one trait is selected, only selected traits will appear in the
+ output.
+ Otherwise, the default is to output all traits values.
 \end_layout
 
 \end_inset
@@ -16337,13 +16339,12 @@ name
 \begin_inset Text
 
 \begin_layout Plain Layout
-(list) selects 
+(list) selects trait 
 \emph on
 name
 \emph default
  to appear in the output.
- Its value is not constrained in any way.
- 
+ It does not filter the members to output.
 \end_layout
 
 \end_inset
@@ -16529,17 +16530,16 @@ T1
 \begin_inset Text
 
 \begin_layout Plain Layout
-(list) is a specialization of selecting a marker.
- It selects marker 
+(list) selects genotypes of marker 
 \emph on
 name
 \emph default
- measured with the technology 
+ that were measured with the technology 
 \emph on
 T1
 \emph default
 .
- You may list multiple technology values, by separating them with 
+ You may list multiple technology names, by separating them with 
 \begin_inset Quotes eld
 \end_inset
 
@@ -16547,7 +16547,11 @@ T1
 \begin_inset Quotes erd
 \end_inset
 
- or using separate lines.
+ or using separate lines; the same choices that were explained for 
+\series bold
+trait
+\series default
+ above.
 \end_layout
 
 \end_inset
@@ -16630,7 +16634,21 @@ E1
 \begin_inset Text
 
 \begin_layout Plain Layout
-(list) as above, but selects by the experiment of the marker.
+(list) as above, but selects genotypes of the marker coming from the selected
+ experiment.
+ You may list multiple experiment names, by separating them with 
+\begin_inset Quotes eld
+\end_inset
+
+|
+\begin_inset Quotes erd
+\end_inset
+
+ or using separate lines; the same choices that were explained for 
+\series bold
+technology
+\series default
+ above.
 \end_layout
 
 \end_inset
@@ -16689,6 +16707,12 @@ exampletech1
 
 \begin_layout Paragraph
 Filtering Experiment Data
+\end_layout
+
+\begin_layout Standard
+These options are useful when cleaning reports that some measurements are
+ unreliable.
+ They always specify at least an experiment name.
 \end_layout
 
 \begin_layout Quotation
@@ -16959,7 +16983,7 @@ inclusive on chromosome
 \emph on
 Chr
 \emph default
-.
+ for the selected person.
  
 \emph on
 start
@@ -16968,7 +16992,7 @@ start
 \emph on
 end
 \emph default
-, if omitted defaults to a really large number.
+, if omitted defaults to the end of the particular chromosome.
 \end_layout
 
 \begin_layout Plain Layout
@@ -17083,7 +17107,7 @@ Pped:Pper:marker
 \begin_inset Text
 
 \begin_layout Plain Layout
-(list) as above, but only exclude the given marker, 
+(list) as above, but only exclude a specific marker, 
 \emph on
 marker
 \emph default
@@ -17350,11 +17374,7 @@ Pper
 \end_layout
 
 \begin_layout Plain Layout
-You may list multiple 
-\series bold
-values
-\series default
-, by separating them with 
+You may list multiple people, by separating them with 
 \begin_inset Quotes eld
 \end_inset
 
@@ -17456,8 +17476,9 @@ status collapsed
 
 \begin_layout Plain Layout
 (boolean) This is a filtering operation but different from those above.
- It removes all those members from output that have no markers, e.g.
- founders might not be labeled.
+ It removes all those members from the output that have no markers measured,
+ e.g.
+ founders might not be labeled or the sample may be severely contaminated.
 \end_layout
 
 \begin_layout Plain Layout
@@ -17478,8 +17499,8 @@ status collapsed
 
 -fill_pedigree
 \series default
- is also set, members are not removed if at least one other member of the
- pedigree has some markers.
+ is also set, members of a pedigree are not removed if at least one other
+ member of the pedigree has some measured markers.
 \end_layout
 
 \end_inset
@@ -17744,7 +17765,7 @@ ARGUMENTS
 \end_layout
 
 \begin_layout Paragraph
-Insert
+Insert mode
 \end_layout
 
 \begin_layout Standard
@@ -17752,12 +17773,72 @@ Insert mode of note entry is requested explicitly by the command
 \series bold
 genote
 \series default
- followed by any of the arguments defined below.
+ followed by at least one of the arguments described below.
+ Note: No particular field listed below is required, but typically the note
+ file is specified.
+ (It is possible to carry the note information in the 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-comment
+\series default
+ or 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-keywords
+\series default
+.) Note: This program automatically 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-commit
+\series default
+s its data to the database 
+\series bold
+\emph on
+note
+\series default
+\emph default
+ table.
 \end_layout
 
 \begin_layout Quotation
 \begin_inset Tabular
-<lyxtabular version="3" rows="7" columns="3">
+<lyxtabular version="3" rows="8" columns="3">
 <features rotate="0" islongtable="true" longtabularalignment="center">
 <column alignment="left" valignment="top" width="1.3in">
 <column alignment="left" valignment="top" width="0.5in">
@@ -17849,6 +17930,50 @@ comment lines field for the note
 </cell>
 </row>
 <row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-date
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+a date in MM/DD/YYYY or YYYY-MM-DD format
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
 <cell alignment="left" valignment="top" usebox="none">
 \begin_inset Text
 
@@ -17892,7 +18017,7 @@ an
 \emph on
 external file
 \emph default
- name that the note describes
+ name that the note references
 \end_layout
 
 \end_inset
@@ -17985,7 +18110,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the 
+a 
 \emph on
 note file
 \emph default
@@ -18101,7 +18226,7 @@ comment
 \end_layout
 
 \begin_layout Paragraph
-Automatic
+Automatic insertion mode
 \end_layout
 
 \begin_layout Standard
@@ -18189,19 +18314,25 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-adds one record to the database with the config file as the 
+adds one record to the 
+\series bold
+\emph on
+note
+\series default
+\emph default
+ table with the 
+\emph on
+Configuration File
+\emph default
+ as the 
 \emph on
 note file
 \emph default
- and the log file contents (which is stored) as the 
+ and the log file contents of the program becomes the 
 \emph on
 external file
-\series bold
 \emph default
-.
-
-\series default
- 
+ (and the file is stored).
 \end_layout
 
 \begin_layout Plain Layout
@@ -18239,11 +18370,36 @@ status collapsed
 
 -genote_text
 \series default
- field is explicitly given, then the first 
+ field is specified with the program, then two records are added to the
+ 
+\series bold
+\emph on
+note
+\series default
+\emph default
+ table.
+ The first 
 \emph on
 note
 \emph default
- record is created with the argument values as the 
+ record is created with the argument 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-genote_note
+\series default
+ values as the 
 \emph on
 note file 
 \emph default
@@ -18252,7 +18408,11 @@ and the log contents stored as the
 external file
 \emph default
 .
- A second record is created with the config file as the 
+ A second record is created with the 
+\emph on
+Configuration File
+\emph default
+ as the 
 \emph on
 note file
 \emph default
@@ -18261,7 +18421,7 @@ note file
 external file
 \emph default
 .
- (The contents are not stored this time.)
+ (The contents are not stored a second time.)
 \end_layout
 
 \end_inset
@@ -18374,7 +18534,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(list) additional lines to the 
+(list) additional lines added to the 
 \series bold
 comment
 \series default
@@ -18421,9 +18581,14 @@ note
 \series default
 file
 \emph default
- to be added to the database.
- The argument may appear multiple times in which case all the text is concatenat
-ed.
+ to be added to the 
+\series bold
+\emph on
+note
+\series default
+\emph default
+ table.
+ If the argument appears multiple times, all the text is concatenated.
 \end_layout
 
 \end_inset
@@ -18437,17 +18602,233 @@ ed.
 \end_layout
 
 \begin_layout Paragraph
-Fetch
+Fetch mode
 \end_layout
 
 \begin_layout Standard
 Fetch mode retrieves information from the 
+\series bold
 \emph on
 note
+\series default
 \emph default
  table.
  One argument will indicate how much information is returned and another
- will serve as a key for retrieving matching records.
+ will serve as a filter for retrieving matching records.
+ 
+\end_layout
+
+\begin_layout Subparagraph
+Selection:
+\end_layout
+
+\begin_layout Standard
+One of these note selection modes must be specified.
+\end_layout
+
+\begin_layout Quotation
+\begin_inset Tabular
+<lyxtabular version="3" rows="5" columns="2">
+<features rotate="0" islongtable="true" longtabularalignment="center">
+<column alignment="left" valignment="top" width="1.2in">
+<column alignment="left" valignment="top" width="4.6in">
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+argument
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+meaning
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-fetch
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+(present/true) print the non-file data for the note entries matching a search
+ and copy the 
+\emph on
+note file
+\emph default
+ and 
+\emph on
+external file
+\emph default
+ data from the database for these entries
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-head
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+(present/true) for fetch, show only the first 5 lines of the 
+\emph on
+note file
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-list
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+(present/true) print the non-file data for the note entries matching a search
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-view
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+(present/true) print the non-file data for the note entries matching a search
+ and print the 
+\emph on
+note file
+\emph default
+ and 
+\emph on
+external file
+\emph default
+ data from the database for these entries
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subparagraph
+Filters:
+\end_layout
+
+\begin_layout Standard
+One of these filters should be chosen.
  Note: below 
 \begin_inset Quotes eld
 \end_inset
@@ -18456,7 +18837,7 @@ date
 \begin_inset Quotes erd
 \end_inset
 
- refers to a month, day, year in traditional format mm/dd/yyyy.
+ refers to a month, day, year in traditional format mm/dd/yyyy (or yyyy-mm-dd).
  
 \begin_inset Quotes eld
 \end_inset
@@ -18479,7 +18860,7 @@ date
 
 \begin_layout Quotation
 \begin_inset Tabular
-<lyxtabular version="3" rows="15" columns="2">
+<lyxtabular version="3" rows="11" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
 <column alignment="left" valignment="top" width="1.2in">
 <column alignment="left" valignment="top" width="4.6in">
@@ -18765,87 +19146,6 @@ status collapsed
 
 \end_inset
 
--fetch
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-(present/true) print the non-file data for the note entries matching a search
- and copy the 
-\emph on
-note file
-\emph default
- and 
-\emph on
-external file
-\emph default
- data from the database for these entries
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row interlinespace="10pt">
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--head
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-(present/true) for fetch, show only the first 5 lines of the 
-\emph on
-note file
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row interlinespace="10pt">
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
 -id
 \end_layout
 
@@ -18899,41 +19199,6 @@ match note entries with given word in
 keywords
 \series default
  field
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row interlinespace="10pt">
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--list
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-(present/true) print the non-file data for the note entries matching a search
 \end_layout
 
 \end_inset
@@ -19017,12 +19282,21 @@ time_stamp
 \end_inset
 </cell>
 </row>
-<row interlinespace="10pt">
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
+</lyxtabular>
 
-\begin_layout Plain Layout
+\end_inset
 
+
+\end_layout
+
+\begin_layout Paragraph
+Administrative
+\end_layout
+
+\begin_layout Standard
+These operations do not ask for confirmation and can destroy data; so be
+ careful.
+ In addition, they all imply that a database 
 \series bold
 -
 \begin_inset ERT
@@ -19037,43 +19311,9 @@ status collapsed
 
 \end_inset
 
--view
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-(present/true) print the non-file data for the note entries matching a search
- and print the 
-\emph on
-note file
-\emph default
- and 
-\emph on
-external file
-\emph default
- data from the database for these entries
-\end_layout
-
-\end_inset
-</cell>
-</row>
-</lyxtabular>
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Paragraph
-Administrative
-\end_layout
-
-\begin_layout Standard
-These operations can destroy data so be careful.
+-commit
+\series default
+ should happen.
 \end_layout
 
 \begin_layout Quotation
@@ -19216,22 +19456,6 @@ status collapsed
 note
 \emph default
  table
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-rcheck{CCCCC is --commit necessary}
-\end_layout
-
-\end_inset
-
-
 \end_layout
 
 \end_inset

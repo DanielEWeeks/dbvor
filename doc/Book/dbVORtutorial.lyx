@@ -592,21 +592,17 @@ dbVOR: A database system for importing pedigree, phenotype and genotype
 \begin_inset Newline newline
 \end_inset
 
-Bioinformatics.
+Submitted.
  
-\begin_inset Newline newline
-\end_inset
-
-PMID: xxx
 \end_layout
 
 \begin_layout Standard
 as well as citing the web site and the version that you used.
- For example, the web site citation for version .81 should be: 
+ For example, the web site citation for version .95 should be: 
 \end_layout
 
 \begin_layout Quote
-Baron RV, Conley YC, Gorin MB, Weeks DE (2014) dbVOR (Version .81).
+Baron RV, Conley YC, Gorin MB, Weeks DE (2014) dbVOR (Version .95).
  
 \begin_inset Flex URL
 status open
@@ -639,11 +635,11 @@ dbVOR Google Group
 \begin_layout Standard
 dbVOR users are invited to participate in our dbVOR Google Group at 
 \begin_inset Flex URL
-status collapsed
+status open
 
 \begin_layout Plain Layout
 
-https://groups.google.com/forum/#!forum/dbVOR-users
+https://groups.google.com/d/forum/dbvor
 \end_layout
 
 \end_inset
@@ -23829,7 +23825,7 @@ Installation
 dbVOR is currently in Alpha test.
  It is being distributed as a tar.gz format archive file named, 
 \series bold
-dbvor.81.tgz
+dbvor.95.tgz
 \series default
 .
  You should extract this file into an empty directory:
@@ -23838,7 +23834,7 @@ dbvor.81.tgz
 \begin_layout Quote
 
 \series bold
-tar xvzf dbvor.81.tgz
+tar xvzf dbvor.95.tgz
 \end_layout
 
 \begin_layout Standard
