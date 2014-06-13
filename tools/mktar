@@ -1,4 +1,6 @@
-/usr/bin/tar cvzfn dbvor.tgz -s "%^%dbvor.95/%" \
+V=.95
+
+/usr/bin/tar cvzfn dbvor$V.tgz -s "%^%dbvor$V/%" \
 --exclude *.pyc  --exclude doc/Book/dbVORtutorial.toc.html \
 bin/dbvor bin/geno bin/geno{i,a,x} bin/genout bin/genote \
 dbVORlib/*py dbVORlib/select/*py dbVORlib/table/*py \
