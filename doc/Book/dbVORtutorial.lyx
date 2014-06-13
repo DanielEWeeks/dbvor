@@ -208,8 +208,8 @@ http://watson.hgen.pitt.edu/register/docs/dbvor.html
 
 \end_inset
 
- contains this document in PDF as well as in HTML format and it also contains
- other dbVOR specific materials.
+ contains links to this document in PDF as well as in HTML format and it
+ also contains links in other dbVOR specific materials.
 \end_layout
 
 \begin_layout Standard
@@ -288,6 +288,24 @@ reference "chap:Appendix-B"
 
  presents some of the operational details using a MySQL database.
  
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+The web page 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+http://watson.hgen.pitt.edu/register/docs/dbvor.html
+\end_layout
+
+\end_inset
+
+ contains links to this document in PDF as well as in HTML format and it
+ also contains links to other dbVOR specific materials.
 \end_layout
 
 \begin_layout Section
