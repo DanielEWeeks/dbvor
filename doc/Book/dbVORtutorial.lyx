@@ -249,6 +249,48 @@ Introduction
 \end_layout
 
 \begin_layout Section
+Organization of this Document
+\end_layout
+
+\begin_layout Standard
+After this Introduction, this document is divided into two complementary
+ parts: a Tutorial in Chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Tutorial"
+
+\end_inset
+
+, and a Manual in Chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Manual"
+
+\end_inset
+
+.
+ We recommend reading the dbVOR Tutorial first to better understand its
+ use and to see a typical work flow.
+ Appendix 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Appendix-A"
+
+\end_inset
+
+ explains how to install the dbVOR package.
+ Appendix 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Appendix-B"
+
+\end_inset
+
+ presents some of the operational details using a MySQL database.
+ 
+\end_layout
+
+\begin_layout Section
 Motivation
 \end_layout
 
@@ -369,6 +411,13 @@ The current implementation of dbVOR is coded in the Python language version
 
 \begin_layout Section
 Prerequisites
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Prerequisites"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -562,7 +611,14 @@ Detailed installation instructions for the
 \series bold
  dbVOR
 \series default
- tar.gz can be found in Appendix A.
+ tar.gz can be found in Appendix 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Appendix-A"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Section
@@ -762,34 +818,6 @@ http://watson.hgen.pitt.edu
 \end_inset
 
 
-\end_layout
-
-\begin_layout Section
-Organization of this Document
-\end_layout
-
-\begin_layout Standard
-This document is divided into two complementary parts: a Tutorial in Chapter
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "chap:Tutorial"
-
-\end_inset
-
-, and a Manual in Chapter 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "chap:Manual"
-
-\end_inset
-
-.
- We recommend reading the dbVOR Tutorial first to better understand its
- use and to see a typical work flow.
- Appendix A explains how to install the dbVOR package.
- Appendix B presents some of the operational details using a MySQL database.
- 
 \end_layout
 
 \begin_layout Section
@@ -23792,6 +23820,2336 @@ filename "dbVORmanual.lyx"
 
 \end_layout
 
+\begin_layout Section
+License agreement
+\end_layout
+
+\begin_layout Standard
+dbVOR is distributed under the GNU General Public License Version 3.
+\end_layout
+
+\begin_layout Subsection
+GNU General Public License Version 3 for dbVOR
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:GNU-General-Public"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout LyX-Code
+                    GNU GENERAL PUBLIC LICENSE
+\end_layout
+
+\begin_layout LyX-Code
+                       Version 3, 29 June 2007
+\end_layout
+
+\begin_layout LyX-Code
+ Copyright (C) 2007 Free Software Foundation, Inc.
+ <http://fsf.org/>
+\end_layout
+
+\begin_layout LyX-Code
+ Everyone is permitted to copy and distribute verbatim copies
+\end_layout
+
+\begin_layout LyX-Code
+ of this license document, but changing it is not allowed.
+\end_layout
+
+\begin_layout LyX-Code
+                            Preamble
+\end_layout
+
+\begin_layout LyX-Code
+  The GNU General Public License is a free, copyleft license for
+\end_layout
+
+\begin_layout LyX-Code
+software and other kinds of works.
+\end_layout
+
+\begin_layout LyX-Code
+  The licenses for most software and other practical works are designed
+\end_layout
+
+\begin_layout LyX-Code
+to take away your freedom to share and change the works.
+  By contrast,
+\end_layout
+
+\begin_layout LyX-Code
+the GNU General Public License is intended to guarantee your freedom to
+\end_layout
+
+\begin_layout LyX-Code
+share and change all versions of a program--to make sure it remains free
+\end_layout
+
+\begin_layout LyX-Code
+software for all its users.
+  We, the Free Software Foundation, use the
+\end_layout
+
+\begin_layout LyX-Code
+GNU General Public License for most of our software; it applies also to
+\end_layout
+
+\begin_layout LyX-Code
+any other work released this way by its authors.
+  You can apply it to
+\end_layout
+
+\begin_layout LyX-Code
+your programs, too.
+\end_layout
+
+\begin_layout LyX-Code
+  When we speak of free software, we are referring to freedom, not
+\end_layout
+
+\begin_layout LyX-Code
+price.
+  Our General Public Licenses are designed to make sure that you
+\end_layout
+
+\begin_layout LyX-Code
+have the freedom to distribute copies of free software (and charge for
+\end_layout
+
+\begin_layout LyX-Code
+them if you wish), that you receive source code or can get it if you
+\end_layout
+
+\begin_layout LyX-Code
+want it, that you can change the software or use pieces of it in new
+\end_layout
+
+\begin_layout LyX-Code
+free programs, and that you know you can do these things.
+\end_layout
+
+\begin_layout LyX-Code
+  To protect your rights, we need to prevent others from denying you
+\end_layout
+
+\begin_layout LyX-Code
+these rights or asking you to surrender the rights.
+  Therefore, you have
+\end_layout
+
+\begin_layout LyX-Code
+certain responsibilities if you distribute copies of the software, or if
+\end_layout
+
+\begin_layout LyX-Code
+you modify it: responsibilities to respect the freedom of others.
+\end_layout
+
+\begin_layout LyX-Code
+  For example, if you distribute copies of such a program, whether
+\end_layout
+
+\begin_layout LyX-Code
+gratis or for a fee, you must pass on to the recipients the same
+\end_layout
+
+\begin_layout LyX-Code
+freedoms that you received.
+  You must make sure that they, too, receive
+\end_layout
+
+\begin_layout LyX-Code
+or can get the source code.
+  And you must show them these terms so they
+\end_layout
+
+\begin_layout LyX-Code
+know their rights.
+\end_layout
+
+\begin_layout LyX-Code
+  Developers that use the GNU GPL protect your rights with two steps:
+\end_layout
+
+\begin_layout LyX-Code
+(1) assert copyright on the software, and (2) offer you this License
+\end_layout
+
+\begin_layout LyX-Code
+giving you legal permission to copy, distribute and/or modify it.
+\end_layout
+
+\begin_layout LyX-Code
+  For the developers' and authors' protection, the GPL clearly explains
+\end_layout
+
+\begin_layout LyX-Code
+that there is no warranty for this free software.
+  For both users' and
+\end_layout
+
+\begin_layout LyX-Code
+authors' sake, the GPL requires that modified versions be marked as
+\end_layout
+
+\begin_layout LyX-Code
+changed, so that their problems will not be attributed erroneously to
+\end_layout
+
+\begin_layout LyX-Code
+authors of previous versions.
+\end_layout
+
+\begin_layout LyX-Code
+  Some devices are designed to deny users access to install or run
+\end_layout
+
+\begin_layout LyX-Code
+modified versions of the software inside them, although the manufacturer
+\end_layout
+
+\begin_layout LyX-Code
+can do so.
+  This is fundamentally incompatible with the aim of
+\end_layout
+
+\begin_layout LyX-Code
+protecting users' freedom to change the software.
+  The systematic
+\end_layout
+
+\begin_layout LyX-Code
+pattern of such abuse occurs in the area of products for individuals to
+\end_layout
+
+\begin_layout LyX-Code
+use, which is precisely where it is most unacceptable.
+  Therefore, we
+\end_layout
+
+\begin_layout LyX-Code
+have designed this version of the GPL to prohibit the practice for those
+\end_layout
+
+\begin_layout LyX-Code
+products.
+  If such problems arise substantially in other domains, we
+\end_layout
+
+\begin_layout LyX-Code
+stand ready to extend this provision to those domains in future versions
+\end_layout
+
+\begin_layout LyX-Code
+of the GPL, as needed to protect the freedom of users.
+\end_layout
+
+\begin_layout LyX-Code
+  Finally, every program is threatened constantly by software patents.
+\end_layout
+
+\begin_layout LyX-Code
+States should not allow patents to restrict development and use of
+\end_layout
+
+\begin_layout LyX-Code
+software on general-purpose computers, but in those that do, we wish to
+\end_layout
+
+\begin_layout LyX-Code
+avoid the special danger that patents applied to a free program could
+\end_layout
+
+\begin_layout LyX-Code
+make it effectively proprietary.
+  To prevent this, the GPL assures that
+\end_layout
+
+\begin_layout LyX-Code
+patents cannot be used to render the program non-free.
+\end_layout
+
+\begin_layout LyX-Code
+  The precise terms and conditions for copying, distribution and
+\end_layout
+
+\begin_layout LyX-Code
+modification follow.
+\end_layout
+
+\begin_layout LyX-Code
+                       TERMS AND CONDITIONS
+\end_layout
+
+\begin_layout LyX-Code
+  0.
+ Definitions.
+\end_layout
+
+\begin_layout LyX-Code
+  "This License" refers to version 3 of the GNU General Public License.
+\end_layout
+
+\begin_layout LyX-Code
+  "Copyright" also means copyright-like laws that apply to other kinds of
+\end_layout
+
+\begin_layout LyX-Code
+works, such as semiconductor masks.
+\end_layout
+
+\begin_layout LyX-Code
+  "The Program" refers to any copyrightable work licensed under this
+\end_layout
+
+\begin_layout LyX-Code
+License.
+  Each licensee is addressed as "you".
+  "Licensees" and
+\end_layout
+
+\begin_layout LyX-Code
+"recipients" may be individuals or organizations.
+\end_layout
+
+\begin_layout LyX-Code
+  To "modify" a work means to copy from or adapt all or part of the work
+\end_layout
+
+\begin_layout LyX-Code
+in a fashion requiring copyright permission, other than the making of an
+\end_layout
+
+\begin_layout LyX-Code
+exact copy.
+  The resulting work is called a "modified version" of the
+\end_layout
+
+\begin_layout LyX-Code
+earlier work or a work "based on" the earlier work.
+\end_layout
+
+\begin_layout LyX-Code
+  A "covered work" means either the unmodified Program or a work based
+\end_layout
+
+\begin_layout LyX-Code
+on the Program.
+\end_layout
+
+\begin_layout LyX-Code
+  To "propagate" a work means to do anything with it that, without
+\end_layout
+
+\begin_layout LyX-Code
+permission, would make you directly or secondarily liable for
+\end_layout
+
+\begin_layout LyX-Code
+infringement under applicable copyright law, except executing it on a
+\end_layout
+
+\begin_layout LyX-Code
+computer or modifying a private copy.
+  Propagation includes copying,
+\end_layout
+
+\begin_layout LyX-Code
+distribution (with or without modification), making available to the
+\end_layout
+
+\begin_layout LyX-Code
+public, and in some countries other activities as well.
+\end_layout
+
+\begin_layout LyX-Code
+  To "convey" a work means any kind of propagation that enables other
+\end_layout
+
+\begin_layout LyX-Code
+parties to make or receive copies.
+  Mere interaction with a user through
+\end_layout
+
+\begin_layout LyX-Code
+a computer network, with no transfer of a copy, is not conveying.
+\end_layout
+
+\begin_layout LyX-Code
+  An interactive user interface displays "Appropriate Legal Notices"
+\end_layout
+
+\begin_layout LyX-Code
+to the extent that it includes a convenient and prominently visible
+\end_layout
+
+\begin_layout LyX-Code
+feature that (1) displays an appropriate copyright notice, and (2)
+\end_layout
+
+\begin_layout LyX-Code
+tells the user that there is no warranty for the work (except to the
+\end_layout
+
+\begin_layout LyX-Code
+extent that warranties are provided), that licensees may convey the
+\end_layout
+
+\begin_layout LyX-Code
+work under this License, and how to view a copy of this License.
+  If
+\end_layout
+
+\begin_layout LyX-Code
+the interface presents a list of user commands or options, such as a
+\end_layout
+
+\begin_layout LyX-Code
+menu, a prominent item in the list meets this criterion.
+\end_layout
+
+\begin_layout LyX-Code
+  1.
+ Source Code.
+\end_layout
+
+\begin_layout LyX-Code
+  The "source code" for a work means the preferred form of the work
+\end_layout
+
+\begin_layout LyX-Code
+for making modifications to it.
+  "Object code" means any non-source
+\end_layout
+
+\begin_layout LyX-Code
+form of a work.
+\end_layout
+
+\begin_layout LyX-Code
+  A "Standard Interface" means an interface that either is an official
+\end_layout
+
+\begin_layout LyX-Code
+standard defined by a recognized standards body, or, in the case of
+\end_layout
+
+\begin_layout LyX-Code
+interfaces specified for a particular programming language, one that
+\end_layout
+
+\begin_layout LyX-Code
+is widely used among developers working in that language.
+\end_layout
+
+\begin_layout LyX-Code
+  The "System Libraries" of an executable work include anything, other
+\end_layout
+
+\begin_layout LyX-Code
+than the work as a whole, that (a) is included in the normal form of
+\end_layout
+
+\begin_layout LyX-Code
+packaging a Major Component, but which is not part of that Major
+\end_layout
+
+\begin_layout LyX-Code
+Component, and (b) serves only to enable use of the work with that
+\end_layout
+
+\begin_layout LyX-Code
+Major Component, or to implement a Standard Interface for which an
+\end_layout
+
+\begin_layout LyX-Code
+implementation is available to the public in source code form.
+  A
+\end_layout
+
+\begin_layout LyX-Code
+"Major Component", in this context, means a major essential component
+\end_layout
+
+\begin_layout LyX-Code
+(kernel, window system, and so on) of the specific operating system
+\end_layout
+
+\begin_layout LyX-Code
+(if any) on which the executable work runs, or a compiler used to
+\end_layout
+
+\begin_layout LyX-Code
+produce the work, or an object code interpreter used to run it.
+\end_layout
+
+\begin_layout LyX-Code
+  The "Corresponding Source" for a work in object code form means all
+\end_layout
+
+\begin_layout LyX-Code
+the source code needed to generate, install, and (for an executable
+\end_layout
+
+\begin_layout LyX-Code
+work) run the object code and to modify the work, including scripts to
+\end_layout
+
+\begin_layout LyX-Code
+control those activities.
+  However, it does not include the work's
+\end_layout
+
+\begin_layout LyX-Code
+System Libraries, or general-purpose tools or generally available free
+\end_layout
+
+\begin_layout LyX-Code
+programs which are used unmodified in performing those activities but
+\end_layout
+
+\begin_layout LyX-Code
+which are not part of the work.
+  For example, Corresponding Source
+\end_layout
+
+\begin_layout LyX-Code
+includes interface definition files associated with source files for
+\end_layout
+
+\begin_layout LyX-Code
+the work, and the source code for shared libraries and dynamically
+\end_layout
+
+\begin_layout LyX-Code
+linked subprograms that the work is specifically designed to require,
+\end_layout
+
+\begin_layout LyX-Code
+such as by intimate data communication or control flow between those
+\end_layout
+
+\begin_layout LyX-Code
+subprograms and other parts of the work.
+\end_layout
+
+\begin_layout LyX-Code
+  The Corresponding Source need not include anything that users
+\end_layout
+
+\begin_layout LyX-Code
+can regenerate automatically from other parts of the Corresponding
+\end_layout
+
+\begin_layout LyX-Code
+Source.
+\end_layout
+
+\begin_layout LyX-Code
+  The Corresponding Source for a work in source code form is that
+\end_layout
+
+\begin_layout LyX-Code
+same work.
+\end_layout
+
+\begin_layout LyX-Code
+  2.
+ Basic Permissions.
+\end_layout
+
+\begin_layout LyX-Code
+  All rights granted under this License are granted for the term of
+\end_layout
+
+\begin_layout LyX-Code
+copyright on the Program, and are irrevocable provided the stated
+\end_layout
+
+\begin_layout LyX-Code
+conditions are met.
+  This License explicitly affirms your unlimited
+\end_layout
+
+\begin_layout LyX-Code
+permission to run the unmodified Program.
+  The output from running a
+\end_layout
+
+\begin_layout LyX-Code
+covered work is covered by this License only if the output, given its
+\end_layout
+
+\begin_layout LyX-Code
+content, constitutes a covered work.
+  This License acknowledges your
+\end_layout
+
+\begin_layout LyX-Code
+rights of fair use or other equivalent, as provided by copyright law.
+\end_layout
+
+\begin_layout LyX-Code
+  You may make, run and propagate covered works that you do not
+\end_layout
+
+\begin_layout LyX-Code
+convey, without conditions so long as your license otherwise remains
+\end_layout
+
+\begin_layout LyX-Code
+in force.
+  You may convey covered works to others for the sole purpose
+\end_layout
+
+\begin_layout LyX-Code
+of having them make modifications exclusively for you, or provide you
+\end_layout
+
+\begin_layout LyX-Code
+with facilities for running those works, provided that you comply with
+\end_layout
+
+\begin_layout LyX-Code
+the terms of this License in conveying all material for which you do
+\end_layout
+
+\begin_layout LyX-Code
+not control copyright.
+  Those thus making or running the covered works
+\end_layout
+
+\begin_layout LyX-Code
+for you must do so exclusively on your behalf, under your direction
+\end_layout
+
+\begin_layout LyX-Code
+and control, on terms that prohibit them from making any copies of
+\end_layout
+
+\begin_layout LyX-Code
+your copyrighted material outside their relationship with you.
+\end_layout
+
+\begin_layout LyX-Code
+  Conveying under any other circumstances is permitted solely under
+\end_layout
+
+\begin_layout LyX-Code
+the conditions stated below.
+  Sublicensing is not allowed; section 10
+\end_layout
+
+\begin_layout LyX-Code
+makes it unnecessary.
+\end_layout
+
+\begin_layout LyX-Code
+  3.
+ Protecting Users' Legal Rights From Anti-Circumvention Law.
+\end_layout
+
+\begin_layout LyX-Code
+  No covered work shall be deemed part of an effective technological
+\end_layout
+
+\begin_layout LyX-Code
+measure under any applicable law fulfilling obligations under article
+\end_layout
+
+\begin_layout LyX-Code
+11 of the WIPO copyright treaty adopted on 20 December 1996, or
+\end_layout
+
+\begin_layout LyX-Code
+similar laws prohibiting or restricting circumvention of such
+\end_layout
+
+\begin_layout LyX-Code
+measures.
+\end_layout
+
+\begin_layout LyX-Code
+  When you convey a covered work, you waive any legal power to forbid
+\end_layout
+
+\begin_layout LyX-Code
+circumvention of technological measures to the extent such circumvention
+\end_layout
+
+\begin_layout LyX-Code
+is effected by exercising rights under this License with respect to
+\end_layout
+
+\begin_layout LyX-Code
+the covered work, and you disclaim any intention to limit operation or
+\end_layout
+
+\begin_layout LyX-Code
+modification of the work as a means of enforcing, against the work's
+\end_layout
+
+\begin_layout LyX-Code
+users, your or third parties' legal rights to forbid circumvention of
+\end_layout
+
+\begin_layout LyX-Code
+technological measures.
+\end_layout
+
+\begin_layout LyX-Code
+  4.
+ Conveying Verbatim Copies.
+\end_layout
+
+\begin_layout LyX-Code
+  You may convey verbatim copies of the Program's source code as you
+\end_layout
+
+\begin_layout LyX-Code
+receive it, in any medium, provided that you conspicuously and
+\end_layout
+
+\begin_layout LyX-Code
+appropriately publish on each copy an appropriate copyright notice;
+\end_layout
+
+\begin_layout LyX-Code
+keep intact all notices stating that this License and any
+\end_layout
+
+\begin_layout LyX-Code
+non-permissive terms added in accord with section 7 apply to the code;
+\end_layout
+
+\begin_layout LyX-Code
+keep intact all notices of the absence of any warranty; and give all
+\end_layout
+
+\begin_layout LyX-Code
+recipients a copy of this License along with the Program.
+\end_layout
+
+\begin_layout LyX-Code
+  You may charge any price or no price for each copy that you convey,
+\end_layout
+
+\begin_layout LyX-Code
+and you may offer support or warranty protection for a fee.
+\end_layout
+
+\begin_layout LyX-Code
+  5.
+ Conveying Modified Source Versions.
+\end_layout
+
+\begin_layout LyX-Code
+  You may convey a work based on the Program, or the modifications to
+\end_layout
+
+\begin_layout LyX-Code
+produce it from the Program, in the form of source code under the
+\end_layout
+
+\begin_layout LyX-Code
+terms of section 4, provided that you also meet all of these conditions:
+\end_layout
+
+\begin_layout LyX-Code
+    a) The work must carry prominent notices stating that you modified
+\end_layout
+
+\begin_layout LyX-Code
+    it, and giving a relevant date.
+\end_layout
+
+\begin_layout LyX-Code
+    b) The work must carry prominent notices stating that it is
+\end_layout
+
+\begin_layout LyX-Code
+    released under this License and any conditions added under section
+\end_layout
+
+\begin_layout LyX-Code
+    7.
+  This requirement modifies the requirement in section 4 to
+\end_layout
+
+\begin_layout LyX-Code
+    "keep intact all notices".
+\end_layout
+
+\begin_layout LyX-Code
+    c) You must license the entire work, as a whole, under this
+\end_layout
+
+\begin_layout LyX-Code
+    License to anyone who comes into possession of a copy.
+  This
+\end_layout
+
+\begin_layout LyX-Code
+    License will therefore apply, along with any applicable section 7
+\end_layout
+
+\begin_layout LyX-Code
+    additional terms, to the whole of the work, and all its parts,
+\end_layout
+
+\begin_layout LyX-Code
+    regardless of how they are packaged.
+  This License gives no
+\end_layout
+
+\begin_layout LyX-Code
+    permission to license the work in any other way, but it does not
+\end_layout
+
+\begin_layout LyX-Code
+    invalidate such permission if you have separately received it.
+\end_layout
+
+\begin_layout LyX-Code
+    d) If the work has interactive user interfaces, each must display
+\end_layout
+
+\begin_layout LyX-Code
+    Appropriate Legal Notices; however, if the Program has interactive
+\end_layout
+
+\begin_layout LyX-Code
+    interfaces that do not display Appropriate Legal Notices, your
+\end_layout
+
+\begin_layout LyX-Code
+    work need not make them do so.
+\end_layout
+
+\begin_layout LyX-Code
+  A compilation of a covered work with other separate and independent
+\end_layout
+
+\begin_layout LyX-Code
+works, which are not by their nature extensions of the covered work,
+\end_layout
+
+\begin_layout LyX-Code
+and which are not combined with it such as to form a larger program,
+\end_layout
+
+\begin_layout LyX-Code
+in or on a volume of a storage or distribution medium, is called an
+\end_layout
+
+\begin_layout LyX-Code
+"aggregate" if the compilation and its resulting copyright are not
+\end_layout
+
+\begin_layout LyX-Code
+used to limit the access or legal rights of the compilation's users
+\end_layout
+
+\begin_layout LyX-Code
+beyond what the individual works permit.
+  Inclusion of a covered work
+\end_layout
+
+\begin_layout LyX-Code
+in an aggregate does not cause this License to apply to the other
+\end_layout
+
+\begin_layout LyX-Code
+parts of the aggregate.
+\end_layout
+
+\begin_layout LyX-Code
+  6.
+ Conveying Non-Source Forms.
+\end_layout
+
+\begin_layout LyX-Code
+  You may convey a covered work in object code form under the terms
+\end_layout
+
+\begin_layout LyX-Code
+of sections 4 and 5, provided that you also convey the
+\end_layout
+
+\begin_layout LyX-Code
+machine-readable Corresponding Source under the terms of this License,
+\end_layout
+
+\begin_layout LyX-Code
+in one of these ways:
+\end_layout
+
+\begin_layout LyX-Code
+    a) Convey the object code in, or embodied in, a physical product
+\end_layout
+
+\begin_layout LyX-Code
+    (including a physical distribution medium), accompanied by the
+\end_layout
+
+\begin_layout LyX-Code
+    Corresponding Source fixed on a durable physical medium
+\end_layout
+
+\begin_layout LyX-Code
+    customarily used for software interchange.
+\end_layout
+
+\begin_layout LyX-Code
+    b) Convey the object code in, or embodied in, a physical product
+\end_layout
+
+\begin_layout LyX-Code
+    (including a physical distribution medium), accompanied by a
+\end_layout
+
+\begin_layout LyX-Code
+    written offer, valid for at least three years and valid for as
+\end_layout
+
+\begin_layout LyX-Code
+    long as you offer spare parts or customer support for that product
+\end_layout
+
+\begin_layout LyX-Code
+    model, to give anyone who possesses the object code either (1) a
+\end_layout
+
+\begin_layout LyX-Code
+    copy of the Corresponding Source for all the software in the
+\end_layout
+
+\begin_layout LyX-Code
+    product that is covered by this License, on a durable physical
+\end_layout
+
+\begin_layout LyX-Code
+    medium customarily used for software interchange, for a price no
+\end_layout
+
+\begin_layout LyX-Code
+    more than your reasonable cost of physically performing this
+\end_layout
+
+\begin_layout LyX-Code
+    conveying of source, or (2) access to copy the
+\end_layout
+
+\begin_layout LyX-Code
+    Corresponding Source from a network server at no charge.
+\end_layout
+
+\begin_layout LyX-Code
+    c) Convey individual copies of the object code with a copy of the
+\end_layout
+
+\begin_layout LyX-Code
+    written offer to provide the Corresponding Source.
+  This
+\end_layout
+
+\begin_layout LyX-Code
+    alternative is allowed only occasionally and noncommercially, and
+\end_layout
+
+\begin_layout LyX-Code
+    only if you received the object code with such an offer, in accord
+\end_layout
+
+\begin_layout LyX-Code
+    with subsection 6b.
+\end_layout
+
+\begin_layout LyX-Code
+    d) Convey the object code by offering access from a designated
+\end_layout
+
+\begin_layout LyX-Code
+    place (gratis or for a charge), and offer equivalent access to the
+\end_layout
+
+\begin_layout LyX-Code
+    Corresponding Source in the same way through the same place at no
+\end_layout
+
+\begin_layout LyX-Code
+    further charge.
+  You need not require recipients to copy the
+\end_layout
+
+\begin_layout LyX-Code
+    Corresponding Source along with the object code.
+  If the place to
+\end_layout
+
+\begin_layout LyX-Code
+    copy the object code is a network server, the Corresponding Source
+\end_layout
+
+\begin_layout LyX-Code
+    may be on a different server (operated by you or a third party)
+\end_layout
+
+\begin_layout LyX-Code
+    that supports equivalent copying facilities, provided you maintain
+\end_layout
+
+\begin_layout LyX-Code
+    clear directions next to the object code saying where to find the
+\end_layout
+
+\begin_layout LyX-Code
+    Corresponding Source.
+  Regardless of what server hosts the
+\end_layout
+
+\begin_layout LyX-Code
+    Corresponding Source, you remain obligated to ensure that it is
+\end_layout
+
+\begin_layout LyX-Code
+    available for as long as needed to satisfy these requirements.
+\end_layout
+
+\begin_layout LyX-Code
+    e) Convey the object code using peer-to-peer transmission, provided
+\end_layout
+
+\begin_layout LyX-Code
+    you inform other peers where the object code and Corresponding
+\end_layout
+
+\begin_layout LyX-Code
+    Source of the work are being offered to the general public at no
+\end_layout
+
+\begin_layout LyX-Code
+    charge under subsection 6d.
+\end_layout
+
+\begin_layout LyX-Code
+  A separable portion of the object code, whose source code is excluded
+\end_layout
+
+\begin_layout LyX-Code
+from the Corresponding Source as a System Library, need not be
+\end_layout
+
+\begin_layout LyX-Code
+included in conveying the object code work.
+\end_layout
+
+\begin_layout LyX-Code
+  A "User Product" is either (1) a "consumer product", which means any
+\end_layout
+
+\begin_layout LyX-Code
+tangible personal property which is normally used for personal, family,
+\end_layout
+
+\begin_layout LyX-Code
+or household purposes, or (2) anything designed or sold for incorporation
+\end_layout
+
+\begin_layout LyX-Code
+into a dwelling.
+  In determining whether a product is a consumer product,
+\end_layout
+
+\begin_layout LyX-Code
+doubtful cases shall be resolved in favor of coverage.
+  For a particular
+\end_layout
+
+\begin_layout LyX-Code
+product received by a particular user, "normally used" refers to a
+\end_layout
+
+\begin_layout LyX-Code
+typical or common use of that class of product, regardless of the status
+\end_layout
+
+\begin_layout LyX-Code
+of the particular user or of the way in which the particular user
+\end_layout
+
+\begin_layout LyX-Code
+actually uses, or expects or is expected to use, the product.
+  A product
+\end_layout
+
+\begin_layout LyX-Code
+is a consumer product regardless of whether the product has substantial
+\end_layout
+
+\begin_layout LyX-Code
+commercial, industrial or non-consumer uses, unless such uses represent
+\end_layout
+
+\begin_layout LyX-Code
+the only significant mode of use of the product.
+\end_layout
+
+\begin_layout LyX-Code
+  "Installation Information" for a User Product means any methods,
+\end_layout
+
+\begin_layout LyX-Code
+procedures, authorization keys, or other information required to install
+\end_layout
+
+\begin_layout LyX-Code
+and execute modified versions of a covered work in that User Product from
+\end_layout
+
+\begin_layout LyX-Code
+a modified version of its Corresponding Source.
+  The information must
+\end_layout
+
+\begin_layout LyX-Code
+suffice to ensure that the continued functioning of the modified object
+\end_layout
+
+\begin_layout LyX-Code
+code is in no case prevented or interfered with solely because
+\end_layout
+
+\begin_layout LyX-Code
+modification has been made.
+\end_layout
+
+\begin_layout LyX-Code
+  If you convey an object code work under this section in, or with, or
+\end_layout
+
+\begin_layout LyX-Code
+specifically for use in, a User Product, and the conveying occurs as
+\end_layout
+
+\begin_layout LyX-Code
+part of a transaction in which the right of possession and use of the
+\end_layout
+
+\begin_layout LyX-Code
+User Product is transferred to the recipient in perpetuity or for a
+\end_layout
+
+\begin_layout LyX-Code
+fixed term (regardless of how the transaction is characterized), the
+\end_layout
+
+\begin_layout LyX-Code
+Corresponding Source conveyed under this section must be accompanied
+\end_layout
+
+\begin_layout LyX-Code
+by the Installation Information.
+  But this requirement does not apply
+\end_layout
+
+\begin_layout LyX-Code
+if neither you nor any third party retains the ability to install
+\end_layout
+
+\begin_layout LyX-Code
+modified object code on the User Product (for example, the work has
+\end_layout
+
+\begin_layout LyX-Code
+been installed in ROM).
+\end_layout
+
+\begin_layout LyX-Code
+  The requirement to provide Installation Information does not include a
+\end_layout
+
+\begin_layout LyX-Code
+requirement to continue to provide support service, warranty, or updates
+\end_layout
+
+\begin_layout LyX-Code
+for a work that has been modified or installed by the recipient, or for
+\end_layout
+
+\begin_layout LyX-Code
+the User Product in which it has been modified or installed.
+  Access to a
+\end_layout
+
+\begin_layout LyX-Code
+network may be denied when the modification itself materially and
+\end_layout
+
+\begin_layout LyX-Code
+adversely affects the operation of the network or violates the rules and
+\end_layout
+
+\begin_layout LyX-Code
+protocols for communication across the network.
+\end_layout
+
+\begin_layout LyX-Code
+  Corresponding Source conveyed, and Installation Information provided,
+\end_layout
+
+\begin_layout LyX-Code
+in accord with this section must be in a format that is publicly
+\end_layout
+
+\begin_layout LyX-Code
+documented (and with an implementation available to the public in
+\end_layout
+
+\begin_layout LyX-Code
+source code form), and must require no special password or key for
+\end_layout
+
+\begin_layout LyX-Code
+unpacking, reading or copying.
+\end_layout
+
+\begin_layout LyX-Code
+  7.
+ Additional Terms.
+\end_layout
+
+\begin_layout LyX-Code
+  "Additional permissions" are terms that supplement the terms of this
+\end_layout
+
+\begin_layout LyX-Code
+License by making exceptions from one or more of its conditions.
+\end_layout
+
+\begin_layout LyX-Code
+Additional permissions that are applicable to the entire Program shall
+\end_layout
+
+\begin_layout LyX-Code
+be treated as though they were included in this License, to the extent
+\end_layout
+
+\begin_layout LyX-Code
+that they are valid under applicable law.
+  If additional permissions
+\end_layout
+
+\begin_layout LyX-Code
+apply only to part of the Program, that part may be used separately
+\end_layout
+
+\begin_layout LyX-Code
+under those permissions, but the entire Program remains governed by
+\end_layout
+
+\begin_layout LyX-Code
+this License without regard to the additional permissions.
+\end_layout
+
+\begin_layout LyX-Code
+  When you convey a copy of a covered work, you may at your option
+\end_layout
+
+\begin_layout LyX-Code
+remove any additional permissions from that copy, or from any part of
+\end_layout
+
+\begin_layout LyX-Code
+it.
+  (Additional permissions may be written to require their own
+\end_layout
+
+\begin_layout LyX-Code
+removal in certain cases when you modify the work.)  You may place
+\end_layout
+
+\begin_layout LyX-Code
+additional permissions on material, added by you to a covered work,
+\end_layout
+
+\begin_layout LyX-Code
+for which you have or can give appropriate copyright permission.
+\end_layout
+
+\begin_layout LyX-Code
+  Notwithstanding any other provision of this License, for material you
+\end_layout
+
+\begin_layout LyX-Code
+add to a covered work, you may (if authorized by the copyright holders of
+\end_layout
+
+\begin_layout LyX-Code
+that material) supplement the terms of this License with terms:
+\end_layout
+
+\begin_layout LyX-Code
+    a) Disclaiming warranty or limiting liability differently from the
+\end_layout
+
+\begin_layout LyX-Code
+    terms of sections 15 and 16 of this License; or
+\end_layout
+
+\begin_layout LyX-Code
+    b) Requiring preservation of specified reasonable legal notices or
+\end_layout
+
+\begin_layout LyX-Code
+    author attributions in that material or in the Appropriate Legal
+\end_layout
+
+\begin_layout LyX-Code
+    Notices displayed by works containing it; or
+\end_layout
+
+\begin_layout LyX-Code
+    c) Prohibiting misrepresentation of the origin of that material, or
+\end_layout
+
+\begin_layout LyX-Code
+    requiring that modified versions of such material be marked in
+\end_layout
+
+\begin_layout LyX-Code
+    reasonable ways as different from the original version; or
+\end_layout
+
+\begin_layout LyX-Code
+    d) Limiting the use for publicity purposes of names of licensors or
+\end_layout
+
+\begin_layout LyX-Code
+    authors of the material; or
+\end_layout
+
+\begin_layout LyX-Code
+    e) Declining to grant rights under trademark law for use of some
+\end_layout
+
+\begin_layout LyX-Code
+    trade names, trademarks, or service marks; or
+\end_layout
+
+\begin_layout LyX-Code
+    f) Requiring indemnification of licensors and authors of that
+\end_layout
+
+\begin_layout LyX-Code
+    material by anyone who conveys the material (or modified versions of
+\end_layout
+
+\begin_layout LyX-Code
+    it) with contractual assumptions of liability to the recipient, for
+\end_layout
+
+\begin_layout LyX-Code
+    any liability that these contractual assumptions directly impose on
+\end_layout
+
+\begin_layout LyX-Code
+    those licensors and authors.
+\end_layout
+
+\begin_layout LyX-Code
+  All other non-permissive additional terms are considered "further
+\end_layout
+
+\begin_layout LyX-Code
+restrictions" within the meaning of section 10.
+  If the Program as you
+\end_layout
+
+\begin_layout LyX-Code
+received it, or any part of it, contains a notice stating that it is
+\end_layout
+
+\begin_layout LyX-Code
+governed by this License along with a term that is a further
+\end_layout
+
+\begin_layout LyX-Code
+restriction, you may remove that term.
+  If a license document contains
+\end_layout
+
+\begin_layout LyX-Code
+a further restriction but permits relicensing or conveying under this
+\end_layout
+
+\begin_layout LyX-Code
+License, you may add to a covered work material governed by the terms
+\end_layout
+
+\begin_layout LyX-Code
+of that license document, provided that the further restriction does
+\end_layout
+
+\begin_layout LyX-Code
+not survive such relicensing or conveying.
+\end_layout
+
+\begin_layout LyX-Code
+  If you add terms to a covered work in accord with this section, you
+\end_layout
+
+\begin_layout LyX-Code
+must place, in the relevant source files, a statement of the
+\end_layout
+
+\begin_layout LyX-Code
+additional terms that apply to those files, or a notice indicating
+\end_layout
+
+\begin_layout LyX-Code
+where to find the applicable terms.
+\end_layout
+
+\begin_layout LyX-Code
+  Additional terms, permissive or non-permissive, may be stated in the
+\end_layout
+
+\begin_layout LyX-Code
+form of a separately written license, or stated as exceptions;
+\end_layout
+
+\begin_layout LyX-Code
+the above requirements apply either way.
+\end_layout
+
+\begin_layout LyX-Code
+  8.
+ Termination.
+\end_layout
+
+\begin_layout LyX-Code
+  You may not propagate or modify a covered work except as expressly
+\end_layout
+
+\begin_layout LyX-Code
+provided under this License.
+  Any attempt otherwise to propagate or
+\end_layout
+
+\begin_layout LyX-Code
+modify it is void, and will automatically terminate your rights under
+\end_layout
+
+\begin_layout LyX-Code
+this License (including any patent licenses granted under the third
+\end_layout
+
+\begin_layout LyX-Code
+paragraph of section 11).
+\end_layout
+
+\begin_layout LyX-Code
+  However, if you cease all violation of this License, then your
+\end_layout
+
+\begin_layout LyX-Code
+license from a particular copyright holder is reinstated (a)
+\end_layout
+
+\begin_layout LyX-Code
+provisionally, unless and until the copyright holder explicitly and
+\end_layout
+
+\begin_layout LyX-Code
+finally terminates your license, and (b) permanently, if the copyright
+\end_layout
+
+\begin_layout LyX-Code
+holder fails to notify you of the violation by some reasonable means
+\end_layout
+
+\begin_layout LyX-Code
+prior to 60 days after the cessation.
+\end_layout
+
+\begin_layout LyX-Code
+  Moreover, your license from a particular copyright holder is
+\end_layout
+
+\begin_layout LyX-Code
+reinstated permanently if the copyright holder notifies you of the
+\end_layout
+
+\begin_layout LyX-Code
+violation by some reasonable means, this is the first time you have
+\end_layout
+
+\begin_layout LyX-Code
+received notice of violation of this License (for any work) from that
+\end_layout
+
+\begin_layout LyX-Code
+copyright holder, and you cure the violation prior to 30 days after
+\end_layout
+
+\begin_layout LyX-Code
+your receipt of the notice.
+\end_layout
+
+\begin_layout LyX-Code
+  Termination of your rights under this section does not terminate the
+\end_layout
+
+\begin_layout LyX-Code
+licenses of parties who have received copies or rights from you under
+\end_layout
+
+\begin_layout LyX-Code
+this License.
+  If your rights have been terminated and not permanently
+\end_layout
+
+\begin_layout LyX-Code
+reinstated, you do not qualify to receive new licenses for the same
+\end_layout
+
+\begin_layout LyX-Code
+material under section 10.
+\end_layout
+
+\begin_layout LyX-Code
+  9.
+ Acceptance Not Required for Having Copies.
+\end_layout
+
+\begin_layout LyX-Code
+  You are not required to accept this License in order to receive or
+\end_layout
+
+\begin_layout LyX-Code
+run a copy of the Program.
+  Ancillary propagation of a covered work
+\end_layout
+
+\begin_layout LyX-Code
+occurring solely as a consequence of using peer-to-peer transmission
+\end_layout
+
+\begin_layout LyX-Code
+to receive a copy likewise does not require acceptance.
+  However,
+\end_layout
+
+\begin_layout LyX-Code
+nothing other than this License grants you permission to propagate or
+\end_layout
+
+\begin_layout LyX-Code
+modify any covered work.
+  These actions infringe copyright if you do
+\end_layout
+
+\begin_layout LyX-Code
+not accept this License.
+  Therefore, by modifying or propagating a
+\end_layout
+
+\begin_layout LyX-Code
+covered work, you indicate your acceptance of this License to do so.
+\end_layout
+
+\begin_layout LyX-Code
+  10.
+ Automatic Licensing of Downstream Recipients.
+\end_layout
+
+\begin_layout LyX-Code
+  Each time you convey a covered work, the recipient automatically
+\end_layout
+
+\begin_layout LyX-Code
+receives a license from the original licensors, to run, modify and
+\end_layout
+
+\begin_layout LyX-Code
+propagate that work, subject to this License.
+  You are not responsible
+\end_layout
+
+\begin_layout LyX-Code
+for enforcing compliance by third parties with this License.
+\end_layout
+
+\begin_layout LyX-Code
+  An "entity transaction" is a transaction transferring control of an
+\end_layout
+
+\begin_layout LyX-Code
+organization, or substantially all assets of one, or subdividing an
+\end_layout
+
+\begin_layout LyX-Code
+organization, or merging organizations.
+  If propagation of a covered
+\end_layout
+
+\begin_layout LyX-Code
+work results from an entity transaction, each party to that
+\end_layout
+
+\begin_layout LyX-Code
+transaction who receives a copy of the work also receives whatever
+\end_layout
+
+\begin_layout LyX-Code
+licenses to the work the party's predecessor in interest had or could
+\end_layout
+
+\begin_layout LyX-Code
+give under the previous paragraph, plus a right to possession of the
+\end_layout
+
+\begin_layout LyX-Code
+Corresponding Source of the work from the predecessor in interest, if
+\end_layout
+
+\begin_layout LyX-Code
+the predecessor has it or can get it with reasonable efforts.
+\end_layout
+
+\begin_layout LyX-Code
+  You may not impose any further restrictions on the exercise of the
+\end_layout
+
+\begin_layout LyX-Code
+rights granted or affirmed under this License.
+  For example, you may
+\end_layout
+
+\begin_layout LyX-Code
+not impose a license fee, royalty, or other charge for exercise of
+\end_layout
+
+\begin_layout LyX-Code
+rights granted under this License, and you may not initiate litigation
+\end_layout
+
+\begin_layout LyX-Code
+(including a cross-claim or counterclaim in a lawsuit) alleging that
+\end_layout
+
+\begin_layout LyX-Code
+any patent claim is infringed by making, using, selling, offering for
+\end_layout
+
+\begin_layout LyX-Code
+sale, or importing the Program or any portion of it.
+\end_layout
+
+\begin_layout LyX-Code
+  11.
+ Patents.
+\end_layout
+
+\begin_layout LyX-Code
+  A "contributor" is a copyright holder who authorizes use under this
+\end_layout
+
+\begin_layout LyX-Code
+License of the Program or a work on which the Program is based.
+  The
+\end_layout
+
+\begin_layout LyX-Code
+work thus licensed is called the contributor's "contributor version".
+\end_layout
+
+\begin_layout LyX-Code
+  A contributor's "essential patent claims" are all patent claims
+\end_layout
+
+\begin_layout LyX-Code
+owned or controlled by the contributor, whether already acquired or
+\end_layout
+
+\begin_layout LyX-Code
+hereafter acquired, that would be infringed by some manner, permitted
+\end_layout
+
+\begin_layout LyX-Code
+by this License, of making, using, or selling its contributor version,
+\end_layout
+
+\begin_layout LyX-Code
+but do not include claims that would be infringed only as a
+\end_layout
+
+\begin_layout LyX-Code
+consequence of further modification of the contributor version.
+  For
+\end_layout
+
+\begin_layout LyX-Code
+purposes of this definition, "control" includes the right to grant
+\end_layout
+
+\begin_layout LyX-Code
+patent sublicenses in a manner consistent with the requirements of
+\end_layout
+
+\begin_layout LyX-Code
+this License.
+\end_layout
+
+\begin_layout LyX-Code
+  Each contributor grants you a non-exclusive, worldwide, royalty-free
+\end_layout
+
+\begin_layout LyX-Code
+patent license under the contributor's essential patent claims, to
+\end_layout
+
+\begin_layout LyX-Code
+make, use, sell, offer for sale, import and otherwise run, modify and
+\end_layout
+
+\begin_layout LyX-Code
+propagate the contents of its contributor version.
+\end_layout
+
+\begin_layout LyX-Code
+  In the following three paragraphs, a "patent license" is any express
+\end_layout
+
+\begin_layout LyX-Code
+agreement or commitment, however denominated, not to enforce a patent
+\end_layout
+
+\begin_layout LyX-Code
+(such as an express permission to practice a patent or covenant not to
+\end_layout
+
+\begin_layout LyX-Code
+sue for patent infringement).
+  To "grant" such a patent license to a
+\end_layout
+
+\begin_layout LyX-Code
+party means to make such an agreement or commitment not to enforce a
+\end_layout
+
+\begin_layout LyX-Code
+patent against the party.
+\end_layout
+
+\begin_layout LyX-Code
+  If you convey a covered work, knowingly relying on a patent license,
+\end_layout
+
+\begin_layout LyX-Code
+and the Corresponding Source of the work is not available for anyone
+\end_layout
+
+\begin_layout LyX-Code
+to copy, free of charge and under the terms of this License, through a
+\end_layout
+
+\begin_layout LyX-Code
+publicly available network server or other readily accessible means,
+\end_layout
+
+\begin_layout LyX-Code
+then you must either (1) cause the Corresponding Source to be so
+\end_layout
+
+\begin_layout LyX-Code
+available, or (2) arrange to deprive yourself of the benefit of the
+\end_layout
+
+\begin_layout LyX-Code
+patent license for this particular work, or (3) arrange, in a manner
+\end_layout
+
+\begin_layout LyX-Code
+consistent with the requirements of this License, to extend the patent
+\end_layout
+
+\begin_layout LyX-Code
+license to downstream recipients.
+  "Knowingly relying" means you have
+\end_layout
+
+\begin_layout LyX-Code
+actual knowledge that, but for the patent license, your conveying the
+\end_layout
+
+\begin_layout LyX-Code
+covered work in a country, or your recipient's use of the covered work
+\end_layout
+
+\begin_layout LyX-Code
+in a country, would infringe one or more identifiable patents in that
+\end_layout
+
+\begin_layout LyX-Code
+country that you have reason to believe are valid.
+\end_layout
+
+\begin_layout LyX-Code
+  If, pursuant to or in connection with a single transaction or
+\end_layout
+
+\begin_layout LyX-Code
+arrangement, you convey, or propagate by procuring conveyance of, a
+\end_layout
+
+\begin_layout LyX-Code
+covered work, and grant a patent license to some of the parties
+\end_layout
+
+\begin_layout LyX-Code
+receiving the covered work authorizing them to use, propagate, modify
+\end_layout
+
+\begin_layout LyX-Code
+or convey a specific copy of the covered work, then the patent license
+\end_layout
+
+\begin_layout LyX-Code
+you grant is automatically extended to all recipients of the covered
+\end_layout
+
+\begin_layout LyX-Code
+work and works based on it.
+\end_layout
+
+\begin_layout LyX-Code
+  A patent license is "discriminatory" if it does not include within
+\end_layout
+
+\begin_layout LyX-Code
+the scope of its coverage, prohibits the exercise of, or is
+\end_layout
+
+\begin_layout LyX-Code
+conditioned on the non-exercise of one or more of the rights that are
+\end_layout
+
+\begin_layout LyX-Code
+specifically granted under this License.
+  You may not convey a covered
+\end_layout
+
+\begin_layout LyX-Code
+work if you are a party to an arrangement with a third party that is
+\end_layout
+
+\begin_layout LyX-Code
+in the business of distributing software, under which you make payment
+\end_layout
+
+\begin_layout LyX-Code
+to the third party based on the extent of your activity of conveying
+\end_layout
+
+\begin_layout LyX-Code
+the work, and under which the third party grants, to any of the
+\end_layout
+
+\begin_layout LyX-Code
+parties who would receive the covered work from you, a discriminatory
+\end_layout
+
+\begin_layout LyX-Code
+patent license (a) in connection with copies of the covered work
+\end_layout
+
+\begin_layout LyX-Code
+conveyed by you (or copies made from those copies), or (b) primarily
+\end_layout
+
+\begin_layout LyX-Code
+for and in connection with specific products or compilations that
+\end_layout
+
+\begin_layout LyX-Code
+contain the covered work, unless you entered into that arrangement,
+\end_layout
+
+\begin_layout LyX-Code
+or that patent license was granted, prior to 28 March 2007.
+\end_layout
+
+\begin_layout LyX-Code
+  Nothing in this License shall be construed as excluding or limiting
+\end_layout
+
+\begin_layout LyX-Code
+any implied license or other defenses to infringement that may
+\end_layout
+
+\begin_layout LyX-Code
+otherwise be available to you under applicable patent law.
+\end_layout
+
+\begin_layout LyX-Code
+  12.
+ No Surrender of Others' Freedom.
+\end_layout
+
+\begin_layout LyX-Code
+  If conditions are imposed on you (whether by court order, agreement or
+\end_layout
+
+\begin_layout LyX-Code
+otherwise) that contradict the conditions of this License, they do not
+\end_layout
+
+\begin_layout LyX-Code
+excuse you from the conditions of this License.
+  If you cannot convey a
+\end_layout
+
+\begin_layout LyX-Code
+covered work so as to satisfy simultaneously your obligations under this
+\end_layout
+
+\begin_layout LyX-Code
+License and any other pertinent obligations, then as a consequence you may
+\end_layout
+
+\begin_layout LyX-Code
+not convey it at all.
+  For example, if you agree to terms that obligate you
+\end_layout
+
+\begin_layout LyX-Code
+to collect a royalty for further conveying from those to whom you convey
+\end_layout
+
+\begin_layout LyX-Code
+the Program, the only way you could satisfy both those terms and this
+\end_layout
+
+\begin_layout LyX-Code
+License would be to refrain entirely from conveying the Program.
+\end_layout
+
+\begin_layout LyX-Code
+  13.
+ Use with the GNU Affero General Public License.
+\end_layout
+
+\begin_layout LyX-Code
+  Notwithstanding any other provision of this License, you have
+\end_layout
+
+\begin_layout LyX-Code
+permission to link or combine any covered work with a work licensed
+\end_layout
+
+\begin_layout LyX-Code
+under version 3 of the GNU Affero General Public License into a single
+\end_layout
+
+\begin_layout LyX-Code
+combined work, and to convey the resulting work.
+  The terms of this
+\end_layout
+
+\begin_layout LyX-Code
+License will continue to apply to the part which is the covered work,
+\end_layout
+
+\begin_layout LyX-Code
+but the special requirements of the GNU Affero General Public License,
+\end_layout
+
+\begin_layout LyX-Code
+section 13, concerning interaction through a network will apply to the
+\end_layout
+
+\begin_layout LyX-Code
+combination as such.
+\end_layout
+
+\begin_layout LyX-Code
+  14.
+ Revised Versions of this License.
+\end_layout
+
+\begin_layout LyX-Code
+  The Free Software Foundation may publish revised and/or new versions of
+\end_layout
+
+\begin_layout LyX-Code
+the GNU General Public License from time to time.
+  Such new versions will
+\end_layout
+
+\begin_layout LyX-Code
+be similar in spirit to the present version, but may differ in detail to
+\end_layout
+
+\begin_layout LyX-Code
+address new problems or concerns.
+\end_layout
+
+\begin_layout LyX-Code
+  Each version is given a distinguishing version number.
+  If the
+\end_layout
+
+\begin_layout LyX-Code
+Program specifies that a certain numbered version of the GNU General
+\end_layout
+
+\begin_layout LyX-Code
+Public License "or any later version" applies to it, you have the
+\end_layout
+
+\begin_layout LyX-Code
+option of following the terms and conditions either of that numbered
+\end_layout
+
+\begin_layout LyX-Code
+version or of any later version published by the Free Software
+\end_layout
+
+\begin_layout LyX-Code
+Foundation.
+  If the Program does not specify a version number of the
+\end_layout
+
+\begin_layout LyX-Code
+GNU General Public License, you may choose any version ever published
+\end_layout
+
+\begin_layout LyX-Code
+by the Free Software Foundation.
+\end_layout
+
+\begin_layout LyX-Code
+  If the Program specifies that a proxy can decide which future
+\end_layout
+
+\begin_layout LyX-Code
+versions of the GNU General Public License can be used, that proxy's
+\end_layout
+
+\begin_layout LyX-Code
+public statement of acceptance of a version permanently authorizes you
+\end_layout
+
+\begin_layout LyX-Code
+to choose that version for the Program.
+\end_layout
+
+\begin_layout LyX-Code
+  Later license versions may give you additional or different
+\end_layout
+
+\begin_layout LyX-Code
+permissions.
+  However, no additional obligations are imposed on any
+\end_layout
+
+\begin_layout LyX-Code
+author or copyright holder as a result of your choosing to follow a
+\end_layout
+
+\begin_layout LyX-Code
+later version.
+\end_layout
+
+\begin_layout LyX-Code
+  15.
+ Disclaimer of Warranty.
+\end_layout
+
+\begin_layout LyX-Code
+  THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY
+\end_layout
+
+\begin_layout LyX-Code
+APPLICABLE LAW.
+  EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT
+\end_layout
+
+\begin_layout LyX-Code
+HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM "AS IS" WITHOUT WARRANTY
+\end_layout
+
+\begin_layout LyX-Code
+OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO,
+\end_layout
+
+\begin_layout LyX-Code
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+\end_layout
+
+\begin_layout LyX-Code
+PURPOSE.
+  THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM
+\end_layout
+
+\begin_layout LyX-Code
+IS WITH YOU.
+  SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF
+\end_layout
+
+\begin_layout LyX-Code
+ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
+\end_layout
+
+\begin_layout LyX-Code
+  16.
+ Limitation of Liability.
+\end_layout
+
+\begin_layout LyX-Code
+  IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING
+\end_layout
+
+\begin_layout LyX-Code
+WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS
+\end_layout
+
+\begin_layout LyX-Code
+THE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING
+ ANY
+\end_layout
+
+\begin_layout LyX-Code
+GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE
+\end_layout
+
+\begin_layout LyX-Code
+USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED TO LOSS OF
+\end_layout
+
+\begin_layout LyX-Code
+DATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD
+\end_layout
+
+\begin_layout LyX-Code
+PARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER PROGRAMS),
+\end_layout
+
+\begin_layout LyX-Code
+EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF
+\end_layout
+
+\begin_layout LyX-Code
+SUCH DAMAGES.
+\end_layout
+
+\begin_layout LyX-Code
+  17.
+ Interpretation of Sections 15 and 16.
+\end_layout
+
+\begin_layout LyX-Code
+  If the disclaimer of warranty and limitation of liability provided
+\end_layout
+
+\begin_layout LyX-Code
+above cannot be given local legal effect according to their terms,
+\end_layout
+
+\begin_layout LyX-Code
+reviewing courts shall apply local law that most closely approximates
+\end_layout
+
+\begin_layout LyX-Code
+an absolute waiver of all civil liability in connection with the
+\end_layout
+
+\begin_layout LyX-Code
+Program, unless a warranty or assumption of liability accompanies a
+\end_layout
+
+\begin_layout LyX-Code
+copy of the Program in return for a fee.
+\end_layout
+
+\begin_layout LyX-Code
+                     END OF TERMS AND CONDITIONS
+\end_layout
+
+\begin_layout LyX-Code
+            How to Apply These Terms to Your New Programs
+\end_layout
+
+\begin_layout LyX-Code
+  If you develop a new program, and you want it to be of the greatest
+\end_layout
+
+\begin_layout LyX-Code
+possible use to the public, the best way to achieve this is to make it
+\end_layout
+
+\begin_layout LyX-Code
+free software which everyone can redistribute and change under these terms.
+\end_layout
+
+\begin_layout LyX-Code
+  To do so, attach the following notices to the program.
+  It is safest
+\end_layout
+
+\begin_layout LyX-Code
+to attach them to the start of each source file to most effectively
+\end_layout
+
+\begin_layout LyX-Code
+state the exclusion of warranty; and each file should have at least
+\end_layout
+
+\begin_layout LyX-Code
+the "copyright" line and a pointer to where the full notice is found.
+\end_layout
+
+\begin_layout LyX-Code
+    <one line to give the program's name and a brief idea of what it does.>
+\end_layout
+
+\begin_layout LyX-Code
+    Copyright (C) <year>  <name of author>
+\end_layout
+
+\begin_layout LyX-Code
+    This program is free software: you can redistribute it and/or modify
+\end_layout
+
+\begin_layout LyX-Code
+    it under the terms of the GNU General Public License as published by
+\end_layout
+
+\begin_layout LyX-Code
+    the Free Software Foundation, either version 3 of the License, or
+\end_layout
+
+\begin_layout LyX-Code
+    (at your option) any later version.
+\end_layout
+
+\begin_layout LyX-Code
+    This program is distributed in the hope that it will be useful,
+\end_layout
+
+\begin_layout LyX-Code
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+\end_layout
+
+\begin_layout LyX-Code
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+  See the
+\end_layout
+
+\begin_layout LyX-Code
+    GNU General Public License for more details.
+\end_layout
+
+\begin_layout LyX-Code
+    You should have received a copy of the GNU General Public License
+\end_layout
+
+\begin_layout LyX-Code
+    along with this program.
+  If not, see <http://www.gnu.org/licenses/>.
+\end_layout
+
+\begin_layout LyX-Code
+Also add information on how to contact you by electronic and paper mail.
+\end_layout
+
+\begin_layout LyX-Code
+  If the program does terminal interaction, make it output a short
+\end_layout
+
+\begin_layout LyX-Code
+notice like this when it starts in an interactive mode:
+\end_layout
+
+\begin_layout LyX-Code
+    <program>  Copyright (C) <year>  <name of author>
+\end_layout
+
+\begin_layout LyX-Code
+    This program comes with ABSOLUTELY NO WARRANTY; for details type `show
+ w'.
+\end_layout
+
+\begin_layout LyX-Code
+    This is free software, and you are welcome to redistribute it
+\end_layout
+
+\begin_layout LyX-Code
+    under certain conditions; type `show c' for details.
+\end_layout
+
+\begin_layout LyX-Code
+The hypothetical commands `show w' and `show c' should show the appropriate
+\end_layout
+
+\begin_layout LyX-Code
+parts of the General Public License.
+  Of course, your program's commands
+\end_layout
+
+\begin_layout LyX-Code
+might be different; for a GUI interface, you would use an "about box".
+\end_layout
+
+\begin_layout LyX-Code
+  You should also get your employer (if you work as a programmer) or school,
+\end_layout
+
+\begin_layout LyX-Code
+if any, to sign a "copyright disclaimer" for the program, if necessary.
+\end_layout
+
+\begin_layout LyX-Code
+For more information on this, and how to apply and follow the GNU GPL, see
+\end_layout
+
+\begin_layout LyX-Code
+<http://www.gnu.org/licenses/>.
+\end_layout
+
+\begin_layout LyX-Code
+  The GNU General Public License does not permit incorporating your program
+\end_layout
+
+\begin_layout LyX-Code
+into proprietary programs.
+  If your program is a subroutine library, you
+\end_layout
+
+\begin_layout LyX-Code
+may consider it more useful to permit linking proprietary applications with
+\end_layout
+
+\begin_layout LyX-Code
+the library.
+  If this is what you want to do, use the GNU Lesser General
+\end_layout
+
+\begin_layout LyX-Code
+Public License instead of this License.
+  But first, please read
+\end_layout
+
+\begin_layout LyX-Code
+<http://www.gnu.org/philosophy/why-not-lgpl.html>.
+\end_layout
+
 \begin_layout Chapter
 Index
 \end_layout
@@ -23819,16 +26177,60 @@ Installation
 \end_inset
 
 
+\begin_inset CommandInset label
+LatexCommand label
+name "chap:Appendix-A"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
 dbVOR is currently in Alpha test.
- It is being distributed as a tar.gz format archive file named, 
+ It is being distributed from 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+http://watson.hgen.pitt.edu/register/
+\end_layout
+
+\end_inset
+
+ as a tar.gz format archive file named, 
 \series bold
 dbvor.0.95.tgz
 \series default
 .
- You should extract this file into an empty directory:
+ To install dbVOR, first install all of the prerequisites as listed in Section
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Prerequisites"
+
+\end_inset
+
+.
+ Then go to 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+http://watson.hgen.pitt.edu/register/
+\end_layout
+
+\end_inset
+
+ and download the 
+\series bold
+dbvor.0.95.tgz
+\series default
+ archive file.
+ After downloading the file, you should extract this file into an empty
+ directory:
 \end_layout
 
 \begin_layout Quote
@@ -24058,6 +26460,13 @@ status open
 \begin_layout Plain Layout
 MySQL mini-tutorial
 \end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "chap:Appendix-B"
 
 \end_inset
 
