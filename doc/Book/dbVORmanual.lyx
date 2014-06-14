@@ -2831,7 +2831,7 @@ SYNOPSIS
 \end_layout
 
 \begin_layout Quote
-dbvor allelemap  
+dbvor allelemap 
 \emph on
 {ConfigFile.cfg and/or arguments}
 \end_layout
@@ -3161,6 +3161,13 @@ A
 
 \begin_layout Subsection
 dbvor createdb
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:dbvor-createdb"
+
+\end_inset
+
+
 \begin_inset Index idx
 status open
 
@@ -3360,7 +3367,9 @@ status collapsed
 
 \end_inset
 
--sqlpath=SQLPATH
+-sqlpath=
+\shape italic
+<SQLPATH>
 \end_layout
 
 \begin_layout Subsubsection
@@ -3619,7 +3628,17 @@ the directory containing the SQL table definitions for the
 \series bold
 dbVOR
 \series default
- database
+ database.
+ Replace <SQLPATH> by the complete path to the directory containing the
+ SQL table definitions (See Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Note-SQLPATH"
+
+\end_inset
+
+ for more details).
+ 
 \end_layout
 
 \end_inset
@@ -3899,7 +3918,7 @@ SYNOPSIS
 \end_layout
 
 \begin_layout Quote
-dbvor delete_experiment  
+dbvor delete_experiment 
 \emph on
 {ConfigFile.cfg and/or arguments}
 \end_layout
@@ -4103,7 +4122,7 @@ SYNOPSIS
 \end_layout
 
 \begin_layout Quote
-dbvor gmimarker 
+dbvor gmimarker
 \emph on
  {ConfigFile.cfg and/or arguments}
 \end_layout
@@ -4431,7 +4450,7 @@ SYNOPSIS
 \end_layout
 
 \begin_layout Quote
-dbvor makeralias  
+dbvor makeralias 
 \emph on
 {ConfigFile.cfg and/or arguments}
 \end_layout
@@ -4691,7 +4710,7 @@ SYNOPSIS
 \end_layout
 
 \begin_layout Quote
-dbvor markerinfo 
+dbvor markerinfo
 \emph on
  {ConfigFile.cfg and/or arguments}
 \end_layout
@@ -5123,7 +5142,7 @@ SYNOPSIS
 \end_layout
 
 \begin_layout Quote
-dbvor missingmarkerinfo  
+dbvor missingmarkerinfo 
 \emph on
 {ConfigFile.cfg and/or arguments}
 \end_layout
@@ -5294,7 +5313,7 @@ SYNOPSIS
 \end_layout
 
 \begin_layout Quote
-dbvor member 
+dbvor member
 \emph on
  {ConfigFile.cfg and/or arguments}
 \end_layout
@@ -5654,7 +5673,7 @@ SYNOPSIS
 \end_layout
 
 \begin_layout Quote
-dbvor memberalias  
+dbvor memberalias 
 \emph on
 {ConfigFile.cfg and/or arguments}
 \end_layout
@@ -5919,7 +5938,7 @@ SYNOPSIS
 \end_layout
 
 \begin_layout Quote
-dbvor newmarker  
+dbvor newmarker 
 \emph on
 {ConfigFile.cfg and/or arguments}
 \end_layout
@@ -6109,7 +6128,7 @@ SYNOPSIS
 \end_layout
 
 \begin_layout Quote
-dbvor sample  
+dbvor sample 
 \emph on
 {ConfigFile.cfg and/or arguments}
 \end_layout
@@ -6782,7 +6801,7 @@ SYNOPSIS
 \end_layout
 
 \begin_layout Quote
-dbvor trait  
+dbvor trait 
 \emph on
 {ConfigFile.cfg and/or arguments}
 \end_layout
@@ -7297,7 +7316,7 @@ NAME
 \begin_layout Quote
 
 \series bold
-geno  - 
+geno - 
 \series default
 enter genotype data into the genotype table
 \end_layout
@@ -7307,7 +7326,7 @@ SYNOPSIS
 \end_layout
 
 \begin_layout Quote
-geno  
+geno 
 \emph on
 {ConfigFile.cfg and/or arguments}
 \end_layout
@@ -9245,13 +9264,13 @@ status collapsed
 
 \end_inset
 
--make-snps  
+-make-snps 
 \emph on
 {ConfigFile.cfg and/or arguments}
 \end_layout
 
 \begin_layout Quote
-genoi  
+genoi 
 \emph on
 {ConfigFile.cfg and/or arguments}
 \end_layout
@@ -11377,13 +11396,13 @@ status collapsed
 
 \end_inset
 
--make-snps 
+-make-snps
 \emph on
  {ConfigFile.cfg and/or arguments}
 \end_layout
 
 \begin_layout Quote
-genoa  
+genoa 
 \emph on
 {ConfigFile.cfg and/or arguments}
 \end_layout
@@ -13644,7 +13663,7 @@ SYNOPSIS
 \end_layout
 
 \begin_layout Quote
-genout  
+genout 
 \emph on
 {ConfigFile.cfg and/or arguments}
 \end_layout
