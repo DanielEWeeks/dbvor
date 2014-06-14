@@ -502,7 +502,7 @@ MySQL
 \begin_layout Plain Layout
 MySQL is a popular open source database package.
  See http://www.mysql.com/downloads/mysql.
- We assume that you have created a databaes and also established a root
+ We assume that you have created a database and also established a root
  password for the database.
 \end_layout
 
@@ -850,7 +850,7 @@ site-packages
 site-packages
 \series default
  directory.
- Then use the following command to ame the link 
+ Then use the following command to make the link 
 \series bold
 dbVORlib
 \series default
@@ -953,6 +953,38 @@ reference "chap:Tutorial"
 \end_inset
 
 .
+\end_layout
+
+\begin_layout Subsection
+Add information into the database
+\end_layout
+
+\begin_layout Standard
+For detailed instructions regarding how to add information into the database,
+ please see Chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Tutorial"
+
+\end_inset
+
+.
+ Tables 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:Programs-for-populating"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:Programs-add-genotype-data"
+
+\end_inset
+
+ give an overview of some of the programs that are used to populate the
+ database tables.
 \end_layout
 
 \begin_layout Section
@@ -1190,9 +1222,996 @@ This chapter is a tutorial.
  The tutorial works through a small, toy example to illustrate the features
  of dbVOR.
  Some of the features of most of the dbVOR commands are shown.
- The next chapter explains all the options and all the commands in excruciating
- detail.
+ The next chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Manual"
+
+\end_inset
+
+ explains all the options and all the commands in excruciating detail.
  
+\end_layout
+
+\begin_layout Section
+Overview of dbvor commands
+\end_layout
+
+\begin_layout Standard
+Tables 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:Programs-for-populating"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:Programs-add-genotype-data"
+
+\end_inset
+
+ give an overview of some of the programs that are used to populate the
+ database tables.
+ The following tutorial will provide a detailed guide tour of how to use
+ many of these commands.
+\end_layout
+
+\begin_layout Standard
+
+\lang english
+\begin_inset Float table
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+
+\lang english
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+
+\lang english
+Some of the programs that populate the database tables.
+ 
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:Programs-for-populating"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Quotation
+
+\lang english
+\begin_inset Tabular
+<lyxtabular version="3" rows="17" columns="3">
+<features rotate="0" tabularvalignment="middle">
+<column alignment="left" valignment="top" width="1.5in">
+<column alignment="left" valignment="top" width="1.2in">
+<column alignment="left" valignment="top" width="2.3in">
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+Program Name
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+Table
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+Behavior
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+dbvor createdb
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang english
+all tables defined
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang english
+create a database, create a user and load schema definitions
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+dbvor newmarker
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+\lang english
+markers
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang english
+define new markers
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+dbvor missingmarkerinfo
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+\lang english
+markers, marker_info
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang english
+list markers without map info for the named build
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+dbvor allelemap
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+\lang english
+allele_map
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang english
+store genotype remapping for a marker/experiment
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+dbvor marker_info
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+\lang english
+marker_info
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang english
+store genetic and physical position data for a map build 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+dbvor markeralias
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+\lang english
+marker_aliases
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang english
+store alternate name for a marker
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+dbvor gmimarker
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+\lang english
+marker_info
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang english
+store marker map information presented in Genetic Map Interpolator (GMI)
+ format 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+dbvor gmimarkeralias
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+\lang english
+marker_aliases
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang english
+store marker aliasing data presented in GMI format
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+dbvor sample
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+\lang english
+samples
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang english
+store sample data and associate it with a member
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+dbvor trait
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+\lang english
+traits, traitmeta
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang english
+store trait values for members
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+dbvor member
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+\lang english
+members
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang english
+store pedigree information
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+dbvor memberalias
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+\lang english
+member_aliases
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang english
+store alternate name for a member
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+dbvor create_experiment
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+\lang english
+experiments
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang english
+create entry in 
+\series bold
+\emph on
+experiment
+\series default
+\emph default
+ table associating ID with experiment string
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+dbvor set_experiment_date
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+\lang english
+experiments
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang english
+set date field of specified experiment in the 
+\series bold
+\emph on
+experiment
+\series default
+\emph default
+ table
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+dbvor delete_experiment
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+\lang english
+experiments
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang english
+delete all genotype data for the specified experiment
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+dbvor set_active
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+\lang english
+genotypes
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang english
+set the active flag, to turn on/off specific data 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\lang english
+\begin_inset Float table
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+
+\lang english
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+
+\lang english
+Programs that add genotype data to the database.
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:Programs-add-genotype-data"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Quotation
+
+\lang english
+\begin_inset Tabular
+<lyxtabular version="3" rows="4" columns="3">
+<features rotate="0" tabularvalignment="middle">
+<column alignment="left" valignment="top" width="1in">
+<column alignment="left" valignment="top" width="1.1in">
+<column alignment="left" valignment="top" width="2.5in">
+<row>
+<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+Program Name
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+Table
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+Behavior
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+geno
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+\lang english
+genotypes
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang english
+populate 
+\series bold
+\emph on
+Genotypes
+\series default
+\emph default
+ table
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+genoi
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+\lang english
+genotypeblocks, snpblocks, marker_info
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang english
+populate 
+\series bold
+\emph on
+Genotypeblocks
+\series default
+\emph default
+, 
+\series bold
+\emph on
+snpblocks
+\series default
+\emph default
+, and 
+\series bold
+\emph on
+marker_info
+\series default
+\emph default
+ tables from Illumina data
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang english
+genoa
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+\lang english
+genotypeblocks, snpblocks, marker_info
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang english
+populate 
+\series bold
+\emph on
+Genotypeblocks
+\series default
+\emph default
+, 
+\series bold
+\emph on
+snpblocks
+\series default
+\emph default
+, and 
+\series bold
+\emph on
+marker_info
+\series default
+\emph default
+ tables from Affymetrix data
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Section
@@ -2185,6 +3204,13 @@ Adding Pedigree Data using dbvor member
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:Pedigree-Data"
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:dbvor-member-usage"
 
 \end_inset
 
@@ -3818,6 +4844,13 @@ name "sub:Trait-Data"
 \end_inset
 
 
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:usage-dbvor-trait"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -4532,6 +5565,13 @@ name "sub:db-spec"
 \end_inset
 
 
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:usage-geno"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -5125,6 +6165,13 @@ rs7418435
  The text in the error message indicates how to tell dbVOR to accept a list
  of markers as valid.
  You should follow the suggestion and type on the command line:
+\begin_inset CommandInset label
+LatexCommand label
+name "usage-dbvor-newmarker"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Quote
@@ -5468,10 +6515,17 @@ You can imagine that not having chromosome and position information for
 \end_layout
 
 \begin_layout Subsection
-Retrieving data using genout
+Retrieving and exporting data using genout
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:Retrieving-data"
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:usage-genout"
 
 \end_inset
 
@@ -5483,7 +6537,7 @@ The
 \series bold
 genout
 \series default
- program retrieves data from the database.
+ program retrieves and exports data from the database.
  A simple invocation would be:
 \begin_inset Index idx
 status open
@@ -6261,8 +7315,12 @@ To look up the marker positions, type:
 
 \begin_layout Plain Layout
 
-To put them in the database, type the TWO lines below (correct the arguments
- if necessary):
+To put them in the database, type the TWO lines below (correct 
+\end_layout
+
+\begin_layout Plain Layout
+
+the arguments if necessary):
 \end_layout
 
 \begin_layout Plain Layout
@@ -6311,7 +7369,18 @@ The instructions supplied above list three commands, along with their required
  arguments.
  Note that these commands are stored in the log file, so you can copy them
  from there if needed later.
- The first command runs GMI to look up the marker positions; it has already
+ The appropriate value for the <marker_build_version> build identifier may
+ be determined by examining the header line of the 
+\series bold
+\emph on
+example.ds1.snp_gmi_out_annot.txt
+\series default
+\emph default
+ file (see below for details).
+\end_layout
+
+\begin_layout Standard
+The first command runs GMI to look up the marker positions; it has already
  pre-determined the required arguments for 
 \series bold
 gmi.pl
@@ -6744,6 +7813,14 @@ status collapsed
 -build=hg19
 \series default
 , etc.
+ The appropriate value for the build identifier may be determined by examining
+ the header line of the 
+\series bold
+\emph on
+example.ds1.snp_gmi_out_annot.txt
+\series default
+\emph default
+ file.
 \end_layout
 
 \begin_layout Standard
@@ -13303,7 +14380,7 @@ status collapsed
 \begin_inset Newline newline
 \end_inset
 
-2 -> indicates that the mapping applies to gwas data.
+2 -> indicates that the mapping applies to GWAS data.
 \begin_inset Newline newline
 \end_inset
 
@@ -18802,8 +19879,8 @@ Further Output Customization
 \end_layout
 
 \begin_layout Standard
-There are several aspects of the output processing/formating that are controlled
- by further arguments:
+There are several aspects of the output processing/formatting that are controlle
+d by further arguments:
 \end_layout
 
 \begin_layout Quotation
@@ -19810,7 +20887,7 @@ dbvor
 sample
 \series default
 .
- loads these data viz:
+ loads these data viz.:
 \end_layout
 
 \begin_layout Quote
@@ -26771,9 +27848,9 @@ pip
 \begin_inset Quotes erd
 \end_inset
 
- installer from https://pip.pypa.io/en/latest/installing.html and then procede
+ installer from https://pip.pypa.io/en/latest/installing.html and then proceed
  as shown above.
- Alternatively, source and documentation for MySQLdb is provided on Sourceforge.
+ Alternatively, source and documentation for MySQLdb is provided on SourceForge.
  Visit http://sourceforge.net/projects/mysql-python.
  Click on the download button on that page and expand the 
 \begin_inset Quotes eld

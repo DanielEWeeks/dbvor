@@ -106,6 +106,19 @@ Introduction
 \end_layout
 
 \begin_layout Standard
+This chapter is focussed on documenting each command in detail.
+ To learn how to use the commands, please see the detailed tutorial in Chapter
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Tutorial"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
 The first section gives the syntax for arguments and lists the required
  arguments and then the commonly occurring arguments.
  The next section describes all the 
@@ -2312,7 +2325,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-The input file is optional; if it is mising, the 
+The input file is optional; if it is missing, the 
 \series bold
 -
 \begin_inset ERT
@@ -3684,6 +3697,21 @@ the user name
 \end_inset
 
 
+\end_layout
+
+\begin_layout Subsubsection
+USAGE
+\end_layout
+
+\begin_layout Standard
+For examples of usage, please see Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Creating-a-database"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
@@ -5638,6 +5666,21 @@ column number
 
 \end_layout
 
+\begin_layout Subsubsection
+USAGE
+\end_layout
+
+\begin_layout Standard
+For examples of usage, see Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:dbvor-member-usage"
+
+\end_inset
+
+.
+\end_layout
+
 \begin_layout Standard
 \begin_inset Newpage pagebreak
 \end_inset
@@ -7304,7 +7347,7 @@ geno
 \series bold
 geno
 \series default
- loads genotype data from targetted experiments into the database; it stores
+ loads genotype data from targeted experiments into the database; it stores
  each genotype as a separate table row.
  It should not be used for GWAS data.
 \end_layout
@@ -13673,7 +13716,7 @@ ARGUMENTS
 \end_layout
 
 \begin_layout Paragraph
-Formating Arguments
+Formatting Arguments
 \end_layout
 
 \begin_layout Quotation
