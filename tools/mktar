@@ -5,8 +5,8 @@ V=0.95
 bin/dbvor bin/geno bin/geno{i,a,x} bin/genout bin/genote \
 dbVORlib/*py dbVORlib/select/*py dbVORlib/table/*py \
 sql/sql.completeblock.txt \
-doc/Book/{dbVORtutorial.{pdf,lyx},dbVORmanual.lyx,*.html,*.jpg,mkhtml} \
-doc/Book/data/{active*,allelemap*,cmd_notes.txt,dataset*,example*,out*,pedigree3.txt,trait*}
+doc/Book/{dbVOR.css,dbVORtutorial.{pdf,lyx},dbVORmanual.{pdf,lyx},*.html,*.jpg,mkhtml} \
+doc/Book/data/{active*,allelemap*,cmd_notes.txt,dataset*,example*,out*,pedigree3.txt,rs7418435.txt,trait*}
 
 # Remember to remove Mac extended attributes
 #  xattr -d com.apple.FinderInfo dbVORtutorial.pdf
