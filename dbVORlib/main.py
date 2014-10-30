@@ -41,10 +41,14 @@ DBVOR_VERSION = "0.95"
 
 class Main(object):
     TimeFmt = "%m/%d/%Y %H:%M:%S"
-    def __init__(self, Task, cmd=None):
+    def __init__(self, Task, action=None, cmd=None):
         self.check_version()
 
-        config = Config(rc='.dbvorrc', debug=False)
+        if action:
+            config = Config(rc='.dbvorrc', debug=False,
+                            usage="%prog {0} [options] ConfigFile".format(action))
+        else:
+            config = Config(rc='.dbvorrc', debug=False, usage="%prog [options] ConfigFile")
         dbi    = DBI(strict=True)
         self._config_  = config
         self._dbi_     = dbi
@@ -95,7 +99,10 @@ class Main(object):
             cmd = " ".join(sys.argv)
             self._cmd = cmd
 
-        (options, args) = self._config_.parse_args()
+        try:
+            (options, args) = self._config_.parse_args()
+        except Exception, error:
+            return
 
         if not getattr(self._task_, 'NO_DIR', False):
             self.check_dir(options, self._config_)

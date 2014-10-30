@@ -64,37 +64,37 @@ def main():
         action = sys.argv.pop(1).lower() if sys.argv else None
         mt     = len(sys.argv)
         if action == 'trait':
-            command = Main(TTrait, cmd=cmd)
+            command = Main(TTrait, action=action, cmd=cmd)
         elif action == 'newmarker':
-            command = Main(NewMMarker, cmd=cmd)
+            command = Main(NewMMarker, action=action, cmd=cmd)
         elif action == 'missingmarkerinfo':
-            command = Main(MissingMarker, cmd=cmd)
+            command = Main(MissingMarker, action=action, cmd=cmd)
         elif action == 'markerinfo':
-            command = Main(MMarker, cmd=cmd)
+            command = Main(MMarker, action=action, cmd=cmd)
         elif action == 'gmimarker':
-            command = Main(GMIMMarker, cmd=cmd)
+            command = Main(GMIMMarker, action=action, cmd=cmd)
         elif action == 'markeralias':
-            command = Main(MarkerAlias, cmd=cmd)
+            command = Main(MarkerAlias, action=action, cmd=cmd)
         elif action == 'gmimarkeralias':
-            command = Main(GMIMarkerAlias, cmd=cmd)
+            command = Main(GMIMarkerAlias, action=action, cmd=cmd)
         elif action == 'allelemap':
-            command = Main(AlleleMap, cmd=cmd)
+            command = Main(AlleleMap, action=action, cmd=cmd)
         elif action == 'sample':
-            command = Main(SSample, cmd=cmd)
+            command = Main(SSample, action=action, cmd=cmd)
         elif action == 'member':
-            command = Main(MMember, cmd=cmd)
+            command = Main(MMember, action=action, cmd=cmd)
         elif action == 'memberalias':
-            command = Main(MemberAlias, cmd=cmd)
+            command = Main(MemberAlias, action=action, cmd=cmd)
         elif action in ('delete_experiment', 'deleteexperiment'):
-            command = Main(DeleteExperiment, cmd=cmd)
+            command = Main(DeleteExperiment, action=action, cmd=cmd)
         elif action in ('create_experiment', 'createexperiment'):
-            command = Main(CreateExperiment, cmd=cmd)
+            command = Main(CreateExperiment, action=action, cmd=cmd)
         elif action in ('set_experiment_date', 'setexperimentdate'):
-            command = Main(SetExperimentDate, cmd=cmd)
+            command = Main(SetExperimentDate, action=action, cmd=cmd)
         elif action in ('set_active', 'setactive', 'active'):
-            command = Main(Active, cmd=cmd)
+            command = Main(Active, action=action, cmd=cmd)
         elif action in ('createdb'):
-            command = Main(CreateDB, cmd=cmd)
+            command = Main(CreateDB, action=action, cmd=cmd)
         else:
             raise Exception("dbVor: Unknown subcommand requested (\"{0}\").  Aborting!!".format(action))
         if mt == 1:

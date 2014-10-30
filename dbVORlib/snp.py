@@ -262,6 +262,7 @@ class Snp(Chrm):
             if options.commit: printnl("Adding build name \"{0}\" (#{1}) to database".format(options.build, bid))
             mi = {}
         else:
+            bid = builds[options.build.lower()]
             mi = dict(self._dbi_.select_all("select lower(marker), id from marker_info where build = ?", bid))
         return bid, mi
 

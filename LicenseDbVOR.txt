@@ -1,0 +1,1 @@
+dbVOR is distributed under the GNU General Public License Version 3.

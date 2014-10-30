@@ -6342,7 +6342,7 @@ might not be necessary because they can be supplied in the
  
 \emph default
 file.
- Of course, the value may not be in the in the 
+ Of course, the value may not be in the 
 \series bold
 \emph on
 .dbvorrc
@@ -14956,7 +14956,7 @@ exclude
 \end_layout
 
 \begin_layout Subsubsection
-Spiting up the configuration file
+Splitting up the configuration file
 \end_layout
 
 \begin_layout Standard
@@ -20642,7 +20642,7 @@ dbVOR
  database.
 \end_layout
 
-\begin_layout Quotation
+\begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="3" columns="2">
 <features rotate="0" tabularvalignment="middle">
@@ -20836,6 +20836,288 @@ reference "sub:Unresolved-Disagreements"
 \end_layout
 
 \begin_layout Subsection
+GWAS Example
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:GWAS-Example"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Not only is GWAS data voluminous but in our case it contains real patient
+ data and its release is controlled by HIPPA and hence not publicly available.
+ Fortunately, Faheem Mitha, the author of the SNPpy program found such a
+ publicly available data set of Illumina data.
+ These data are made available from the ftp.ncbi.nih.gov site and correspond
+ to Gene Expression Omnibus accession numbers: GSE17205 (CEU), GSE17206
+ (CHB+JPT), and GSE17207 (YRI).
+ We give instructions below how to download these data.
+ The subsequent sections show how to manipulate these data.
+ If you have your own data or are not interested in following along with
+ the GWAS exercise, skip section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:GWAS-Example"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsubsection
+Family Data
+\end_layout
+
+\begin_layout Standard
+\align left
+SNPpy has a set of phenotypes that we have copied to our Data/ directory:
+ ceupheno.csv, chbjptpheno.csv and yripheno.csv.
+ We will use them for dbVOR.
+ Each file looks like a PLINK .fam file with an additional ‘race’ column.
+ 
+\end_layout
+
+\begin_layout Subsubsection
+Plate Data
+\end_layout
+
+\begin_layout Standard
+\align left
+An annotation file, Human610-Quadv1_B.csv, is available from Illumina by
+ typing (on one line):
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+
+\size footnotesize
+wget -c --ftp-user=guest --ftp-password=illumina ftp://ftp.illumina.com//Whole%20G
+enome%20Genotyping%20Files/
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+
+\size footnotesize
+Archived_Human_Products/Human610-Quad_v1_product_files/Human610-Quadv1_B%20files
+/Human610-Quadv1_B.csv
+\end_layout
+
+\begin_layout Standard
+\align left
+(
+\series bold
+wget
+\series default
+ is a generally available utility for fetching web pages.
+ All the text after 
+\series bold
+wget
+\series default
+ should be on a single line.)
+\end_layout
+
+\begin_layout Subsubsection
+Hapmap Data
+\end_layout
+
+\begin_layout Standard
+\align left
+To fetch GSE17205, GSE17206 and GSE17207, first create a new directory and
+ type:
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+
+\size scriptsize
+wget -c ftp://ftp.ncbi.nih.gov/pub/geo/DATA/supplementary/series/GSE17205/GSE17205_
+Human610-Quadv1_CEU_Final_Call_Report.csv.gz
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+
+\size scriptsize
+wget -c ftp://ftp.ncbi.nih.gov/pub/geo/DATA/supplementary/series/GSE17206/GSE17206_
+Human610-Quadv1_CHB+JPT_Final_Call_Report.csv.gz
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+
+\size scriptsize
+wget -c ftp://ftp.ncbi.nih.gov/pub/geo/DATA/supplementary/series/GSE17207/GSE17207_
+Human610-Quadv1_YRI_Final_Call_Report.csv.gz
+\end_layout
+
+\begin_layout Paragraph
+checksum and size
+\end_layout
+
+\begin_layout Standard
+\align left
+You should calculate these md5 checksums for the files:
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+9654f79def058020b7e2c41ce8e891a1 GSE17205_Human610-Quadv1_CEU_Final_Call_Report.c
+sv.gz
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+6846fcce6fb8940e840121c7d26e76e4 GSE17206_Human610-Quadv1_CHB+JPT_Final_Call_Rep
+ort.csv.gz
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+a97ab3f7b043de603603b9faba76a260 GSE17207_Human610-Quadv1_YRI_Final_Call_Report.c
+sv.gz
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout Standard
+\align left
+The compressed file sizes are almost 1 Gigabyte and listed below:
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+967509110 GSE17205_Human610-Quadv1_CEU_Final_Call_Report.csv.gz
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+992630807 GSE17206_Human610-Quadv1_CHB+JPT_Final_Call_Report.csv.gz
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+1022864215 GSE17207_Human610-Quadv1_YRI_Final_Call_Report.csv.gz
+\end_layout
+
+\begin_layout Paragraph
+unzip
+\end_layout
+
+\begin_layout Standard
+\align left
+These files need to be 
+\begin_inset Quotes sld
+\end_inset
+
+unzip
+\begin_inset Quotes srd
+\end_inset
+
+ed to be subsequently processed.
+ So we will type:
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+gunzip *.gz
+\end_layout
+
+\begin_layout Standard
+\align left
+These resulting uncompressed files have a format that is reminiscent of
+ PLINK lgen format with additional frequency and scoring information on
+ each line.
+ The header reads:
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+
+\size footnotesize
+SNP Name,Sample ID,Allele1 - Forward,Allele2 - Forward,GC Score,X,Y,X Raw,Y
+ Raw,Log R Ratio,B Allele Freq
+\end_layout
+
+\begin_layout Subsection*
+Summary
+\end_layout
+
+\begin_layout Standard
+\align left
+In addition to providing the 
+\series bold
+Family Data
+\series default
+ (*pheno.csv) files, we also supply the dbVOR configuration files which we
+ will describe below.
+ In these latter files, we will call the database 
+\series bold
+hapmap
+\series default
+, the user will be 
+\series bold
+watson
+\series default
+ with password 
+\series bold
+crick
+\series default
+.
+ The project will be “
+\series bold
+project
+\series default
+”, the technology will be 
+\series bold
+illumina
+\series default
+ and the experiments will be 
+\series bold
+CEU
+\series default
+, 
+\series bold
+YRI
+\series default
+ and 
+\series bold
+CHBJPT
+\series default
+.
+ 
+\end_layout
+
+\begin_layout Subsection
 GWAS Prerequisites
 \end_layout
 
@@ -20860,6 +21142,453 @@ reference "sub:Trait-Data"
 \end_inset
 
 ).
+\end_layout
+
+\begin_layout Subsubsection
+Add Members for Example
+\end_layout
+
+\begin_layout Standard
+\align left
+We will need to load the new members.
+ (We will illustrate this and later concepts for CEU, but the file formats
+ and hence most of the data in the .cfg files will be the same for each data
+ set.) The ceupheno.csv file is a standard .fam file with an extra column.
+ (The yripheno.csv and chbjptpheno.csv have the same format as ceupheno.csv.)
+ We need the pedigree, person and sex columns.
+ We would like the father and mother but as we currently do not understand
+ the semantics of the values used, we will ignore them.
+ To setup a .cfg file, we supply: 
+\end_layout
+
+\begin_layout Quote
+\align left
+\begin_inset Tabular
+<lyxtabular version="3" rows="7" columns="2">
+<features rotate="0" tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="left" valignment="top" width="0pt">
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-project
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+project name
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-sep
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+field separator character
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-dir
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+directory of the 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-input
+\series default
+ file
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-input
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+the input file, 
+\emph on
+ceupheno.csv
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-pedigree
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+the pedigree column
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-person
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+the person column
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-gender
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+the gender column
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The 
+\series bold
+\emph on
+ceuMembers.cfg
+\series default
+\emph default
+ file should look like:
+\end_layout
+
+\begin_layout Quotation
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+project:    GARM
+\end_layout
+
+\begin_layout Plain Layout
+
+sep:        ,
+\end_layout
+
+\begin_layout Plain Layout
+
+dir:        .
+\end_layout
+
+\begin_layout Plain Layout
+
+input:      ceupheno.csv
+\end_layout
+
+\begin_layout Plain Layout
+
+pedigree:   1
+\end_layout
+
+\begin_layout Plain Layout
+
+person:     2
+\end_layout
+
+\begin_layout Plain Layout
+
+gender:     5
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align left
+Specifying a separator, 
+\series bold
+sep
+\series default
+, is necessary because the file does not use white space between values.
+ The file ceuMembers.cfg is supplied; so we type:
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+dbvor Member ceuMembers.cfg -v 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-
+\series default
+commit
+\end_layout
+
+\begin_layout Standard
+\align left
+The related command should be repeated for the other data sets:
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+dbvor Member yriMembers.cfg -v 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-
+\series default
+commit
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+dbvor Member chbjptMembers.cfg -v 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-
+\series default
+commit
+\end_layout
+
+\begin_layout Standard
+\align left
+Typically after experiments are established, the members do not change so
+ we do not expect to run this command again.
+ (Of course, we can if we need to add new subjects.)
+\end_layout
+
+\begin_layout Standard
+Note: ceuMembers.cfg references the ceupheno.csv file, while the yriMembers.cfg
+ file references yripheno.csv, etc.
+\end_layout
+
+\begin_layout Standard
+We will not add any phenotypes for these members.
 \end_layout
 
 \begin_layout Subsection
@@ -20922,7 +21651,7 @@ The configuration file needs to supply:
 
 \begin_layout Quote
 \begin_inset Tabular
-<lyxtabular version="3" rows="4" columns="2">
+<lyxtabular version="3" rows="6" columns="2">
 <features rotate="0" tabularvalignment="middle">
 <column alignment="center" valignment="top">
 <column alignment="left" valignment="top" width="0pt">
@@ -20970,7 +21699,7 @@ project name
 \series bold
 -
 \begin_inset ERT
-status collapsed
+status open
 
 \begin_layout Plain Layout
 
@@ -20986,11 +21715,46 @@ status collapsed
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
 technology used
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-experiment
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+experiment name
 \end_layout
 
 \end_inset
@@ -21021,7 +21785,7 @@ status collapsed
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -21043,6 +21807,41 @@ status collapsed
 -input
 \series default
  file
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-sep
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+input field separator if necessary
 \end_layout
 
 \end_inset
@@ -21079,7 +21878,7 @@ status collapsed
 \begin_layout Plain Layout
 the input file, 
 \emph on
-dbvorSample.txt
+ceuSamples.txt
 \end_layout
 
 \end_inset
@@ -21096,7 +21895,7 @@ dbvorSample.txt
 The 
 \series bold
 \emph on
-dbvorSample.cfg
+ceuSamples.cfg
 \series default
 \emph default
  file might look like:
@@ -21109,12 +21908,17 @@ status open
 
 \begin_layout Plain Layout
 
-project:    GARM
+project:    project
 \end_layout
 
 \begin_layout Plain Layout
 
-technology: EXOME
+technology: illumina
+\end_layout
+
+\begin_layout Plain Layout
+
+experiment: CEU
 \end_layout
 
 \begin_layout Plain Layout
@@ -21124,7 +21928,12 @@ dir:        .
 
 \begin_layout Plain Layout
 
-input:      sample.txt
+sep:        ,
+\end_layout
+
+\begin_layout Plain Layout
+
+input:      ceuSamples.txt
 \end_layout
 
 \end_inset
@@ -21499,6 +22308,178 @@ column names
  not processed.)
 \end_layout
 
+\begin_layout Subsubsection
+Create Samples for Example
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Create-Samples-for"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align left
+Although dbVOR requires a description of the samples being analyzed, we
+ do not have this information available.
+ So we will leave the plate, well, and misc fields empty.
+ In addition, we do not have a true subject id or sample id, but we do observe
+ that the person field is unique.
+ So we will use the person field repeatedly.
+ The person and pedigree are important to link the sample to the subject.
+ The sample_id is the lab name of the sample that will be found in the data
+ received from the lab.
+ The subject_id is a simple familiar name of the person that would be more
+ important if the person field were not unique.
+ There can be multiple samples for some subjects.
+ We will make a simulated sample file by taking lines in the ceupheno.csv
+ file, for example:
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+4,NA18500,3,2,1,0,YRI
+\end_layout
+
+\begin_layout Standard
+\align left
+and generating a corresponding entry for the sample file, ceusamples.csv:
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+NA18500,1,4,NA18500,,,,NA18500
+\end_layout
+
+\begin_layout Standard
+\align left
+Thus with the fields list in order as:
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+subject_id,active_value,pedigree,person,plate,well,misc,sample_id
+\end_layout
+
+\begin_layout Standard
+We have specified that 
+\noun on
+subject_id
+\noun default
+, 
+\noun on
+person
+\noun default
+ and 
+\noun on
+sample_id
+\noun default
+ are 
+\noun on
+NA18500
+\noun default
+, that 
+\noun on
+active_value
+\noun default
+ is 
+\noun on
+1
+\noun default
+ and 
+\noun on
+pedigree
+\noun default
+ is 
+\noun on
+4
+\noun default
+ and the other fields are empty.
+\end_layout
+
+\begin_layout Subsubsection
+Add Samples for Example
+\end_layout
+
+\begin_layout Standard
+\align left
+The ceuSamples.cfg file specifies where the input samples file is and that
+ it is in "csv" format.
+ The samples are loaded by typing: 
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+dbvor Sample ceuSamples.cfg -v 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-
+\series default
+commit
+\end_layout
+
+\begin_layout Standard
+\align left
+The related command should be repeated for the other data sets:
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+dbvor Sample yriSamples.cfg -v 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-
+\series default
+commit
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+dbvor Sample chbjptSamples.cfg -v 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-
+\series default
+commit
+\end_layout
+
 \begin_layout Subsection
 Simple GWAS Data (Illumina)
 \begin_inset Index idx
@@ -21610,7 +22591,7 @@ geno
 \series bold
 genoi 
 \emph on
-ExomeMarker.cfg
+ceuMarkers.cfg
 \series default
 \emph default
  
@@ -21637,7 +22618,7 @@ The configuration file needs to supply:
 
 \begin_layout Quote
 \begin_inset Tabular
-<lyxtabular version="3" rows="17" columns="2">
+<lyxtabular version="3" rows="18" columns="2">
 <features rotate="0" tabularvalignment="middle">
 <column alignment="center" valignment="top">
 <column alignment="left" valignment="top" width="0pt">
@@ -21736,11 +22717,151 @@ status collapsed
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
 experiment name 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-make-snps
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+required!!
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-snp_db_output
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+True
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-snp_file_output
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+file name to store records into for debugging (optional)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-build
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+build id to use in marker_info table for data
 \end_layout
 
 \end_inset
@@ -21771,7 +22892,7 @@ status collapsed
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -21901,146 +23022,6 @@ status collapsed
 
 \begin_layout Plain Layout
 input file field separator
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--make-snps
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-required!!
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--build
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-build id to use in marker_info table for data
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--snp_file_output
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-file name to store records into for debugging
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--snp_db_output
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-True
 \end_layout
 
 \end_inset
@@ -22216,6 +23197,41 @@ status collapsed
 
 \begin_layout Plain Layout
 other SNP allele column number
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-alleles
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+start column number if alleles are contiguous vs above
 \end_layout
 
 \end_inset
@@ -22446,11 +23462,110 @@ reference "sub:Marker-Position-Data"
  to specify the former.
 \end_layout
 
+\begin_layout Paragraph
+Add Markers for Example
+\end_layout
+
+\begin_layout Standard
+\align left
+The markers on the plate are described in the Human610-Quadv1_B.csv file.
+
+\series bold
+\emph on
+ 
+\series default
+But, there are extra data in the Human610-Quadv1_B.csv file that Mega2 can
+ not process.
+ In the current file, there are 9 lines before the header line that must
+ be removed; in addition there are 23 lines starting with a line `>
+\begin_inset Quotes eld
+\end_inset
+
+--control--
+\begin_inset Quotes erd
+\end_inset
+
+ at the end of the file that are spurious and also must be removed.
+ You should create a new file without these extra data and name it Human610-Quad
+v1_BB.csv.
+ 
+\end_layout
+
+\begin_layout Standard
+\align left
+The header of this new file contains:
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+
+\size footnotesize
+IlmnID,Name,IlmnStrand,SNP,AddressA_ID,AlleleA_ProbeSeq,AddressB_ID,AlleleB_Prob
+eSeq,
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+
+\size footnotesize
+GenomeBuild,Chr,MapInfo,Ploidy,Species,Source,SourceVersion,SourceStrand,SourceS
+eq,
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+
+\size footnotesize
+TopGenomicSeq,BeadSetID,Intensity_Only,Exp_Clusters,CNV_Probe
+\end_layout
+
+\begin_layout Standard
+\align left
+The correspondence is 
+\noun on
+Name
+\noun default
+ for 
+\series bold
+name
+\series default
+ , (column 2), the 
+\noun on
+Chr
+\noun default
+ for 
+\series bold
+chromosome
+\series default
+ [column 10], the 
+\noun on
+MapInfo
+\noun default
+ for 
+\series bold
+position
+\series default
+ (column 11) and the SNP for 
+\series bold
+alleles
+\series default
+ (column 4).
+ We enter these keyword-values into ceuMarkers.cfg, and indicate the file
+ is "csv" format.
+ In examining the file, we observed that the mapping information came from
+ build 36; thus we add an argument of 
+\series bold
+build
+\series default
+ with the value GB36.
+ 
+\end_layout
+
 \begin_layout Standard
 The 
 \series bold
 \emph on
-ExomeMarker.cfg
+ceuMarkers.cfg
 \series default
 \emph default
  file might look like:
@@ -22463,57 +23578,17 @@ status open
 
 \begin_layout Plain Layout
 
-project:    GARM
+project:    project
 \end_layout
 
 \begin_layout Plain Layout
 
-technology: EXOME
+technology: illumina
 \end_layout
 
 \begin_layout Plain Layout
 
-experiment: CIDR_EXOME
-\end_layout
-
-\begin_layout Plain Layout
-
-dir:        .
-\end_layout
-
-\begin_layout Plain Layout
-
-type:       ilmn
-\end_layout
-
-\begin_layout Plain Layout
-
-ilmnmap:    file.txt
-\end_layout
-
-\begin_layout Plain Layout
-
-name:       3
-\end_layout
-
-\begin_layout Plain Layout
-
-chr:        1
-\end_layout
-
-\begin_layout Plain Layout
-
-position:   2
-\end_layout
-
-\begin_layout Plain Layout
-
-allele1:    4
-\end_layout
-
-\begin_layout Plain Layout
-
-allele2:    5
+experiment: CEU
 \end_layout
 
 \begin_layout Plain Layout
@@ -22528,12 +23603,85 @@ snp_db_output: True
 
 \begin_layout Plain Layout
 
-build:      Ih12v1
+build:      GB36
+\end_layout
+
+\begin_layout Plain Layout
+
+dir:        .
+\end_layout
+
+\begin_layout Plain Layout
+
+type:       ilmn
+\end_layout
+
+\begin_layout Plain Layout
+
+ilmnmap:    Human610-Quadv1_BB.csv
+\end_layout
+
+\begin_layout Plain Layout
+
+sep:        ,
+\end_layout
+
+\begin_layout Plain Layout
+
+name:       2
+\end_layout
+
+\begin_layout Plain Layout
+
+chr:        10
+\end_layout
+
+\begin_layout Plain Layout
+
+position:   11
+\end_layout
+
+\begin_layout Plain Layout
+
+alleles:    4
 \end_layout
 
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+\align left
+Now we can type:
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+genoi ceuMarkers.cfg -v
+\series bold
+ -
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-
+\series default
+commit
+\end_layout
+
+\begin_layout Standard
+\align left
+We run this only once, not for each data set, because it describes the plate
+ technology which is the same across all three data sets.
 \end_layout
 
 \begin_layout Standard
@@ -22544,8 +23692,8 @@ reference "sub:Marker-Position-Data"
 
 \end_inset
 
- on the various ways to specify the latest marker position information to
- the database.
+ on the various ways to specify the latest marker positions information
+ to the database.
  As discussed in relation to the 
 \series bold
 -
@@ -22563,14 +23711,13 @@ status collapsed
 
 -build 
 \series default
-argument, it is possible to load the marker position information used during
- the first processing step into the traditional 
+argument, we can load the marker position information into the traditional
+ 
 \emph on
 marker_info
 \emph default
  table.
- But it is rare for that information to have the average, male and female
- genetic positions for the marker.
+ But it is rare to have the average, male and female genetic positions available.
  Thus it is important to obtain this information via the mechanisms introduced
  earlier before fetching data from the database.
 \end_layout
@@ -22585,7 +23732,7 @@ The
 genoi 
 \series default
 program also loads the genotype data using a few different arguments than
- we have seen previously:
+ we have just seen:
 \end_layout
 
 \begin_layout Quote
@@ -22620,7 +23767,7 @@ The configuration file needs to supply:
 
 \begin_layout Quote
 \begin_inset Tabular
-<lyxtabular version="3" rows="14" columns="2">
+<lyxtabular version="3" rows="16" columns="2">
 <features rotate="0" tabularvalignment="middle">
 <column alignment="center" valignment="top">
 <column alignment="left" valignment="top" width="0pt">
@@ -22719,11 +23866,81 @@ status collapsed
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
 experiment name 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-snp_db_input
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+required (read markers from database)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-db_output
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+required (write blocks to database)
 \end_layout
 
 \end_inset
@@ -22909,7 +24126,7 @@ status collapsed
 
 \end_inset
 
--sep
+-multi
 \end_layout
 
 \end_inset
@@ -22918,7 +24135,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-input file field separator
+indicates that there are multiple samples in the input file
 \end_layout
 
 \end_inset
@@ -22944,7 +24161,7 @@ status collapsed
 
 \end_inset
 
--snp_db_input
+-sep
 \end_layout
 
 \end_inset
@@ -22953,7 +24170,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-required
+input file field separator
 \end_layout
 
 \end_inset
@@ -23194,9 +24411,51 @@ status collapsed
 -inputdir
 \series default
  indicates where the GWAS data files are located.
- Further, it is common to find a single sample in each data file.
- So rather than list many input files, we allow the standard Unix shell
- file name expansion to be used indicated by embedding 
+ In our Example case, all the data are in one file.
+ This is indicated by suppling the argument 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-multi
+\series default
+\emph on
+ 
+\emph default
+with no arguments.
+ In this case the value in the 
+\series bold
+sample
+\series default
+ column must exactly match a 
+\noun on
+sample_id
+\noun default
+ in the samples file (section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Create-Samples-for"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+Alternatively, there can be multiple files with a single sample in each
+ data file.
+ We allow the standard Unix shell file name expansion to be used indicated
+ by embedding 
 \begin_inset Quotes eld
 \end_inset
 
@@ -23213,8 +24472,7 @@ status collapsed
 \end_inset
 
  in the file name.
- Note: Samples may not span multiple files.
- Finally, the 
+ Note: Samples may not span multiple files.) Finally, the 
 \series bold
 -
 \begin_inset ERT
@@ -23267,11 +24525,108 @@ reference "sub:GWAS-Samples"
  
 \end_layout
 
+\begin_layout Paragraph
+Add Data for Example
+\end_layout
+
+\begin_layout Standard
+\align left
+As we previously looked at the annotations file to decide where the fields
+ that we needed were, we now look at the data file header:
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+
+\size footnotesize
+SNP Name,Sample ID,Allele1 - Forward,Allele2 - Forward,
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+
+\size footnotesize
+GC Score,X,Y,X Raw,Y Raw,Log R Ratio,B Allele Freq
+\end_layout
+
+\begin_layout Standard
+\align left
+For the configuration file, we need the 
+\noun on
+name
+\noun default
+ for 
+\series bold
+name
+\series default
+ (column 1), the 
+\noun on
+sample
+\noun default
+ for 
+\series bold
+sample
+\series default
+ (column 2), 
+\noun on
+Allele1 - Forward
+\noun default
+ for 
+\series bold
+allele1
+\series default
+ (column 3), 
+\noun on
+Allele2 - Forward
+\noun default
+] for 
+\series bold
+allele2
+\series default
+ (column 4) and 
+\noun on
+GC Score
+\noun default
+ for 
+\series bold
+call
+\series default
+ (column 5).
+ We also need some boiler plate to indicate the “
+\series bold
+inputdir
+\series default
+” (.), the field separator [
+\series bold
+sep
+\series default
+] (“,”), the data file name (
+\series bold
+input
+\series default
+) and an indicator that there are multiple samples in the input file (
+\series bold
+multi
+\series default
+).
+ In addition, we indicate that the markers come from the database and that
+ the results are stored in the database: 
+\series bold
+snp_db_input
+\series default
+ and 
+\series bold
+db_output
+\series default
+.
+ 
+\end_layout
+
 \begin_layout Standard
 The 
 \series bold
 \emph on
-ExomeData.cfg
+ceuData.cfg
 \series default
 \emph default
  file might look like:
@@ -23284,17 +24639,27 @@ status open
 
 \begin_layout Plain Layout
 
-project:    GARM
+project:    project
 \end_layout
 
 \begin_layout Plain Layout
 
-technology: EXOME
+technology: illumina
 \end_layout
 
 \begin_layout Plain Layout
 
-experiment: CIDR_EXOME
+experiment: CEU
+\end_layout
+
+\begin_layout Plain Layout
+
+snp_db_input:
+\end_layout
+
+\begin_layout Plain Layout
+
+db_output:
 \end_layout
 
 \begin_layout Plain Layout
@@ -23314,12 +24679,17 @@ sep:        ,
 
 \begin_layout Plain Layout
 
-inputdir:   somewhere_else
+inputdir:   .
 \end_layout
 
 \begin_layout Plain Layout
 
-input:      report*.csv
+multi:
+\end_layout
+
+\begin_layout Plain Layout
+
+input:      GSE17205_Human610-Quadv1_CEU_Final_Call_Report.csv
 \end_layout
 
 \begin_layout Plain Layout
@@ -23334,27 +24704,109 @@ sample:     2
 
 \begin_layout Plain Layout
 
-call:       3
+call:       5
 \end_layout
 
 \begin_layout Plain Layout
 
-allele1:    6
+allele1:    3
 \end_layout
 
 \begin_layout Plain Layout
 
-allele2:    7
+allele2:    4
 \end_layout
 
 \begin_layout Plain Layout
 
-snp_db_input:
 \end_layout
 
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+\align left
+with it you can type:
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+genoi ceuData.cfg -v
+\series bold
+ -
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-
+\series default
+commit
+\end_layout
+
+\begin_layout Standard
+\align left
+The analogous commands:
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+genoi yriData.cfg -v
+\series bold
+ -
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-
+\series default
+commit
+\end_layout
+
+\begin_layout LyX-Code
+\align left
+genoi chbjptData.cfg -v
+\series bold
+ -
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-
+\series default
+commit
+\end_layout
+
+\begin_layout Standard
+\align left
+should be used to load the other data sets; the yriData.cfg and chbjptData.cfg
+ files are provided.
+ 
 \end_layout
 
 \begin_layout Subsection

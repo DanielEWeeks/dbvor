@@ -168,7 +168,7 @@ class DBI(object):
                 printnl("The Database will be restored to its state before the program was run.")
                 self.rollback()
             else:
-                printnl("Commiting Changes to the Database.")
+                printnl("Committing Changes to the Database.")
                 self.commit()
 
     def select_one(self, stmnt, *tupl):

@@ -72,10 +72,10 @@
 from optparse import OptionParser, Option, OptionValueError
 import sys, os.path, csv
 
-from util     import printnl
+from util     import printnl, NoTrace
 
 class Config(object):
-    def __init__(self, rc=None, debug=False):
+    def __init__(self, rc=None, debug=False, usage=None):
         self._check_home_dir = False
         self._debug   = debug
         self._rc      = rc
@@ -88,7 +88,10 @@ class Config(object):
         self._replay  = {}
 #1127
         self._show    = []
-        self._parser_  = OptionParser(option_class = Boolean)  # allow type boolean
+        if usage:
+            self._parser_  = OptionParser(usage = usage, option_class = Boolean)
+        else:
+            self._parser_  = OptionParser(option_class = Boolean)  # allow type boolean
 
     def parse_args(self, *l, **k):
         (options, args) = self._parser_.parse_args(*l, **k)
@@ -119,7 +122,9 @@ class Config(object):
 
             oops = self.read(FILE)
 #6/1        if oops and not self._check_home_dir:    raise Exception, oops
-            if oops and not self._check_home_dir:    raise Exception(oops)
+            if oops and not self._check_home_dir:
+                self.help()
+                raise NoTrace(oops)
 
         self.source_files(options)
         self.merge_options(options)

@@ -86,6 +86,11 @@ class CreateDB(ValidateProject):
 
         printnl("On server \"{0}\", we will create database \"{1}\" for user \"{2}\"".format( \
                 options.host, options.db, options.user))
+        if not os.path.isfile(os.path.expanduser(options.sqlpath + "/sql.completeblock.txt")):
+            printnl("{0} is a bad sql directory; it does not contain {1}\n".format(options.sqlpath, "sql.completeblock.txt"))
+            return False
+        printnl("The database schema will be created from {0}\n".format(options.sqlpath + "/sql.completeblock.txt"))
+
         while True:
             options.password = getpass.getpass("Password for {0}: ".format(options.user))
             check = getpass.getpass("Password for {0} (retype): ".format(options.user))

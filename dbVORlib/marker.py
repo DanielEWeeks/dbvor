@@ -207,7 +207,7 @@ class Marker(Chrm):
         File = open(FILE, 'w')
 
         log.push('marker_missing')
-        printnl("\nThe following markers are not in the marker (or alias) table:")
+        printnl("\nThe following markers are not in the marker table or marker_alias table:")
         log.endheader()
         for snp in self._missing:
             printnl("{0}".format(repr(snp)))
