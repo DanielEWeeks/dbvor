@@ -274,7 +274,7 @@ class GMIMMarker(BaseMMarker):
 
     def do_row(self, fields, dbi, options):
         if len(fields) > 7:
-            fields = fields[0:8]
+            fields = fields[0:7]
         fields[0], fields[1], fields[2] = fields[2], fields[0], fields[1]
         self._name = fields[0]
         fields.insert(1, options.build)

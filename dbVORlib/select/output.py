@@ -349,13 +349,14 @@ class OutputPlink(Output):
         super(OutputPlink, self).add_options(config)
 
     def output_plink(self, options):
+        if options.type == 'bed':
+            self.output_bed(options)
+            self.must_be_biallelic(options)
         self.output_map(options)
         self.output_phe(options)
         self.output_ped(options)
         if options.type == 'lgen':
             self.output_lgen(options)
-        if options.type == 'bed':
-            self.output_bed(options)
 
 #GMI  chr bp cm marker_id, marker
 #SNP  chr bp cm blk off {ab}  marker_id, marker
@@ -655,9 +656,10 @@ class OutputPlink(Output):
         if options.type == 'tped':
             raise Exception("tped is not available with person_order")
         elif options.type in ('bed', 'lgen', 'ped'):
-            self.output_ped(options)
-            self.output_phe(options)
+##1105      self.output_ped(options)  # may abort if 'bed' and > 2 alleles
+##1105      self.output_phe(options)
 ##          self.output_map(options) # need chrs to be final; wait till epilog
+            pass
         elif options.type == 'mega2':
             pass # need chrs to be final; wait till epilog
         elif options.type in ('long', 'wide', 'half'):
@@ -712,8 +714,20 @@ class OutputPlink(Output):
         File.close()
 
         if options.type in ('bed', 'lgen', 'ped'):
+            if options.type == 'bed':
+                self.must_be_biallelic(options)
+
+            self.output_ped(options)
+            self.output_phe(options)
             self.output_map(options)
         elif options.type == 'mega2':
             self.output_mega2_map(options)
             self.output_mega2_names(options) # names need chr
 
+    def must_be_biallelic(self, options):
+        for snps in self._selected_markers_.chrm_list():
+            for snp in snps:
+                marker_id = self._selected_markers_.snp2id(snp)
+                order = self._select_.alleleorder(marker_id)
+                if len(order) > 2:
+                    raise NoTrace("\nAborting file generation; data are not biallelic.")
