@@ -43,6 +43,7 @@ class AlleleMap(DBTable):
         self._experiment_map     = {}
         self._experiment_name2id = {}
         self._inserted           = {}
+        self._flip               = False
 
         self._name               = None
         self._marker             = None
@@ -67,6 +68,10 @@ class AlleleMap(DBTable):
         cmde = "select id, filename, projectid, techid from experiments"
         self._experiment_map     = dict((i[0], i[1:]) for i in dbi.select_all(cmde))
         self._experiment_name2id = dict((v[0], k) for (k, v) in self._experiment_map.iteritems())
+
+        if 4 <= options.maptype <= 6:
+            self._flip = True
+            options.maptype = options.maptype - 3
 
         cmdi = "insert into allele_map (marker, experiment, allelemap, maptype, active)"
         fmt  = "({0:d}, {1:d}, '{2:}', "
@@ -101,7 +106,10 @@ class AlleleMap(DBTable):
         for idx in options.allelemap:
             if idx > l: continue
             entry = fields[idx  - self.ORIGIN].split(':')
-            allelemap.append(entry[0].strip('\'",[{(') + ':' + entry[1].strip('\'",)}]'))
+            if self._flip:
+                allelemap.append(entry[1].strip('\'",)}]') + ':' + entry[0].strip('\'",[{('))
+            else:
+                allelemap.append(entry[0].strip('\'",[{(') + ':' + entry[1].strip('\'",)}]'))
         allelemap = ' '.join(allelemap)
 
 #       We may need a reverse lookup:

@@ -490,13 +490,13 @@ class Allele(object):
                 printnl("transpose {0:5d}, rest {1:5d}".format(transposediag, Sum - transposediag))
             elif snp is not None:
 #               ps = "diagonal  {0:5d}, rest {1:5d} [{2}:{3}, {4}:{5}], marker {6} ({7}), exp {8:d}:{9:d} ({10}:{11})"
-                ps = "diagonal  {0:5d}, rest {1:5d} map {2}:{3} {4}:{5} marker {6} exp {7} vs {8})"
+                ps = "diagonal  {0:5d}, rest {1:5d} map {2}:{3} {4}:{5} marker {6} exp {7} vs {8}"
                 printnl(ps.format(diag, Sum - diag,
                                   L0a[0],L1a[0], L0a[1],L1a[1],
                                   snp, self._expr2name[expr1], self._expr2name[expr2] )
                        )
 #               sp = "transpose {0:5d}, rest {1:5d} [{2}:{3}, {4}:{5}], marker {6} ({7}), exp {8:d}:{9:d} ({10}:{11})"
-                sp = "transpose {0:5d}, rest {1:5d} map {2}:{3} {4}:{5} marker {6} exp {7} vs {8})"
+                sp = "transpose {0:5d}, rest {1:5d} map {2}:{3} {4}:{5} marker {6} exp {7} vs {8}"
                 printnl(sp.format(transposediag, Sum - transposediag,
                                   L0a[0],L1a[1], L0a[1],L1a[0],
                                   snp, self._expr2name[expr1], self._expr2name[expr2] )
