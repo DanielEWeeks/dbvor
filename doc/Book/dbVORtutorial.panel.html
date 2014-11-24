@@ -4,7 +4,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 <meta name="generator" content="http://www.nongnu.org/elyxer/"/>
-<meta name="create-date" content="2014-06-14"/>
+<meta name="create-date" content="2014-11-24"/>
 <link rel="stylesheet" href="http://elyxer.nongnu.org/lyx.css" type="text/css" media="all"/>
 <style type="text/css">
 </style>
@@ -139,7 +139,7 @@ div.tocindent {
 dbVOR: A database system for importing pedigree, phenotype and genotype data and exporting selected subsets
 </h1>
 <h2 class="Date">
-Jun 14, 2014
+<span class="unknown">\today</span>
 </h2>
 <h2 class="author">
 <i>Robert V. Baron and Daniel E. Weeks</i> 
@@ -212,13 +212,16 @@ Table of Contents
 <a class="Link" href="#toc-Subsection-1.4.4">Subsection 1.4.4: Add the dbVORlib directory to the Python library path </a>
 </div>
 <div class="toc">
-<a class="Link" href="#toc-Subsection-1.4.5">Subsection 1.4.5: Note and record the path to the ’sql’ folder for later use</a>
+<a class="Link" href="#toc-Subsection-1.4.5">Subsection 1.4.5: Installation of dbVOR as a Python Application</a>
 </div>
 <div class="toc">
-<a class="Link" href="#toc-Subsection-1.4.6">Subsection 1.4.6: Create a dbVOR database</a>
+<a class="Link" href="#toc-Subsection-1.4.6">Subsection 1.4.6: Note and record the path to the ’sql’ folder for later use</a>
 </div>
 <div class="toc">
-<a class="Link" href="#toc-Subsection-1.4.7">Subsection 1.4.7: Add information into the database</a>
+<a class="Link" href="#toc-Subsection-1.4.7">Subsection 1.4.7: Create a dbVOR database</a>
+</div>
+<div class="toc">
+<a class="Link" href="#toc-Subsection-1.4.8">Subsection 1.4.8: Add information into the database</a>
 </div>
 </div>
 <div class="toc">
@@ -353,7 +356,7 @@ Table of Contents
 <a class="Link" href="#toc-Subsubsection-2.5.8.1">Subsubsection 2.5.8.1: Restricting Pedigree and Persons</a>
 </div>
 <div class="toc">
-<a class="Link" href="#toc-Subsubsection-2.5.8.2">Subsubsection 2.5.8.2: Spiting up the configuration file</a>
+<a class="Link" href="#toc-Subsubsection-2.5.8.2">Subsubsection 2.5.8.2: Splitting up the configuration file</a>
 </div>
 <div class="toc">
 <a class="Link" href="#toc-Subsubsection-2.5.8.3">Subsubsection 2.5.8.3: Changing the log file name</a>
@@ -419,34 +422,82 @@ Table of Contents
 </div>
 <div class="tocindent">
 <div class="toc">
-<a class="Link" href="#toc-Subsection-2.7.1">Subsection 2.7.1: GWAS Prerequisites</a>
-</div>
-<div class="toc">
-<a class="Link" href="#toc-Subsection-2.7.2">Subsection 2.7.2: GWAS Samples</a>
-</div>
-<div class="toc">
-<a class="Link" href="#toc-Subsection-2.7.3">Subsection 2.7.3: Simple GWAS Data (Illumina)</a>
+<a class="Link" href="#toc-Subsection-2.7.1">Subsection 2.7.1: GWAS Example</a>
 </div>
 <div class="tocindent">
 <div class="toc">
-<a class="Link" href="#toc-Subsubsection-2.7.3.1">Subsubsection 2.7.3.1: Simple GWAS Markers</a>
+<a class="Link" href="#toc-Subsubsection-2.7.1.1">Subsubsection 2.7.1.1: Family Data</a>
 </div>
 <div class="toc">
-<a class="Link" href="#toc-Subsubsection-2.7.3.2">Subsubsection 2.7.3.2: Simple GWAS Data</a>
-</div>
+<a class="Link" href="#toc-Subsubsection-2.7.1.2">Subsubsection 2.7.1.2: Plate Data</a>
 </div>
 <div class="toc">
-<a class="Link" href="#toc-Subsection-2.7.4">Subsection 2.7.4: GWAS Data (Affymetrix)</a>
+<a class="Link" href="#toc-Subsubsection-2.7.1.3">Subsubsection 2.7.1.3: Hapmap Data</a>
 </div>
 <div class="tocindent">
 <div class="toc">
-<a class="Link" href="#toc-Subsubsection-2.7.4.1">Subsubsection 2.7.4.1: GWAS Samples Revisited — Affymetrix samples</a>
+<a class="Link" href="#toc-Paragraph-2.7.1.3.1">Paragraph 2.7.1.3.1: checksum and size</a>
 </div>
 <div class="toc">
-<a class="Link" href="#toc-Subsubsection-2.7.4.2">Subsubsection 2.7.4.2: Affymetrix GWAS Markers</a>
+<a class="Link" href="#toc-Paragraph-2.7.1.3.2">Paragraph 2.7.1.3.2: unzip</a>
+</div>
+</div>
 </div>
 <div class="toc">
-<a class="Link" href="#toc-Subsubsection-2.7.4.3">Subsubsection 2.7.4.3: Affymetrtix GWAS Data</a>
+<a class="Link" href="#toc-Subsection--1">Subsection: Summary</a>
+</div>
+<div class="toc">
+<a class="Link" href="#toc-Subsection-2.7.2">Subsection 2.7.2: GWAS Prerequisites</a>
+</div>
+<div class="tocindent">
+<div class="toc">
+<a class="Link" href="#toc-Subsubsection-2.7.2.1">Subsubsection 2.7.2.1: Add Members for Example</a>
+</div>
+</div>
+<div class="toc">
+<a class="Link" href="#toc-Subsection-2.7.3">Subsection 2.7.3: GWAS Samples</a>
+</div>
+<div class="tocindent">
+<div class="toc">
+<a class="Link" href="#toc-Subsubsection-2.7.3.1">Subsubsection 2.7.3.1: Create Samples for Example</a>
+</div>
+<div class="toc">
+<a class="Link" href="#toc-Subsubsection-2.7.3.2">Subsubsection 2.7.3.2: Add Samples for Example</a>
+</div>
+</div>
+<div class="toc">
+<a class="Link" href="#toc-Subsection-2.7.4">Subsection 2.7.4: Simple GWAS Data (Illumina)</a>
+</div>
+<div class="tocindent">
+<div class="toc">
+<a class="Link" href="#toc-Subsubsection-2.7.4.1">Subsubsection 2.7.4.1: Simple GWAS Markers</a>
+</div>
+<div class="tocindent">
+<div class="toc">
+<a class="Link" href="#toc-Paragraph-2.7.4.1.1">Paragraph 2.7.4.1.1: Add Markers for Example</a>
+</div>
+</div>
+<div class="toc">
+<a class="Link" href="#toc-Subsubsection-2.7.4.2">Subsubsection 2.7.4.2: Simple GWAS Data</a>
+</div>
+<div class="tocindent">
+<div class="toc">
+<a class="Link" href="#toc-Paragraph-2.7.4.2.1">Paragraph 2.7.4.2.1: Add Data for Example</a>
+</div>
+</div>
+</div>
+<div class="toc">
+<a class="Link" href="#toc-Subsection-2.7.5">Subsection 2.7.5: GWAS Data (Affymetrix)</a>
+</div>
+<div class="tocindent">
+<div class="toc">
+<a class="Link" href="#toc-Subsubsection-2.7.5.1">Subsubsection 2.7.5.1: GWAS Samples Revisited — Affymetrix samples</a>
+</div>
+<div class="toc">
+<a class="Link" href="#toc-Subsubsection-2.7.5.2">Subsubsection 2.7.5.2: Affymetrix GWAS Markers</a>
+</div>
+<div class="toc">
+<a class="Link" href="#toc-Subsubsection-2.7.5.3">Subsubsection 2.7.5.3: Affymetrtix GWAS Data</a>
 </div>
 </div>
 </div>
@@ -1034,13 +1085,13 @@ First install all of the prerequisites as listed in Section <a class="Reference"
 <a class="toc" name="toc-Subsection-1.4.2">1.4.2</a> Download and decompress dbVOR
 </h3>
 <div class="Standard">
-Go to <a class="FlexURL" href="http://watson.hgen.pitt.edu/register/">http://watson.hgen.pitt.edu/register/</a> and download the <b>dbvor.0.95.tgz</b> archive file. After downloading the file, you should extract this file into an empty directory:
+Go to <a class="FlexURL" href="http://watson.hgen.pitt.edu/register/">http://watson.hgen.pitt.edu/register/</a> and download the <b>dbvor.1.00.tgz</b> archive file. After downloading the file, you should extract this file into an empty directory:
 </div>
 <blockquote class="Quote">
-<b>tar xvzf dbvor.0.95.tgz</b>
+<b>tar xvzf dbvor.1.00.tgz</b>
 </blockquote>
 <div class="Standard">
-This will create a dbVOR source tree in the current directory in a folder named <b>dbvor.0.95</b>.
+This will create a dbVOR source tree in the current directory in a folder named <b>dbvor.1.00</b>.
 </div>
 <div class="Standard">
 Several directories will be created. The <b>bin</b> directory contains the dbVOR Python programs. The <b>doc</b> directory contains useful information. <b>doc/Book</b> contains this document in <b>pdf</b> and <b>html</b>. And <b>doc/Book/data</b> contains all the data files refereed to in the tutorial below. The <b>sql</b> directory contains specialized database code for defining the tables in the database. 
@@ -1049,14 +1100,14 @@ Several directories will be created. The <b>bin</b> directory contains the dbVOR
 <a class="toc" name="toc-Subsection-1.4.3">1.4.3</a> Add the dbVOR bin directory to your path
 </h3>
 <div class="Standard">
-The <b>bin</b> directory in the <b>dbvor.0.95</b> folder should be added to your execution path.
+The <b>bin</b> directory in the <b>dbvor.1.00</b> folder should be added to your execution path.
 </div>
 <div class="Standard">
 For example, on a Macintosh running the bash shell, this was done by editing the .bashrc in the home directory to include this line:
 </div>
 <blockquote class="Quote">
 <div class="listing">
-<pre class="listing">export PATH=${PATH}:/Users/dweeks/data/src/dbVOR/dbvor.0.95/bin
+<pre class="listing">export PATH=${PATH}:/Users/dweeks/data/src/dbVOR/dbvor.1.00/bin
 </pre>
 </div>
 
@@ -1087,25 +1138,37 @@ For example, on a Macintosh, this revealed that the <b>site-packages</b> directo
 /usr/local/Cellar/python/2.7.3/Frameworks/Python.framework/Versions/2.7/lib/python2.7/site-packages
 </blockquote>
 <div class="Standard">
-Create a symbolic link in the Python <b>site-packages</b> directory on your machine. To do this, move into the the <b>site-packages</b> directory. Then use the following command to make the link <b>dbVORlib</b> and point it to the <b>dbVORlib</b> folder in your <b>dbvor.0.95</b> folder just extracted from the <b>tar</b> archive:
+Create a symbolic link in the Python <b>site-packages</b> directory on your machine. To do this, move into the the <b>site-packages</b> directory. Then use the following command to make the link <b>dbVORlib</b> and point it to the <b>dbVORlib</b> folder in your <b>dbvor.1.00</b> folder just extracted from the <b>tar</b> archive:
 </div>
 <blockquote class="Quote">
 <b>ln -s <i>&lt;</i></b>my dbvor package directory<b>&gt;/dbVORlib <i>&lt;</i></b>Python site-packages<b>&gt;/dbVORlib </b>
 </blockquote>
 <h3 class="Subsection">
-<a class="toc" name="toc-Subsection-1.4.5">1.4.5</a> Note and record the path to the ’sql’ folder for later use<a class="Label" name="sub:Note-SQLPATH"> </a>
+<a class="toc" name="toc-Subsection-1.4.5">1.4.5</a> Installation of dbVOR as a Python Application
 </h3>
 <div class="Standard">
-You will need to make a note of the path to the <b>sql</b> directory in the <b>dbvor.0.95</b> folder for later use. We will refer to it as SQLPATH and use it in section <a class="Reference" href="#sec:Creating-a-database">2.3↓</a> of the tutorial. To do this, cd into the <b>sql</b> directory, type ’pwd’ at the Unix prompt, and record the output.
+If you prefer to install dbVOR as a Python module with binaries into the customary locations and you have root privileges, you can change to the ”<i>dbvor.1.00 directory”</i> and type
+</div>
+<blockquote class="Quote">
+<b>python setup.py install</b>
+</blockquote>
+<div class="Standard">
+This will perform a normal egg/wheel installation of dbVOR as a Python module and install the binaries.
 </div>
 <h3 class="Subsection">
-<a class="toc" name="toc-Subsection-1.4.6">1.4.6</a> Create a dbVOR database
+<a class="toc" name="toc-Subsection-1.4.6">1.4.6</a> Note and record the path to the ’sql’ folder for later use<a class="Label" name="sub:Note-SQLPATH"> </a>
+</h3>
+<div class="Standard">
+You will need to make a note of the path to the <b>sql</b> directory in the <b>dbvor.1.00</b> folder for later use. We will refer to it as SQLPATH and use it in section <a class="Reference" href="#sec:Creating-a-database">2.3↓</a> of the tutorial. To do this, cd into the <b>sql</b> directory, type ’pwd’ at the Unix prompt, and record the output.
+</div>
+<h3 class="Subsection">
+<a class="toc" name="toc-Subsection-1.4.7">1.4.7</a> Create a dbVOR database
 </h3>
 <div class="Standard">
 Now you will need to create a dbVOR database, initializing the tables within which your data will be stored. To do this, use the <b>dbvor createdb</b> command (Section <a class="Reference" href="#sub:dbvor-createdb">3.3.3↓</a>) by following the instructions in the tutorial chapter <a class="Reference" href="#chap:Tutorial">2↓</a>.
 </div>
 <h3 class="Subsection">
-<a class="toc" name="toc-Subsection-1.4.7">1.4.7</a> Add information into the database
+<a class="toc" name="toc-Subsection-1.4.8">1.4.8</a> Add information into the database
 </h3>
 <div class="Standard">
 For detailed instructions regarding how to add information into the database, please see Chapter <a class="Reference" href="#chap:Tutorial">2↓</a>. Tables <a class="Reference" href="#tab:Programs-for-populating">2.1↓</a> and <a class="Reference" href="#tab:Programs-add-genotype-data">2.2↓</a> give an overview of some of the programs that are used to populate the database tables.
@@ -1122,10 +1185,10 @@ dbVOR: A database system for importing pedigree, phenotype and genotype data and
 Submitted. 
 </blockquote>
 <div class="Standard">
-as well as citing the web site and the version that you used. For example, the web site citation for version 0.95 should be: 
+as well as citing the web site and the version that you used. For example, the web site citation for version 1.00 should be: 
 </div>
 <blockquote class="Quote">
-Baron RV, Conley YC, Gorin MB, Weeks DE (2014) dbVOR (Version 0.95). <a class="FlexURL" href="http://watson.hgen.pitt.edu">http://watson.hgen.pitt.edu</a> 
+Baron RV, Conley YC, Gorin MB, Weeks DE (2014) dbVOR (Version 1.00). <a class="FlexURL" href="http://watson.hgen.pitt.edu">http://watson.hgen.pitt.edu</a> 
 </blockquote>
 <h2 class="Section">
 <a class="toc" name="toc-Section-1.6">1.6</a> Support, bug reports, and feedback<a class="Label" name="sec:Support-bugreports-feedback"> </a>
@@ -1204,292 +1267,292 @@ This chapter is a tutorial. The tutorial works through a small, toy example to i
 Tables <a class="Reference" href="#tab:Programs-for-populating">2.1↓</a> and <a class="Reference" href="#tab:Programs-add-genotype-data">2.2↓</a> give an overview of some of the programs that are used to populate the database tables. The following tutorial will provide a detailed guide tour of how to use many of these commands.
 </div>
 <div class="Standard">
-<span lang="en"><div class="float">
+<div class="float">
 <a class="Label" name="tab:Programs-for-populating"> </a><div class="table">
-<span lang="en"><div class="caption">
-Table 2.1 <span lang="en">Some of the programs that populate the database tables. </span>
+<div class="caption">
+Table 2.1 Some of the programs that populate the database tables. 
 </div>
-</span><blockquote class="Quotation">
-<span lang="en"><table>
+<blockquote class="Quotation">
+<table>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">Program Name</span></b>
+<b>Program Name</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><span lang="en">Table</span></b>
+<b>Table</b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<b><span lang="en">Behavior</span></b>
+<b>Behavior</b>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor createdb</span></b>
+<b>dbvor createdb</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<span lang="en">all tables defined</span>
+all tables defined
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">create a database, create a user and load schema definitions</span>
+create a database, create a user and load schema definitions
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor newmarker</span></b>
+<b>dbvor newmarker</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">markers</span></i></b>
+<b><i>markers</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">define new markers</span>
+define new markers
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor missingmarkerinfo</span></b>
+<b>dbvor missingmarkerinfo</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">markers, marker_info</span></i></b>
+<b><i>markers, marker_info</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">list markers without map info for the named build</span>
+list markers without map info for the named build
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor allelemap</span></b>
+<b>dbvor allelemap</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">allele_map</span></i></b>
+<b><i>allele_map</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">store genotype remapping for a marker/experiment</span>
+store genotype remapping for a marker/experiment
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor marker_info</span></b>
+<b>dbvor marker_info</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">marker_info</span></i></b>
+<b><i>marker_info</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">store genetic and physical position data for a map build </span>
+store genetic and physical position data for a map build 
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor markeralias</span></b>
+<b>dbvor markeralias</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">marker_aliases</span></i></b>
+<b><i>marker_aliases</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">store alternate name for a marker</span>
+store alternate name for a marker
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor gmimarker</span></b>
+<b>dbvor gmimarker</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">marker_info</span></i></b>
+<b><i>marker_info</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">store marker map information presented in Genetic Map Interpolator (GMI) format </span>
+store marker map information presented in Genetic Map Interpolator (GMI) format 
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor gmimarkeralias</span></b>
+<b>dbvor gmimarkeralias</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">marker_aliases</span></i></b>
+<b><i>marker_aliases</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">store marker aliasing data presented in GMI format</span>
+store marker aliasing data presented in GMI format
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor sample</span></b>
+<b>dbvor sample</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">samples</span></i></b>
+<b><i>samples</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">store sample data and associate it with a member</span>
+store sample data and associate it with a member
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor trait</span></b>
+<b>dbvor trait</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">traits, traitmeta</span></i></b>
+<b><i>traits, traitmeta</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">store trait values for members</span>
+store trait values for members
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor member</span></b>
+<b>dbvor member</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">members</span></i></b>
+<b><i>members</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">store pedigree information</span>
+store pedigree information
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor memberalias</span></b>
+<b>dbvor memberalias</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">member_aliases</span></i></b>
+<b><i>member_aliases</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">store alternate name for a member</span>
+store alternate name for a member
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor create_experiment</span></b>
+<b>dbvor create_experiment</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">experiments</span></i></b>
+<b><i>experiments</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">create entry in <b><i>experiment</i></b> table associating ID with experiment string</span>
+create entry in <b><i>experiment</i></b> table associating ID with experiment string
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor set_experiment_date</span></b>
+<b>dbvor set_experiment_date</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">experiments</span></i></b>
+<b><i>experiments</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">set date field of specified experiment in the <b><i>experiment</i></b> table</span>
+set date field of specified experiment in the <b><i>experiment</i></b> table
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor delete_experiment</span></b>
+<b>dbvor delete_experiment</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">experiments</span></i></b>
+<b><i>experiments</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">delete all genotype data for the specified experiment</span>
+delete all genotype data for the specified experiment
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor set_active</span></b>
+<b>dbvor set_active</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">genotypes</span></i></b>
+<b><i>genotypes</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">set the active flag, to turn on/off specific data </span>
+set the active flag, to turn on/off specific data 
 </td>
 
 </tr>
 
 </table>
-</span>
+
 </blockquote>
 
 </div>
 
 </div>
-</span>
+
 </div>
 <div class="Standard">
-<span lang="en"><div class="float">
+<div class="float">
 <a class="Label" name="tab:Programs-add-genotype-data"> </a><div class="table">
-<span lang="en"><div class="caption">
-Table 2.2 <span lang="en">Programs that add genotype data to the database.</span>
+<div class="caption">
+Table 2.2 Programs that add genotype data to the database.
 </div>
-</span><blockquote class="Quotation">
-<span lang="en"><table>
+<blockquote class="Quotation">
+<table>
 <tr>
 <td align="left" valign="top" style="width: 1in;">
-<b><span lang="en">Program Name</span></b>
+<b>Program Name</b>
 </td>
 <td align="left" valign="top" style="width: 1.1in;">
-<b><span lang="en">Table</span></b>
+<b>Table</b>
 </td>
 <td align="left" valign="top" style="width: 2.5in;">
-<b><span lang="en">Behavior</span></b>
+<b>Behavior</b>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1in;">
-<b><span lang="en">geno</span></b>
+<b>geno</b>
 </td>
 <td align="left" valign="top" style="width: 1.1in;">
-<b><i><span lang="en">genotypes</span></i></b>
+<b><i>genotypes</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.5in;">
-<span lang="en">populate <b><i>Genotypes</i></b> table</span>
+populate <b><i>Genotypes</i></b> table
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1in;">
-<b><span lang="en">genoi</span></b>
+<b>genoi</b>
 </td>
 <td align="left" valign="top" style="width: 1.1in;">
-<b><i><span lang="en">genotypeblocks, snpblocks, marker_info</span></i></b>
+<b><i>genotypeblocks, snpblocks, marker_info</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.5in;">
-<span lang="en">populate <b><i>Genotypeblocks</i></b>, <b><i>snpblocks</i></b>, and <b><i>marker_info</i></b> tables from Illumina data</span>
+populate <b><i>Genotypeblocks</i></b>, <b><i>snpblocks</i></b>, and <b><i>marker_info</i></b> tables from Illumina data
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1in;">
-<b><span lang="en">genoa</span></b>
+<b>genoa</b>
 </td>
 <td align="left" valign="top" style="width: 1.1in;">
-<b><i><span lang="en">genotypeblocks, snpblocks, marker_info</span></i></b>
+<b><i>genotypeblocks, snpblocks, marker_info</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.5in;">
-<span lang="en">populate <b><i>Genotypeblocks</i></b>, <b><i>snpblocks</i></b>, and <b><i>marker_info</i></b> tables from Affymetrix data</span>
+populate <b><i>Genotypeblocks</i></b>, <b><i>snpblocks</i></b>, and <b><i>marker_info</i></b> tables from Affymetrix data
 </td>
 
 </tr>
 
 </table>
-</span>
+
 </blockquote>
 
 </div>
 
 </div>
-</span>
+
 </div>
 <h2 class="Section">
 <a class="toc" name="toc-Section-2.3">2.3</a> Creating a database<a class="Label" name="sec:Creating-a-database"> </a>
@@ -1549,7 +1612,7 @@ the SQL table definitions are in the specified directory
 
 </blockquote>
 <div class="Standard">
-dbVOR saves you from the nitty gritty details of typing MySQL commands to create this database. (Section <a class="Reference" href="#sub:Note-SQLPATH">1.4.5↑</a> explains how to define SQLPATH. It is simply the path to the SQL code that was included in the dbVOR installation. You only need to know it this once for <b>dbvor createdb</b>.)<a class="IndexReference" name="entry-dbvor-createdb-0" href="#index-dbvor-createdb">↓</a>
+dbVOR saves you from the nitty gritty details of typing MySQL commands to create this database. (Section <a class="Reference" href="#sub:Note-SQLPATH">1.4.6↑</a> explains how to define SQLPATH. It is simply the path to the SQL code that was included in the dbVOR installation. You only need to know it this once for <b>dbvor createdb</b>.)<a class="IndexReference" name="entry-dbvor-createdb-0" href="#index-dbvor-createdb">↓</a>
 </div>
 <div class="Standard">
 You simply type<span class="FootOuter"><span class="SupFootMarker"> [2] </span><span class="HoverFoot"><span class="SupFootMarker"> [2] </span>I will use the verb &ldquo;run&rdquo; or &ldquo;type&rdquo; (as I have here) to indicate that all the text on the subsequent indented line(s) should be typed on the computer command line. All the text should be typed on a single line even though there might be several indented lines. When you type them, these indented lines should be separated by at least one space.</span><span class="MarginFoot"><span class="SupFootMarker"> [2] </span>I will use the verb &ldquo;run&rdquo; or &ldquo;type&rdquo; (as I have here) to indicate that all the text on the subsequent indented line(s) should be typed on the computer command line. All the text should be typed on a single line even though there might be several indented lines. When you type them, these indented lines should be separated by at least one space.</span></span>:
@@ -2227,7 +2290,7 @@ This error might just indicate a data entry typographical error that we will hav
 <b><i>-<span class="unknown">\/</span>-</i>input=./example.ds1.snp_MissingMarkers.txt <i>-<span class="unknown">\/</span>-</i>db=exampledb <i>-<span class="unknown">\/</span>-</i>commit</b>
 </blockquote>
 <div class="Standard">
-The <b><i>-<span class="unknown">\/</span>-</i>db=exampledb</b> argument as well as the <b><i>-<span class="unknown">\/</span>-</i>dir </b>and<b><i> -<span class="unknown">\/</span>-</i>project </b>might not be necessary because they can be supplied in the <b><i>.dbvorrc</i></b> file. Of course, the value may not be in the in the <b><i>.dbvorrc</i></b> or may have been overwritten. <b>dbvor</b> can not tell when it is generating these lines so it is safer to place the text here. (The <b><i>-<span class="unknown">\/</span>-</i>host</b>, <b><i>-<span class="unknown">\/</span>-</i>user</b>, and <b><i>-<span class="unknown">\/</span>-</i>password</b> might also have been overwritten, in which case they also need to be on the command line (above). But this is much less likely, so the &ldquo;hint&rdquo; does not show them.)
+The <b><i>-<span class="unknown">\/</span>-</i>db=exampledb</b> argument as well as the <b><i>-<span class="unknown">\/</span>-</i>dir </b>and<b><i> -<span class="unknown">\/</span>-</i>project </b>might not be necessary because they can be supplied in the <b><i>.dbvorrc</i></b> file. Of course, the value may not be in the <b><i>.dbvorrc</i></b> or may have been overwritten. <b>dbvor</b> can not tell when it is generating these lines so it is safer to place the text here. (The <b><i>-<span class="unknown">\/</span>-</i>host</b>, <b><i>-<span class="unknown">\/</span>-</i>user</b>, and <b><i>-<span class="unknown">\/</span>-</i>password</b> might also have been overwritten, in which case they also need to be on the command line (above). But this is much less likely, so the &ldquo;hint&rdquo; does not show them.)
 </div>
 <div class="Standard">
 After the above command is run dbVOR will be able to run any of the following commands as expected:
@@ -4090,7 +4153,7 @@ As shown in the comment in the above example, people are specified by writing th
 The meaning of <b>exclude</b> is simple: the specified people should not be processed. <b>include</b> is a bit more complicated: it indicates that the specified people and only those people should be considered. Thus only people explicitly <b>include</b>d from the input file can be included. So if you want to include most people of a pedigree, you can <b>include</b> by pedigree and <b>exclude</b> by the specific person. Thus, the above configuration file chooses the non-founders for pedigrees 2 and 3.
 </div>
 <h4 class="Subsubsection">
-<a class="toc" name="toc-Subsubsection-2.5.8.2">2.5.8.2</a> Spiting up the configuration file
+<a class="toc" name="toc-Subsubsection-2.5.8.2">2.5.8.2</a> Splitting up the configuration file
 </h4>
 <div class="Standard">
 If there are a lot of people to be included/exclude in a configuration, it might be convenient to list these entries in a separate file and to include this file in the normal configuration file. The argument, <b>source</b>, specifies an additional file to process. Note: all <b>source</b> files are processed after all of the other configuration file arguments are processed and all <b>source</b> files are processed in the order they appear in the configuration file.
@@ -5469,7 +5532,7 @@ The table is sorted by &lt;<i>missing markers</i>&gt; then <i>pedigree</i> and <
 <div class="Standard">
 The flag<b> -<span class="unknown">\/</span>-statistics</b> (also <b>-<span class="unknown">\/</span>-stat</b>) produces statistics derived from merging multiple experiments while the data filtered by <b>genout</b> is being processed. This feature is not on by default because there may not be enough memory to save the statistics for a GWAS size <b>dbVOR</b> database.
 </div>
-<blockquote class="Quotation">
+<div class="Standard">
 <table>
 <tr>
 <td align="center" valign="top">
@@ -5501,7 +5564,7 @@ is the same as <b>-<span class="unknown">\/</span>-statistics</b>
 
 </table>
 
-</blockquote>
+</div>
 <h2 class="Section">
 <a class="toc" name="toc-Section-2.7">2.7</a> GWAS DATA
 </h2>
@@ -5509,13 +5572,305 @@ is the same as <b>-<span class="unknown">\/</span>-statistics</b>
 The previously illustrated technique for data entry (Section <a class="Reference" href="#sub:db-spec">2.4.3↑</a>) will work for only the smallest of GWAS data sets. A small Affymetrix GWAS with 11457 markers measured on 1673 samples representing 19 million person/marker records loads in 1 hour and 25 minutes<span class="FootOuter"><span class="SupFootMarker"> [27] </span><span class="HoverFoot"><span class="SupFootMarker"> [27] </span>The measurements were performed on an iMac with a 3.33Ghz Intel Core 2 Duo processor having 8 GB memory and running macOS 10.6.8.</span><span class="MarginFoot"><span class="SupFootMarker"> [27] </span>The measurements were performed on an iMac with a 3.33Ghz Intel Core 2 Duo processor having 8 GB memory and running macOS 10.6.8.</span></span>. A hypothetical data set of 1,000,000 markers and 1000 samples is 51 times larger and should be that many times slower to load. Thus, we are forced to take a different approach in handling GWAS data. Using this approach, for the small GWAS example, the load time drops to 2 minutes and 7 seconds and the physical database adds 61722 records vs 19 million records. You may combine GWAS and non GWAS data in the same database. All the mechanisms for allele conflict resolutions and data extraction discussed earlier (Sections <a class="Reference" href="#sub:Verify-Run">2.5.6.2↑</a>, <a class="Reference" href="#sub:Using-the-concordance">2.5.7.2↑</a>, <a class="Reference" href="#sub:Resolvable-Disagreements">2.5.7.3↑</a>, <a class="Reference" href="#sub:Unresolved-Disagreements">2.5.7.4↑</a>) are available.
 </div>
 <h3 class="Subsection">
-<a class="toc" name="toc-Subsection-2.7.1">2.7.1</a> GWAS Prerequisites
+<a class="toc" name="toc-Subsection-2.7.1">2.7.1</a> GWAS Example<a class="Label" name="sub:GWAS-Example"> </a>
+</h3>
+<div class="Standard">
+Not only is GWAS data voluminous but in our case it contains real patient data and its release is controlled by HIPPA and hence not publicly available. Fortunately, Faheem Mitha, the author of the SNPpy program<span class="FootOuter"><span class="SupFootMarker"> [28] </span><span class="HoverFoot"><span class="SupFootMarker"> [28] </span><blockquote class="Quote">
+Mitha F, Herodotou H, Borisov N, Jiang C, Yoder J, et al. (2011) SNPpy - Database Management for SNP Data from Genome Wide Association Studies. PLoS ONE 6(10): e24982. doi:10.1371/journal.pone.0024982 
+</blockquote>
+</span><span class="MarginFoot"><span class="SupFootMarker"> [28] </span><blockquote class="Quote">
+Mitha F, Herodotou H, Borisov N, Jiang C, Yoder J, et al. (2011) SNPpy - Database Management for SNP Data from Genome Wide Association Studies. PLoS ONE 6(10): e24982. doi:10.1371/journal.pone.0024982 
+</blockquote>
+</span></span> found such a publicly available data set of Illumina data. These data are made available from the ftp.ncbi.nih.gov site and correspond to Gene Expression Omnibus accession numbers: GSE17205 (CEU), GSE17206 (CHB+JPT), and GSE17207 (YRI). We give instructions below how to download these data. The subsequent sections show how to manipulate these data. If you have your own data or are not interested in following along with the GWAS exercise, skip section <a class="Reference" href="#sub:GWAS-Example">2.7.1↑</a>.
+</div>
+<h4 class="Subsubsection">
+<a class="toc" name="toc-Subsubsection-2.7.1.1">2.7.1.1</a> Family Data
+</h4>
+<div class="Standard">
+<div class="left">
+SNPpy also has a set of phenotypes that we have copied to our Data/ directory: ceupheno.csv, chbjptpheno.csv and yripheno.csv. We have been granted permissions from Faheem Mitha, its author, to use these files for dbVOR. Each file looks like a PLINK .fam file with an additional ‘race’ column.
+</div>
+
+</div>
+<h4 class="Subsubsection">
+<a class="toc" name="toc-Subsubsection-2.7.1.2">2.7.1.2</a> Plate Data
+</h4>
+<div class="Standard">
+<div class="left">
+An annotation file, Human610-Quadv1_B.csv, is available from Illumina by typing (on one line):
+</div>
+
+</div>
+<pre class="LyX-Code">
+<div class="left">
+<span class="footnotesize">wget -c --ftp-user=guest --ftp-password=illumina ftp://ftp.illumina.com//Whole%20Genome%20Genotyping%20Files/</span>
+</div>
+
+<div class="left">
+<span class="footnotesize">Archived_Human_Products/Human610-Quad_v1_product_files/Human610-Quadv1_B%20files/Human610-Quadv1_B.csv</span>
+</div>
+
+</pre>
+<div class="Standard">
+<div class="left">
+(<b>wget</b> is a generally available utility for fetching web pages. All the text after <b>wget</b> should be on a single line.)
+</div>
+
+</div>
+<h4 class="Subsubsection">
+<a class="toc" name="toc-Subsubsection-2.7.1.3">2.7.1.3</a> Hapmap Data
+</h4>
+<div class="Standard">
+<div class="left">
+To fetch GSE17205, GSE17206 and GSE17207, first create a new directory and type:
+</div>
+
+</div>
+<pre class="LyX-Code">
+<div class="left">
+<span class="scriptsize">wget -c ftp://ftp.ncbi.nih.gov/pub/geo/DATA/supplementary/series/GSE17205/GSE17205_Human610-Quadv1_CEU_Final_Call_Report.csv.gz</span>
+</div>
+
+
+<div class="left">
+<span class="scriptsize">wget -c ftp://ftp.ncbi.nih.gov/pub/geo/DATA/supplementary/series/GSE17206/GSE17206_Human610-Quadv1_CHB+JPT_Final_Call_Report.csv.gz</span>
+</div>
+
+
+<div class="left">
+<span class="scriptsize">wget -c ftp://ftp.ncbi.nih.gov/pub/geo/DATA/supplementary/series/GSE17207/GSE17207_Human610-Quadv1_YRI_Final_Call_Report.csv.gz</span>
+</div>
+
+</pre>
+<div class="Paragraph">
+<a class="toc" name="toc-Paragraph-2.7.1.3.1">2.7.1.3.1</a> checksum and size
+</div>
+<div class="Standard">
+<div class="left">
+You should calculate these md5 checksums for the files:
+</div>
+
+</div>
+<pre class="LyX-Code">
+<div class="left">
+9654f79def058020b7e2c41ce8e891a1 GSE17205_Human610-Quadv1_CEU_Final_Call_Report.csv.gz
+</div>
+
+
+<div class="left">
+6846fcce6fb8940e840121c7d26e76e4 GSE17206_Human610-Quadv1_CHB+JPT_Final_Call_Report.csv.gz
+</div>
+
+
+<div class="left">
+a97ab3f7b043de603603b9faba76a260 GSE17207_Human610-Quadv1_YRI_Final_Call_Report.csv.gz
+</div>
+
+
+</pre>
+<div class="Standard">
+<div class="left">
+The compressed file sizes are almost 1 Gigabyte and listed below:
+</div>
+
+</div>
+<pre class="LyX-Code">
+<div class="left">
+967509110 GSE17205_Human610-Quadv1_CEU_Final_Call_Report.csv.gz
+</div>
+
+
+<div class="left">
+992630807 GSE17206_Human610-Quadv1_CHB+JPT_Final_Call_Report.csv.gz
+</div>
+
+
+<div class="left">
+1022864215 GSE17207_Human610-Quadv1_YRI_Final_Call_Report.csv.gz
+</div>
+
+</pre>
+<div class="Paragraph">
+<a class="toc" name="toc-Paragraph-2.7.1.3.2">2.7.1.3.2</a> unzip
+</div>
+<div class="Standard">
+<div class="left">
+These files need to be ”unzip”ed to be subsequently processed. So we will type:
+</div>
+
+</div>
+<pre class="LyX-Code">
+<div class="left">
+gunzip *.gz
+</div>
+
+</pre>
+<div class="Standard">
+<div class="left">
+These resulting uncompressed files have a format that is reminiscent of PLINK lgen format with additional frequency and scoring information on each line. The header reads:
+</div>
+
+</div>
+<pre class="LyX-Code">
+<div class="left">
+<span class="footnotesize">SNP Name,Sample ID,Allele1 - Forward,Allele2 - Forward,GC Score,X,Y,X Raw,Y Raw,Log R Ratio,B Allele Freq</span>
+</div>
+
+</pre>
+<h3 class="Subsection-">
+<a class="toc" name="toc-Subsection--1"></a>Summary
+</h3>
+<div class="Standard">
+<div class="left">
+In addition to providing the <b>Family Data</b> (*pheno.csv) files, we also supply the dbVOR configuration files which we will describe below. In these latter files, we will call the database <b>hapmap</b>, the user will be <b>watson</b> with password <b>crick</b>. The project will be “<b>project</b>”, the technology will be <b>illumina</b> and the experiments will be <b>CEU</b>, <b>YRI</b> and <b>CHBJPT</b>. 
+</div>
+
+</div>
+<h3 class="Subsection">
+<a class="toc" name="toc-Subsection-2.7.2">2.7.2</a> GWAS Prerequisites
 </h3>
 <div class="Standard">
 You may have a database that contains only GWAS data or it may contain both simple marker data and GWAS data. In both cases, you may need to add the new samples to the table that describes the pedigree members (Section <a class="Reference" href="#sub:Pedigree-Data">2.4.1↑</a>). You may also want to specify the traits for any new individuals (Section <a class="Reference" href="#sub:Trait-Data">2.4.2↑</a>).
 </div>
+<h4 class="Subsubsection">
+<a class="toc" name="toc-Subsubsection-2.7.2.1">2.7.2.1</a> Add Members for Example
+</h4>
+<div class="Standard">
+<div class="left">
+We will need to load the new members. (We will illustrate this and later concepts for CEU, but the file formats and hence most of the data in the .cfg files will be the same for each data set.) The ceupheno.csv file is a standard .fam file with an extra column. (The yripheno.csv and chbjptpheno.csv have the same format as ceupheno.csv.) We need the pedigree, person and sex columns. We would like the father and mother but as we currently do not understand the semantics of the values used, we will ignore them. To setup a .cfg file, we supply: 
+</div>
+
+</div>
+<blockquote class="Quote">
+<div class="left">
+<table>
+<tr>
+<td align="center" valign="top">
+<b>-<span class="unknown">\/</span>-project</b>
+</td>
+<td align="left" valign="top">
+project name
+</td>
+
+</tr>
+<tr>
+<td align="center" valign="top">
+<b>-<span class="unknown">\/</span>-sep</b>
+</td>
+<td align="left" valign="top">
+field separator character
+</td>
+
+</tr>
+<tr>
+<td align="center" valign="top">
+<b>-<span class="unknown">\/</span>-dir</b>
+</td>
+<td align="left" valign="top">
+directory of the <b>-<span class="unknown">\/</span>-input</b> file
+</td>
+
+</tr>
+<tr>
+<td align="center" valign="top">
+<b>-<span class="unknown">\/</span>-input</b>
+</td>
+<td align="left" valign="top">
+the input file, <i>ceupheno.csv</i>
+</td>
+
+</tr>
+<tr>
+<td align="center" valign="top">
+<b>-<span class="unknown">\/</span>-pedigree</b>
+</td>
+<td align="left" valign="top">
+the pedigree column
+</td>
+
+</tr>
+<tr>
+<td align="center" valign="top">
+<b>-<span class="unknown">\/</span>-person</b>
+</td>
+<td align="left" valign="top">
+the person column
+</td>
+
+</tr>
+<tr>
+<td align="center" valign="top">
+<b>-<span class="unknown">\/</span>-gender</b>
+</td>
+<td align="left" valign="top">
+the gender column
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</blockquote>
+<div class="Standard">
+The <b><i>ceuMembers.cfg</i></b> file should look like:
+</div>
+<blockquote class="Quotation">
+<div class="listing">
+<pre class="listing">project:    GARM
+sep:        ,
+dir:        .
+input:      ceupheno.csv
+pedigree:   1
+person:     2
+gender:     5
+</pre>
+</div>
+
+</blockquote>
+<div class="Standard">
+<div class="left">
+Specifying a separator, <b>sep</b>, is necessary because the file does not use white space between values. The file ceuMembers.cfg is supplied; so we type:
+</div>
+
+</div>
+<pre class="LyX-Code">
+<div class="left">
+dbvor Member ceuMembers.cfg -v <b>-<span class="unknown">\/</span>-</b>commit
+</div>
+
+</pre>
+<div class="Standard">
+<div class="left">
+The related command should be repeated for the other data sets:
+</div>
+
+</div>
+<pre class="LyX-Code">
+<div class="left">
+dbvor Member yriMembers.cfg -v <b>-<span class="unknown">\/</span>-</b>commit
+</div>
+
+<div class="left">
+dbvor Member chbjptMembers.cfg -v <b>-<span class="unknown">\/</span>-</b>commit
+</div>
+
+</pre>
+<div class="Standard">
+<div class="left">
+Typically after experiments are established, the members do not change so we do not expect to run this command again. (Of course, we can if we need to add new subjects.)
+</div>
+
+</div>
+<div class="Standard">
+Note: ceuMembers.cfg references the ceupheno.csv file, while the yriMembers.cfg file references yripheno.csv, etc.
+</div>
+<div class="Standard">
+We will not add any phenotypes for these members.
+</div>
 <h3 class="Subsection">
-<a class="toc" name="toc-Subsection-2.7.2">2.7.2</a> GWAS Samples<a class="Label" name="sub:GWAS-Samples"> </a>
+<a class="toc" name="toc-Subsection-2.7.3">2.7.3</a> GWAS Samples<a class="Label" name="sub:GWAS-Samples"> </a>
 </h3>
 <div class="Standard">
 GWAS systems typically have more elaborate names for samples that include a filename prefix, date, and retry identifier. In addition, for quality control it is desirable to record the plate, well and other details of the sample. The <b>dbvor</b> subcommand, <b>sample</b>. loads these data viz.:
@@ -5548,6 +5903,15 @@ technology used
 </tr>
 <tr>
 <td align="center" valign="top">
+<b>-<span class="unknown">\/</span>-experiment</b>
+</td>
+<td align="left" valign="top">
+experiment name
+</td>
+
+</tr>
+<tr>
+<td align="center" valign="top">
 <b>-<span class="unknown">\/</span>-dir</b>
 </td>
 <td align="left" valign="top">
@@ -5557,10 +5921,19 @@ directory of the <b>-<span class="unknown">\/</span>-input</b> file
 </tr>
 <tr>
 <td align="center" valign="top">
+<b>-<span class="unknown">\/</span>-sep</b>
+</td>
+<td align="left" valign="top">
+input field separator if necessary
+</td>
+
+</tr>
+<tr>
+<td align="center" valign="top">
 <b>-<span class="unknown">\/</span>-input</b>
 </td>
 <td align="left" valign="top">
-the input file, <i>dbvorSample.txt</i>
+the input file, <i>ceuSamples.txt</i>
 </td>
 
 </tr>
@@ -5569,14 +5942,16 @@ the input file, <i>dbvorSample.txt</i>
 
 </blockquote>
 <div class="Standard">
-The <b><i>dbvorSample.cfg</i></b> file might look like:
+The <b><i>ceuSamples.cfg</i></b> file might look like:
 </div>
 <blockquote class="Quotation">
 <div class="listing">
-<pre class="listing">project:    GARM
-technology: EXOME
+<pre class="listing">project:    project
+technology: illumina
+experiment: CEU
 dir:        .
-input:      sample.txt
+sep:        ,
+input:      ceuSamples.txt
 </pre>
 </div>
 
@@ -5701,8 +6076,81 @@ file name that contains the lab sample
 <div class="Standard">
 The most important information in the above mapping is the <i>sample_id</i> and the <i>pedigree</i>/<i>person</i> information. These data are used to connect the sample to the person pedigree information from Section <a class="Reference" href="#sub:Pedigree-Data">2.4.1↑</a>. The <i>active_value</i> indicates the confidence or trust in this sample. For example, if some people were genotyped in multiple wells or multiple plates to serve as a control, you might choose to set the <i>active_value</i> on some of the duplicates to 0 to ignore them. The columns: <i>subject_id</i>, <i>plate</i>, <i>well</i>, and <i>misc</i> are not processed by dbVOR and are available to record information about the sample. (Note: It is suggested that the &ldquo;column names&rdquo; (above) be used as the header line of the file, but the header line is not processed.)
 </div>
+<h4 class="Subsubsection">
+<a class="toc" name="toc-Subsubsection-2.7.3.1">2.7.3.1</a> Create Samples for Example<a class="Label" name="sub:Create-Samples-for"> </a>
+</h4>
+<div class="Standard">
+<div class="left">
+Although dbVOR requires a description of the samples being analyzed, we do not have this information available. So we will leave the plate, well, and misc fields empty. In addition, we do not have a true subject id or sample id, but we do observe that the person field is unique. So we will use the person field repeatedly. The person and pedigree are important to link the sample to the subject. The sample_id is the lab name of the sample that will be found in the data received from the lab. The subject_id is a simple familiar name of the person that would be more important if the person field were not unique. There can be multiple samples for some subjects. We will make a simulated sample file by taking lines in the ceupheno.csv file, for example:
+</div>
+
+</div>
+<pre class="LyX-Code">
+<div class="left">
+4,NA18500,3,2,1,0,YRI
+</div>
+
+</pre>
+<div class="Standard">
+<div class="left">
+and generating a corresponding entry for the sample file, ceusamples.csv:
+</div>
+
+</div>
+<pre class="LyX-Code">
+<div class="left">
+NA18500,1,4,NA18500,,,,NA18500
+</div>
+
+</pre>
+<div class="Standard">
+<div class="left">
+Thus with the fields list in order as:
+</div>
+
+</div>
+<pre class="LyX-Code">
+<div class="left">
+subject_id,active_value,pedigree,person,plate,well,misc,sample_id
+</div>
+
+</pre>
+<div class="Standard">
+We have specified that <span class="versalitas">subject_id</span>, <span class="versalitas">person</span> and <span class="versalitas">sample_id</span> are <span class="versalitas">NA18500</span>, that <span class="versalitas">active_value</span> is <span class="versalitas">1</span> and <span class="versalitas">pedigree</span> is <span class="versalitas">4</span> and the other fields are empty.
+</div>
+<h4 class="Subsubsection">
+<a class="toc" name="toc-Subsubsection-2.7.3.2">2.7.3.2</a> Add Samples for Example
+</h4>
+<div class="Standard">
+<div class="left">
+The ceuSamples.cfg file specifies where the input samples file is and that it is in "csv" format. The samples are loaded by typing: 
+</div>
+
+</div>
+<pre class="LyX-Code">
+<div class="left">
+dbvor Sample ceuSamples.cfg -v <b>-<span class="unknown">\/</span>-</b>commit
+</div>
+
+</pre>
+<div class="Standard">
+<div class="left">
+The related command should be repeated for the other data sets:
+</div>
+
+</div>
+<pre class="LyX-Code">
+<div class="left">
+dbvor Sample yriSamples.cfg -v <b>-<span class="unknown">\/</span>-</b>commit
+</div>
+
+<div class="left">
+dbvor Sample chbjptSamples.cfg -v <b>-<span class="unknown">\/</span>-</b>commit
+</div>
+
+</pre>
 <h3 class="Subsection">
-<a class="toc" name="toc-Subsection-2.7.3">2.7.3</a> Simple GWAS Data (Illumina)<a class="IndexReference" name="entry-Illumina-0" href="#index-Illumina">↓</a>
+<a class="toc" name="toc-Subsection-2.7.4">2.7.4</a> Simple GWAS Data (Illumina)<a class="IndexReference" name="entry-Illumina-0" href="#index-Illumina">↓</a>
 </h3>
 <div class="Standard">
 We are not intimating that Illumina Processing is simple, rather its data appear to be presented in a format that is simple to process, i.e. it is the data that is simple. Loading the GWAS data into the database is a two step process. First, the markers must be identified and then the data need to be specified. For GWAS data, <b>dbVOR</b> groups markers into blocks by their chromosome and position and blocks are presented and fetched to/from the database. The marker information is used to build the blocks and consequently to take the blocks apart. Reducing the number of items the database must track is what improves the GWAS performance of <b>dbVOR</b>.
@@ -5711,7 +6159,7 @@ We are not intimating that Illumina Processing is simple, rather its data appear
 The program, <b>genoi</b><a class="IndexReference" name="entry-genoi-0" href="#index-genoi">↓</a>, handles both steps for Illumina/simple data. The flag, <b>-<span class="unknown">\/</span>-make-snps</b>, must be set to select the first step, while it must be absent on the second step. 
 </div>
 <h4 class="Subsubsection">
-<a class="toc" name="toc-Subsubsection-2.7.3.1">2.7.3.1</a> Simple GWAS Markers
+<a class="toc" name="toc-Subsubsection-2.7.4.1">2.7.4.1</a> Simple GWAS Markers
 </h4>
 <div class="Standard">
 As a prerequisite for this step, we will need the plate assay id, chromosome number, chromosome position and the marker id. All this data may be available from the vendor. Often, though, the marker id is missing and the probe flanking sequences are specified. In this case, a tool like BLAST can be used to find the marker. Alternatively, using the chromosome and position, a search through NCBI markers will allow a matching marker id to be found. Henceforth, we will assume all the requisite data has been acquired.
@@ -5720,7 +6168,7 @@ As a prerequisite for this step, we will need the plate assay id, chromosome num
 The program to load &ldquo;simple&rdquo; GWAS data is similar in name and spirit to the <b>geno</b> program that loads genotype data:
 </div>
 <blockquote class="Quote">
-<b>genoi <i>ExomeMarker.cfg</i></b> <b>-<span class="unknown">\/</span>-commit -v</b>
+<b>genoi <i>ceuMarkers.cfg</i></b> <b>-<span class="unknown">\/</span>-commit -v</b>
 </blockquote>
 <div class="Standard">
 The configuration file needs to supply:
@@ -5751,6 +6199,42 @@ technology used
 </td>
 <td align="left" valign="top">
 experiment name 
+</td>
+
+</tr>
+<tr>
+<td align="center" valign="top">
+<b>-<span class="unknown">\/</span>-make-snps</b>
+</td>
+<td align="left" valign="top">
+required!!
+</td>
+
+</tr>
+<tr>
+<td align="center" valign="top">
+<b>-<span class="unknown">\/</span>-snp_db_output</b>
+</td>
+<td align="left" valign="top">
+True
+</td>
+
+</tr>
+<tr>
+<td align="center" valign="top">
+<b>-<span class="unknown">\/</span>-snp_file_output</b>
+</td>
+<td align="left" valign="top">
+file name to store records into for debugging (optional)
+</td>
+
+</tr>
+<tr>
+<td align="center" valign="top">
+<b>-<span class="unknown">\/</span>-build</b>
+</td>
+<td align="left" valign="top">
+build id to use in marker_info table for data
 </td>
 
 </tr>
@@ -5787,42 +6271,6 @@ the input file
 </td>
 <td align="left" valign="top">
 input file field separator
-</td>
-
-</tr>
-<tr>
-<td align="center" valign="top">
-<b>-<span class="unknown">\/</span>-make-snps</b>
-</td>
-<td align="left" valign="top">
-required!!
-</td>
-
-</tr>
-<tr>
-<td align="center" valign="top">
-<b>-<span class="unknown">\/</span>-build</b>
-</td>
-<td align="left" valign="top">
-build id to use in marker_info table for data
-</td>
-
-</tr>
-<tr>
-<td align="center" valign="top">
-<b>-<span class="unknown">\/</span>-snp_file_output</b>
-</td>
-<td align="left" valign="top">
-file name to store records into for debugging
-</td>
-
-</tr>
-<tr>
-<td align="center" valign="top">
-<b>-<span class="unknown">\/</span>-snp_db_output</b>
-</td>
-<td align="left" valign="top">
-True
 </td>
 
 </tr>
@@ -5873,6 +6321,15 @@ other SNP allele column number
 </tr>
 <tr>
 <td align="center" valign="top">
+<b>-<span class="unknown">\/</span>-alleles</b>
+</td>
+<td align="left" valign="top">
+start column number if alleles are contiguous vs above
+</td>
+
+</tr>
+<tr>
+<td align="center" valign="top">
 <b>-<span class="unknown">\/</span>-snp</b>
 </td>
 <td align="left" valign="top">
@@ -5887,37 +6344,90 @@ marker name if different from <b>-<span class="unknown">\/</span>-name</b>
 <div class="Standard">
 Some explanation of these arguments is necessary. First, <b>-<span class="unknown">\/</span>-make-snps</b> must be specified without any value to execute this processing step. Second, the &ldquo;<b>-<span class="unknown">\/</span>-type: ilmn</b>&rdquo; and the <b>-<span class="unknown">\/</span>-ilmnmap</b> keywords indicate the legacy of this code; which is now more general than handling this specific vendor. Third, the argument, <b>-<span class="unknown">\/</span>-snp_db_output</b>, must be set to true (as well as <b>-<span class="unknown">\/</span>-commit</b> must be set) to store the marker data in the database. (The <b>-<span class="unknown">\/</span>-snp_file_output</b> argument is optional and currently is only used for debugging; it will store the marker data in the specified file.) Fourth, the <b>-<span class="unknown">\/</span>-build</b> argument is also optional and requests that the marker position information found in the <b>-<span class="unknown">\/</span>-ilmnmap</b> file, be copied into the database <i>Marker_info (Section <a class="Reference" href="#sub:Marker-Position-Data">2.4.5↑</a>)</i> table associating it with the selected build name. Finally, if the marker id and the assay name are the same, it is not necessary to specify the former.
 </div>
+<div class="Paragraph">
+<a class="toc" name="toc-Paragraph-2.7.4.1.1">2.7.4.1.1</a> Add Markers for Example
+</div>
 <div class="Standard">
-The <b><i>ExomeMarker.cfg</i></b> file might look like:
+<div class="left">
+The markers on the plate are described in the Human610-Quadv1_B.csv file.<b><i> </i></b>But, there are extra data in the Human610-Quadv1_B.csv file that Mega2 can not process. In the current file, there are 9 lines before the header line that must be removed; in addition there are 23 lines starting with a line ‘&gt;&ldquo;--control--&rdquo; at the end of the file that are spurious and also must be removed. You should create a new file without these extra data and name it Human610-Quadv1_BB.csv. 
+</div>
+
+</div>
+<div class="Standard">
+<div class="left">
+The header of this new file contains:
+</div>
+
+</div>
+<pre class="LyX-Code">
+<div class="left">
+<span class="footnotesize">IlmnID,Name,IlmnStrand,SNP,AddressA_ID,AlleleA_ProbeSeq,AddressB_ID,AlleleB_ProbeSeq,</span>
+</div>
+
+<div class="left">
+<span class="footnotesize">GenomeBuild,Chr,MapInfo,Ploidy,Species,Source,SourceVersion,SourceStrand,SourceSeq,</span>
+</div>
+
+<div class="left">
+<span class="footnotesize">TopGenomicSeq,BeadSetID,Intensity_Only,Exp_Clusters,CNV_Probe</span>
+</div>
+
+</pre>
+<div class="Standard">
+<div class="left">
+The correspondence is <span class="versalitas">Name</span> for <b>name</b> , (column 2), the <span class="versalitas">Chr</span> for <b>chromosome</b> [column 10], the <span class="versalitas">MapInfo</span> for <b>position</b> (column 11) and the SNP for <b>alleles</b> (column 4). We enter these keyword-values into ceuMarkers.cfg, and indicate the file is "csv" format. In examining the file, we observed that the mapping information came from build 36; thus we add an argument of <b>build</b> with the value GB36. 
+</div>
+
+</div>
+<div class="Standard">
+The <b><i>ceuMarkers.cfg</i></b> file might look like:
 </div>
 <blockquote class="Quotation">
 <div class="listing">
-<pre class="listing">project:    GARM
-technology: EXOME
-experiment: CIDR_EXOME
-dir:        .
-type:       ilmn
-ilmnmap:    file.txt
-name:       3
-chr:        1
-position:   2
-allele1:    4
-allele2:    5
+<pre class="listing">project:    project
+technology: illumina
+experiment: CEU
 make_snp:
 snp_db_output: True
-build:      Ih12v1
+build:      GB36
+dir:        .
+type:       ilmn
+ilmnmap:    Human610-Quadv1_BB.csv
+sep:        ,
+name:       2
+chr:        10
+position:   11
+alleles:    4
 </pre>
 </div>
 
 </blockquote>
 <div class="Standard">
-After this step has been performed, it is worth reviewing section <a class="Reference" href="#sub:Marker-Position-Data">2.4.5↑</a> on the various ways to specify the latest marker position information to the database. As discussed in relation to the <b>-<span class="unknown">\/</span>-build </b>argument, it is possible to load the marker position information used during the first processing step into the traditional <i>marker_info</i> table. But it is rare for that information to have the average, male and female genetic positions for the marker. Thus it is important to obtain this information via the mechanisms introduced earlier before fetching data from the database.
+<div class="left">
+Now we can type:
+</div>
+
+</div>
+<pre class="LyX-Code">
+<div class="left">
+genoi ceuMarkers.cfg -v<b> -<span class="unknown">\/</span>-</b>commit
+</div>
+
+</pre>
+<div class="Standard">
+<div class="left">
+We run this only once, not for each data set, because it describes the plate technology which is the same across all three data sets.
+</div>
+
+</div>
+<div class="Standard">
+After this step has been performed, it is worth reviewing section <a class="Reference" href="#sub:Marker-Position-Data">2.4.5↑</a> on the various ways to specify the latest marker positions information to the database. As discussed in relation to the <b>-<span class="unknown">\/</span>-build </b>argument, we can load the marker position information into the traditional <i>marker_info</i> table. But it is rare to have the average, male and female genetic positions available. Thus it is important to obtain this information via the mechanisms introduced earlier before fetching data from the database.
 </div>
 <h4 class="Subsubsection">
-<a class="toc" name="toc-Subsubsection-2.7.3.2">2.7.3.2</a> Simple GWAS Data
+<a class="toc" name="toc-Subsubsection-2.7.4.2">2.7.4.2</a> Simple GWAS Data
 </h4>
 <div class="Standard">
-The <b>genoi </b>program also loads the genotype data using a few different arguments than we have seen previously:
+The <b>genoi </b>program also loads the genotype data using a few different arguments than we have just seen:
 </div>
 <blockquote class="Quote">
 <b>genoi <i>ExomeData.cfg</i></b> <b>-<span class="unknown">\/</span>-commit -v</b>
@@ -5951,6 +6461,24 @@ technology used
 </td>
 <td align="left" valign="top">
 experiment name 
+</td>
+
+</tr>
+<tr>
+<td align="center" valign="top">
+<b>-<span class="unknown">\/</span>-snp_db_input</b>
+</td>
+<td align="left" valign="top">
+required (read markers from database)
+</td>
+
+</tr>
+<tr>
+<td align="center" valign="top">
+<b>-<span class="unknown">\/</span>-db_output</b>
+</td>
+<td align="left" valign="top">
+required (write blocks to database)
 </td>
 
 </tr>
@@ -5992,19 +6520,19 @@ the input file (pattern)
 </tr>
 <tr>
 <td align="center" valign="top">
-<b>-<span class="unknown">\/</span>-sep</b>
+<b>-<span class="unknown">\/</span>-multi</b>
 </td>
 <td align="left" valign="top">
-input file field separator
+indicates that there are multiple samples in the input file
 </td>
 
 </tr>
 <tr>
 <td align="center" valign="top">
-<b>-<span class="unknown">\/</span>-snp_db_input</b>
+<b>-<span class="unknown">\/</span>-sep</b>
 </td>
 <td align="left" valign="top">
-required
+input file field separator
 </td>
 
 </tr>
@@ -6058,33 +6586,98 @@ other SNP allele column number
 
 </blockquote>
 <div class="Standard">
-Some more explanation: The<b> -<span class="unknown">\/</span>-dir</b> argument specifies the directory for the log (and a long deprecated <b>-<span class="unknown">\/</span>-snp_file_input</b>), while <b>-<span class="unknown">\/</span>-inputdir</b> indicates where the GWAS data files are located. Further, it is common to find a single sample in each data file. So rather than list many input files, we allow the standard Unix shell file name expansion to be used indicated by embedding &ldquo;*&rdquo; and/or &ldquo;?&rdquo; in the file name. Note: Samples may not span multiple files. Finally, the <b>-<span class="unknown">\/</span>-sample</b> column in the data file is first checked against input file name. It must match at the end of the input file name just before the suffix (viz. .csv, .txt, .gz, ...), i.e. sample 123_456 would be expected to be found in file &ldquo;mydata_123_456.csv&rdquo;. The full file name &ldquo;mydata_123_456.csv&rdquo; is used to look up the matching pedigree/person in the <i>Sample</i> database table (Section <a class="Reference" href="#sub:GWAS-Samples">2.7.2↑</a>). 
+Some more explanation: The<b> -<span class="unknown">\/</span>-dir</b> argument specifies the directory for the log (and a long deprecated <b>-<span class="unknown">\/</span>-snp_file_input</b>), while <b>-<span class="unknown">\/</span>-inputdir</b> indicates where the GWAS data files are located. In our Example case, all the data are in one file. This is indicated by suppling the argument <b>-<span class="unknown">\/</span>-multi</b><i> </i>with no arguments. In this case the value in the <b>sample</b> column must exactly match a <span class="versalitas">sample_id</span> in the samples file (section <a class="Reference" href="#sub:Create-Samples-for">2.7.3.1↑</a>).
 </div>
 <div class="Standard">
-The <b><i>ExomeData.cfg</i></b> file might look like:
+Alternatively, there can be multiple files with a single sample in each data file. We allow the standard Unix shell file name expansion to be used indicated by embedding &ldquo;*&rdquo; and/or &ldquo;?&rdquo; in the file name. Note: Samples may not span multiple files.) Finally, the <b>-<span class="unknown">\/</span>-sample</b> column in the data file is first checked against input file name. It must match at the end of the input file name just before the suffix (viz. .csv, .txt, .gz, ...), i.e. sample 123_456 would be expected to be found in file &ldquo;mydata_123_456.csv&rdquo;. The full file name &ldquo;mydata_123_456.csv&rdquo; is used to look up the matching pedigree/person in the <i>Sample</i> database table (Section <a class="Reference" href="#sub:GWAS-Samples">2.7.3↑</a>). 
+</div>
+<div class="Paragraph">
+<a class="toc" name="toc-Paragraph-2.7.4.2.1">2.7.4.2.1</a> Add Data for Example
+</div>
+<div class="Standard">
+<div class="left">
+As we previously looked at the annotations file to decide where the fields that we needed were, we now look at the data file header:
+</div>
+
+</div>
+<pre class="LyX-Code">
+<div class="left">
+<span class="footnotesize">SNP Name,Sample ID,Allele1 - Forward,Allele2 - Forward,</span>
+</div>
+
+<div class="left">
+<span class="footnotesize">GC Score,X,Y,X Raw,Y Raw,Log R Ratio,B Allele Freq</span>
+</div>
+
+</pre>
+<div class="Standard">
+<div class="left">
+For the configuration file, we need the <span class="versalitas">name</span> for <b>name</b> (column 1), the <span class="versalitas">sample</span> for <b>sample</b> (column 2), <span class="versalitas">Allele1 - Forward</span> for <b>allele1</b> (column 3), <span class="versalitas">Allele2 - Forward</span>] for <b>allele2</b> (column 4) and <span class="versalitas">GC Score</span> for <b>call</b> (column 5). We also need some boiler plate to indicate the “<b>inputdir</b>” (.), the field separator [<b>sep</b>] (“,”), the data file name (<b>input</b>) and an indicator that there are multiple samples in the input file (<b>multi</b>). In addition, we indicate that the markers come from the database and that the results are stored in the database: <b>snp_db_input</b> and <b>db_output</b>. 
+</div>
+
+</div>
+<div class="Standard">
+The <b><i>ceuData.cfg</i></b> file might look like:
 </div>
 <blockquote class="Quotation">
 <div class="listing">
-<pre class="listing">project:    GARM
-technology: EXOME
-experiment: CIDR_EXOME
+<pre class="listing">project:    project
+technology: illumina
+experiment: CEU
+snp_db_input:
+db_output:
 dir:        .
 type:       ilmn
 sep:        ,
-inputdir:   somewhere_else
-input:      report*.csv
+inputdir:   .
+multi:
+input:      GSE17205_Human610-Quadv1_CEU_Final_Call_Report.csv
 name:       1
 sample:     2
-call:       3
-allele1:    6
-allele2:    7
-snp_db_input:
+call:       5
+allele1:    3
+allele2:    4
+​
 </pre>
 </div>
 
 </blockquote>
+<div class="Standard">
+<div class="left">
+with it you can type:
+</div>
+
+</div>
+<pre class="LyX-Code">
+<div class="left">
+genoi ceuData.cfg -v<b> -<span class="unknown">\/</span>-</b>commit
+</div>
+
+</pre>
+<div class="Standard">
+<div class="left">
+The analogous commands:
+</div>
+
+</div>
+<pre class="LyX-Code">
+<div class="left">
+genoi yriData.cfg -v<b> -<span class="unknown">\/</span>-</b>commit
+</div>
+
+<div class="left">
+genoi chbjptData.cfg -v<b> -<span class="unknown">\/</span>-</b>commit
+</div>
+
+</pre>
+<div class="Standard">
+<div class="left">
+should be used to load the other data sets; the yriData.cfg and chbjptData.cfg files are provided. 
+</div>
+
+</div>
 <h3 class="Subsection">
-<a class="toc" name="toc-Subsection-2.7.4">2.7.4</a> GWAS Data (Affymetrix)<a class="IndexReference" name="entry-Affymetrix-0" href="#index-Affymetrix">↓</a>
+<a class="toc" name="toc-Subsection-2.7.5">2.7.5</a> GWAS Data (Affymetrix)<a class="IndexReference" name="entry-Affymetrix-0" href="#index-Affymetrix">↓</a>
 </h3>
 <div class="Standard">
 THIS FEATURE IS DEPRECATED AND MAY NOT BE SUPPORTED IN THE FUTURE.
@@ -6093,13 +6686,13 @@ THIS FEATURE IS DEPRECATED AND MAY NOT BE SUPPORTED IN THE FUTURE.
 We have received Affymetrix GWAS data with multiple samples per data file; the samples span a number of contiguous columns. A decision was eventually made that the best way to process this data was to break the file into separate files, one for each sample. This makes a number of processes easier, such as data cleaning and reduces the problem of loading Affymetrix data to the problem of loading &ldquo;simple&rdquo; data described in the previous section. But there was the old way of processing Affymetrix data.
 </div>
 <h4 class="Subsubsection">
-<a class="toc" name="toc-Subsubsection-2.7.4.1">2.7.4.1</a> GWAS Samples Revisited — Affymetrix samples<a class="Label" name="sub:GWAS-Samples-Revisited"> </a>
+<a class="toc" name="toc-Subsubsection-2.7.5.1">2.7.5.1</a> GWAS Samples Revisited — Affymetrix samples<a class="Label" name="sub:GWAS-Samples-Revisited"> </a>
 </h4>
 <div class="Standard">
-Previously, we had said that the <i>sample_id</i> presented to the <b>dbvor sample</b> subprogram was the sample filename. This is no longer possible since a data file can contain multiple samples. Thus, the sample_id is just the sample’s identifier. The latter is best defined by looking at the contents of the data file. Unfortunately, this can not be explained clearly until a future Section <a class="Reference" href="#sub:Affymetrtix-GWAS-Data">2.7.4.3↓</a>.
+Previously, we had said that the <i>sample_id</i> presented to the <b>dbvor sample</b> subprogram was the sample filename. This is no longer possible since a data file can contain multiple samples. Thus, the sample_id is just the sample’s identifier. The latter is best defined by looking at the contents of the data file. Unfortunately, this can not be explained clearly until a future Section <a class="Reference" href="#sub:Affymetrtix-GWAS-Data">2.7.5.3↓</a>.
 </div>
 <h4 class="Subsubsection">
-<a class="toc" name="toc-Subsubsection-2.7.4.2">2.7.4.2</a> Affymetrix GWAS Markers<a class="IndexReference" name="entry-genoa-0" href="#index-genoa">↓</a>
+<a class="toc" name="toc-Subsubsection-2.7.5.2">2.7.5.2</a> Affymetrix GWAS Markers<a class="IndexReference" name="entry-genoa-0" href="#index-genoa">↓</a>
 </h4>
 <div class="Standard">
 The program to load &ldquo;simple&rdquo; GWAS data is similar in name and spirit to the <b>geno</b> and <b>genoi</b> programs that load genotype data and GWAS data, respectively:
@@ -6270,7 +6863,7 @@ file name to store list of markers in
 The file will contain a list of all the markers seen in the input file, not just the ones that are &ldquo;unknown&rdquo; to the <i>Marker_info</i> table for a selected build.
 </div>
 <h4 class="Subsubsection">
-<a class="toc" name="toc-Subsubsection-2.7.4.3">2.7.4.3</a> Affymetrtix GWAS Data<a class="Label" name="sub:Affymetrtix-GWAS-Data"> </a>
+<a class="toc" name="toc-Subsubsection-2.7.5.3">2.7.5.3</a> Affymetrtix GWAS Data<a class="Label" name="sub:Affymetrtix-GWAS-Data"> </a>
 </h4>
 <div class="Standard">
 The <b>genoa </b>program also loads the genotype data using a few (more) different arguments than we have seen previously:
@@ -6426,7 +7019,7 @@ column headers that should be ignored during processing
 Some more explanation; but this is slightly different than for the &ldquo;simple&rdquo; GWAS because we know the file format: The<b> -<span class="unknown">\/</span>-dir</b> argument specifies the directory for the log (and a long deprecated <b>-<span class="unknown">\/</span>-snp_file_input</b>), while <b>-<span class="unknown">\/</span>-inputdir</b> indicates where the GWAS data files are located. Although each file contains multiple samples, it is still common to find a multiple data files to keep the file size manageable. So, as before, rather than list many input files, we allow the standard Unix shell file name expansion to be used indicated by embedding &ldquo;*&rdquo; and/or &ldquo;?&rdquo; in the file name. Note: Samples do not span multiple files. Since there are multiple samples on each line of the file, multiple scans through the file are necessary. If the number of markers is small, the system can cache all the lines so as to not have to re-read and re-parse the file to get the next sample. <b>-<span class="unknown">\/</span>-nocachefile</b> turns this feature off for large files. And as noted earlier, a better solution is to split each Affymetrix data file into multiple samples. <b>-<span class="unknown">\/</span>-extra_lines</b> accounts for additional lines of commentary at the start of the data file; the file will always have a header that identifies what data is in each column.
 </div>
 <div class="Standard">
-In each file, there will be a group of columns for each sample. The interesting columns for us have headers that end with <b>-<span class="unknown">\/</span>-call_sfx</b> (for alleles) and <b>-<span class="unknown">\/</span>-quality_sfx</b> (for call quality [Note: We store but do not currently process call quality.]). The prefix of the column header indicates the sample id. Occasionally additional columns may appear in the data that we ignore; these columns are listed in the <b>-<span class="unknown">\/</span>-extra_hdr</b> argument. (Values may be separated by &ldquo;,&rdquo; or the argument/value may be repeated.) Consider the column head &ldquo;123_011013.chp Call&rdquo;. This would be identified as containing the allele data for sample_id 123_011013 (for the marker corresponding to the each row). The sample_id might be the concatenation of some sample information and a run date. In any case, the entire prefix, 123_011013 is the <i>sample_id</i> looked up in the <i>Sample</i> table to get the corresponding pedigree/person. (Section <a class="Reference" href="#sub:GWAS-Samples-Revisited">2.7.4.1↑</a>). 
+In each file, there will be a group of columns for each sample. The interesting columns for us have headers that end with <b>-<span class="unknown">\/</span>-call_sfx</b> (for alleles) and <b>-<span class="unknown">\/</span>-quality_sfx</b> (for call quality [Note: We store but do not currently process call quality.]). The prefix of the column header indicates the sample id. Occasionally additional columns may appear in the data that we ignore; these columns are listed in the <b>-<span class="unknown">\/</span>-extra_hdr</b> argument. (Values may be separated by &ldquo;,&rdquo; or the argument/value may be repeated.) Consider the column head &ldquo;123_011013.chp Call&rdquo;. This would be identified as containing the allele data for sample_id 123_011013 (for the marker corresponding to the each row). The sample_id might be the concatenation of some sample information and a run date. In any case, the entire prefix, 123_011013 is the <i>sample_id</i> looked up in the <i>Sample</i> table to get the corresponding pedigree/person. (Section <a class="Reference" href="#sub:GWAS-Samples-Revisited">2.7.5.1↑</a>). 
 </div>
 <div class="Standard">
 The <b><i>ExomeData.cfg</i></b> file might look like:
@@ -6477,7 +7070,7 @@ Below, we use a typographic convention for describing <b>dbvor</b> commands. Arg
 <a class="toc" name="toc-Section-3.2">3.2</a> General Arguments
 </h2>
 <div class="Standard">
-Arguments<a class="IndexReference" name="entry-arguments-0" href="#index-arguments">↓</a> that appear on the command line are introduced with two &ldquo;-&rdquo; characters followed by the argument name. The value of the argument, if necessary, is either appended to the argument name separated with an &ldquo;=&rdquo; or appears as the next argument.<span class="FootOuter"><span class="SupFootMarker"> [28] </span><span class="HoverFoot"><span class="SupFootMarker"> [28] </span>Note: Some arguments do not need values and some arguments only have a single &ldquo;-&rdquo;.</span><span class="MarginFoot"><span class="SupFootMarker"> [28] </span>Note: Some arguments do not need values and some arguments only have a single &ldquo;-&rdquo;.</span></span> Arguments may also be appear in a <i>Configuration File;</i> in which case, the,argument name is not preceded by &ldquo;-&rdquo; characters and it is separated from its value by a &ldquo;:&rdquo; character. Generally, argument values are strings, but when arguments are used to select columns from tabular data files, the argument is interpreted as an integer<span class="FootOuter"><span class="SupFootMarker"> [29] </span><span class="HoverFoot"><span class="SupFootMarker"> [29] </span>By convention, we label the first column of the input file: column 1 and subsequent columns are assigned consecutive integer values</span><span class="MarginFoot"><span class="SupFootMarker"> [29] </span>By convention, we label the first column of the input file: column 1 and subsequent columns are assigned consecutive integer values</span></span>. In all other cases, we will indicate the exact type of the argument at the start of its definition. The additional value types are:
+Arguments<a class="IndexReference" name="entry-arguments-0" href="#index-arguments">↓</a> that appear on the command line are introduced with two &ldquo;-&rdquo; characters followed by the argument name. The value of the argument, if necessary, is either appended to the argument name separated with an &ldquo;=&rdquo; or appears as the next argument.<span class="FootOuter"><span class="SupFootMarker"> [29] </span><span class="HoverFoot"><span class="SupFootMarker"> [29] </span>Note: Some arguments do not need values and some arguments only have a single &ldquo;-&rdquo;.</span><span class="MarginFoot"><span class="SupFootMarker"> [29] </span>Note: Some arguments do not need values and some arguments only have a single &ldquo;-&rdquo;.</span></span> Arguments may also be appear in a <i>Configuration File;</i> in which case, the,argument name is not preceded by &ldquo;-&rdquo; characters and it is separated from its value by a &ldquo;:&rdquo; character. Generally, argument values are strings, but when arguments are used to select columns from tabular data files, the argument is interpreted as an integer<span class="FootOuter"><span class="SupFootMarker"> [30] </span><span class="HoverFoot"><span class="SupFootMarker"> [30] </span>By convention, we label the first column of the input file: column 1 and subsequent columns are assigned consecutive integer values</span><span class="MarginFoot"><span class="SupFootMarker"> [30] </span>By convention, we label the first column of the input file: column 1 and subsequent columns are assigned consecutive integer values</span></span>. In all other cases, we will indicate the exact type of the argument at the start of its definition. The additional value types are:
 </div>
 <blockquote class="Quotation">
 <table>
@@ -6565,7 +7158,7 @@ It is in addition to the basic type.
 
 </blockquote>
 <div class="Standard">
-<b>dbVOR</b> searches for a specially named <i>Configuration File</i> in your <i>home</i> directory, <b><i>.dbvorrc</i></b><span class="FootOuter"><span class="SupFootMarker"> [30] </span><span class="HoverFoot"><span class="SupFootMarker"> [30] </span>On Unix and MacOS X, there is a long standing tradition that files that begin with &ldquo;.&rdquo; are considered hidden. The normal file listing utility, <b>ls</b>, does not show these files by default. </span><span class="MarginFoot"><span class="SupFootMarker"> [30] </span>On Unix and MacOS X, there is a long standing tradition that files that begin with &ldquo;.&rdquo; are considered hidden. The normal file listing utility, <b>ls</b>, does not show these files by default. </span></span>.<a class="Label" name="dbvorrc"> </a> This file is processed before any other arguments are; it is a good place to store common, constant, and required arguments. <b><i>.dbvorrc</i></b> can contain the value for any argument; command line values are processed after all arguments from <i>Configuration Files</i> are processed.
+<b>dbVOR</b> searches for a specially named <i>Configuration File</i> in your <i>home</i> directory, <b><i>.dbvorrc</i></b><span class="FootOuter"><span class="SupFootMarker"> [31] </span><span class="HoverFoot"><span class="SupFootMarker"> [31] </span>On Unix and MacOS X, there is a long standing tradition that files that begin with &ldquo;.&rdquo; are considered hidden. The normal file listing utility, <b>ls</b>, does not show these files by default. </span><span class="MarginFoot"><span class="SupFootMarker"> [31] </span>On Unix and MacOS X, there is a long standing tradition that files that begin with &ldquo;.&rdquo; are considered hidden. The normal file listing utility, <b>ls</b>, does not show these files by default. </span></span>.<a class="Label" name="dbvorrc"> </a> This file is processed before any other arguments are; it is a good place to store common, constant, and required arguments. <b><i>.dbvorrc</i></b> can contain the value for any argument; command line values are processed after all arguments from <i>Configuration Files</i> are processed.
 </div>
 <div class="Standard">
 Note: A <i>Configuration File</i> that contains a password (viz. the <b><i>.dbvorrc</i></b> file) should have permissions set to only allow the owner to read the file.
@@ -7159,7 +7752,7 @@ the &ldquo;root&rdquo; name for the database server
 <b>-<span class="unknown">\/</span>-sqlpath</b>
 </td>
 <td align="left" valign="top" style="width: 4.6in;">
-the directory containing the SQL table definitions for the <b>dbVOR</b> database. Replace &lt;SQLPATH&gt; by the complete path to the directory containing the SQL table definitions (See Section <a class="Reference" href="#sub:Note-SQLPATH">1.4.5↑</a> for more details). 
+the directory containing the SQL table definitions for the <b>dbVOR</b> database. Replace &lt;SQLPATH&gt; by the complete path to the directory containing the SQL table definitions (See Section <a class="Reference" href="#sub:Note-SQLPATH">1.4.6↑</a> for more details). 
 </td>
 
 </tr>
@@ -11745,13 +12338,16 @@ Public License instead of this License.  But first, please read
 <a class="toc" name="toc-Appendix-A">A</a> Installing dbVOR<a class="IndexReference" name="entry-Installation-0" href="#index-Installation">↓</a><a class="Label" name="chap:Appendix-A"> </a>
 </h1>
 <div class="Standard">
-dbVOR is currently in Alpha test. It is being distributed from <a class="FlexURL" href="http://watson.hgen.pitt.edu/register/">http://watson.hgen.pitt.edu/register/</a> as a tar.gz format archive file named, <b>dbvor.0.95.tgz</b>. To install dbVOR, first install all of the prerequisites as listed in Section <a class="Reference" href="#sec:Prerequisites">1.3↑</a>. Then go to <a class="FlexURL" href="http://watson.hgen.pitt.edu/register/">http://watson.hgen.pitt.edu/register/</a> and download the <b>dbvor.0.95.tgz</b> archive file. After downloading the file, you should extract this file into an empty directory:
+dbVOR is currently in Beta test. It is being distributed from <a class="FlexURL" href="http://watson.hgen.pitt.edu/register/">http://watson.hgen.pitt.edu/register/</a> as a tar.gz format archive file named, <b>dbvor.1.00.tgz</b>. To install dbVOR, first install all of the prerequisites as listed in Section <a class="Reference" href="#sec:Prerequisites">1.3↑</a>. Then go to <a class="FlexURL" href="http://watson.hgen.pitt.edu/register/">http://watson.hgen.pitt.edu/register/</a> and download the <b>dbvor.1.00.tgz</b> archive file. After downloading the file, you should extract this file into an empty directory:
 </div>
 <blockquote class="Quote">
-<b>tar xvzf dbvor.0.95.tgz</b>
+<b>tar xvzf dbvor.1.00.tgz</b>
 </blockquote>
 <div class="Standard">
-This will create a dbVOR source tree in the current directory. Several directories will be created. The <b>bin\</b> directory should be put on your execution path. The <b>doc\</b> directory contains useful information. <b>doc\Book\</b> contains this tutorial document in postscript (<b>pdf</b>) and <b>html</b>. And <b>doc\Book\data\</b> contains all the data files refereed to in this tutorial. The <b>sql\</b> directory contains specialized database code for defining the tables in the database. You will need to make a note of the path to the <b>sql\</b> directory for later use. We will refer to it as SQLPATH and use it in section 2.0 of this tutorial. Finally, the <b>dbVORlib\</b> directory should be put on your Python library path. My preference is to locate the Python <b>site-packages\</b> directory on your machine and then create a symbolic link there. Name the link <b>dbVORlib</b> point it to <b>dbVORlib\</b> just extracted from the <b>tar</b> archive, viz.
+This will create a dbVOR source tree in the current directory. Several directories will be created. The <b>bin\</b> directory should be put on your execution path. The <b>doc\</b> directory contains useful information. <b>doc\Book\</b> contains this tutorial document in postscript (<b>pdf</b>) and <b>html</b>. And <b>doc\Book\data\</b> contains all the data files refereed to in this tutorial. The <b>sql\</b> directory contains specialized database code for defining the tables in the database. You will need to make a note of the path to the <b>sql\</b> directory for later use. We will refer to it as SQLPATH and use it in section 2.0 of this tutorial. 
+</div>
+<div class="Standard">
+Finally, the <b>dbVORlib\</b> directory should be put on your Python library path. My preference is to locate the Python <b>site-packages\</b> directory on your machine and then create a symbolic link there. Name the link <b>dbVORlib</b> point it to <b>dbVORlib\</b> just extracted from the <b>tar</b> archive, viz.
 </div>
 <blockquote class="Quote">
 <b>ln -s <i>&lt;</i></b>my dbvor package directory<b>&gt;/dbVORlib <i>&lt;</i></b>Python site-packages<b>&gt;/dbVORlib </b>
@@ -11764,6 +12360,15 @@ Typing
 </blockquote>
 <div class="Standard">
 will print out the complete set of library paths used by python; the <b>site-packages</b> directory will be included.
+</div>
+<div class="Standard">
+As an alternative, if you prefer to install the Python module with binaries into the customary locations and you have root privileges, you can change to the ”<i>my dbvor package directory”</i> and type
+</div>
+<blockquote class="Quote">
+<b>python setup.py install</b>
+</blockquote>
+<div class="Standard">
+This will perform a normal egg/wheel installation of dbVOR as a Python module.
 </div>
 <h2 class="Section">
 <a class="toc" name="toc-Section-A.1">A.1</a> MySQLdb
@@ -11824,9 +12429,9 @@ You will see
 </div>
 <div class="Standard">
 <div class="listing">
-<pre class="listing">+------------+------------------+------+-----+-------------------+-----------------------------+
+<pre class="listing">+————+——————+——+—--+——————-+————--—————+
 | Field      | Type             | Null | Key | Default           | Extra                       |
-+------------+------------------+------+-----+-------------------+-----------------------------+
++————+——————+——+—--+——————-+————--—————+
 | id         | int(10) unsigned | NO   | PRI | NULL              | auto_increment              | 
 | projectid  | int(10) unsigned | NO   | MUL | NULL              |                             | 
 | pedigree   | varchar(30)      | NO   |     | NULL              |                             | 
@@ -11838,7 +12443,7 @@ You will see
 | variant    | mediumint(9)     | NO   |     | 1                 |                             | 
 | active     | tinyint(4)       | NO   |     | 1                 |                             | 
 | time_stamp | timestamp        | NO   |     | CURRENT_TIMESTAMP | on update CURRENT_TIMESTAMP |
-+------------+------------------+------+-----+-------------------+-----------------------------+
++————+——————+——+—--+——————-+————--—————+
 11 rows in set (0.05 sec)
 </pre>
 </div>
@@ -11855,9 +12460,9 @@ If you want to see the actual data in the <b>members</b> table, you would type:
 </blockquote>
 <div class="Standard">
 <div class="listing">
-<pre class="listing">+----+-----------+----------+--------+--------+--------+--------+------+---------+--------+---------------------+
+<pre class="listing">+—-+———--+———-+——--+——--+——--+——--+——+——---+——--+———————+
 | id | projectid | pedigree | person | father | mother | gender | type | variant | active | time_stamp          |
-+----+-----------+----------+--------+--------+--------+--------+------+---------+--------+---------------------+
++—-+———--+———-+——--+——--+——--+——--+——+——---+——--+———————+
 |  1 |         1 | 1        | 1      | 0      | 0      |      2 | U    |       1 |      1 | 2011-09-23 13:48:49 | 
 |  2 |         1 | 1        | 2      | 0      | 0      |      1 | U    |       1 |      1 | 2011-09-23 13:48:49 | 
 |  3 |         1 | 1        | 3      | 1      | 2      |      1 | U    |       1 |      1 | 2011-09-23 13:48:49 | 
@@ -11871,7 +12476,7 @@ If you want to see the actual data in the <b>members</b> table, you would type:
 | 11 |         1 | 3        | 2      | 0      | 0      |      1 | U    |       1 |      1 | 2011-09-23 15:35:31 | 
 | 12 |         1 | 3        | 3      | 1      | 2      |      1 | U    |       1 |      1 | 2011-09-23 15:35:31 | 
 | 13 |         1 | 3        | 4      | 1      | 2      |      2 | U    |       1 |      1 | 2011-09-23 15:35:31 | 
-+----+-----------+----------+--------+--------+--------+--------+------+---------+--------+---------------------+
++—-+———--+———-+——--+——--+——--+——--+——+——---+——--+———————+
 13 rows in set (0.00 sec)
 </pre>
 </div>
@@ -11888,13 +12493,13 @@ and get an answer of:
 </div>
 <div class="Standard">
 <div class="listing">
-<pre class="listing">+----------+--------+--------+----+
+<pre class="listing">+———-+——--+——--+—-+
 | pedigree | person | gender | id | 
-+----------+--------+--------+----+ 
++———-+——--+——--+—-+ 
 | 2        | 301    |      1 |  7 | 
 | 2        | 401    |      2 |  8 | 
 | 2        | 501    |      2 |  9 | 
-+----------+--------+--------+----+
++———-+——--+——--+—-+
 3 rows in set (0.00 sec)
 </pre>
 </div>
@@ -11954,7 +12559,7 @@ will exit the mysql shell.
 
 <hr class="footer"/>
 <div class="footer" id="generated-by">
-Document generated by <a href="http://elyxer.nongnu.org/">eLyXer 1.2.5 (2013-03-10)</a> on <span class="create-date">2014-06-14T12:35:47.329077</span>
+Document generated by <a href="http://elyxer.nongnu.org/">eLyXer 1.2.2 (2011-06-12)</a> on <span class="create-date">2014-11-24T14:14:11.556913</span>
 </div>
 </div>
 </body>

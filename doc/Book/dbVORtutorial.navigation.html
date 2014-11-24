@@ -4,7 +4,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 <meta name="generator" content="http://www.nongnu.org/elyxer/"/>
-<meta name="create-date" content="2014-06-14"/>
+<meta name="create-date" content="2014-11-24"/>
 <link rel="stylesheet" href="docs/toc.css" type="text/css" media="all"/>
 <title>Converted document</title>
 </head>
@@ -41,13 +41,16 @@
 <a class="Link" href="dbVORtutorial.panel.html#toc-Subsection-1.4.4" target="contents"> 1.4.4: Add the dbVORlib directory to the Python library path </a>
 </div>
 <div class="toc">
-<a class="Link" href="dbVORtutorial.panel.html#toc-Subsection-1.4.5" target="contents"> 1.4.5: Note and record the path to the ’sql’ folder for later use</a>
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsection-1.4.5" target="contents"> 1.4.5: Installation of dbVOR as a Python Application</a>
 </div>
 <div class="toc">
-<a class="Link" href="dbVORtutorial.panel.html#toc-Subsection-1.4.6" target="contents"> 1.4.6: Create a dbVOR database</a>
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsection-1.4.6" target="contents"> 1.4.6: Note and record the path to the ’sql’ folder for later use</a>
 </div>
 <div class="toc">
-<a class="Link" href="dbVORtutorial.panel.html#toc-Subsection-1.4.7" target="contents"> 1.4.7: Add information into the database</a>
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsection-1.4.7" target="contents"> 1.4.7: Create a dbVOR database</a>
+</div>
+<div class="toc">
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsection-1.4.8" target="contents"> 1.4.8: Add information into the database</a>
 </div>
 </div>
 <div class="toc">
@@ -182,7 +185,7 @@
 <a class="Link" href="dbVORtutorial.panel.html#toc-Subsubsection-2.5.8.1" target="contents"> 2.5.8.1: Restricting Pedigree and Persons</a>
 </div>
 <div class="toc">
-<a class="Link" href="dbVORtutorial.panel.html#toc-Subsubsection-2.5.8.2" target="contents"> 2.5.8.2: Spiting up the configuration file</a>
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsubsection-2.5.8.2" target="contents"> 2.5.8.2: Splitting up the configuration file</a>
 </div>
 <div class="toc">
 <a class="Link" href="dbVORtutorial.panel.html#toc-Subsubsection-2.5.8.3" target="contents"> 2.5.8.3: Changing the log file name</a>
@@ -248,34 +251,82 @@
 </div>
 <div class="tocindent">
 <div class="toc">
-<a class="Link" href="dbVORtutorial.panel.html#toc-Subsection-2.7.1" target="contents"> 2.7.1: GWAS Prerequisites</a>
-</div>
-<div class="toc">
-<a class="Link" href="dbVORtutorial.panel.html#toc-Subsection-2.7.2" target="contents"> 2.7.2: GWAS Samples</a>
-</div>
-<div class="toc">
-<a class="Link" href="dbVORtutorial.panel.html#toc-Subsection-2.7.3" target="contents"> 2.7.3: Simple GWAS Data (Illumina)</a>
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsection-2.7.1" target="contents"> 2.7.1: GWAS Example</a>
 </div>
 <div class="tocindent">
 <div class="toc">
-<a class="Link" href="dbVORtutorial.panel.html#toc-Subsubsection-2.7.3.1" target="contents"> 2.7.3.1: Simple GWAS Markers</a>
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsubsection-2.7.1.1" target="contents"> 2.7.1.1: Family Data</a>
 </div>
 <div class="toc">
-<a class="Link" href="dbVORtutorial.panel.html#toc-Subsubsection-2.7.3.2" target="contents"> 2.7.3.2: Simple GWAS Data</a>
-</div>
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsubsection-2.7.1.2" target="contents"> 2.7.1.2: Plate Data</a>
 </div>
 <div class="toc">
-<a class="Link" href="dbVORtutorial.panel.html#toc-Subsection-2.7.4" target="contents"> 2.7.4: GWAS Data (Affymetrix)</a>
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsubsection-2.7.1.3" target="contents"> 2.7.1.3: Hapmap Data</a>
 </div>
 <div class="tocindent">
 <div class="toc">
-<a class="Link" href="dbVORtutorial.panel.html#toc-Subsubsection-2.7.4.1" target="contents"> 2.7.4.1: GWAS Samples Revisited — Affymetrix samples</a>
+<a class="Link" href="dbVORtutorial.panel.html#toc-Paragraph-2.7.1.3.1" target="contents">Paragraph 2.7.1.3.1: checksum and size</a>
 </div>
 <div class="toc">
-<a class="Link" href="dbVORtutorial.panel.html#toc-Subsubsection-2.7.4.2" target="contents"> 2.7.4.2: Affymetrix GWAS Markers</a>
+<a class="Link" href="dbVORtutorial.panel.html#toc-Paragraph-2.7.1.3.2" target="contents">Paragraph 2.7.1.3.2: unzip</a>
+</div>
+</div>
 </div>
 <div class="toc">
-<a class="Link" href="dbVORtutorial.panel.html#toc-Subsubsection-2.7.4.3" target="contents"> 2.7.4.3: Affymetrtix GWAS Data</a>
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsection--1" target="contents">: Summary</a>
+</div>
+<div class="toc">
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsection-2.7.2" target="contents"> 2.7.2: GWAS Prerequisites</a>
+</div>
+<div class="tocindent">
+<div class="toc">
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsubsection-2.7.2.1" target="contents"> 2.7.2.1: Add Members for Example</a>
+</div>
+</div>
+<div class="toc">
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsection-2.7.3" target="contents"> 2.7.3: GWAS Samples</a>
+</div>
+<div class="tocindent">
+<div class="toc">
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsubsection-2.7.3.1" target="contents"> 2.7.3.1: Create Samples for Example</a>
+</div>
+<div class="toc">
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsubsection-2.7.3.2" target="contents"> 2.7.3.2: Add Samples for Example</a>
+</div>
+</div>
+<div class="toc">
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsection-2.7.4" target="contents"> 2.7.4: Simple GWAS Data (Illumina)</a>
+</div>
+<div class="tocindent">
+<div class="toc">
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsubsection-2.7.4.1" target="contents"> 2.7.4.1: Simple GWAS Markers</a>
+</div>
+<div class="tocindent">
+<div class="toc">
+<a class="Link" href="dbVORtutorial.panel.html#toc-Paragraph-2.7.4.1.1" target="contents">Paragraph 2.7.4.1.1: Add Markers for Example</a>
+</div>
+</div>
+<div class="toc">
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsubsection-2.7.4.2" target="contents"> 2.7.4.2: Simple GWAS Data</a>
+</div>
+<div class="tocindent">
+<div class="toc">
+<a class="Link" href="dbVORtutorial.panel.html#toc-Paragraph-2.7.4.2.1" target="contents">Paragraph 2.7.4.2.1: Add Data for Example</a>
+</div>
+</div>
+</div>
+<div class="toc">
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsection-2.7.5" target="contents"> 2.7.5: GWAS Data (Affymetrix)</a>
+</div>
+<div class="tocindent">
+<div class="toc">
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsubsection-2.7.5.1" target="contents"> 2.7.5.1: GWAS Samples Revisited — Affymetrix samples</a>
+</div>
+<div class="toc">
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsubsection-2.7.5.2" target="contents"> 2.7.5.2: Affymetrix GWAS Markers</a>
+</div>
+<div class="toc">
+<a class="Link" href="dbVORtutorial.panel.html#toc-Subsubsection-2.7.5.3" target="contents"> 2.7.5.3: Affymetrtix GWAS Data</a>
 </div>
 </div>
 </div>
@@ -722,7 +773,7 @@
 
 <hr class="footer"/>
 <div class="footer" id="generated-by">
-Document generated by <a href="http://elyxer.nongnu.org/">eLyXer 1.2.5 (2013-03-10)</a> on <span class="create-date">2014-06-14T12:35:49.214817</span>
+Document generated by <a href="http://elyxer.nongnu.org/">eLyXer 1.2.2 (2011-06-12)</a> on <span class="create-date">2014-11-24T14:14:14.127620</span>
 </div>
 </div>
 </body>

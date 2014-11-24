@@ -682,7 +682,7 @@ http://watson.hgen.pitt.edu/register/
 
  and download the 
 \series bold
-dbvor.0.95.tgz
+dbvor.1.00.tgz
 \series default
  archive file.
  After downloading the file, you should extract this file into an empty
@@ -692,14 +692,14 @@ dbvor.0.95.tgz
 \begin_layout Quote
 
 \series bold
-tar xvzf dbvor.0.95.tgz
+tar xvzf dbvor.1.00.tgz
 \end_layout
 
 \begin_layout Standard
 This will create a dbVOR source tree in the current directory in a folder
  named 
 \series bold
-dbvor.0.95
+dbvor.1.00
 \series default
 .
 \end_layout
@@ -754,7 +754,7 @@ bin
 \series default
  directory in the 
 \series bold
-dbvor.0.95
+dbvor.1.00
 \series default
  folder should be added to your execution path.
 \end_layout
@@ -772,7 +772,7 @@ status open
 
 \begin_layout Plain Layout
 
-export PATH=${PATH}:/Users/dweeks/data/src/dbVOR/dbvor.0.95/bin
+export PATH=${PATH}:/Users/dweeks/data/src/dbVOR/dbvor.1.00/bin
 \end_layout
 
 \end_inset
@@ -860,7 +860,7 @@ dbVORlib
 \series default
  folder in your 
 \series bold
-dbvor.0.95
+dbvor.1.00
 \series default
  folder just extracted from the 
 \series bold
@@ -892,6 +892,39 @@ Python site-packages
 \end_layout
 
 \begin_layout Subsection
+Installation of dbVOR as a Python Application
+\end_layout
+
+\begin_layout Standard
+If you prefer to install dbVOR as a Python module with binaries into the
+ customary locations and you have root privileges, you can change to the
+ 
+\begin_inset Quotes sld
+\end_inset
+
+
+\emph on
+dbvor.1.00 directory
+\begin_inset Quotes srd
+\end_inset
+
+
+\emph default
+ and type
+\end_layout
+
+\begin_layout Quote
+
+\series bold
+python setup.py install
+\end_layout
+
+\begin_layout Standard
+This will perform a normal egg/wheel installation of dbVOR as a Python module
+ and install the binaries.
+\end_layout
+
+\begin_layout Subsection
 Note and record the path to the 'sql' folder for later use
 \begin_inset CommandInset label
 LatexCommand label
@@ -909,7 +942,7 @@ sql
 \series default
  directory in the 
 \series bold
-dbvor.0.95
+dbvor.1.00
 \series default
  folder for later use.
  We will refer to it as SQLPATH and use it in section 
@@ -1020,11 +1053,11 @@ Submitted.
 
 \begin_layout Standard
 as well as citing the web site and the version that you used.
- For example, the web site citation for version 0.95 should be: 
+ For example, the web site citation for version 1.00 should be: 
 \end_layout
 
 \begin_layout Quote
-Baron RV, Conley YC, Gorin MB, Weeks DE (2014) dbVOR (Version 0.95).
+Baron RV, Conley YC, Gorin MB, Weeks DE (2014) dbVOR (Version 1.00).
  
 \begin_inset Flex URL
 status open
@@ -20849,8 +20882,23 @@ name "sub:GWAS-Example"
 \begin_layout Standard
 Not only is GWAS data voluminous but in our case it contains real patient
  data and its release is controlled by HIPPA and hence not publicly available.
- Fortunately, Faheem Mitha, the author of the SNPpy program found such a
- publicly available data set of Illumina data.
+ Fortunately, Faheem Mitha, the author of the SNPpy program
+\begin_inset Foot
+status collapsed
+
+\begin_layout Quote
+
+\lang english
+Mitha F, Herodotou H, Borisov N, Jiang C, Yoder J, et al.
+ (2011) SNPpy - Database Management for SNP Data from Genome Wide Association
+ Studies.
+ PLoS ONE 6(10): e24982.
+ doi:10.1371/journal.pone.0024982 
+\end_layout
+
+\end_inset
+
+ found such a publicly available data set of Illumina data.
  These data are made available from the ftp.ncbi.nih.gov site and correspond
  to Gene Expression Omnibus accession numbers: GSE17205 (CEU), GSE17206
  (CHB+JPT), and GSE17207 (YRI).
@@ -20873,11 +20921,11 @@ Family Data
 
 \begin_layout Standard
 \align left
-SNPpy has a set of phenotypes that we have copied to our Data/ directory:
+SNPpy also has a set of phenotypes that we have copied to our Data/ directory:
  ceupheno.csv, chbjptpheno.csv and yripheno.csv.
- We will use them for dbVOR.
+ We have been granted permissions from Faheem Mitha, its author, to use
+ these files for dbVOR.
  Each file looks like a PLINK .fam file with an additional ‘race’ column.
- 
 \end_layout
 
 \begin_layout Subsubsection
@@ -29076,7 +29124,7 @@ name "chap:Appendix-A"
 \end_layout
 
 \begin_layout Standard
-dbVOR is currently in Alpha test.
+dbVOR is currently in Beta test.
  It is being distributed from 
 \begin_inset Flex URL
 status open
@@ -29090,7 +29138,7 @@ http://watson.hgen.pitt.edu/register/
 
  as a tar.gz format archive file named, 
 \series bold
-dbvor.0.95.tgz
+dbvor.1.00.tgz
 \series default
 .
  To install dbVOR, first install all of the prerequisites as listed in Section
@@ -29115,7 +29163,7 @@ http://watson.hgen.pitt.edu/register/
 
  and download the 
 \series bold
-dbvor.0.95.tgz
+dbvor.1.00.tgz
 \series default
  archive file.
  After downloading the file, you should extract this file into an empty
@@ -29125,7 +29173,7 @@ dbvor.0.95.tgz
 \begin_layout Quote
 
 \series bold
-tar xvzf dbvor.0.95.tgz
+tar xvzf dbvor.1.00.tgz
 \end_layout
 
 \begin_layout Standard
@@ -29189,7 +29237,11 @@ sql
 \series default
  directory for later use.
  We will refer to it as SQLPATH and use it in section 2.0 of this tutorial.
- Finally, the 
+ 
+\end_layout
+
+\begin_layout Standard
+Finally, the 
 \series bold
 dbVORlib
 \backslash
@@ -29258,6 +29310,34 @@ will print out the complete set of library paths used by python; the
 site-packages
 \series default
  directory will be included.
+\end_layout
+
+\begin_layout Standard
+As an alternative, if you prefer to install the Python module with binaries
+ into the customary locations and you have root privileges, you can change
+ to the 
+\begin_inset Quotes sld
+\end_inset
+
+
+\emph on
+my dbvor package directory
+\begin_inset Quotes srd
+\end_inset
+
+
+\emph default
+ and type
+\end_layout
+
+\begin_layout Quote
+
+\series bold
+python setup.py install
+\end_layout
+
+\begin_layout Standard
+This will perform a normal egg/wheel installation of dbVOR as a Python module.
 \end_layout
 
 \begin_layout Section
