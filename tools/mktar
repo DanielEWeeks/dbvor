@@ -1,11 +1,13 @@
-V=0.95
+V=1.00
 
 /usr/bin/tar cvzfn dbvor.$V.tgz -s "%^%dbvor.$V/%" \
 --exclude *.pyc  --exclude doc/Book/dbVORtutorial.toc.html \
 bin/dbvor bin/geno bin/geno{i,a,x} bin/genout bin/genote \
+setup.{cfg,py} MANIFEST.in LicenseDbVOR.txt LicenseGNUGplv3.txt \
 dbVORlib/*py dbVORlib/select/*py dbVORlib/table/*py \
 sql/sql.completeblock.txt \
-doc/Book/{dbVOR.css,dbVORtutorial.{pdf,lyx},dbVORmanual.{pdf,lyx},*.html,*.jpg,mkhtml} \
+doc/Book/{dbVOR.css,dbVORtutorial.pdf,dbVORmanual.pdf,*.html,*.jpg,mkhtml} \
+doc/Book/data/{HapmapCreateDB.cfg,ceu*,chbjpt*,out?.cfg,yri*} \
 doc/Book/data/{active*,allelemap*,cmd_notes.txt,dataset*,example*,out*,pedigree3.txt,rs7418435.txt,trait*}
 
 # Remember to remove Mac extended attributes
