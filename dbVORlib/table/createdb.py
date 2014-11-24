@@ -171,3 +171,5 @@ class CreateDB(ValidateProject):
                 cmd = "drop database {0};".format(options.db)
                 printnl(cmd)
                 dbi.execute(cmd)
+        else:
+            printnl("Database \"{0}\" not deleted because it is still accessible by {1}.".format(options.db, db))

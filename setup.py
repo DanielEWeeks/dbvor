@@ -27,16 +27,27 @@
 #
 # ===========================================================================
 
-#
+
+# need root to install to site-package and bin
+#    scripts install to /usr/local/bin
+
 # recipes
+# wget https://bootstrap.pypa.io/get-pip.py 
+# python get-pip.py
+
 # pip install setuptools
 # pip install wheel
 
 # python setup.py bdist_egg
 # python setup.py bdist_wheel
 
+# pip install dbVOR
 # pip install --no-index -f "dist" dbVOR
+# pip install -v -v -v  'git+https://bitbucket.org/dweeks/dbvor.git#egg=master'
+# pip install -v -v -v  'git+https://bitbucket.org/dweeks/dbvor.git#egg=stable'
 # pip uninstall dbVOR
+
+# pip wheel <path>; pip install --no-index -f wheelhouse dbVOR
 
 # ls -l /Library/Python/2.7/site-packages
 
@@ -48,6 +59,7 @@ if sys.version_info < (3,):
     cvt = {}
 else:
     cvt = {
+#   add these someday
 #   'test_suite':        [],
 
 #   'use_2to3'               : True,
@@ -58,26 +70,43 @@ else:
 
 setup(
     name             = 'dbVOR',
-    version          = '0.95',
-#   description      = '',
-#   long-description = '',
+    version          = '1.00',
+    description      = 'dbVOR',
+    long_description = """dbVOR: A database system for importing pedigree, phenotype and genotype data and exporting selected subsets.""",
 
     author           = 'rvb5',
     author_email     = 'rvb5@pitt.edu',
-    maintainer       = 'weeks',
-    maintainer_email = 'weeks@pitt.edu',
+#   maintainer       = 'weeks',
+#   maintainer_email = 'weeks@pitt.edu',
+
+    url              = 'http://watson.hgen.pitt.edu/register/docs/dbvor.html',
+
+#   requires         = ['MySQL-python'],  # syntax currently does not allow -
+
     package_dir      = {'' : '.'},
     packages         = ['dbVORlib', 'dbVORlib.select', 'dbVORlib.table'],
 
-#   url              = '',
-#   license          = '',
+    scripts          = ['bin/dbvor', 'bin/geno',   'bin/genout', 'bin/genoi',
+                        'bin/genoa', 'bin/genote', 'bin/genox'],
 
-#   classifiers      = [],
-#   keywords         = [],
+    include_package_data = True,
+    package_data         = {'' : ['doc/*/*.{pdf,jpg,png}', 'sql/*']},
+#   package_data        = {'dbVORlib' : ['*.BAK']}, # this atleast works; does what it says
+    data_files           = [('', ['README.md', 'LicenseDbVOR.txt', 'LicenseGNUGplv3.txt'])],
 
-#   requires         = [],
+    license          = 'GPLv3+',
 
+    classifiers      = [
+        'Development Status :: 4 - Beta',
+        'Environment :: Console',
+        'License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)',
+        'Operating System :: OS Independent',
+        'Programming Language :: Python :: 2 :: Only',
+        'Topic :: Database :: Front-Ends',
+        'Topic :: Scientific/Engineering :: Bio-Informatics'
+        ],
+
+    keywords         = ['database', 'biology', 'genotypes', 'GWAS'],
 
     **cvt
 )
-

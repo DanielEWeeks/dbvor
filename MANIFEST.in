@@ -1,0 +1,6 @@
+include *.txt *.md
+
+recursive-include doc *.pdf *.jpg *.png
+
+recursive-include sql  *.txt
+recursive-exclude sql  *mk*

@@ -37,7 +37,7 @@ from dbi      import DBI
 from util     import printnl, printn, printalways, log, logs_set
 from notes    import NoteMain
 
-DBVOR_VERSION = "0.95"
+DBVOR_VERSION = "1.00"
 
 class Main(object):
     TimeFmt = "%m/%d/%Y %H:%M:%S"

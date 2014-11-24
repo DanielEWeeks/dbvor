@@ -717,7 +717,6 @@ class OutputPlink(Output):
             if options.type == 'bed':
                 self.must_be_biallelic(options)
 
-            self.output_ped(options)
             self.output_phe(options)
             self.output_map(options)
         elif options.type == 'mega2':

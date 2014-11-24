@@ -30,6 +30,8 @@
 # ===========================================================================
 #
 
+import time
+
 from   chrm     import Chrm
 from   util     import NoTrace, printnl, printn, gzopen, read_fields
 
@@ -59,7 +61,8 @@ class Snp(Chrm):
 # added 2                       20  21  22   X   Y  XY  MT  U
 #                               [], [], [], [], [], [], []]
         self._chr_list       = self.chrm_mt()
-        self._insert_size    = 100
+#11/19  self._insert_size    = 100
+        self._insert_size    = 200
         self._probeid_remap  = {}  # own class ??
         self._rs_remap       = {}  # own class ??
         self._reposition     = {}  # own class ??
@@ -114,6 +117,9 @@ class Snp(Chrm):
         rsx = r[Snp.rs]
         rs, sfx = rsx.split('_', 1) if rsx.find('_') != -1 else (rsx, None)
         sib = self._rs_hash.setdefault(rs, [])
+#        if rs not in self._rs_hash:
+#            self._rs_hash[rs] = []
+#        sib = self._rs_hash[rs]
         if old:
             sib.remove(old)
         sib.append(r)
@@ -188,6 +194,8 @@ class Snp(Chrm):
         return cnt
 
     def snp_db_input(self, options):
+#       import pdb;pdb.set_trace()
+        Time = time.time()
         cnt = 0
         cmdb = "select max(block) from snpblocks where chromosome = ? and active = ?"
         cmd = "select snp, rs, chromosome, bp, cm, block, offset, allele from snpblocks where chromosome = ? and block = ? and active = ? order by offset, time_stamp"
@@ -206,9 +214,13 @@ class Snp(Chrm):
                     rec.insert(0, None)
                     rec.insert(0, None)
                     self.record(rec, options)
+#                    rac = [None, None]
+#                    rac.extend(t)
+#                    rac.append(0)
+#                    self.record(rac, options)
                     cnt += 1
         self.sort(options)
-        printnl("Selected SNP info ({0:d} records) from \"{1}.snpblocks\"".format(cnt, options.db))
+        printnl("Selected SNP info ({0:d} records) from \"{1}.snpblocks\" in {2:6.3f} sec\n".format(cnt, options.db, time.time()-Time))
         return cnt
 
     def rs_file_output(self, options):
