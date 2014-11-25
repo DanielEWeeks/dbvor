@@ -1,2 +1,2 @@
 
-tar cvzf Hapmap.tgz doc/Book/data/{Readme.txt,HapmapCreateDB.cfg,{ceu,chb,yri}*{csv,cfg}}
+cd doc/Book/data && tar cvzf ../../../HapMap.tgz  Readme.txt HapmapCreateDB.cfg {ceu,chb,yri}*{csv,cfg}
