@@ -4,4 +4,4 @@ elyxer.py --numberfoot --marginfoot --embedcss dbVOR.css dbVORtutorial.lyx dbVOR
 
 elyxer.py --tocfor dbVORtutorial.panel.html --css docs/toc.css --target contents dbVORtutorial.lyx dbVORtutorial.toc.html
 
-sed -e "s/>Subsubsection/>/" -e "s/>Subsection/>/" -e "s/>Section/>/" <dbVORtutorial.toc.html >dbVORtutorial.navigation.html
+sed -e "s/>Subsubsection/>/" -e "s/>Subsection/>/" -e "s/>Section/>/" -e "s/>Paragraph/>/" <dbVORtutorial.toc.html >dbVORtutorial.navigation.html
