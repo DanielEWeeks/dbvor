@@ -11,9 +11,11 @@ To obtain the stable release version (including pre-compiled binaries), please g
 
 ## Documentation ##
 
-Please see the dbVOR tutorial, which is available in this
+Please see the dbVOR tutorial/manual, which is available in for the stable release
 distribution as a PDF here:
 
 <http://watson.hgen.pitt.edu/register/docs/dbVortutorial.pdf>
 
 It is also available online as <http://watson.hgen.pitt.edu/register/docs/dbVORtutorial.html>.
+
+The development version of the tutorial/manual is available here in the doc/Book directory of the source tree.
