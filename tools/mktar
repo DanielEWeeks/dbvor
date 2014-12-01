@@ -6,7 +6,7 @@ bin/dbvor bin/geno bin/geno{i,a,x} bin/genout bin/genote \
 setup.{cfg,py} MANIFEST.in LicenseDbVOR.txt LicenseGNUGplv3.txt \
 dbVORlib/*py dbVORlib/select/*py dbVORlib/table/*py \
 sql/sql.completeblock.txt \
-doc/Book/{dbVOR.css,dbVORtutorial.pdf,dbVORmanual.pdf,*.html,*.jpg,mkhtml} \
+doc/Book/{dbVOR.css,dbVORtutorial.pdf,*.html,*.jpg,mkhtml} \
 doc/Book/data/{Readme.txt,HapmapCreateDB.cfg,ceu*,chbjpt*,out?.cfg,yri*} \
 doc/Book/data/{active*,allelemap*,cmd_notes.txt,dataset*,example*,out*,pedigree3.txt,rs7418435.txt,trait*}
 
