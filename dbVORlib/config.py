@@ -371,7 +371,8 @@ class Config(object):
     def log_options(self, options):
 #1127        keys = self._options      # in order add_options are executed
         keys = self._show[:]
-        keys.remove('password')
+        if 'password' in keys:
+            keys.remove('password')
         for key in keys:
             if key in self._syn: continue
             if self._append.get(key, None) == 'replay': continue

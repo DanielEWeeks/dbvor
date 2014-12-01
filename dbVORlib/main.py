@@ -34,7 +34,7 @@ import sys, os, os.path, time
 
 from config   import Config
 from dbi      import DBI
-from util     import printnl, printn, printalways, log, logs_set
+from util     import NoTrace, printnl, printn, printalways, log, logs_set
 from notes    import NoteMain
 
 DBVOR_VERSION = "1.00"
@@ -121,7 +121,9 @@ class Main(object):
         if not getattr(self._task_, 'NO_DB', False):
             dbi.check_and_connect(options)
 
-        if options.pdb:
+        if args:
+            raise NoTrace("Illegal arguments: {0}".format(args))
+        elif options.pdb:
             self.__run(dbi, options)
         else:
             try:
