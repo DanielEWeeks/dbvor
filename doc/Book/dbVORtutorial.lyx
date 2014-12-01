@@ -452,6 +452,16 @@ name "sec:Prerequisites"
 \end_inset
 
 
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+installation!prerequisites
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -617,6 +627,16 @@ name "sec:Install-dbVOR"
 \end_inset
 
 
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+installation
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -744,184 +764,37 @@ sql
 \end_layout
 
 \begin_layout Subsection
-Add the dbVOR bin directory to your path
+Installation of dbVOR as a Python application
 \end_layout
 
 \begin_layout Standard
-The 
-\series bold
-bin
-\series default
- directory in the 
-\series bold
-dbvor.1.00
-\series default
- folder should be added to your execution path.
-\end_layout
-
-\begin_layout Standard
-For example, on a Macintosh running the bash shell, this was done by editing
- the .bashrc in the home directory to include this line:
-\end_layout
-
-\begin_layout Quote
-\begin_inset listings
-lstparams "basicstyle={\small}"
-inline false
-status open
-
-\begin_layout Plain Layout
-
-export PATH=${PATH}:/Users/dweeks/data/src/dbVOR/dbvor.1.00/bin
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-Add the dbVORlib directory to the Python library path 
-\end_layout
-
-\begin_layout Standard
-The 
-\series bold
-dbVORlib
-\series default
- directory should be put on your Python library path.
- My preference is to locate the Python 
-\series bold
-site-packages
-\series default
- directory on your machine and then create a symbolic link there.
- 
-\end_layout
-
-\begin_layout Standard
-Typing:
-\end_layout
-
-\begin_layout Quote
-\begin_inset listings
-lstparams "basicstyle={\small}"
-inline false
-status open
-
-\begin_layout Plain Layout
-
-python -c "import sys;print sys.path"
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-will print out the complete set of library paths used by python; the 
-\series bold
-site-packages
-\series default
- directory will be included.
-\end_layout
-
-\begin_layout Standard
-For example, on a Macintosh, this revealed that the 
-\series bold
-site-packages
-\series default
- directory was:
-\end_layout
-
-\begin_layout Quote
-/usr/local/Cellar/python/2.7.3/Frameworks/Python.framework/Versions/2.7/lib/python2.7
-/site-packages
-\end_layout
-
-\begin_layout Standard
-Create a symbolic link in the Python 
-\series bold
-site-packages
-\series default
- directory on your machine.
- To do this, move into the the 
-\series bold
-site-packages
-\series default
- directory.
- Then use the following command to make the link 
-\series bold
-dbVORlib
-\series default
- and point it to the 
-\series bold
-dbVORlib
-\series default
- folder in your 
-\series bold
-dbvor.1.00
-\series default
- folder just extracted from the 
-\series bold
-tar
-\series default
- archive:
-\end_layout
-
-\begin_layout Quote
-
-\series bold
-ln -s 
-\emph on
-<
-\series default
-my dbvor package directory
-\series bold
->
-\emph default
-/dbVORlib 
-\emph on
-<
-\series default
-Python site-packages
-\series bold
->
-\emph default
-/dbVORlib 
-\end_layout
-
-\begin_layout Subsection
-Installation of dbVOR as a Python Application
-\end_layout
-
-\begin_layout Standard
-If you prefer to install dbVOR as a Python module with binaries into the
- customary locations and you have root privileges, you can change to the
- 
+To install dbVOR as a Python module with binaries into the customary locations,
+ you will likely need root access, as 'regular' users may not have adequate
+ permissions to complete the installation.
+ If you have root access, dbVOR can be installed by changing to the 
 \begin_inset Quotes sld
 \end_inset
 
 
 \emph on
-dbvor.1.00 directory
+dbvor.1.00
 \begin_inset Quotes srd
 \end_inset
 
 
 \emph default
- and type
+ directory and typing:
 \end_layout
 
 \begin_layout Quote
 
 \series bold
-python setup.py install
+sudo python setup.py install
 \end_layout
 
 \begin_layout Standard
 This will perform a normal egg/wheel installation of dbVOR as a Python module
- and install the binaries.
+ and install the binaries into a standard place (such as /usr/local/bin).
 \end_layout
 
 \begin_layout Subsection
@@ -929,6 +802,16 @@ Note and record the path to the 'sql' folder for later use
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:Note-SQLPATH"
+
+\end_inset
+
+
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+installation!SQLPATH
+\end_layout
 
 \end_inset
 
@@ -978,7 +861,14 @@ reference "sub:dbvor-createdb"
 
 \end_inset
 
-) by following the instructions in the tutorial chapter 
+) by following the instructions in Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Creating-a-database"
+
+\end_inset
+
+ of the Tutorial chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "chap:Tutorial"
@@ -1038,7 +928,7 @@ If you use dbVOR as part of a published work, please remember to reference
 \end_layout
 
 \begin_layout Quote
-Baron RV, Conley YC, Gorin MB, Weeks DE (2014)
+Baron RV, Conley YC, Gorin MB, Weeks DE (2015)
 \begin_inset Newline newline
 \end_inset
 
@@ -2282,6 +2172,8 @@ Technically, the database has already been created and we are creating what
 \end_inset
 
  with several tables and by creating a MySQL user who can access that database.
+ Note that a MySQL user is defined in the MySQL database environment, and
+ can differ from your Unix user name.
  We will assume that:
 \end_layout
 
@@ -2570,7 +2462,14 @@ status collapsed
 
 \begin_layout Standard
 where <SQLPATH> is replaced by the complete path to the directory containing
- the SQL table definitions.
+ the SQL table definitions (See Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Note-SQLPATH"
+
+\end_inset
+
+ for details).
  
 \end_layout
 
@@ -2597,7 +2496,17 @@ You will have to provide most of this information: the database, the server,
 \end_layout
 
 \begin_layout Subsection
-Pesky details
+Using the .dbvorrc configuration file
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+.dbvorrc configuration file
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -3059,6 +2968,32 @@ Populating the database
 \end_layout
 
 \begin_layout Standard
+All the example data and configuration files that are discussed in this
+ tutorial are supplied in the 
+\series bold
+\emph on
+data
+\series default
+\emph default
+ directory that is provided with this tutorial.
+ You should run the change directory command, 
+\series bold
+cd
+\series default
+, viz.
+\end_layout
+
+\begin_layout Quote
+
+\series bold
+cd doc/Book/data
+\end_layout
+
+\begin_layout Standard
+to switch to that directory before proceeding with these exercises.
+\end_layout
+
+\begin_layout Standard
 We will work on a very simple example to introduce the features of dbVOR.
  There are several different files.
  The data are totally fabricated and bear no relation to any existing study
@@ -3157,32 +3092,6 @@ The file has 8 columns that are separated by white space; you can indicate
  rs7418435-1 and rs7418435-2.
  Rather than have one file with these data, dbVOR can also accept the pedigree
  in one file, the traits in another and the markers in still others.
-\end_layout
-
-\begin_layout Standard
-All the example data and configuration files that are discussed in this
- tutorial are supplied in the 
-\series bold
-\emph on
-data
-\series default
-\emph default
- directory that is provided with this tutorial.
- You should run the change directory command, 
-\series bold
-cd
-\series default
-, viz.
-\end_layout
-
-\begin_layout Quote
-
-\series bold
-cd doc/Book/data
-\end_layout
-
-\begin_layout Standard
-to switch to that directory before proceeding with these exercises.
 \end_layout
 
 \begin_layout Standard
@@ -7710,68 +7619,6 @@ it will populate the marker_info table in the database.
 \end_layout
 
 \begin_layout Standard
-NOTE: From the discussion at the end of section 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:db-spec"
-
-\end_inset
-
-, the arguments 
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--dir
-\series default
-, 
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--project
-\series default
-, and 
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--db
-\series default
- might not be necessary.
-\end_layout
-
-\begin_layout Standard
 NOTE: Looking at the last line of the code hint, you are expected to replace
  
 \series bold
@@ -7854,6 +7701,68 @@ example.ds1.snp_gmi_out_annot.txt
 \series default
 \emph default
  file.
+\end_layout
+
+\begin_layout Standard
+NOTE: From the discussion at the end of section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:db-spec"
+
+\end_inset
+
+, the arguments 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-dir
+\series default
+, 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-project
+\series default
+, and 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-db
+\series default
+ might not be necessary.
 \end_layout
 
 \begin_layout Standard
@@ -9877,11 +9786,19 @@ reference "sub:Trait-Data"
 \end_inset
 
 .
- We will leave it to you to create and then run 
+ We will leave it to you to create an appropriate configuration file and
+ then run 
 \series bold
 dbvor trait
 \series default
-.
+ using it (See Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Trait-Data"
+
+\end_inset
+
+).
  You should get the summary statistics shown below:
 \end_layout
 
@@ -29103,325 +29020,6 @@ type "idx"
 
 \begin_layout Chapter
 \start_of_appendix
-Installing dbVOR
-\begin_inset Index idx
-status open
-
-\begin_layout Plain Layout
-Installation
-\end_layout
-
-\end_inset
-
-
-\begin_inset CommandInset label
-LatexCommand label
-name "chap:Appendix-A"
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-dbVOR is currently in Beta test.
- It is being distributed from 
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-
-http://watson.hgen.pitt.edu/register/
-\end_layout
-
-\end_inset
-
- as a tar.gz format archive file named, 
-\series bold
-dbvor.1.00.tgz
-\series default
-.
- To install dbVOR, first install all of the prerequisites as listed in Section
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:Prerequisites"
-
-\end_inset
-
-.
- Then go to 
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-
-http://watson.hgen.pitt.edu/register/
-\end_layout
-
-\end_inset
-
- and download the 
-\series bold
-dbvor.1.00.tgz
-\series default
- archive file.
- After downloading the file, you should extract this file into an empty
- directory:
-\end_layout
-
-\begin_layout Quote
-
-\series bold
-tar xvzf dbvor.1.00.tgz
-\end_layout
-
-\begin_layout Standard
-This will create a dbVOR source tree in the current directory.
- Several directories will be created.
- The 
-\series bold
-bin
-\backslash
-
-\series default
- directory should be put on your execution path.
- The 
-\series bold
-doc
-\backslash
-
-\series default
- directory contains useful information.
- 
-\series bold
-doc
-\backslash
-Book
-\backslash
-
-\series default
- contains this tutorial document in postscript (
-\series bold
-pdf
-\series default
-) and 
-\series bold
-html
-\series default
-.
- And 
-\series bold
-doc
-\backslash
-Book
-\backslash
-data
-\backslash
-
-\series default
- contains all the data files refereed to in this tutorial.
- The 
-\series bold
-sql
-\backslash
-
-\series default
- directory contains specialized database code for defining the tables in
- the database.
- You will need to make a note of the path to the 
-\series bold
-sql
-\backslash
-
-\series default
- directory for later use.
- We will refer to it as SQLPATH and use it in section 2.0 of this tutorial.
- 
-\end_layout
-
-\begin_layout Standard
-Finally, the 
-\series bold
-dbVORlib
-\backslash
-
-\series default
- directory should be put on your Python library path.
- My preference is to locate the Python 
-\series bold
-site-packages
-\backslash
-
-\series default
- directory on your machine and then create a symbolic link there.
- Name the link 
-\series bold
-dbVORlib
-\series default
- point it to 
-\series bold
-dbVORlib
-\backslash
-
-\series default
- just extracted from the 
-\series bold
-tar
-\series default
- archive, viz.
-\end_layout
-
-\begin_layout Quote
-
-\series bold
-ln -s 
-\emph on
-<
-\series default
-my dbvor package directory
-\series bold
->
-\emph default
-/dbVORlib 
-\emph on
-<
-\series default
-Python site-packages
-\series bold
->
-\emph default
-/dbVORlib 
-\end_layout
-
-\begin_layout Standard
-Typing 
-\end_layout
-
-\begin_layout Quote
-
-\series bold
-python -c "import sys;print sys.path"
-\end_layout
-
-\begin_layout Standard
-will print out the complete set of library paths used by python; the 
-\series bold
-site-packages
-\series default
- directory will be included.
-\end_layout
-
-\begin_layout Standard
-As an alternative, if you prefer to install the Python module with binaries
- into the customary locations and you have root privileges, you can change
- to the 
-\begin_inset Quotes sld
-\end_inset
-
-
-\emph on
-my dbvor package directory
-\begin_inset Quotes srd
-\end_inset
-
-
-\emph default
- and type
-\end_layout
-
-\begin_layout Quote
-
-\series bold
-python setup.py install
-\end_layout
-
-\begin_layout Standard
-This will perform a normal egg/wheel installation of dbVOR as a Python module.
-\end_layout
-
-\begin_layout Section
-MySQLdb
-\end_layout
-
-\begin_layout Standard
-The MySQLdb Python package allows access to the MySQL database from Python.
- You must have this package in your Python library.
- The simplest way to install this package is to use the Python 
-\begin_inset Quotes eld
-\end_inset
-
-pip
-\begin_inset Quotes erd
-\end_inset
-
- installer that is available on most modern Python releases, viz.
- 
-\end_layout
-
-\begin_layout LyX-Code
-pip install MySQL-python
-\end_layout
-
-\begin_layout Standard
-If 
-\begin_inset Quotes eld
-\end_inset
-
-pip
-\begin_inset Quotes erd
-\end_inset
-
- is not available, you can load the 
-\begin_inset Quotes eld
-\end_inset
-
-pip
-\begin_inset Quotes erd
-\end_inset
-
- installer from https://pip.pypa.io/en/latest/installing.html and then proceed
- as shown above.
- Alternatively, source and documentation for MySQLdb is provided on SourceForge.
- Visit http://sourceforge.net/projects/mysql-python.
- Click on the download button on that page and expand the 
-\begin_inset Quotes eld
-\end_inset
-
-tar.gz
-\begin_inset Quotes erd
-\end_inset
-
- file.
- In the 
-\begin_inset Quotes eld
-\end_inset
-
-doc
-\begin_inset Quotes erd
-\end_inset
-
- directory, read and follow the README file to install MySQLdb from the
- latest sources.
- 
-\end_layout
-
-\begin_layout Section
-Python version 2 vs Python version 3
-\end_layout
-
-\begin_layout Standard
-A few years ago Python introduced an incompatible code development path.
- Python version 3.0 had both new features and new syntax compared with Python
- version 2.
- We have made a major step in the 3.0 direction by using the new style string
- formatting.
- Unfortunately, the new string formatting was back ported only to Python
- version 2.6.
- Thus Python 2.6 (or 2.7) is necessary for dbVOR.
-\end_layout
-
-\begin_layout Chapter
 MySQL mini-tutorial
 \begin_inset Index idx
 status open

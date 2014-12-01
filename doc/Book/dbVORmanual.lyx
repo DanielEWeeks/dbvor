@@ -1725,16 +1725,10 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-(list) lists log printout sections (section 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:Log-File-Subsections"
-
-\end_inset
-
-) that are not truncated on standard output.
+(list) lists log printout sections that are not truncated on standard output.
  The default is to print the first 10 records from each section.
- This argument can appear multiple times with different section names.
+ This argument can appear multiple times with different section names (each
+ section has the section name printed in its header).
  The special value, 
 \series bold
 all

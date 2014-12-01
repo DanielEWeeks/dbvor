@@ -4,7 +4,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 <meta name="generator" content="http://www.nongnu.org/elyxer/"/>
-<meta name="create-date" content="2014-11-24"/>
+<meta name="create-date" content="2014-12-01"/>
 <link rel="stylesheet" href="http://elyxer.nongnu.org/lyx.css" type="text/css" media="all"/>
 <style type="text/css">
 </style>
@@ -139,7 +139,7 @@ div.tocindent {
 dbVOR: A database system for importing pedigree, phenotype and genotype data and exporting selected subsets
 </h1>
 <h2 class="Date">
-<span class="unknown">\today</span>
+Dec 01, 2014
 </h2>
 <h2 class="author">
 <i>Robert V. Baron and Daniel E. Weeks</i> 
@@ -206,22 +206,16 @@ Table of Contents
 <a class="Link" href="#toc-Subsection-1.4.2">Subsection 1.4.2: Download and decompress dbVOR</a>
 </div>
 <div class="toc">
-<a class="Link" href="#toc-Subsection-1.4.3">Subsection 1.4.3: Add the dbVOR bin directory to your path</a>
+<a class="Link" href="#toc-Subsection-1.4.3">Subsection 1.4.3: Installation of dbVOR as a Python application</a>
 </div>
 <div class="toc">
-<a class="Link" href="#toc-Subsection-1.4.4">Subsection 1.4.4: Add the dbVORlib directory to the Python library path </a>
+<a class="Link" href="#toc-Subsection-1.4.4">Subsection 1.4.4: Note and record the path to the ’sql’ folder for later use</a>
 </div>
 <div class="toc">
-<a class="Link" href="#toc-Subsection-1.4.5">Subsection 1.4.5: Installation of dbVOR as a Python Application</a>
+<a class="Link" href="#toc-Subsection-1.4.5">Subsection 1.4.5: Create a dbVOR database</a>
 </div>
 <div class="toc">
-<a class="Link" href="#toc-Subsection-1.4.6">Subsection 1.4.6: Note and record the path to the ’sql’ folder for later use</a>
-</div>
-<div class="toc">
-<a class="Link" href="#toc-Subsection-1.4.7">Subsection 1.4.7: Create a dbVOR database</a>
-</div>
-<div class="toc">
-<a class="Link" href="#toc-Subsection-1.4.8">Subsection 1.4.8: Add information into the database</a>
+<a class="Link" href="#toc-Subsection-1.4.6">Subsection 1.4.6: Add information into the database</a>
 </div>
 </div>
 <div class="toc">
@@ -260,7 +254,7 @@ Table of Contents
 </div>
 <div class="tocindent">
 <div class="toc">
-<a class="Link" href="#toc-Subsection-2.3.1">Subsection 2.3.1: Pesky details</a>
+<a class="Link" href="#toc-Subsection-2.3.1">Subsection 2.3.1: Using the .dbvorrc configuration file</a>
 </div>
 </div>
 <div class="toc">
@@ -927,18 +921,7 @@ Table of Contents
 </div>
 <div class="tocindent">
 <div class="toc">
-<a class="Link" href="#toc-Appendix-A">Appendix A: Installing dbVOR</a>
-</div>
-<div class="tocindent">
-<div class="toc">
-<a class="Link" href="#toc-Section-A.1">Section A.1: MySQLdb</a>
-</div>
-<div class="toc">
-<a class="Link" href="#toc-Section-A.2">Section A.2: Python version 2 vs Python version 3</a>
-</div>
-</div>
-<div class="toc">
-<a class="Link" href="#toc-Appendix-B">Appendix B: MySQL mini-tutorial</a>
+<a class="Link" href="#toc-Appendix-A">Appendix A: MySQL mini-tutorial</a>
 </div>
 </div>
 
@@ -950,7 +933,7 @@ Table of Contents
 <a class="toc" name="toc-Section-1.1">1.1</a> Organization of this Document
 </h2>
 <div class="Standard">
-After this Introduction, this document is divided into two complementary parts: a Tutorial in Chapter <a class="Reference" href="#chap:Tutorial">2↓</a>, and a Manual in Chapter <a class="Reference" href="#chap:Manual">3↓</a>. We recommend reading the dbVOR Tutorial first to better understand its use and to see a typical work flow. Section <a class="Reference" href="#sec:Install-dbVOR">1.4↓</a> explains how to install the dbVOR package. Appendix <a class="Reference" href="#chap:Appendix-B">B↓</a> presents some of the operational details using a MySQL database. 
+After this Introduction, this document is divided into two complementary parts: a Tutorial in Chapter <a class="Reference" href="#chap:Tutorial">2↓</a>, and a Manual in Chapter <a class="Reference" href="#chap:Manual">3↓</a>. We recommend reading the dbVOR Tutorial first to better understand its use and to see a typical work flow. Section <a class="Reference" href="#sec:Install-dbVOR">1.4↓</a> explains how to install the dbVOR package. Appendix <a class="Reference" href="#chap:Appendix-B">A↓</a> presents some of the operational details using a MySQL database. 
 </div>
 <div class="Standard">
 <i>The web page <a class="FlexURL" href="http://watson.hgen.pitt.edu/register/docs/dbvor.html">http://watson.hgen.pitt.edu/register/docs/dbvor.html</a> contains links to this document in PDF as well as in HTML format and it also contains links to other dbVOR specific materials.</i>
@@ -1010,7 +993,7 @@ PLINK: lgen, ped, bed
 The current implementation of dbVOR is coded in the Python language version 2.x. The data are stored in a MySQL database. dbVOR was developed on a Mac computer running OS X 10.6 (aka Snow Leopard). Since Python and MySQL are supported on many platforms, it is expected that dbVOR will work on any platform where these two environments are available. 
 </div>
 <h2 class="Section">
-<a class="toc" name="toc-Section-1.3">1.3</a> Prerequisites<a class="Label" name="sec:Prerequisites"> </a>
+<a class="toc" name="toc-Section-1.3">1.3</a> Prerequisites<a class="Label" name="sec:Prerequisites"> </a><a class="IndexReference" name="entry-installation-prerequisites-0" href="#index-installation-prerequisites">↓</a>
 </h2>
 <div class="Standard">
 We will assume that you have downloaded and installed:
@@ -1070,7 +1053,7 @@ This program fetches position and chromosome information for SNPs. See http://wa
 
 </blockquote>
 <h2 class="Section">
-<a class="toc" name="toc-Section-1.4">1.4</a> Download and Install dbVOR<a class="Label" name="sec:Install-dbVOR"> </a>
+<a class="toc" name="toc-Section-1.4">1.4</a> Download and Install dbVOR<a class="Label" name="sec:Install-dbVOR"> </a><a class="IndexReference" name="entry-installation-0" href="#index-installation">↓</a>
 </h2>
 <div class="Standard">
 dbVOR can be obtained, after registration, from <a class="FlexURL" href="http://watson.hgen.pitt.edu/register/">http://watson.hgen.pitt.edu/register/</a> as a .tar.gz file. A more recent but potentially less stable version of dbVOR can be cloned from <a class="FlexURL" href="https://bitbucket.org/dweeks/dbvor">https://bitbucket.org/dweeks/dbvor</a>. If anonymity is desired, note that dbVOR can be obtained from the bitbucket site without any registration.
@@ -1097,78 +1080,31 @@ This will create a dbVOR source tree in the current directory in a folder named 
 Several directories will be created. The <b>bin</b> directory contains the dbVOR Python programs. The <b>doc</b> directory contains useful information. <b>doc/Book</b> contains this document in <b>pdf</b> and <b>html</b>. And <b>doc/Book/data</b> contains all the data files refereed to in the tutorial below. The <b>sql</b> directory contains specialized database code for defining the tables in the database. 
 </div>
 <h3 class="Subsection">
-<a class="toc" name="toc-Subsection-1.4.3">1.4.3</a> Add the dbVOR bin directory to your path
+<a class="toc" name="toc-Subsection-1.4.3">1.4.3</a> Installation of dbVOR as a Python application
 </h3>
 <div class="Standard">
-The <b>bin</b> directory in the <b>dbvor.1.00</b> folder should be added to your execution path.
-</div>
-<div class="Standard">
-For example, on a Macintosh running the bash shell, this was done by editing the .bashrc in the home directory to include this line:
+To install dbVOR as a Python module with binaries into the customary locations, you will likely need root access, as ’regular’ users may not have adequate permissions to complete the installation. If you have root access, dbVOR can be installed by changing to the ”<i>dbvor.1.00”</i> directory and typing:
 </div>
 <blockquote class="Quote">
-<div class="listing">
-<pre class="listing">export PATH=${PATH}:/Users/dweeks/data/src/dbVOR/dbvor.1.00/bin
-</pre>
-</div>
-
-</blockquote>
-<h3 class="Subsection">
-<a class="toc" name="toc-Subsection-1.4.4">1.4.4</a> Add the dbVORlib directory to the Python library path 
-</h3>
-<div class="Standard">
-The <b>dbVORlib</b> directory should be put on your Python library path. My preference is to locate the Python <b>site-packages</b> directory on your machine and then create a symbolic link there. 
-</div>
-<div class="Standard">
-Typing:
-</div>
-<blockquote class="Quote">
-<div class="listing">
-<pre class="listing">python -c "import sys;print sys.path"
-</pre>
-</div>
-
+<b>sudo python setup.py install</b>
 </blockquote>
 <div class="Standard">
-will print out the complete set of library paths used by python; the <b>site-packages</b> directory will be included.
-</div>
-<div class="Standard">
-For example, on a Macintosh, this revealed that the <b>site-packages</b> directory was:
-</div>
-<blockquote class="Quote">
-/usr/local/Cellar/python/2.7.3/Frameworks/Python.framework/Versions/2.7/lib/python2.7/site-packages
-</blockquote>
-<div class="Standard">
-Create a symbolic link in the Python <b>site-packages</b> directory on your machine. To do this, move into the the <b>site-packages</b> directory. Then use the following command to make the link <b>dbVORlib</b> and point it to the <b>dbVORlib</b> folder in your <b>dbvor.1.00</b> folder just extracted from the <b>tar</b> archive:
-</div>
-<blockquote class="Quote">
-<b>ln -s <i>&lt;</i></b>my dbvor package directory<b>&gt;/dbVORlib <i>&lt;</i></b>Python site-packages<b>&gt;/dbVORlib </b>
-</blockquote>
-<h3 class="Subsection">
-<a class="toc" name="toc-Subsection-1.4.5">1.4.5</a> Installation of dbVOR as a Python Application
-</h3>
-<div class="Standard">
-If you prefer to install dbVOR as a Python module with binaries into the customary locations and you have root privileges, you can change to the ”<i>dbvor.1.00 directory”</i> and type
-</div>
-<blockquote class="Quote">
-<b>python setup.py install</b>
-</blockquote>
-<div class="Standard">
-This will perform a normal egg/wheel installation of dbVOR as a Python module and install the binaries.
+This will perform a normal egg/wheel installation of dbVOR as a Python module and install the binaries into a standard place (such as /usr/local/bin).
 </div>
 <h3 class="Subsection">
-<a class="toc" name="toc-Subsection-1.4.6">1.4.6</a> Note and record the path to the ’sql’ folder for later use<a class="Label" name="sub:Note-SQLPATH"> </a>
+<a class="toc" name="toc-Subsection-1.4.4">1.4.4</a> Note and record the path to the ’sql’ folder for later use<a class="Label" name="sub:Note-SQLPATH"> </a><a class="IndexReference" name="entry-installation-SQLPATH-0" href="#index-installation-SQLPATH">↓</a>
 </h3>
 <div class="Standard">
 You will need to make a note of the path to the <b>sql</b> directory in the <b>dbvor.1.00</b> folder for later use. We will refer to it as SQLPATH and use it in section <a class="Reference" href="#sec:Creating-a-database">2.3↓</a> of the tutorial. To do this, cd into the <b>sql</b> directory, type ’pwd’ at the Unix prompt, and record the output.
 </div>
 <h3 class="Subsection">
-<a class="toc" name="toc-Subsection-1.4.7">1.4.7</a> Create a dbVOR database
+<a class="toc" name="toc-Subsection-1.4.5">1.4.5</a> Create a dbVOR database
 </h3>
 <div class="Standard">
-Now you will need to create a dbVOR database, initializing the tables within which your data will be stored. To do this, use the <b>dbvor createdb</b> command (Section <a class="Reference" href="#sub:dbvor-createdb">3.3.3↓</a>) by following the instructions in the tutorial chapter <a class="Reference" href="#chap:Tutorial">2↓</a>.
+Now you will need to create a dbVOR database, initializing the tables within which your data will be stored. To do this, use the <b>dbvor createdb</b> command (Section <a class="Reference" href="#sub:dbvor-createdb">3.3.3↓</a>) by following the instructions in Section <a class="Reference" href="#sec:Creating-a-database">2.3↓</a> of the Tutorial chapter <a class="Reference" href="#chap:Tutorial">2↓</a>.
 </div>
 <h3 class="Subsection">
-<a class="toc" name="toc-Subsection-1.4.8">1.4.8</a> Add information into the database
+<a class="toc" name="toc-Subsection-1.4.6">1.4.6</a> Add information into the database
 </h3>
 <div class="Standard">
 For detailed instructions regarding how to add information into the database, please see Chapter <a class="Reference" href="#chap:Tutorial">2↓</a>. Tables <a class="Reference" href="#tab:Programs-for-populating">2.1↓</a> and <a class="Reference" href="#tab:Programs-add-genotype-data">2.2↓</a> give an overview of some of the programs that are used to populate the database tables.
@@ -1180,7 +1116,7 @@ For detailed instructions regarding how to add information into the database, pl
 If you use dbVOR as part of a published work, please remember to reference dbVOR. You may reference it by citing the following: 
 </div>
 <blockquote class="Quote">
-Baron RV, Conley YC, Gorin MB, Weeks DE (2014)<br/>
+Baron RV, Conley YC, Gorin MB, Weeks DE (2015)<br/>
 dbVOR: A database system for importing pedigree, phenotype and genotype data and exporting selected subsets.<br/>
 Submitted. 
 </blockquote>
@@ -1267,298 +1203,298 @@ This chapter is a tutorial. The tutorial works through a small, toy example to i
 Tables <a class="Reference" href="#tab:Programs-for-populating">2.1↓</a> and <a class="Reference" href="#tab:Programs-add-genotype-data">2.2↓</a> give an overview of some of the programs that are used to populate the database tables. The following tutorial will provide a detailed guide tour of how to use many of these commands.
 </div>
 <div class="Standard">
-<div class="float">
+<span lang="en"><div class="float">
 <a class="Label" name="tab:Programs-for-populating"> </a><div class="table">
-<div class="caption">
-Table 2.1 Some of the programs that populate the database tables. 
+<span lang="en"><div class="caption">
+Table 2.1 <span lang="en">Some of the programs that populate the database tables. </span>
 </div>
-<blockquote class="Quotation">
-<table>
+</span><blockquote class="Quotation">
+<span lang="en"><table>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b>Program Name</b>
+<b><span lang="en">Program Name</span></b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b>Table</b>
+<b><span lang="en">Table</span></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<b>Behavior</b>
+<b><span lang="en">Behavior</span></b>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b>dbvor createdb</b>
+<b><span lang="en">dbvor createdb</span></b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-all tables defined
+<span lang="en">all tables defined</span>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-create a database, create a user and load schema definitions
+<span lang="en">create a database, create a user and load schema definitions</span>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b>dbvor newmarker</b>
+<b><span lang="en">dbvor newmarker</span></b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i>markers</i></b>
+<b><i><span lang="en">markers</span></i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-define new markers
+<span lang="en">define new markers</span>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b>dbvor missingmarkerinfo</b>
+<b><span lang="en">dbvor missingmarkerinfo</span></b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i>markers, marker_info</i></b>
+<b><i><span lang="en">markers, marker_info</span></i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-list markers without map info for the named build
+<span lang="en">list markers without map info for the named build</span>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b>dbvor allelemap</b>
+<b><span lang="en">dbvor allelemap</span></b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i>allele_map</i></b>
+<b><i><span lang="en">allele_map</span></i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-store genotype remapping for a marker/experiment
+<span lang="en">store genotype remapping for a marker/experiment</span>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b>dbvor marker_info</b>
+<b><span lang="en">dbvor marker_info</span></b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i>marker_info</i></b>
+<b><i><span lang="en">marker_info</span></i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-store genetic and physical position data for a map build 
+<span lang="en">store genetic and physical position data for a map build </span>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b>dbvor markeralias</b>
+<b><span lang="en">dbvor markeralias</span></b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i>marker_aliases</i></b>
+<b><i><span lang="en">marker_aliases</span></i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-store alternate name for a marker
+<span lang="en">store alternate name for a marker</span>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b>dbvor gmimarker</b>
+<b><span lang="en">dbvor gmimarker</span></b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i>marker_info</i></b>
+<b><i><span lang="en">marker_info</span></i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-store marker map information presented in Genetic Map Interpolator (GMI) format 
+<span lang="en">store marker map information presented in Genetic Map Interpolator (GMI) format </span>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b>dbvor gmimarkeralias</b>
+<b><span lang="en">dbvor gmimarkeralias</span></b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i>marker_aliases</i></b>
+<b><i><span lang="en">marker_aliases</span></i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-store marker aliasing data presented in GMI format
+<span lang="en">store marker aliasing data presented in GMI format</span>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b>dbvor sample</b>
+<b><span lang="en">dbvor sample</span></b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i>samples</i></b>
+<b><i><span lang="en">samples</span></i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-store sample data and associate it with a member
+<span lang="en">store sample data and associate it with a member</span>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b>dbvor trait</b>
+<b><span lang="en">dbvor trait</span></b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i>traits, traitmeta</i></b>
+<b><i><span lang="en">traits, traitmeta</span></i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-store trait values for members
+<span lang="en">store trait values for members</span>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b>dbvor member</b>
+<b><span lang="en">dbvor member</span></b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i>members</i></b>
+<b><i><span lang="en">members</span></i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-store pedigree information
+<span lang="en">store pedigree information</span>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b>dbvor memberalias</b>
+<b><span lang="en">dbvor memberalias</span></b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i>member_aliases</i></b>
+<b><i><span lang="en">member_aliases</span></i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-store alternate name for a member
+<span lang="en">store alternate name for a member</span>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b>dbvor create_experiment</b>
+<b><span lang="en">dbvor create_experiment</span></b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i>experiments</i></b>
+<b><i><span lang="en">experiments</span></i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-create entry in <b><i>experiment</i></b> table associating ID with experiment string
+<span lang="en">create entry in <b><i>experiment</i></b> table associating ID with experiment string</span>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b>dbvor set_experiment_date</b>
+<b><span lang="en">dbvor set_experiment_date</span></b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i>experiments</i></b>
+<b><i><span lang="en">experiments</span></i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-set date field of specified experiment in the <b><i>experiment</i></b> table
+<span lang="en">set date field of specified experiment in the <b><i>experiment</i></b> table</span>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b>dbvor delete_experiment</b>
+<b><span lang="en">dbvor delete_experiment</span></b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i>experiments</i></b>
+<b><i><span lang="en">experiments</span></i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-delete all genotype data for the specified experiment
+<span lang="en">delete all genotype data for the specified experiment</span>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b>dbvor set_active</b>
+<b><span lang="en">dbvor set_active</span></b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i>genotypes</i></b>
+<b><i><span lang="en">genotypes</span></i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-set the active flag, to turn on/off specific data 
+<span lang="en">set the active flag, to turn on/off specific data </span>
 </td>
 
 </tr>
 
 </table>
-
+</span>
 </blockquote>
 
 </div>
 
 </div>
-
+</span>
 </div>
 <div class="Standard">
-<div class="float">
+<span lang="en"><div class="float">
 <a class="Label" name="tab:Programs-add-genotype-data"> </a><div class="table">
-<div class="caption">
-Table 2.2 Programs that add genotype data to the database.
+<span lang="en"><div class="caption">
+Table 2.2 <span lang="en">Programs that add genotype data to the database.</span>
 </div>
-<blockquote class="Quotation">
-<table>
+</span><blockquote class="Quotation">
+<span lang="en"><table>
 <tr>
 <td align="left" valign="top" style="width: 1in;">
-<b>Program Name</b>
+<b><span lang="en">Program Name</span></b>
 </td>
 <td align="left" valign="top" style="width: 1.1in;">
-<b>Table</b>
+<b><span lang="en">Table</span></b>
 </td>
 <td align="left" valign="top" style="width: 2.5in;">
-<b>Behavior</b>
+<b><span lang="en">Behavior</span></b>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1in;">
-<b>geno</b>
+<b><span lang="en">geno</span></b>
 </td>
 <td align="left" valign="top" style="width: 1.1in;">
-<b><i>genotypes</i></b>
+<b><i><span lang="en">genotypes</span></i></b>
 </td>
 <td align="left" valign="top" style="width: 2.5in;">
-populate <b><i>Genotypes</i></b> table
+<span lang="en">populate <b><i>Genotypes</i></b> table</span>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1in;">
-<b>genoi</b>
+<b><span lang="en">genoi</span></b>
 </td>
 <td align="left" valign="top" style="width: 1.1in;">
-<b><i>genotypeblocks, snpblocks, marker_info</i></b>
+<b><i><span lang="en">genotypeblocks, snpblocks, marker_info</span></i></b>
 </td>
 <td align="left" valign="top" style="width: 2.5in;">
-populate <b><i>Genotypeblocks</i></b>, <b><i>snpblocks</i></b>, and <b><i>marker_info</i></b> tables from Illumina data
+<span lang="en">populate <b><i>Genotypeblocks</i></b>, <b><i>snpblocks</i></b>, and <b><i>marker_info</i></b> tables from Illumina data</span>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1in;">
-<b>genoa</b>
+<b><span lang="en">genoa</span></b>
 </td>
 <td align="left" valign="top" style="width: 1.1in;">
-<b><i>genotypeblocks, snpblocks, marker_info</i></b>
+<b><i><span lang="en">genotypeblocks, snpblocks, marker_info</span></i></b>
 </td>
 <td align="left" valign="top" style="width: 2.5in;">
-populate <b><i>Genotypeblocks</i></b>, <b><i>snpblocks</i></b>, and <b><i>marker_info</i></b> tables from Affymetrix data
+<span lang="en">populate <b><i>Genotypeblocks</i></b>, <b><i>snpblocks</i></b>, and <b><i>marker_info</i></b> tables from Affymetrix data</span>
 </td>
 
 </tr>
 
 </table>
-
+</span>
 </blockquote>
 
 </div>
 
 </div>
-
+</span>
 </div>
 <h2 class="Section">
 <a class="toc" name="toc-Section-2.3">2.3</a> Creating a database<a class="Label" name="sec:Creating-a-database"> </a>
 </h2>
 <div class="Standard">
-<a class="IndexReference" name="entry-database-initialization-0" href="#index-database-initialization">↓</a>We must start by creating a MySQL database<span class="FootOuter"><span class="SupFootMarker"> [1] </span><span class="HoverFoot"><span class="SupFootMarker"> [1] </span>Technically, the database has already been created and we are creating what MySQL calls a data schema. But it is more common to call the schemas databases so we will stick with that convention.</span><span class="MarginFoot"><span class="SupFootMarker"> [1] </span>Technically, the database has already been created and we are creating what MySQL calls a data schema. But it is more common to call the schemas databases so we will stick with that convention.</span></span> with several tables and by creating a MySQL user who can access that database. We will assume that:
+<a class="IndexReference" name="entry-database-initialization-0" href="#index-database-initialization">↓</a>We must start by creating a MySQL database<span class="FootOuter"><span class="SupFootMarker"> [1] </span><span class="HoverFoot"><span class="SupFootMarker"> [1] </span>Technically, the database has already been created and we are creating what MySQL calls a data schema. But it is more common to call the schemas databases so we will stick with that convention.</span><span class="MarginFoot"><span class="SupFootMarker"> [1] </span>Technically, the database has already been created and we are creating what MySQL calls a data schema. But it is more common to call the schemas databases so we will stick with that convention.</span></span> with several tables and by creating a MySQL user who can access that database. Note that a MySQL user is defined in the MySQL database environment, and can differ from your Unix user name. We will assume that:
 </div>
 <blockquote class="Quote">
 <table>
@@ -1612,7 +1548,7 @@ the SQL table definitions are in the specified directory
 
 </blockquote>
 <div class="Standard">
-dbVOR saves you from the nitty gritty details of typing MySQL commands to create this database. (Section <a class="Reference" href="#sub:Note-SQLPATH">1.4.6↑</a> explains how to define SQLPATH. It is simply the path to the SQL code that was included in the dbVOR installation. You only need to know it this once for <b>dbvor createdb</b>.)<a class="IndexReference" name="entry-dbvor-createdb-0" href="#index-dbvor-createdb">↓</a>
+dbVOR saves you from the nitty gritty details of typing MySQL commands to create this database. (Section <a class="Reference" href="#sub:Note-SQLPATH">1.4.4↑</a> explains how to define SQLPATH. It is simply the path to the SQL code that was included in the dbVOR installation. You only need to know it this once for <b>dbvor createdb</b>.)<a class="IndexReference" name="entry-dbvor-createdb-0" href="#index-dbvor-createdb">↓</a>
 </div>
 <div class="Standard">
 You simply type<span class="FootOuter"><span class="SupFootMarker"> [2] </span><span class="HoverFoot"><span class="SupFootMarker"> [2] </span>I will use the verb &ldquo;run&rdquo; or &ldquo;type&rdquo; (as I have here) to indicate that all the text on the subsequent indented line(s) should be typed on the computer command line. All the text should be typed on a single line even though there might be several indented lines. When you type them, these indented lines should be separated by at least one space.</span><span class="MarginFoot"><span class="SupFootMarker"> [2] </span>I will use the verb &ldquo;run&rdquo; or &ldquo;type&rdquo; (as I have here) to indicate that all the text on the subsequent indented line(s) should be typed on the computer command line. All the text should be typed on a single line even though there might be several indented lines. When you type them, these indented lines should be separated by at least one space.</span></span>:
@@ -1621,7 +1557,7 @@ You simply type<span class="FootOuter"><span class="SupFootMarker"> [2] </sp
 <b>dbvor createdb -<span class="unknown">\/</span>-db=<i>exampledb</i> -<span class="unknown">\/</span>-host=<i>localhost</i> -<span class="unknown">\/</span>-user<i>=example </i>-<span class="unknown">\/</span>-root=<i>root</i> -<span class="unknown">\/</span>-sqlpath=&lt;SQLPATH&gt;</b>
 </blockquote>
 <div class="Standard">
-where &lt;SQLPATH&gt; is replaced by the complete path to the directory containing the SQL table definitions. 
+where &lt;SQLPATH&gt; is replaced by the complete path to the directory containing the SQL table definitions (See Section <a class="Reference" href="#sub:Note-SQLPATH">1.4.4↑</a> for details). 
 </div>
 <div class="Standard">
 (You can create as many additional databases<span class="FootOuter"><span class="SupFootMarker"> [3] </span><span class="HoverFoot"><span class="SupFootMarker"> [3] </span>schemas</span><span class="MarginFoot"><span class="SupFootMarker"> [3] </span>schemas</span></span> as you need; one is adequate for this exercise.) 
@@ -1630,7 +1566,7 @@ where &lt;SQLPATH&gt; is replaced by the complete path to the directory containi
 You will have to provide most of this information: the database, the server, the user (and password), to each dbVOR program that you run so it can find this database. We have a simple mechanism to avoid having to type these details to every program.
 </div>
 <h3 class="Subsection">
-<a class="toc" name="toc-Subsection-2.3.1">2.3.1</a> Pesky details
+<a class="toc" name="toc-Subsection-2.3.1">2.3.1</a> Using the .dbvorrc configuration file<a class="IndexReference" name="entry-.dbvorrc-configuration-file-0" href="#index-.dbvorrc-configuration-file">↓</a>
 </h3>
 <div class="Standard">
 The <b>dbvor</b> program is used to create and populate most tables in the database (all except for the genotype table). The program is always followed immediately by the name of a sub-command: in this case <b>createdb</b><span class="FootOuter"><span class="SupFootMarker"> [4] </span><span class="HoverFoot"><span class="SupFootMarker"> [4] </span>The subcommand name is not case sensitive; <b>createDB </b>will work just as well.</span><span class="MarginFoot"><span class="SupFootMarker"> [4] </span>The subcommand name is not case sensitive; <b>createDB </b>will work just as well.</span></span>. All the sub-commands used here (and in other dbVOR programs) are supplied with arguments. Typically, arguments are introduced with two &ldquo;-&rdquo; characters followed by the argument name. The value of the argument, if necessary, comes next, either introduced as part of the same text separated with an &ldquo;=&rdquo; or as the next (separate) argument<span class="FootOuter"><span class="SupFootMarker"> [5] </span><span class="HoverFoot"><span class="SupFootMarker"> [5] </span>Thus, the following command is equivalent to what was just shown: <b>dbvor createdb -<span class="unknown">\/</span>-db<i> exampledb</i> -<span class="unknown">\/</span>-host<i> localhost</i> -<span class="unknown">\/</span>-user<i> example </i>-<span class="unknown">\/</span>-root<i> root</i> -<span class="unknown">\/</span>-sqlpath SQLPATH</b></span><span class="MarginFoot"><span class="SupFootMarker"> [5] </span>Thus, the following command is equivalent to what was just shown: <b>dbvor createdb -<span class="unknown">\/</span>-db<i> exampledb</i> -<span class="unknown">\/</span>-host<i> localhost</i> -<span class="unknown">\/</span>-user<i> example </i>-<span class="unknown">\/</span>-root<i> root</i> -<span class="unknown">\/</span>-sqlpath SQLPATH</b></span></span>.<span class="FootOuter"><span class="SupFootMarker"> [6] </span><span class="HoverFoot"><span class="SupFootMarker"> [6] </span>Note: Some arguments do not need values and some arguments only have a single &ldquo;-&rdquo;.</span><span class="MarginFoot"><span class="SupFootMarker"> [6] </span>Note: Some arguments do not need values and some arguments only have a single &ldquo;-&rdquo;.</span></span>
@@ -1674,6 +1610,15 @@ project:  project
 <a class="toc" name="toc-Section-2.4">2.4</a> Populating the database
 </h2>
 <div class="Standard">
+All the example data and configuration files that are discussed in this tutorial are supplied in the <b><i>data</i></b> directory that is provided with this tutorial. You should run the change directory command, <b>cd</b>, viz.
+</div>
+<blockquote class="Quote">
+<b>cd doc/Book/data</b>
+</blockquote>
+<div class="Standard">
+to switch to that directory before proceeding with these exercises.
+</div>
+<div class="Standard">
 We will work on a very simple example to introduce the features of dbVOR. There are several different files. The data are totally fabricated and bear no relation to any existing study data. The first file we will work with, <i>dataset1.txt</i>, is shown below:
 </div>
 <blockquote class="Quote">
@@ -1694,15 +1639,6 @@ We will work on a very simple example to introduce the features of dbVOR. There 
 </blockquote>
 <div class="Standard">
 The file has 8 columns that are separated by white space; you can indicate an explicit separator if required. The header line on this and subsequent files is required. The first 5 columns are family data, followed by one column for a trait value and then the two columns for the two alleles of SNP rs7418435. For the latter two columns, we make a header by appending &ldquo;-1&rdquo; and then &ldquo;-2&rdquo; to the SNP name, rs7418435, viz. rs7418435-1 and rs7418435-2. Rather than have one file with these data, dbVOR can also accept the pedigree in one file, the traits in another and the markers in still others.
-</div>
-<div class="Standard">
-All the example data and configuration files that are discussed in this tutorial are supplied in the <b><i>data</i></b> directory that is provided with this tutorial. You should run the change directory command, <b>cd</b>, viz.
-</div>
-<blockquote class="Quote">
-<b>cd doc/Book/data</b>
-</blockquote>
-<div class="Standard">
-to switch to that directory before proceeding with these exercises.
 </div>
 <div class="Standard">
 The pedigree diagrams for the above two families are:
@@ -2564,10 +2500,10 @@ Second, <b>dbvor gmimarker</b> is a variant of <b>dbvor marker_info</b> that kno
 it will populate the marker_info table in the database.
 </div>
 <div class="Standard">
-NOTE: From the discussion at the end of section <a class="Reference" href="#sub:db-spec">2.4.3↑</a>, the arguments <b>-<span class="unknown">\/</span>-dir</b>, <b>-<span class="unknown">\/</span>-project</b>, and <b>-<span class="unknown">\/</span>-db</b> might not be necessary.
+NOTE: Looking at the last line of the code hint, you are expected to replace <b>-<span class="unknown">\/</span>-build=<i>&lt;marker_build_version&gt;</i></b> with a concrete build identifier, viz. <b>-<span class="unknown">\/</span>-build=ensembl63</b> or <b>-<span class="unknown">\/</span>-build=37.2</b> or <b>-<span class="unknown">\/</span>-build=hg19</b>, etc. The appropriate value for the build identifier may be determined by examining the header line of the <b><i>example.ds1.snp_gmi_out_annot.txt</i></b> file.
 </div>
 <div class="Standard">
-NOTE: Looking at the last line of the code hint, you are expected to replace <b>-<span class="unknown">\/</span>-build=<i>&lt;marker_build_version&gt;</i></b> with a concrete build identifier, viz. <b>-<span class="unknown">\/</span>-build=ensembl63</b> or <b>-<span class="unknown">\/</span>-build=37.2</b> or <b>-<span class="unknown">\/</span>-build=hg19</b>, etc. The appropriate value for the build identifier may be determined by examining the header line of the <b><i>example.ds1.snp_gmi_out_annot.txt</i></b> file.
+NOTE: From the discussion at the end of section <a class="Reference" href="#sub:db-spec">2.4.3↑</a>, the arguments <b>-<span class="unknown">\/</span>-dir</b>, <b>-<span class="unknown">\/</span>-project</b>, and <b>-<span class="unknown">\/</span>-db</b> might not be necessary.
 </div>
 <div class="Standard">
 NOTE: Finally, if you did not download and install <b>gmi.pl</b>, the results of running:
@@ -3009,7 +2945,7 @@ We have one more trait to add in file <i>trait2.txt</i>, but we could not do thi
 
 </blockquote>
 <div class="Standard">
-The configuration file is very similar to <b><i>example.ds1.trait.cfg</i></b> from section <a class="Reference" href="#sub:Trait-Data">2.4.2↑</a>. We will leave it to you to create and then run <b>dbvor trait</b>. You should get the summary statistics shown below:
+The configuration file is very similar to <b><i>example.ds1.trait.cfg</i></b> from section <a class="Reference" href="#sub:Trait-Data">2.4.2↑</a>. We will leave it to you to create an appropriate configuration file and then run <b>dbvor trait</b> using it (See Section <a class="Reference" href="#sub:Trait-Data">2.4.2↑</a>). You should get the summary statistics shown below:
 </div>
 <div class="Standard">
 <div class="listing">
@@ -5576,10 +5512,10 @@ The previously illustrated technique for data entry (Section <a class="Reference
 </h3>
 <div class="Standard">
 Not only is GWAS data voluminous but in our case it contains real patient data and its release is controlled by HIPPA and hence not publicly available. Fortunately, Faheem Mitha, the author of the SNPpy program<span class="FootOuter"><span class="SupFootMarker"> [28] </span><span class="HoverFoot"><span class="SupFootMarker"> [28] </span><blockquote class="Quote">
-Mitha F, Herodotou H, Borisov N, Jiang C, Yoder J, et al. (2011) SNPpy - Database Management for SNP Data from Genome Wide Association Studies. PLoS ONE 6(10): e24982. doi:10.1371/journal.pone.0024982 
+<span lang="en">Mitha F, Herodotou H, Borisov N, Jiang C, Yoder J, et al. (2011) SNPpy - Database Management for SNP Data from Genome Wide Association Studies. PLoS ONE 6(10): e24982. doi:10.1371/journal.pone.0024982 </span>
 </blockquote>
 </span><span class="MarginFoot"><span class="SupFootMarker"> [28] </span><blockquote class="Quote">
-Mitha F, Herodotou H, Borisov N, Jiang C, Yoder J, et al. (2011) SNPpy - Database Management for SNP Data from Genome Wide Association Studies. PLoS ONE 6(10): e24982. doi:10.1371/journal.pone.0024982 
+<span lang="en">Mitha F, Herodotou H, Borisov N, Jiang C, Yoder J, et al. (2011) SNPpy - Database Management for SNP Data from Genome Wide Association Studies. PLoS ONE 6(10): e24982. doi:10.1371/journal.pone.0024982 </span>
 </blockquote>
 </span></span> found such a publicly available data set of Illumina data. These data are made available from the ftp.ncbi.nih.gov site and correspond to Gene Expression Omnibus accession numbers: GSE17205 (CEU), GSE17206 (CHB+JPT), and GSE17207 (YRI). We give instructions below how to download these data. The subsequent sections show how to manipulate these data. If you have your own data or are not interested in following along with the GWAS exercise, skip section <a class="Reference" href="#sub:GWAS-Example">2.7.1↑</a>.
 </div>
@@ -7367,7 +7303,7 @@ specifies an explicit name for the <b>log</b> file. The default is &lt;ConfigFil
 
 </td>
 <td align="left" valign="top" style="width: 4.6in;">
-(list) lists log printout sections (section <a class="Reference" href="#sub:Log-File-Subsections">↓</a>) that are not truncated on standard output. The default is to print the first 10 records from each section. This argument can appear multiple times with different section names. The special value, <b>all</b>, means that all sections will be printed in their entirety on standard out. Note: All sections are printed in their entirety in the log file.
+(list) lists log printout sections that are not truncated on standard output. The default is to print the first 10 records from each section. This argument can appear multiple times with different section names (each section has the section name printed in its header). The special value, <b>all</b>, means that all sections will be printed in their entirety on standard out. Note: All sections are printed in their entirety in the log file.
 </td>
 
 </tr>
@@ -7752,7 +7688,7 @@ the &ldquo;root&rdquo; name for the database server
 <b>-<span class="unknown">\/</span>-sqlpath</b>
 </td>
 <td align="left" valign="top" style="width: 4.6in;">
-the directory containing the SQL table definitions for the <b>dbVOR</b> database. Replace &lt;SQLPATH&gt; by the complete path to the directory containing the SQL table definitions (See Section <a class="Reference" href="#sub:Note-SQLPATH">1.4.6↑</a> for more details). 
+the directory containing the SQL table definitions for the <b>dbVOR</b> database. Replace &lt;SQLPATH&gt; by the complete path to the directory containing the SQL table definitions (See Section <a class="Reference" href="#sub:Note-SQLPATH">1.4.4↑</a> for more details). 
 </td>
 
 </tr>
@@ -12164,6 +12100,9 @@ Public License instead of this License.  But first, please read
 <a class="toc" name="toc-Chapter-4">4</a> Index
 </h1>
 <a class="toc" name="Index"></a><h1 class="index">Index</h1><p class="printindex">
+<a class="printindex" name="index-.dbvorrc-configuration-file"></a>.dbvorrc configuration file: <a class="IndexArrow" href="#entry-.dbvorrc-configuration-file-0">↑</a>
+</p>
+<p class="printindex">
 <a class="printindex" name="index-Affymetrix"></a>Affymetrix: <a class="IndexArrow" href="#entry-Affymetrix-0">↑</a>
 </p>
 <p class="printindex">
@@ -12305,6 +12244,18 @@ Public License instead of this License.  But first, please read
 
 </div>
 <p class="printindex">
+<a class="printindex" name="index-installation"></a>installation: <a class="IndexArrow" href="#entry-installation-0">↑</a>
+</p>
+<div class="indexgroup">
+<p class="printindex">
+<a class="printindex" name="index-installation-SQLPATH"></a>SQLPATH: <a class="IndexArrow" href="#entry-installation-SQLPATH-0">↑</a>
+</p>
+<p class="printindex">
+<a class="printindex" name="index-installation-prerequisites"></a>prerequisites: <a class="IndexArrow" href="#entry-installation-prerequisites-0">↑</a>
+</p>
+
+</div>
+<p class="printindex">
 <a class="printindex" name="index-map-data"></a>map data: 
 </p>
 <div class="indexgroup">
@@ -12335,61 +12286,7 @@ Public License instead of this License.  But first, please read
 
 </div>
 <h1 class="Chapter">
-<a class="toc" name="toc-Appendix-A">A</a> Installing dbVOR<a class="IndexReference" name="entry-Installation-0" href="#index-Installation">↓</a><a class="Label" name="chap:Appendix-A"> </a>
-</h1>
-<div class="Standard">
-dbVOR is currently in Beta test. It is being distributed from <a class="FlexURL" href="http://watson.hgen.pitt.edu/register/">http://watson.hgen.pitt.edu/register/</a> as a tar.gz format archive file named, <b>dbvor.1.00.tgz</b>. To install dbVOR, first install all of the prerequisites as listed in Section <a class="Reference" href="#sec:Prerequisites">1.3↑</a>. Then go to <a class="FlexURL" href="http://watson.hgen.pitt.edu/register/">http://watson.hgen.pitt.edu/register/</a> and download the <b>dbvor.1.00.tgz</b> archive file. After downloading the file, you should extract this file into an empty directory:
-</div>
-<blockquote class="Quote">
-<b>tar xvzf dbvor.1.00.tgz</b>
-</blockquote>
-<div class="Standard">
-This will create a dbVOR source tree in the current directory. Several directories will be created. The <b>bin\</b> directory should be put on your execution path. The <b>doc\</b> directory contains useful information. <b>doc\Book\</b> contains this tutorial document in postscript (<b>pdf</b>) and <b>html</b>. And <b>doc\Book\data\</b> contains all the data files refereed to in this tutorial. The <b>sql\</b> directory contains specialized database code for defining the tables in the database. You will need to make a note of the path to the <b>sql\</b> directory for later use. We will refer to it as SQLPATH and use it in section 2.0 of this tutorial. 
-</div>
-<div class="Standard">
-Finally, the <b>dbVORlib\</b> directory should be put on your Python library path. My preference is to locate the Python <b>site-packages\</b> directory on your machine and then create a symbolic link there. Name the link <b>dbVORlib</b> point it to <b>dbVORlib\</b> just extracted from the <b>tar</b> archive, viz.
-</div>
-<blockquote class="Quote">
-<b>ln -s <i>&lt;</i></b>my dbvor package directory<b>&gt;/dbVORlib <i>&lt;</i></b>Python site-packages<b>&gt;/dbVORlib </b>
-</blockquote>
-<div class="Standard">
-Typing 
-</div>
-<blockquote class="Quote">
-<b>python -c "import sys;print sys.path"</b>
-</blockquote>
-<div class="Standard">
-will print out the complete set of library paths used by python; the <b>site-packages</b> directory will be included.
-</div>
-<div class="Standard">
-As an alternative, if you prefer to install the Python module with binaries into the customary locations and you have root privileges, you can change to the ”<i>my dbvor package directory”</i> and type
-</div>
-<blockquote class="Quote">
-<b>python setup.py install</b>
-</blockquote>
-<div class="Standard">
-This will perform a normal egg/wheel installation of dbVOR as a Python module.
-</div>
-<h2 class="Section">
-<a class="toc" name="toc-Section-A.1">A.1</a> MySQLdb
-</h2>
-<div class="Standard">
-The MySQLdb Python package allows access to the MySQL database from Python. You must have this package in your Python library. The simplest way to install this package is to use the Python &ldquo;pip&rdquo; installer that is available on most modern Python releases, viz. 
-</div>
-<pre class="LyX-Code">
-pip install MySQL-python
-</pre>
-<div class="Standard">
-If &ldquo;pip&rdquo; is not available, you can load the &ldquo;pip&rdquo; installer from https://pip.pypa.io/en/latest/installing.html and then proceed as shown above. Alternatively, source and documentation for MySQLdb is provided on SourceForge. Visit http://sourceforge.net/projects/mysql-python. Click on the download button on that page and expand the &ldquo;tar.gz&rdquo; file. In the &ldquo;doc&rdquo; directory, read and follow the README file to install MySQLdb from the latest sources. 
-</div>
-<h2 class="Section">
-<a class="toc" name="toc-Section-A.2">A.2</a> Python version 2 vs Python version 3
-</h2>
-<div class="Standard">
-A few years ago Python introduced an incompatible code development path. Python version 3.0 had both new features and new syntax compared with Python version 2. We have made a major step in the 3.0 direction by using the new style string formatting. Unfortunately, the new string formatting was back ported only to Python version 2.6. Thus Python 2.6 (or 2.7) is necessary for dbVOR.
-</div>
-<h1 class="Chapter">
-<a class="toc" name="toc-Appendix-B">B</a> MySQL mini-tutorial<a class="IndexReference" name="entry-MySQL-mini-tutorial-0" href="#index-MySQL-mini-tutorial">↓</a><a class="Label" name="chap:Appendix-B"> </a>
+<a class="toc" name="toc-Appendix-A">A</a> MySQL mini-tutorial<a class="IndexReference" name="entry-MySQL-mini-tutorial-0" href="#index-MySQL-mini-tutorial">↓</a><a class="Label" name="chap:Appendix-B"> </a>
 </h1>
 <div class="Standard">
 Let us discuss how to use MySQL to look at our data. What’s the point of a powerful tool if you can not dig yourself into a really big hole. Be careful. I will assume that you followed section 2 to create the database, <b>exampledb</b>, and the user, <b>example</b>. You also populated the database with several tables. If you want to look more deeply at how this was done, look at the <b>dbvor creatdb<a class="IndexReference" name="entry-dbvor-creatdb-0" href="#index-dbvor-creatdb">↓</a></b> code, look for the expression &ldquo;cmd =&rdquo; in the code and try to make sense of the string after the &ldquo;=&rdquo;. (You might want to use Google or a MySQL manual.)
@@ -12429,9 +12326,9 @@ You will see
 </div>
 <div class="Standard">
 <div class="listing">
-<pre class="listing">+————+——————+——+—--+——————-+————--—————+
+<pre class="listing">+------------+------------------+------+-----+-------------------+-----------------------------+
 | Field      | Type             | Null | Key | Default           | Extra                       |
-+————+——————+——+—--+——————-+————--—————+
++------------+------------------+------+-----+-------------------+-----------------------------+
 | id         | int(10) unsigned | NO   | PRI | NULL              | auto_increment              | 
 | projectid  | int(10) unsigned | NO   | MUL | NULL              |                             | 
 | pedigree   | varchar(30)      | NO   |     | NULL              |                             | 
@@ -12443,7 +12340,7 @@ You will see
 | variant    | mediumint(9)     | NO   |     | 1                 |                             | 
 | active     | tinyint(4)       | NO   |     | 1                 |                             | 
 | time_stamp | timestamp        | NO   |     | CURRENT_TIMESTAMP | on update CURRENT_TIMESTAMP |
-+————+——————+——+—--+——————-+————--—————+
++------------+------------------+------+-----+-------------------+-----------------------------+
 11 rows in set (0.05 sec)
 </pre>
 </div>
@@ -12460,9 +12357,9 @@ If you want to see the actual data in the <b>members</b> table, you would type:
 </blockquote>
 <div class="Standard">
 <div class="listing">
-<pre class="listing">+—-+———--+———-+——--+——--+——--+——--+——+——---+——--+———————+
+<pre class="listing">+----+-----------+----------+--------+--------+--------+--------+------+---------+--------+---------------------+
 | id | projectid | pedigree | person | father | mother | gender | type | variant | active | time_stamp          |
-+—-+———--+———-+——--+——--+——--+——--+——+——---+——--+———————+
++----+-----------+----------+--------+--------+--------+--------+------+---------+--------+---------------------+
 |  1 |         1 | 1        | 1      | 0      | 0      |      2 | U    |       1 |      1 | 2011-09-23 13:48:49 | 
 |  2 |         1 | 1        | 2      | 0      | 0      |      1 | U    |       1 |      1 | 2011-09-23 13:48:49 | 
 |  3 |         1 | 1        | 3      | 1      | 2      |      1 | U    |       1 |      1 | 2011-09-23 13:48:49 | 
@@ -12476,7 +12373,7 @@ If you want to see the actual data in the <b>members</b> table, you would type:
 | 11 |         1 | 3        | 2      | 0      | 0      |      1 | U    |       1 |      1 | 2011-09-23 15:35:31 | 
 | 12 |         1 | 3        | 3      | 1      | 2      |      1 | U    |       1 |      1 | 2011-09-23 15:35:31 | 
 | 13 |         1 | 3        | 4      | 1      | 2      |      2 | U    |       1 |      1 | 2011-09-23 15:35:31 | 
-+—-+———--+———-+——--+——--+——--+——--+——+——---+——--+———————+
++----+-----------+----------+--------+--------+--------+--------+------+---------+--------+---------------------+
 13 rows in set (0.00 sec)
 </pre>
 </div>
@@ -12493,13 +12390,13 @@ and get an answer of:
 </div>
 <div class="Standard">
 <div class="listing">
-<pre class="listing">+———-+——--+——--+—-+
+<pre class="listing">+----------+--------+--------+----+
 | pedigree | person | gender | id | 
-+———-+——--+——--+—-+ 
++----------+--------+--------+----+ 
 | 2        | 301    |      1 |  7 | 
 | 2        | 401    |      2 |  8 | 
 | 2        | 501    |      2 |  9 | 
-+———-+——--+——--+—-+
++----------+--------+--------+----+
 3 rows in set (0.00 sec)
 </pre>
 </div>
@@ -12559,7 +12456,7 @@ will exit the mysql shell.
 
 <hr class="footer"/>
 <div class="footer" id="generated-by">
-Document generated by <a href="http://elyxer.nongnu.org/">eLyXer 1.2.2 (2011-06-12)</a> on <span class="create-date">2014-11-24T14:14:11.556913</span>
+Document generated by <a href="http://elyxer.nongnu.org/">eLyXer 1.2.5 (2013-03-10)</a> on <span class="create-date">2014-12-01T17:06:20.681415</span>
 </div>
 </div>
 </body>
