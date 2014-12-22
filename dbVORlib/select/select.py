@@ -334,6 +334,7 @@ class Select(object):
                     self._member_X_marker[member_id][marker_id].append(alleles)
 
     def select_genotypes_from_gwas(self, dbi, member_id, memrec, gwas, markers, allehsh, membercnt, options):
+# 414 sec
 #       dbi.dbtable('snpblocks', options.db)
 
         cnttupl = dbi.select_one(self._cmdC, member_id, gwas)
@@ -426,8 +427,11 @@ class Select(object):
                     oblock = block if chrm == mkrchrm else None
 
     def select_genotypes_merge(self, member_id, memrec, markers, founder, options):
+# 203 sec
+        genotypes = self._member_X_marker[member_id]
         for marker_id in markers.iterkeys():
-            alleles = self._member_X_marker[member_id][marker_id]
+#           alleles = self._member_X_marker[member_id][marker_id]
+            alleles = genotypes[marker_id]
             if options.allelestat:
                 allele_stat = self._allele_stat[marker_id]
                 allele_stat[1] += 1
@@ -436,10 +440,12 @@ class Select(object):
             if (Lalleles) == 0:
                 pedper = self._selected_members_.name(member_id)
                 printnl("No alleles for pedigree:person {0}:{1} ({2:d}) for marker {3} (id {4}):".format(pedper[0], pedper[1], member_id, self._selected_markers_.name(marker_id), marker_id))
-                self._member_X_marker[member_id][marker_id] = ('0', '0')
+#               self._member_X_marker[member_id][marker_id] = ('0', '0')
+                genotypes[marker_id] = ('0', '0')
             elif (Lalleles) == 1:
                 self._sanity += 1
-                self._member_X_marker[member_id][marker_id] = alleles[0]
+#               self._member_X_marker[member_id][marker_id] = alleles[0]
+                genotypes[marker_id] = alleles[0]
             else:
                 self._possible_conflicts += 1
                 self._sanity += len(alleles)
@@ -449,7 +455,8 @@ class Select(object):
 #6/1                alleles = filter(lambda(x): x[-1] == most_active, alleles)
                     alleles = [x for x in alleles if x[-1] == most_active]
                 if len(alleles) == 1:
-                    self._member_X_marker[member_id][marker_id] = alleles[0]
+#                   self._member_X_marker[member_id][marker_id] = alleles[0]
+                    genotypes[marker_id] = alleles[0]
                     self._actives += 1
                     log.newrecord(tag='resolve')
                     pedper = self._selected_members_.name(member_id)
@@ -461,14 +468,17 @@ class Select(object):
                     elif ans[1] == 2:    self._zeros     += 1
                     elif ans[1] == 3:    self._conflicts += 1
 #r#                     print ans[1], alleles
-                    self._member_X_marker[member_id][marker_id] = ans[0]
-            allele = self._member_X_marker[member_id][marker_id]
+#                   self._member_X_marker[member_id][marker_id] = ans[0]
+                    genotypes[marker_id] = ans[0]
+#           allele = self._member_X_marker[member_id][marker_id]
+            allele = genotypes[marker_id]
             alleleab = allele[0:2]
             remap = self._allele_map_fini and self._allele_map_fini.get(None, self.MT_HASH).get(marker_id, self.MT_HASH)
             if remap:
                 alleleab = remap.get(alleleab[0], '0'), remap.get(alleleab[1], '0')
                 allele = alleleab[0], alleleab[1], allele[2], allele[3], allele[4],
-                self._member_X_marker[member_id][marker_id] = allele
+#               self._member_X_marker[member_id][marker_id] = allele
+                genotypes[marker_id] = allele
 
             if not options.person_order:    # otherwise use default
                 self._allele_order[marker_id].update(alleleab)
@@ -584,7 +594,9 @@ class Select(object):
                 mxm_hash[member_id].clear()
 
             if options.person_order:
+#               POTime = time.time()
                 self._output_.output_person_order_member(member_id, BEDfile, options)
+#               printnl("Person Order Out time {0:6.3f}".format(time.time() - POTime))
 
             membercnt += 1
             sumry = "{5:4d}/{6:d}: member {0:>6}:{1:<6} (#{2:4d}) {3:7d} snps {4:6.3f} sec"

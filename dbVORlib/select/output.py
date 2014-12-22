@@ -455,6 +455,7 @@ class OutputPlink(Output):
         File.write("\n")
 
     def output_ped_member(self, File, member_id, options):
+# 128 sec
         ofs = options.separator
         sep = "{0[0]}" + ofs + "{0[1]}"
         MT = ('Z', 'Z') if options.funny else ( '0',  '0')
@@ -468,7 +469,9 @@ class OutputPlink(Output):
 
         if options.type == 'ped':
             File.write( ofs )
-            File.write(ofs.join( (sep.format(self._member_X_marker.get(member_id, {}).get(marker_id, MT)[0:2]) for marker_id in self._selected_markers_)))
+#           File.write(ofs.join( (sep.format(self._member_X_marker.get(member_id, {}).get(marker_id, MT)[0:2]) for marker_id in self._selected_markers_)))
+            markers = self._member_X_marker.get(member_id, {})
+            File.write(ofs.join( (sep.format(markers.get(marker_id, MT)) for marker_id in self._selected_markers_)))
         File.write("\n")
 
     def output_lgen(self, options):

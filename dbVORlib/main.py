@@ -102,6 +102,7 @@ class Main(object):
         try:
             (options, args) = self._config_.parse_args()
         except Exception, error:
+            print error
             return
 
         if not getattr(self._task_, 'NO_DIR', False):

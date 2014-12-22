@@ -168,9 +168,11 @@ class MarkerSelect(Marker):
         log.sizes(snp_name_length=snp_name_length)
 
     def filter(self, memrec, mkrrec, tech, expr, active, options):
+# 227 sec (Hapmap)
 #       0: in db; 1: active==0; 2: unused; 3: constraint; 4: ~tech/expr in; 5: unique; 6: allele count;
         marker_id = mkrrec[-2]
-        self._marker_cnt.setdefault(marker_id, 0)
+        if marker_id not in self._marker_cnt:
+            self._marker_cnt[marker_id] = 0
         if options.stat:
             marker_stat = self._marker_stat.setdefault(marker_id, [0, 0, 0, 0, 0])
             marker_stat[0] += 1
