@@ -55,6 +55,8 @@ class MMember(MemTable):
                           help="choose columns to get gender value from input")
         config.add_option("--active", action="store", type="int", default=1,
                           help="active value for member; members with 0 are ignored")
+        config.add_option("--noheader", action="store", type="boolean", default=0,
+                          help="ped file has no header")
 
 
     def hint(self):
@@ -86,7 +88,8 @@ class MMember(MemTable):
         return self.insert_many(self.cmdi, self.fmti, options)
 
     def header(self, File, dbi, options):
-        header = super(MMember, self).header(File, dbi, options)
+        if not options.noheader:
+            header = super(MMember, self).header(File, dbi, options)
 
     genders = {'0':0, '1':1, '2':2, 'f':2, 'F':2, 'm':1, 'M':1, None:None}
     def do_row(self, fields, dbi, options):

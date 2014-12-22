@@ -242,13 +242,15 @@ def printalways(l):
     else:
         log.__alwy__ = []
 
-def input_dir(options):
+def input_dir(options, name=None):
+    if name is None:
+        name = options.input
     idir = getattr(options, "inputdir", None)
     if idir is None:
-        FILE = options.dir + options.input
+        FILE = options.dir + name
     else:
         if not idir.endswith("/"): idir += "/"
-        FILE = idir + options.input
+        FILE = idir + name
     return FILE
 
 def gzopen(FILE, mode='Ur', compr=9):

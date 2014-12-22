@@ -89,7 +89,7 @@ class GWAS(BlockSnp, Glob):
         options.comdrop = False
         if options.comdrop:
             options.commit = True
-        self._validate_.validate_project(options)
+        self._validate_.validate_project(options,    create=options.commit)
         self._validate_.validate_technology(options, create=options.commit)
         self._validate_.validate_experiment(options, create=options.commit)
         if options.error:
