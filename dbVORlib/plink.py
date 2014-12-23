@@ -228,11 +228,6 @@ class Plink(GWAS):
                                 ab = 2 * alleles[1]
                             runs[four].append(ab)
                             cnti += 1
-#                            if r[Snp.chr] == 24:
-#                            printnl("{0} {1} {2} {3} ".format(by, ab, samples[four], alleles)) #r
-##M                    pdb.set_trace()
-
-##M                pdb.set_trace()
 
                 for s, run in zip(samples, runs):
                     for r, v in zip(self._ordered_markers, run):
@@ -240,7 +235,6 @@ class Plink(GWAS):
                     self.store_sample(s, options)
                 if options.verbose:
                     printnl("#{0:2d} Sample {1}: defined snps {2:d}; unknown snps {3:d}; {4:.3f} sec".format(self._process_count, samples, cnti, cnto, time.time()-stime))
-#                pdb.set_trace()
                 self._process_count += groupl
                 cnti = cnto = 0
                 stime = time.time()                    # showtime
@@ -278,14 +272,13 @@ class Plink(GWAS):
                         cnti += 1
                         if r[Snp.chr] == 24:
                             print("{0} {1} {2} {3} ".format(by, r[Snp.cll], name, r[Snp.ab])) #r
-#                   pdb.set_trace()
                     printnl("")  #r
                 self.store_sample(Sample, options)
                 if options.verbose:
                     printnl("#{0:2d} Sample {1}: defined snps {2:d}; unknown snps {3:d}; {4:.3f} sec".format(self._process_count, Sample, cnti, cnto, time.time()-stime))
                 self._process_count += 1
                 cnti = cnto = 0
-                stime = time.time()                    # showtime
+                stime = time.time()
 ##r
                 if self._process_count == 10:
                     pdb.set_trace()
