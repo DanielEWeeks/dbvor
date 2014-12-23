@@ -163,7 +163,9 @@ class Plink(GWAS):
         import io
 
         File = io.open(FILE, mode='rb', buffering=0)
+        ttime = time.time()
         self.member_marker(options)
+        printnl("3 files {0:.3f} sec".format(time.time()-ttime))
         self._process_count += 1
         Line = 0
 
@@ -176,13 +178,13 @@ class Plink(GWAS):
         if snp_major != '0' and snp_major != 1:
             printnl("{0} is not a bed file.  SNP_MAJOR is {1}".format(FILE, snp_major))
 
-        cnti = cnto = 0
-        stime = time.time()                    # showtime
-
         memberl = len(self._ordered_members)
         memberL = (memberl + 3 ) & (~3)        # round up
         samplel = len(self._ordered_samples)
         markerl = len(self._ordered_markers)
+
+        cnti = cnto = 0
+        stime = time.time()                    # showtime
 
         tell = 3;
         if snp_major:
@@ -194,27 +196,26 @@ class Plink(GWAS):
 #                printnl("stride {0}".format(stride))
 
                 samples = self._ordered_samples[stride:stride+groupl] # 0:32, 32:64, 64:96
-                runs = [ [] for x in range(0, groupl) ] # 0:32, 0:32
+                vals = [ [] for x in range(0, groupl) ] # 0:32, 0:32
                 File.seek(tell + stride / 4, 0) # 0 8 16 
-##M                printnl("Outer seek: stride {0}, seek {1}".format(stride, stride/4))
                 for r in self._ordered_markers: # 0, 1, 895103
                     rl = File.readinto(self._bytes) # persons 8
                     File.seek( (memberL-groupl) / 4, 1) # (3124-32)/4 781-8 == 773
-##M                    printnl("Inner seek: stride {0}, seek {1}".format(stride, (memberL-groupl)/4))
                     alleles = r[Snp.ab]
 
-                    for group in range(stride, stride+groupl, 4): # 0, 4, 8, .. 32; 32 36
+#1                  for group in range(stride, stride+groupl, 4): # 0, 4, 8, .. 32; 32 36
+                    for group in range(0, groupl, 4):             # 0, 4, 8, .. 32; 0   4
 
 #                        printnl("group {0}".format(group))
 
                         i = 0;
-                        by4 = self._bytes[(group-stride)/4] # 0 1 2 8; 0 1
+#1                      by4 = self._bytes[(group-stride)/4] # 0 1 2 8; 0 1
+                        by4 = self._bytes[group/4] # 0 1 2 8; 0 1
                         for four in range(group, group+4):
 
 #                            printnl("four {0}".format(four))
 
-###                            print("{0} {1}(ex {2}) {3:x}".format(r[Snp.rs], four, rl, by4)) #r
-                            if four >= groupl:
+                            if stride + four >= memberl:
                                 break
                             by = by4 & 3
                             by4 >>= 2
@@ -226,23 +227,21 @@ class Plink(GWAS):
                                 ab = alleles
                             else: # major
                                 ab = 2 * alleles[1]
-                            runs[four].append(ab)
+                            vals[four].append(ab)
                             cnti += 1
 
-                for s, run in zip(samples, runs):
-                    for r, v in zip(self._ordered_markers, run):
-                        r[Snp.cll] = v
-                    self.store_sample(s, options)
+                printnl("1 full block {0:.3f} sec".format(time.time()-stime))
+                for s, val in zip(samples, vals):
+                    btime = time.time()
+                    for i, r in enumerate(self._ordered_markers):
+                        r[Snp.cll] = val[i] # 0. 2sec
+                    self.store_sample(s, options) # 2.5
+                    printnl("{1} person {0:.3f} sec".format(time.time()-btime, s))
                 if options.verbose:
                     printnl("#{0:2d} Sample {1}: defined snps {2:d}; unknown snps {3:d}; {4:.3f} sec".format(self._process_count, samples, cnti, cnto, time.time()-stime))
                 self._process_count += groupl
                 cnti = cnto = 0
-                stime = time.time()                    # showtime
-##r
-##                if self._process_count == 10:
-##                    pdb.set_trace()
-##                    return    # fini
-
+                stime = time.time()
             return
 
         else: # individual major
@@ -279,11 +278,6 @@ class Plink(GWAS):
                 self._process_count += 1
                 cnti = cnto = 0
                 stime = time.time()
-##r
-                if self._process_count == 10:
-                    pdb.set_trace()
-                    return    # fini
-
             return
 
 
