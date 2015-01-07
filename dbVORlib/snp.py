@@ -327,9 +327,13 @@ class Snp(Chrm):
 
 
     def clean(self):
+        cll = Snp.cll
+        qul = Snp.qul
         for lst in self._chr_list:
             for r in lst:
-                r[Snp.cll], r[Snp.qul] = (None, None)
+##              r[Snp.cll], r[Snp.qul] = (None, None)
+                r[cll] = None
+                r[qul] = None
 
     def pr_all(self):
         for lst in self._chr_list:

@@ -163,9 +163,7 @@ class Plink(GWAS):
         import io
 
         File = io.open(FILE, mode='rb', buffering=0)
-        ttime = time.time()
         self.member_marker(options)
-        printnl("3 files {0:.3f} sec".format(time.time()-ttime))
         self._process_count += 1
         Line = 0
 
@@ -187,224 +185,57 @@ class Plink(GWAS):
         stime = time.time()                    # showtime
 
         tell = 3;
-        if snp_major:
+        if snp_major: # original version
 #           pdb.set_trace()
             self._all = {}
-            groupl = 32 # 32
+            groupl = 48 # 32
             groupL = (groupl + 3 ) & (~3)
-##15            self._bytes = bytearray( groupL >> 2 )
+            self._bytes = bytearray( (groupl + 3 ) >> 2)
             for stride in range(0, memberl, groupl): # 0 32 64 .. 3124
-
-#                printnl("stride {0}".format(stride))
-
+#               printnl("stride {0}".format(stride))
                 samples = self._ordered_samples[stride:stride+groupl] # 0:32, 32:64, 64:96
                 vals = [ [] for x in range(0, groupl) ] # 0:32, 0:32
                 File.seek(tell + stride / 4, 0) # 0 8 16 
                 for r in self._ordered_markers: # 0, 1, 895103
+##AAAA              rl = File.readinto(self._bytes) # persons 8
+##AAAA              File.seek( (memberL-groupl) / 4, 1) # (3124-32)/4 781-8 == 773
                     snp = r[Snp.pid]
-#                    if snp in self._all:
-#                        self._bytes = self._all[snp]
-#                    else:
                     self._bytes = bytearray( groupL >> 2 )
                     self._all[snp] = self._bytes
                     rl = File.readinto(self._bytes) # persons 8
-                    File.seek( (memberL-groupl) / 4, 1) # (3124-32)/4 781-8 == 773
-                printnl("1 full block {0:.3f} sec".format(time.time()-stime))
+                    File.seek( (memberL-groupl) >> 2, 1) # (3124-32)/4 781-8 == 773
+                if options.debug:
+                    printnl("1 full block read {0:.3f} sec".format(time.time()-stime))
 
-                for group in range(0, groupl, 4):             # 0, 4, 8, .. 32; 0   4
-                    btime = time.time()
-                    for r in self._ordered_markers: # 0, 1, 895103
-                        snp = r[Snp.pid]
-                        self._bytes = self._all[snp]
-                        alleles = r[Snp.ab]
-                        aminor  = 2 * alleles[0]
-                        amajor  = 2 * alleles[1]
-
-    #1                  for group in range(stride, stride+groupl, 4): # 0, 4, 8, .. 32; 32 36
-    #15                    for group in range(0, groupl, 4):             # 0, 4, 8, .. 32; 0   4
-
-    #                        printnl("group {0}".format(group))
-
-                        i = 0;
-    #1                      by4 = self._bytes[(group-stride)/4] # 0 1 2 8; 0 1
-    #15                        by4 = self._bytes[group/4] # 0 1 2 8; 0 1
-    #15                        for four in range(group, group+4):
-
-    #                            printnl("four {0}".format(four))
-
-                        if stride + group + 0 >= memberl:
-                            break
-                        by4 = self._bytes[group/4] # 0 1 2 8; 0 1
-                        by = by4 & 3
-                        if by == 0: # minor
-                            ab = aminor
-                        elif by == 1: # 0/0
-                            ab = '00'
-                        elif by == 2: # x/y
-                            ab = alleles
-                        else: # major
-                            ab = amajor
-                        r[Snp.cll] = ab
-                        cnti += 1
-                    printnl("{1} Snp.cll {0:.3f} sec".format(time.time()-btime, samples[group+0]))
-                    self.store_sample(samples[group+0], options) # 2.5\
-                    printnl("{1} store {0:.3f} sec".format(time.time()-btime, samples[group+0]))
-
-                    btime = time.time()
-                    for r in self._ordered_markers: # 0, 1, 895103
-                        snp = r[Snp.pid]
-                        self._bytes = self._all[snp]
-                        alleles = r[Snp.ab]
-                        aminor  = 2 * alleles[0]
-                        amajor  = 2 * alleles[1]
-                        if stride + group + 1 >= memberl:
-                            break
-                        by4 = self._bytes[group/4] # 0 1 2 8; 0 1
-                        by4 >>= 2
-                        by = by4 & 3
-                        if by == 0: # minor
-                            ab = aminor
-                        elif by == 1: # 0/0
-                            ab = '00'
-                        elif by == 2: # x/y
-                            ab = alleles
-                        else: # major
-                            ab = amajor
-                        r[Snp.cll] = ab
-                        cnti += 1
-                    printnl("{1} Snp.cll {0:.3f} sec".format(time.time()-btime, samples[group+1]))
-                    self.store_sample(samples[group+1], options) # 2.5\
-                    printnl("{1} store {0:.3f} sec".format(time.time()-btime, samples[group+1]))
-
-                    btime = time.time()
-                    for r in self._ordered_markers: # 0, 1, 895103
-                        snp = r[Snp.pid]
-                        self._bytes = self._all[snp]
-                        alleles = r[Snp.ab]
-                        aminor  = 2 * alleles[0]
-                        amajor  = 2 * alleles[1]
-                        if stride + group + 2 >= memberl:
-                            break
-                        by4 = self._bytes[group/4] # 0 1 2 8; 0 1
-                        by4 >>= 4
-                        by = by4 & 3
-                        if by == 0: # minor
-                            ab = aminor
-                        elif by == 1: # 0/0
-                            ab = '00'
-                        elif by == 2: # x/y
-                            ab = alleles
-                        else: # major
-                            ab = amajor
-                        r[Snp.cll] = ab
-                        cnti += 1
-                    printnl("{1} Snp.cll {0:.3f} sec".format(time.time()-btime, samples[group+2]))
-                    self.store_sample(samples[group+2], options) # 2.5\
-                    printnl("{1} store {0:.3f} sec".format(time.time()-btime, samples[group+2]))
-
-                    btime = time.time()
-                    for r in self._ordered_markers: # 0, 1, 895103
-                        snp = r[Snp.pid]
-                        self._bytes = self._all[snp]
-                        alleles = r[Snp.ab]
-                        aminor  = 2 * alleles[0]
-                        amajor  = 2 * alleles[1]
-                        if stride + group + 3 >= memberl:
-                            break
-                        by4 = self._bytes[group/4] # 0 1 2 8; 0 1
-                        by4 >>= 6
-                        by = by4 & 3
-                        if by == 0: # minor
-                            ab = aminor
-                        elif by == 1: # 0/0
-                            ab = '00'
-                        elif by == 2: # x/y
-                            ab = alleles
-                        else: # major
-                            ab = amajor
-                        r[Snp.cll] = ab
-                        cnti += 1
-                    printnl("{1} Snp.cll {0:.3f} sec".format(time.time()-btime, samples[group+3]))
-                    self.store_sample(samples[group+3], options) # 2.5\
-                    printnl("{1} store {0:.3f} sec".format(time.time()-btime, samples[group+3]))
-
-#                printnl("1 full block {0:.3f} sec".format(time.time()-stime))
-#                for s, val in zip(samples, vals):
-#                    btime = time.time()
-#                    for i, r in enumerate(self._ordered_markers):
-#                        r[Snp.cll] = val[i] # 0. 2sec
-#                    printnl("{1} Snp.cll {0:.3f} sec".format(time.time()-btime, s))
-#                    self.store_sample(s, options) # 2.5
-#                    printnl("{1} store {0:.3f} sec".format(time.time()-btime, s))
-##15/1/05
-                if self._process_count >= 120:
-                    return
-##15/1/05
-
-                if options.verbose:
-                    printnl("#{0:2d} Sample {1}: defined snps {2:d}; unknown snps {3:d}; {4:.3f} sec".format(self._process_count, samples, cnti, cnto, time.time()-stime))
-                self._process_count += groupl
-                cnti = cnto = 0
-                stime = time.time()
-            return
-
-        elif snp_major: # original version
-#           pdb.set_trace()
-            groupl = 32 # 32
-            self._bytes = bytearray( (groupl + 3 ) >> 2)
-            for stride in range(0, memberl, groupl): # 0 32 64 .. 3124
-
-#                printnl("stride {0}".format(stride))
-
-                samples = self._ordered_samples[stride:stride+groupl] # 0:32, 32:64, 64:96
-                vals = [ [] for x in range(0, groupl) ] # 0:32, 0:32
-                File.seek(tell + stride / 4, 0) # 0 8 16 
                 for r in self._ordered_markers: # 0, 1, 895103
-                    rl = File.readinto(self._bytes) # persons 8
-                    File.seek( (memberL-groupl) / 4, 1) # (3124-32)/4 781-8 == 773
+                    snp = r[Snp.pid]
+                    self._bytes = self._all[snp]
                     alleles = r[Snp.ab]
-                    aminor  = 2 * alleles[0]
-                    amajor  = 2 * alleles[1]
+                    fourpl  = (2 * alleles[0], '00', alleles, 2 * alleles[1])
 
-#1                  for group in range(stride, stride+groupl, 4): # 0, 4, 8, .. 32; 32 36
                     for group in range(0, groupl, 4):             # 0, 4, 8, .. 32; 0   4
-
-#                        printnl("group {0}".format(group))
-
-                        i = 0;
-#1                      by4 = self._bytes[(group-stride)/4] # 0 1 2 8; 0 1
-                        by4 = self._bytes[group/4] # 0 1 2 8; 0 1
+#                       printnl("group {0}".format(group))
+                        by4 = self._bytes[group>>2] # 0 1 2 8; 0 1
                         for four in range(group, group+4):
-
-#                            printnl("four {0}".format(four))
-
+#                           printnl("four {0}".format(four))
                             if stride + four >= memberl:
                                 break
                             by = by4 & 3
                             by4 >>= 2
-                            if by == 0: # minor
-                                ab = aminor
-                            elif by == 1: # 0/0
-                                ab = '00'
-                            elif by == 2: # x/y
-                                ab = alleles
-                            else: # major
-                                ab = amajor
-                            vals[four].append(ab)
+                            vals[four].append(fourpl[by])
                             cnti += 1
 
-                printnl("1 full block {0:.3f} sec".format(time.time()-stime))
+                if options.debug:
+                    printnl("1 full block parser {0:.3f} sec".format(time.time()-stime))
                 for s, val in zip(samples, vals):
                     btime = time.time()
                     for i, r in enumerate(self._ordered_markers):
                         r[Snp.cll] = val[i] # 0. 2sec
-                    printnl("{1} Snp.cll {0:.3f} sec".format(time.time()-btime, s))
+                    if options.debug:
+                        printnl("{1} Snp.cll {0:.3f} sec".format(time.time()-btime, s))
                     self.store_sample(s, options) # 2.5
-                    printnl("{1} store {0:.3f} sec".format(time.time()-btime, s))
-##15/1/05
-                if self._process_count >= 120:
-                    return
-##15/1/05
+                    if options.debug:
+                        printnl("{1} store {0:.3f} sec".format(time.time()-btime, s))
 
                 if options.verbose:
                     printnl("#{0:2d} Sample {1}: defined snps {2:d}; unknown snps {3:d}; {4:.3f} sec".format(self._process_count, samples, cnti, cnto, time.time()-stime))

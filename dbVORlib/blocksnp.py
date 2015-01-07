@@ -84,13 +84,17 @@ class BlockSnp(Snp):
             printnl("Sample \"{0}\" is not in the samples table.  It will be ignored.".format(sample))
             return
         ooff = chrm = b = None
-        pairs = []
+#       pairs = []
+        pairs = bytearray(self._block_size * 2)
+        ix = 0
         for lst in self._chr_list:
             for r in lst:
                 if chrm != r[Snp.chr] or b != r[Snp.blk]:
                     if b != None:
                         self.db_block(samplemapped, sample, chrm, b, ooff, pairs, options)
-                    pairs = []
+#                   pairs = []
+                    pairs = bytearray(self._block_size * 2)
+                    ix = 0
                 chrm = r[Snp.chr]
                 b = r[Snp.blk]
                 ooff = r[Snp.off]
@@ -98,16 +102,25 @@ class BlockSnp(Snp):
                 if r[Snp.cll] is None:
                     if options.NotSampled:
                         printnl('{0} {1} Not Sampled'.format(r[Snp.pid], sample))
-                    pairs.extend(('W', 'W'))
+#                   pairs.extend(('W', 'W'))
+                    pairs[ix] = 'W'
+                    pairs[ix+1] = 'W'
+                    ix += 2
                     r[Snp.cnt] += 0             # No Sample present
                 elif r[Snp.cll] == '--' or r[Snp.cll] == 'NoCall':
                     if options.NoCall:
                         printnl("{0} {1} {2} {3}".format(r[Snp.pid], sample, r[Snp.cll], r[Snp.qul]))
-                    pairs.extend(('0', '0'))
+#                   pairs.extend(('0', '0'))
+                    pairs[ix] = '0'
+                    pairs[ix+1] = '0'
+                    ix += 2
                     r[Snp.cnt] += 1
                 elif r[Snp.cll] == '':
                     printnl("{0} {1} {2} {3}".format(r[Snp.pid], sample, r[Snp.cll], r[Snp.qul]))
-                    pairs.extend(('0', '0'))
+#                   pairs.extend(('0', '0'))
+                    pairs[ix] = '0'
+                    pairs[ix+1] = '0'
+                    ix += 2
                     r[Snp.cnt] += 1
                 else:
 #                   pairs.append(r[6:8][ord(r[0][0])-A])        # slower
@@ -116,7 +129,11 @@ class BlockSnp(Snp):
 #                   pairs.append(a if r[0][1] == 'A' else b)
 ##                  pairs.append(r[Snp.ab][0] if r[0][0] == 'A' else r[Snp.ab][1])
 ## ab!= AB          pairs.append(r[Snp.ab][0] if r[0][1] == 'A' else r[Snp.ab][1])
-                    pairs.extend(list(r[Snp.cll]))
+#                   pairs.extend(list(r[Snp.cll]))
+                    cll = r[Snp.cll]
+                    pairs[ix] = cll[0]
+                    pairs[ix+1] = cll[1]
+                    ix += 2
                     r[Snp.cnt] += 1
         if ooff is not None and ooff != self._block_size:
             self.db_block(samplemapped, sample, chrm, b, ooff, pairs, options)
@@ -126,7 +143,9 @@ class BlockSnp(Snp):
         member   = samplemapped[0]
         active   = samplemapped[1]
         sampleid = samplemapped[2][0]
-        content = ''.join(data).ljust(2*self._block_size, 'Z')
+#       content = ''.join(data).ljust(2*self._block_size, 'Z')
+        data.replace('\x00', 'Z')
+        content = str(data)
         if options.file_output:
             print >>options.File, "{0} {1} {2} {3} {4} {5} {6}".format(member, sampleid, sample, chrm, blk, self._seqlock, content)
         if options.db_output:
