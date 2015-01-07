@@ -1,4 +1,4 @@
-V=1.00
+V=1.01
 
 /usr/bin/tar cvzfn dbvor.$V.tgz -s "%^%dbvor.$V/%" \
 --exclude *.pyc  --exclude doc/Book/dbVORtutorial.toc.html \

@@ -4,7 +4,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 <meta name="generator" content="http://www.nongnu.org/elyxer/"/>
-<meta name="create-date" content="2014-12-01"/>
+<meta name="create-date" content="2015-01-07"/>
 <link rel="stylesheet" href="http://elyxer.nongnu.org/lyx.css" type="text/css" media="all"/>
 <style type="text/css">
 </style>
@@ -139,7 +139,7 @@ div.tocindent {
 dbVOR: A database system for importing pedigree, phenotype and genotype data and exporting selected subsets
 </h1>
 <h2 class="Date">
-Dec 01, 2014
+<span class="unknown">\today</span>
 </h2>
 <h2 class="author">
 <i>Robert V. Baron and Daniel E. Weeks</i> 
@@ -152,7 +152,7 @@ Department of Human Genetics, University of Pittsburgh
 </div>
 <div class="Standard">
 <div class="center">
-Copyright © 2010-2014 by the University of Pittsburgh 
+Copyright © 2010-2015 by the University of Pittsburgh 
 </div>
 
 </div>
@@ -1121,10 +1121,10 @@ dbVOR: A database system for importing pedigree, phenotype and genotype data and
 Submitted. 
 </blockquote>
 <div class="Standard">
-as well as citing the web site and the version that you used. For example, the web site citation for version 1.00 should be: 
+as well as citing the web site and the version that you used. For example, the web site citation for version 1.01 should be: 
 </div>
 <blockquote class="Quote">
-Baron RV, Conley YC, Gorin MB, Weeks DE (2014) dbVOR (Version 1.00). <a class="FlexURL" href="http://watson.hgen.pitt.edu">http://watson.hgen.pitt.edu</a> 
+Baron RV, Conley YC, Gorin MB, Weeks DE (2015) dbVOR (Version 1.01). <a class="FlexURL" href="http://watson.hgen.pitt.edu">http://watson.hgen.pitt.edu</a> 
 </blockquote>
 <h2 class="Section">
 <a class="toc" name="toc-Section-1.6">1.6</a> Support, bug reports, and feedback<a class="Label" name="sec:Support-bugreports-feedback"> </a>
@@ -1203,292 +1203,292 @@ This chapter is a tutorial. The tutorial works through a small, toy example to i
 Tables <a class="Reference" href="#tab:Programs-for-populating">2.1↓</a> and <a class="Reference" href="#tab:Programs-add-genotype-data">2.2↓</a> give an overview of some of the programs that are used to populate the database tables. The following tutorial will provide a detailed guide tour of how to use many of these commands.
 </div>
 <div class="Standard">
-<span lang="en"><div class="float">
+<div class="float">
 <a class="Label" name="tab:Programs-for-populating"> </a><div class="table">
-<span lang="en"><div class="caption">
-Table 2.1 <span lang="en">Some of the programs that populate the database tables. </span>
+<div class="caption">
+Table 2.1 Some of the programs that populate the database tables. 
 </div>
-</span><blockquote class="Quotation">
-<span lang="en"><table>
+<blockquote class="Quotation">
+<table>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">Program Name</span></b>
+<b>Program Name</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><span lang="en">Table</span></b>
+<b>Table</b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<b><span lang="en">Behavior</span></b>
+<b>Behavior</b>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor createdb</span></b>
+<b>dbvor createdb</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<span lang="en">all tables defined</span>
+all tables defined
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">create a database, create a user and load schema definitions</span>
+create a database, create a user and load schema definitions
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor newmarker</span></b>
+<b>dbvor newmarker</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">markers</span></i></b>
+<b><i>markers</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">define new markers</span>
+define new markers
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor missingmarkerinfo</span></b>
+<b>dbvor missingmarkerinfo</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">markers, marker_info</span></i></b>
+<b><i>markers, marker_info</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">list markers without map info for the named build</span>
+list markers without map info for the named build
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor allelemap</span></b>
+<b>dbvor allelemap</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">allele_map</span></i></b>
+<b><i>allele_map</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">store genotype remapping for a marker/experiment</span>
+store genotype remapping for a marker/experiment
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor marker_info</span></b>
+<b>dbvor marker_info</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">marker_info</span></i></b>
+<b><i>marker_info</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">store genetic and physical position data for a map build </span>
+store genetic and physical position data for a map build 
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor markeralias</span></b>
+<b>dbvor markeralias</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">marker_aliases</span></i></b>
+<b><i>marker_aliases</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">store alternate name for a marker</span>
+store alternate name for a marker
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor gmimarker</span></b>
+<b>dbvor gmimarker</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">marker_info</span></i></b>
+<b><i>marker_info</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">store marker map information presented in Genetic Map Interpolator (GMI) format </span>
+store marker map information presented in Genetic Map Interpolator (GMI) format 
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor gmimarkeralias</span></b>
+<b>dbvor gmimarkeralias</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">marker_aliases</span></i></b>
+<b><i>marker_aliases</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">store marker aliasing data presented in GMI format</span>
+store marker aliasing data presented in GMI format
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor sample</span></b>
+<b>dbvor sample</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">samples</span></i></b>
+<b><i>samples</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">store sample data and associate it with a member</span>
+store sample data and associate it with a member
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor trait</span></b>
+<b>dbvor trait</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">traits, traitmeta</span></i></b>
+<b><i>traits, traitmeta</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">store trait values for members</span>
+store trait values for members
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor member</span></b>
+<b>dbvor member</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">members</span></i></b>
+<b><i>members</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">store pedigree information</span>
+store pedigree information
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor memberalias</span></b>
+<b>dbvor memberalias</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">member_aliases</span></i></b>
+<b><i>member_aliases</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">store alternate name for a member</span>
+store alternate name for a member
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor create_experiment</span></b>
+<b>dbvor create_experiment</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">experiments</span></i></b>
+<b><i>experiments</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">create entry in <b><i>experiment</i></b> table associating ID with experiment string</span>
+create entry in <b><i>experiment</i></b> table associating ID with experiment string
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor set_experiment_date</span></b>
+<b>dbvor set_experiment_date</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">experiments</span></i></b>
+<b><i>experiments</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">set date field of specified experiment in the <b><i>experiment</i></b> table</span>
+set date field of specified experiment in the <b><i>experiment</i></b> table
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor delete_experiment</span></b>
+<b>dbvor delete_experiment</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">experiments</span></i></b>
+<b><i>experiments</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">delete all genotype data for the specified experiment</span>
+delete all genotype data for the specified experiment
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1.5in;">
-<b><span lang="en">dbvor set_active</span></b>
+<b>dbvor set_active</b>
 </td>
 <td align="left" valign="top" style="width: 1.2in;">
-<b><i><span lang="en">genotypes</span></i></b>
+<b><i>genotypes</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.3in;">
-<span lang="en">set the active flag, to turn on/off specific data </span>
+set the active flag, to turn on/off specific data 
 </td>
 
 </tr>
 
 </table>
-</span>
+
 </blockquote>
 
 </div>
 
 </div>
-</span>
+
 </div>
 <div class="Standard">
-<span lang="en"><div class="float">
+<div class="float">
 <a class="Label" name="tab:Programs-add-genotype-data"> </a><div class="table">
-<span lang="en"><div class="caption">
-Table 2.2 <span lang="en">Programs that add genotype data to the database.</span>
+<div class="caption">
+Table 2.2 Programs that add genotype data to the database.
 </div>
-</span><blockquote class="Quotation">
-<span lang="en"><table>
+<blockquote class="Quotation">
+<table>
 <tr>
 <td align="left" valign="top" style="width: 1in;">
-<b><span lang="en">Program Name</span></b>
+<b>Program Name</b>
 </td>
 <td align="left" valign="top" style="width: 1.1in;">
-<b><span lang="en">Table</span></b>
+<b>Table</b>
 </td>
 <td align="left" valign="top" style="width: 2.5in;">
-<b><span lang="en">Behavior</span></b>
+<b>Behavior</b>
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1in;">
-<b><span lang="en">geno</span></b>
+<b>geno</b>
 </td>
 <td align="left" valign="top" style="width: 1.1in;">
-<b><i><span lang="en">genotypes</span></i></b>
+<b><i>genotypes</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.5in;">
-<span lang="en">populate <b><i>Genotypes</i></b> table</span>
+populate <b><i>Genotypes</i></b> table
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1in;">
-<b><span lang="en">genoi</span></b>
+<b>genoi</b>
 </td>
 <td align="left" valign="top" style="width: 1.1in;">
-<b><i><span lang="en">genotypeblocks, snpblocks, marker_info</span></i></b>
+<b><i>genotypeblocks, snpblocks, marker_info</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.5in;">
-<span lang="en">populate <b><i>Genotypeblocks</i></b>, <b><i>snpblocks</i></b>, and <b><i>marker_info</i></b> tables from Illumina data</span>
+populate <b><i>Genotypeblocks</i></b>, <b><i>snpblocks</i></b>, and <b><i>marker_info</i></b> tables from Illumina data
 </td>
 
 </tr>
 <tr>
 <td align="left" valign="top" style="width: 1in;">
-<b><span lang="en">genoa</span></b>
+<b>genoa</b>
 </td>
 <td align="left" valign="top" style="width: 1.1in;">
-<b><i><span lang="en">genotypeblocks, snpblocks, marker_info</span></i></b>
+<b><i>genotypeblocks, snpblocks, marker_info</i></b>
 </td>
 <td align="left" valign="top" style="width: 2.5in;">
-<span lang="en">populate <b><i>Genotypeblocks</i></b>, <b><i>snpblocks</i></b>, and <b><i>marker_info</i></b> tables from Affymetrix data</span>
+populate <b><i>Genotypeblocks</i></b>, <b><i>snpblocks</i></b>, and <b><i>marker_info</i></b> tables from Affymetrix data
 </td>
 
 </tr>
 
 </table>
-</span>
+
 </blockquote>
 
 </div>
 
 </div>
-</span>
+
 </div>
 <h2 class="Section">
 <a class="toc" name="toc-Section-2.3">2.3</a> Creating a database<a class="Label" name="sec:Creating-a-database"> </a>
@@ -5512,10 +5512,10 @@ The previously illustrated technique for data entry (Section <a class="Reference
 </h3>
 <div class="Standard">
 Not only is GWAS data voluminous but in our case it contains real patient data and its release is controlled by HIPPA and hence not publicly available. Fortunately, Faheem Mitha, the author of the SNPpy program<span class="FootOuter"><span class="SupFootMarker"> [28] </span><span class="HoverFoot"><span class="SupFootMarker"> [28] </span><blockquote class="Quote">
-<span lang="en">Mitha F, Herodotou H, Borisov N, Jiang C, Yoder J, et al. (2011) SNPpy - Database Management for SNP Data from Genome Wide Association Studies. PLoS ONE 6(10): e24982. doi:10.1371/journal.pone.0024982 </span>
+Mitha F, Herodotou H, Borisov N, Jiang C, Yoder J, et al. (2011) SNPpy - Database Management for SNP Data from Genome Wide Association Studies. PLoS ONE 6(10): e24982. doi:10.1371/journal.pone.0024982 
 </blockquote>
 </span><span class="MarginFoot"><span class="SupFootMarker"> [28] </span><blockquote class="Quote">
-<span lang="en">Mitha F, Herodotou H, Borisov N, Jiang C, Yoder J, et al. (2011) SNPpy - Database Management for SNP Data from Genome Wide Association Studies. PLoS ONE 6(10): e24982. doi:10.1371/journal.pone.0024982 </span>
+Mitha F, Herodotou H, Borisov N, Jiang C, Yoder J, et al. (2011) SNPpy - Database Management for SNP Data from Genome Wide Association Studies. PLoS ONE 6(10): e24982. doi:10.1371/journal.pone.0024982 
 </blockquote>
 </span></span> found such a publicly available data set of Illumina data. These data are made available from the ftp.ncbi.nih.gov site and correspond to Gene Expression Omnibus accession numbers: GSE17205 (CEU), GSE17206 (CHB+JPT), and GSE17207 (YRI). We give instructions below how to download these data. The subsequent sections show how to manipulate these data. If you have your own data or are not interested in following along with the GWAS exercise, skip section <a class="Reference" href="#sub:GWAS-Example">2.7.1↑</a>.
 </div>
@@ -12326,9 +12326,9 @@ You will see
 </div>
 <div class="Standard">
 <div class="listing">
-<pre class="listing">+------------+------------------+------+-----+-------------------+-----------------------------+
+<pre class="listing">+————+——————+——+—--+——————-+————--—————+
 | Field      | Type             | Null | Key | Default           | Extra                       |
-+------------+------------------+------+-----+-------------------+-----------------------------+
++————+——————+——+—--+——————-+————--—————+
 | id         | int(10) unsigned | NO   | PRI | NULL              | auto_increment              | 
 | projectid  | int(10) unsigned | NO   | MUL | NULL              |                             | 
 | pedigree   | varchar(30)      | NO   |     | NULL              |                             | 
@@ -12340,7 +12340,7 @@ You will see
 | variant    | mediumint(9)     | NO   |     | 1                 |                             | 
 | active     | tinyint(4)       | NO   |     | 1                 |                             | 
 | time_stamp | timestamp        | NO   |     | CURRENT_TIMESTAMP | on update CURRENT_TIMESTAMP |
-+------------+------------------+------+-----+-------------------+-----------------------------+
++————+——————+——+—--+——————-+————--—————+
 11 rows in set (0.05 sec)
 </pre>
 </div>
@@ -12357,9 +12357,9 @@ If you want to see the actual data in the <b>members</b> table, you would type:
 </blockquote>
 <div class="Standard">
 <div class="listing">
-<pre class="listing">+----+-----------+----------+--------+--------+--------+--------+------+---------+--------+---------------------+
+<pre class="listing">+—-+———--+———-+——--+——--+——--+——--+——+——---+——--+———————+
 | id | projectid | pedigree | person | father | mother | gender | type | variant | active | time_stamp          |
-+----+-----------+----------+--------+--------+--------+--------+------+---------+--------+---------------------+
++—-+———--+———-+——--+——--+——--+——--+——+——---+——--+———————+
 |  1 |         1 | 1        | 1      | 0      | 0      |      2 | U    |       1 |      1 | 2011-09-23 13:48:49 | 
 |  2 |         1 | 1        | 2      | 0      | 0      |      1 | U    |       1 |      1 | 2011-09-23 13:48:49 | 
 |  3 |         1 | 1        | 3      | 1      | 2      |      1 | U    |       1 |      1 | 2011-09-23 13:48:49 | 
@@ -12373,7 +12373,7 @@ If you want to see the actual data in the <b>members</b> table, you would type:
 | 11 |         1 | 3        | 2      | 0      | 0      |      1 | U    |       1 |      1 | 2011-09-23 15:35:31 | 
 | 12 |         1 | 3        | 3      | 1      | 2      |      1 | U    |       1 |      1 | 2011-09-23 15:35:31 | 
 | 13 |         1 | 3        | 4      | 1      | 2      |      2 | U    |       1 |      1 | 2011-09-23 15:35:31 | 
-+----+-----------+----------+--------+--------+--------+--------+------+---------+--------+---------------------+
++—-+———--+———-+——--+——--+——--+——--+——+——---+——--+———————+
 13 rows in set (0.00 sec)
 </pre>
 </div>
@@ -12390,13 +12390,13 @@ and get an answer of:
 </div>
 <div class="Standard">
 <div class="listing">
-<pre class="listing">+----------+--------+--------+----+
+<pre class="listing">+———-+——--+——--+—-+
 | pedigree | person | gender | id | 
-+----------+--------+--------+----+ 
++———-+——--+——--+—-+ 
 | 2        | 301    |      1 |  7 | 
 | 2        | 401    |      2 |  8 | 
 | 2        | 501    |      2 |  9 | 
-+----------+--------+--------+----+
++———-+——--+——--+—-+
 3 rows in set (0.00 sec)
 </pre>
 </div>
@@ -12456,7 +12456,7 @@ will exit the mysql shell.
 
 <hr class="footer"/>
 <div class="footer" id="generated-by">
-Document generated by <a href="http://elyxer.nongnu.org/">eLyXer 1.2.5 (2013-03-10)</a> on <span class="create-date">2014-12-01T17:32:38.421231</span>
+Document generated by <a href="http://elyxer.nongnu.org/">eLyXer 1.2.2 (2011-06-12)</a> on <span class="create-date">2015-01-07T16:27:24.050536</span>
 </div>
 </div>
 </body>

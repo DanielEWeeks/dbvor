@@ -2,7 +2,7 @@
 # ===========================================================================
 #
 #   dbVOR: The Vor Genetic Database System
-#   Copyright (C) 2011-2014 Robert Baron, Daniel E. Weeks, and the
+#   Copyright (C) 2011-2015 Robert Baron, Daniel E. Weeks, and the
 #   University of Pittsburgh
 #
 #   This file is part of the dbVOR package, which is free software; you
@@ -597,6 +597,7 @@ class Select(object):
 #               POTime = time.time()
                 self._output_.output_person_order_member(member_id, BEDfile, options)
 #               printnl("Person Order Out time {0:6.3f}".format(time.time() - POTime))
+#               import pdb;pdb.set_trace()
 
             membercnt += 1
             sumry = "{5:4d}/{6:d}: member {0:>6}:{1:<6} (#{2:4d}) {3:7d} snps {4:6.3f} sec"
