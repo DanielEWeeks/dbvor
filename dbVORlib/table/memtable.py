@@ -86,6 +86,7 @@ class MemTable(DBTable):
 
     def header(self, File, dbi, options):
         header = File.readline().strip().split(options.sep)
+        self._line_no = 1
         if options.verbose:
             printnl(header, tag='verbose')
         return header

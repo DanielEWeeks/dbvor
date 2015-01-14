@@ -35,25 +35,18 @@
 from dbVORlib.util             import printnl
 
 from dbVORlib.table.dbtable    import DBTable
+from dbVORlib.table.members    import FAMParse
 
 
-class SSample(DBTable):
+class PreSample(DBTable):
     def __init__(self, db):
-        super(SSample, self).__init__(db)
+        super(PreSample, self).__init__(db)
         self._fields = None
         self._name   = None
         self._im     = None
 
-    def add_options(self, config):
-        super(SSample, self).add_options(config)
-        config.add_option("--active", type="int", default=1,
-                          help="value for active flag")
-
-    def hint(self):
-        print "\nINPUT FILE FORMAT: subject_id active_value pedigree person plate well misc sample_id"
-
     def prolog(self, dbi, options):
-        super(SSample, self).prolog(dbi, options)
+        super(PreSample, self).prolog(dbi, options)
         self.validate_technology(options, create=options.commit)
         self.validate_experiment(options, create=options.commit)
         if options.error == 0:
@@ -70,6 +63,9 @@ class SSample(DBTable):
             self._im()
 
     def header(self, File, dbi, options):
+        if File is None:
+            self._fields = 0
+            return
         header = File.readline().strip().split(options.sep)
         self._fields = len(header)
         if options.verbose:
@@ -80,10 +76,8 @@ class SSample(DBTable):
         self.row_util(fields, fields[-1], dbi, options)
 
     cmds = "select projectid, techid, active, subject, activefwd, pedigree, person, plate, well, misc, sample from samples where sample = ?"
-#   cmds = "select projectid, techid, subject, activefwd, pedigree, person, plate, well, misc, sample, active from samples where sample like '%{}%'"
     def select(self, fields):
         return self._dbi_.select_all(self.cmds, fields[-1])
-#       return self._dbi_.select_all(self.cmds.format(fields[-1]))
 
     cmdd = "delete from samples where sample = ?"
     def delete(self, fields_pylint, options):
@@ -100,3 +94,40 @@ class SSample(DBTable):
 #   NUMBER = re.compile(r"^-?((\d+)|(\d+.\d+)|(.\d+))$")
     def validate(self, fields, name, options):
         return True
+
+class SSample(PreSample):
+
+    def add_options(self, config):
+        super(SSample, self).add_options(config)
+        config.add_option("--active", type="int", default=1, help="value for active flag")
+
+    def hint(self):
+        print "\nINPUT FILE FORMAT: subject_id active_value pedigree person plate well misc sample_id"
+
+
+class FAMSample(FAMParse, PreSample):
+
+    def header(self, File, dbi, options):
+        if not options.noheader:
+            super(FAMSample, self).header(None, dbi, options)
+
+    def do_row(self, fields, dbi, options):
+        super(FAMSample, self).do_row(fields, dbi, options)
+        self._name = self._pedigree + ':' + self._person
+        sample = self._pedigree + '_' + self._person
+        new = sample, 1, self._pedigree, self._person, '', '', '', sample
+        self.row_util(new, self._name, dbi, options)
+
+    def pr_rec(self, fields, options, db=False):
+        if db:
+            if options.verbose:
+                return "sample: {0[10]!r}, pedigree: {0[5]}, person: {0[6]}".format(fields)
+            return "debug sample: {0[10]!r} {0}".format(fields)
+        else:
+            if options.verbose:
+                return "sample: {0[7]!r}, pedigree: {0[2]}, person: {0[3]}".format(fields)
+            return "debug sample: {0[7]!r} {0}".format(fields)
+
+    def cmp(self, rec, fields):
+        return cmp(rec[3], fields[0]) or cmp(rec[4], int(fields[1])) or cmp(rec[5], fields[2]) \
+            or cmp(rec[6], fields[3]) or cmp(rec[-1], fields[-1])

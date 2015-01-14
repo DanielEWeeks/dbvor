@@ -33,11 +33,10 @@
 import os, os.path
 import struct
 import time
-import pdb
 
 from   gwas     import GWAS
 from   snp      import Snp
-from   util     import printnl, log, gzopen, zipopen, input_dir
+from   util     import printnl, gzopen, zipopen, input_dir
 
 class Plink(GWAS):
 
@@ -50,22 +49,22 @@ class Plink(GWAS):
     def add_options(self, config):
         super(Plink, self).add_options(config)
 
-        config.add_option("--plinkmap", action="store", type="string",
-                          help="file for Plink map file")
-        config.add_option("--plinkped", action="store", type="string",
-                          help="file for Plink ped file")
-        config.add_option("--plinksample", action="store", type="string",
-                          help="file for sample file")
-        config.add_option("--plinkbed", action="store", type="string",
-                          help="file for Plink bed file")
+        config.add_option("--plinkbim", '--bim', action="store", type="string",
+                          help="file for PLINK bim file")
+        config.add_option("--plinkfam", '--fam', action="store", type="string",
+                          help="file for PLINK fam file")
+        config.add_option("--plinkbed", '--bed', action="store", type="string",
+                          help="file for PLINK bed file")
+        config.add_option("--plinkbfile", '--bfile', action="store", type="string",
+                          help="stem for PLINK files")
 
 
     def make_snps(self, dbi, options):
-        if options.plinkmap is None:
-            raise Exception("No PLINK Map specified.")
-        FILE = input_dir(options, options.plinkmap)
+        if options.plinkbim is None:
+            raise Exception("No PLINK BIM Map specified.")
+        FILE = input_dir(options, options.plinkbim)
         if not os.path.isfile(FILE):
-            raise Exception("For \"{0}\", cannot find PLINK Map:\n\"{1}\"".format(options.config, FILE))
+            raise Exception("For \"{0}\", cannot find PLINK BIM Map:\n\"{1}\"".format(options.config, FILE))
         self.read_snps(dbi, FILE, options)
 
     def marker_file(self, FILE, dbi, snp_exclude, options):
@@ -73,20 +72,14 @@ class Plink(GWAS):
 
         self._Uchr = self.chrm2int('U')
 
-        printnl("PLINK map file: {0}".format(options.plinkmap))
-        if FILE.endswith('zip'):
-            File = zipopen(FILE)
-        else:
-            File = gzopen(FILE)
-
+        printnl("PLINK bim file: {0}".format(options.plinkbim))
+        File = zipopen(FILE) if FILE.endswith('zip') else gzopen(FILE)
         Line = 0
-#       csv.register_dialect('o_sep', delimiter=options.sep, quoting=csv.QUOTE_NONE)
-#       for line in csv.reader(File, 'o_sep'):
         for line in File:
             line = line.strip().split(options.sep)
             Line += 1
-            if line[0] == '':             continue
             if line[0].startswith('#'):   continue
+            if line[0] == '':             continue
 
             if options.debug:
                 printnl("Line {0}:{1}".format(Line, line))
@@ -109,11 +102,8 @@ class Plink(GWAS):
         self.sort(options)
 #       log.pop("reading mapping")
 
-        _ordered_markers = []
-        _ordered_samples = []
-        _ordered_members = []
     def member_marker(self, options):
-        AuxMFILE = input_dir(options, options.plinkmap)
+        AuxMFILE = input_dir(options, options.plinkbim)
         MFile = gzopen(AuxMFILE)
         Line = 0
 #r
@@ -133,19 +123,7 @@ class Plink(GWAS):
             self._ordered_markers.append(r)
         MFile.close()
 
-        AuxSFILE = input_dir(options, options.plinksample)
-        SFile = gzopen(AuxSFILE)
-        Line = 0
-        for line in SFile:
-            line = line.strip()
-            Line += 1
-            if line[0] == '':             continue
-            if line[0].startswith('#'):   continue
-            (rest, sample) = line.rsplit(None, 1)
-            self._ordered_samples.append(sample)
-        SFile.close()
-
-        AuxPFILE = input_dir(options, options.plinkped)
+        AuxPFILE = input_dir(options, options.plinkfam)
         PFile = gzopen(AuxPFILE)
         Line = 0
         for line in PFile:
@@ -154,7 +132,7 @@ class Plink(GWAS):
             if line[0] == '':             continue
             if line[0].startswith('#'):   continue
             (ped, per, rest) = line.split(None, 2)
-            if ped == '0': ped = per
+            self._ordered_samples.append(ped + '_' + per)
             self._ordered_members.append((ped, per))
         PFile.close()
 
@@ -164,7 +142,6 @@ class Plink(GWAS):
 
         File = io.open(FILE, mode='rb', buffering=0)
         self.member_marker(options)
-        self._process_count += 1
         Line = 0
 
         BED_HDR = "\x6c\x1b"
@@ -184,38 +161,38 @@ class Plink(GWAS):
         cnti = cnto = 0
         stime = time.time()                    # showtime
 
-        tell = 3;
+        tell = 3
         if snp_major: # original version
 #           pdb.set_trace()
-            self._all = {}
+            strides = {}
             groupl = 48 # 32
             groupL = (groupl + 3 ) & (~3)
-            self._bytes = bytearray( (groupl + 3 ) >> 2)
+            bytesread = bytearray( (groupl + 3 ) >> 2)
             for stride in range(0, memberl, groupl): # 0 32 64 .. 3124
 #               printnl("stride {0}".format(stride))
                 samples = self._ordered_samples[stride:stride+groupl] # 0:32, 32:64, 64:96
                 vals = [ [] for x in range(0, groupl) ] # 0:32, 0:32
-                File.seek(tell + stride / 4, 0) # 0 8 16 
+                File.seek(tell + stride / 4, 0) # 0 8 16
                 for r in self._ordered_markers: # 0, 1, 895103
 ##AAAA              rl = File.readinto(self._bytes) # persons 8
 ##AAAA              File.seek( (memberL-groupl) / 4, 1) # (3124-32)/4 781-8 == 773
                     snp = r[Snp.pid]
-                    self._bytes = bytearray( groupL >> 2 )
-                    self._all[snp] = self._bytes
-                    rl = File.readinto(self._bytes) # persons 8
+                    bytesread = bytearray( groupL >> 2 )
+                    strides[snp] = bytesread
+                    rl = File.readinto(bytesread) # persons 8
                     File.seek( (memberL-groupl) >> 2, 1) # (3124-32)/4 781-8 == 773
                 if options.debug:
                     printnl("1 full block read {0:.3f} sec".format(time.time()-stime))
 
                 for r in self._ordered_markers: # 0, 1, 895103
                     snp = r[Snp.pid]
-                    self._bytes = self._all[snp]
+                    bytesread = strides[snp]
                     alleles = r[Snp.ab]
                     fourpl  = (2 * alleles[0], '00', alleles, 2 * alleles[1])
 
                     for group in range(0, groupl, 4):             # 0, 4, 8, .. 32; 0   4
 #                       printnl("group {0}".format(group))
-                        by4 = self._bytes[group>>2] # 0 1 2 8; 0 1
+                        by4 = bytesread[group>>2] # 0 1 2 8; 0 1
                         for four in range(group, group+4):
 #                           printnl("four {0}".format(four))
                             if stride + four >= memberl:
@@ -234,24 +211,24 @@ class Plink(GWAS):
                     if options.debug:
                         printnl("{1} Snp.cll {0:.3f} sec".format(time.time()-btime, s))
                     self.store_sample(s, options) # 2.5
+                    self._process_count += 1
                     if options.debug:
                         printnl("{1} store {0:.3f} sec".format(time.time()-btime, s))
 
                 if options.verbose:
                     printnl("#{0:2d} Sample {1}: defined snps {2:d}; unknown snps {3:d}; {4:.3f} sec".format(self._process_count, samples, cnti, cnto, time.time()-stime))
-                self._process_count += groupl
                 cnti = cnto = 0
                 stime = time.time()
             return
 
         else: # individual major
-            self._bytes = bytearray( (markerl + 3 ) >> 2)
-            i = 0;
+            bytesread = bytearray( (markerl + 3 ) >> 2)
+            i = 0
             for Sample in self._ordered_samples:
-                rl = File.readinto(self._bytes)
+                rl = File.readinto(bytesread)
                 for i4 in range(0, markerl, 4):
-                    by4 = self._bytes[i4/4]
-                    print("{0} {1}(ex {2}) {3:x}".format(Sample, i4, rl, by4)) #r
+                    by4 = bytesread[i4/4]
+                    printnl("{0} {1}(ex {2}) {3:x}".format(Sample, i4, rl, by4)) #r
                     for i in range(i4, i4+4):
                         if i >= markerl:
                             break
@@ -270,7 +247,7 @@ class Plink(GWAS):
                         r[Snp.qul] = 0.0
                         cnti += 1
                         if r[Snp.chr] == 24:
-                            print("{0} {1} {2} {3} ".format(by, r[Snp.cll], name, r[Snp.ab])) #r
+                            printnl("{0} {1} {2} {3} ".format(by, r[Snp.cll], name, r[Snp.ab])) #r
                     printnl("")  #r
                 self.store_sample(Sample, options)
                 if options.verbose:

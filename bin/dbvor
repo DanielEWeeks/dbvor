@@ -37,11 +37,11 @@ from dbVORlib.main                import Main
 #from dbVORlib.table              import Trait
 from dbVORlib.table.allelemap     import AlleleMap
 from dbVORlib.table.createdb      import CreateDB
-from dbVORlib.table.traits        import TTrait
+from dbVORlib.table.traits        import TTrait, FAMTrait
 from dbVORlib.table.newmarkers    import NewMMarker, MissingMarker
 from dbVORlib.table.markers       import MMarker, GMIMMarker
 from dbVORlib.table.markeraliases import MarkerAlias, GMIMarkerAlias
-from dbVORlib.table.samples       import SSample
+from dbVORlib.table.samples       import SSample, FAMSample
 from dbVORlib.table.members       import MMember
 from dbVORlib.table.memberaliases import MemberAlias
 from dbVORlib.table.experiments   import DeleteExperiment, CreateExperiment, SetExperimentDate
@@ -52,7 +52,7 @@ def main():
         print "sub-commands:"
         print "\tnewmarker,", "missingmarkerinfo,", "allelemap,"
         print "\tmarkerinfo,", "markeralias,", "gmimarker,", "gmimarkeralias,", "sample,"
-        print "\ttrait,", "member,", "memberalias,"
+        print "\ttrait,", "member,", "plink", "memberalias,"
         print "\tcreate_experiment(CreateExperiment),", "set_experiment_date(SetExperimentDate),"
         print "\tdelete_experiment(DeleteExperiment),"
         print "\tactive(set_active),", "createdb,"
@@ -62,6 +62,7 @@ def main():
     sysargv = sys.argv[:]    # copy; pop is destructive
     try:
         action = sys.argv.pop(1).lower() if sys.argv else None
+        command = None
         mt     = len(sys.argv)
         if action == 'trait':
             command = Main(TTrait, action=action, cmd=cmd)
@@ -81,6 +82,16 @@ def main():
             command = Main(AlleleMap, action=action, cmd=cmd)
         elif action == 'sample':
             command = Main(SSample, action=action, cmd=cmd)
+        elif action == 'plink':
+            action = 'member'
+            command1 = Main(MMember, action=action, cmd=cmd.replace('plink', action), sub=".M")
+            command1()
+            action = 'famsample'
+            command2 = Main(FAMSample, action=action, cmd=cmd.replace('plink', action), sub=".S")
+            command2()
+            action = 'famtrait'
+            command3 = Main(FAMTrait, action=action, cmd=cmd.replace('plink', action), sub=".T")
+            command3()
         elif action == 'member':
             command = Main(MMember, action=action, cmd=cmd)
         elif action == 'memberalias':
@@ -97,14 +108,16 @@ def main():
             command = Main(CreateDB, action=action, cmd=cmd)
         else:
             raise Exception("dbVor: Unknown subcommand requested (\"{0}\").  Aborting!!".format(action))
-        if mt == 1:
-            command.hint()
-        else:
-            command()
+
+        if command is not None:
+            if mt == 1:
+                command.hint()
+            else:
+                command()
 
     except Exception, error:
         sys.argv = sysargv    # for debuggung restart
-#        raise
+#       raise
         print error
 
 #import cProfile

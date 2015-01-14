@@ -35,17 +35,17 @@ from dbVORlib.util             import printnl
 from dbVORlib.table.memtable   import MemTable
 
 
-class MMember(MemTable):
+class FAMParse(MemTable):
 
     def __init__(self, db):
-        super(MMember, self).__init__(db)
+        super(FAMParse, self).__init__(db)
         self._father = None
         self._mother = None
         self._gender = None
         self._new    = []
 
     def add_options(self, config):
-        super(MMember, self).add_options(config)
+        super(FAMParse, self).add_options(config)
 
         config.add_option("--father", action="store", type="int", default=None,
                           help="choose columns to get father string from input")
@@ -53,14 +53,18 @@ class MMember(MemTable):
                           help="choose columns to get mother string from input")
         config.add_option("--gender", action="store", type="int", default=None,
                           help="choose columns to get gender value from input")
+        config.add_option("--trait", action="store", type="int", default=None,
+                          help="choose columns to get trait value from input; named PLINKtrait")
         config.add_option("--active", action="store", type="int", default=1,
                           help="active value for member; members with 0 are ignored")
         config.add_option("--noheader", action="store", type="boolean", default=0,
                           help="ped file has no header")
 
-
     def hint(self):
-        print "\nINPUT cfg FORMAT: --pedigree=1 --person=2 --father=3 --mother=4 --gender=5 --input=..."
+        print "\nINPUT cfg FORMAT: --pedigree=1 --person=2 --father=3 --mother=4 --gender=5 --trait=6 --input=..."
+
+
+class MMember(FAMParse):
 
     def prolog(self, dbi, options):
         super(MMember, self).prolog(dbi, options)
@@ -118,12 +122,12 @@ class MMember(MemTable):
 
         self.row_util([self._project_id, father, mother, gval, options.active, self._pedigree, self._person], name, dbi, options)
 
+
     def pr_rec(self, fields, options, db=False):
         if options.verbose:
             return "father:{0[1]!r}, mother:{0[2]!r}, gender:{0[3]}".format(fields)
         else:
             return "project id:{0[0]}, father:{0[1]!r}, mother:{0[2]!r}, gender:{0[3]}, active:{0[4]}, pedigree:{0[5]!r}, person:{0[6]!r}".format(fields)
-
 
     cmds = "select projectid, father, mother, gender, active, pedigree, person from members where pedigree = ? and person = ? and projectid = ?"
     def select(self, fields):

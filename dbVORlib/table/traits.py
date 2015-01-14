@@ -35,36 +35,20 @@ import re
 from dbVORlib.util             import NoTrace, printnl, log
 
 from dbVORlib.table.memtable   import MemTable
+from dbVORlib.table.members    import FAMParse
 
 
-class TTrait(MemTable):
+class PreTrait(MemTable):
 
     def __init__(self, db):
-        super(TTrait, self).__init__(db)
+        super(PreTrait, self).__init__(db)
         self._trait     = None
         self._ttype     = None
         self._traitmap  = {}
         self._traitstat = {}
 
-    def add_options(self, config):
-        super(TTrait, self).add_options(config)
-
-        config.add_option("--columns", action="append", type="int", default=[],
-                          help="choose columns to get from input")
-        config.add_option("--titles", action="append", default=[],
-                          help="database title for trait columns")
-        config.add_option("--types", action="append", default=[],
-                          help="type for trait columns")
-        config.add_option("--record", action="replay",
-                          default=['columns', 'titles', 'types'],
-                          help="spread data out to column, titles, type")
-        config.add_option("--stat", action="store_true", default=False,
-                          help="statistics for trait columns")
-        config.add_option("--nostat", action="store_true", default=False,
-                          help="no statistics for trait columns")
-
     def prolog(self, dbi, options):
-        super(TTrait, self).prolog(dbi, options)
+        super(PreTrait, self).prolog(dbi, options)
 
         if options.titles and len(options.columns) != len(options.titles):
             raise NoTrace("\n!! YOU MUST have the same number of titles as columns !!")
@@ -75,7 +59,7 @@ class TTrait(MemTable):
         return self.insert_many(self.cmdi, self.fmti.format(options.project_id), options)
 
     def epilog(self, dbi, options):
-        super(TTrait, self).epilog(dbi, options)
+        super(PreTrait, self).epilog(dbi, options)
         if options.stat or not options.nostat:
             cnttrait = 0
 #           for trait, value_cnt in self._traitstat.iteritems():
@@ -118,7 +102,10 @@ class TTrait(MemTable):
         log.pop(traitrec[1])
 
     def header(self, File, dbi, options):
-        header = super(TTrait, self).header(File, dbi, options)
+        if File:
+            header = super(PreTrait, self).header(File, dbi, options)
+        else:
+            header = [ ]
 
         for i, column in enumerate(options.columns):
             title = options.titles[i] if i < len(options.titles) else None
@@ -144,7 +131,7 @@ class TTrait(MemTable):
                 self._traitstat[trait_id] = {}
 
     def do_row(self, fields, dbi, options):
-        super(TTrait, self).do_row(fields, dbi, options)
+        super(PreTrait, self).do_row(fields, dbi, options)
 
         self._member = self._member_.member(self._pedigree, self._person, options, self.pr_context)
         if self._member is None:
@@ -158,6 +145,8 @@ class TTrait(MemTable):
                 self.pr_context("too few columns({0:d}) on this row to extract column {1:d}".format(len(fields), column+self.ORIGIN), tag='Columns')
                 continue
             field       = fields[column]
+            if field == options.missing_phenotype:
+                field = '0'
             self.row_util([self._member, trait] + [field], name, dbi, options)
             if options.stat or not options.nostat:
                 if field not in self._traitstat[trait]: self._traitstat[trait][field] = 0
@@ -222,3 +211,48 @@ class TTrait(MemTable):
                 options.error += 1
                 return False
         return True
+
+class TTrait(PreTrait):
+
+    def add_options(self, config):
+        super(TTrait, self).add_options(config)
+
+        config.add_option("--columns", action="append", type="int", default=[],
+                          help="choose columns to get from input")
+        config.add_option("--titles", action="append", default=[],
+                          help="database title for trait columns")
+        config.add_option("--types", action="append", default=[],
+                          help="type for trait columns")
+        config.add_option("--record", action="replay",
+                          default=['columns', 'titles', 'types'],
+                          help="spread data out to column, titles, type")
+        config.add_option("--stat", action="store_true", default=False,
+                          help="statistics for trait columns")
+        config.add_option("--nostat", action="store_true", default=False,
+                          help="no statistics for trait columns")
+
+class FAMTrait(FAMParse, PreTrait):
+
+    def add_options(self, config):
+        super(FAMTrait, self).add_options(config)
+
+        config.add_option("--missing_phenotype", action="store", default='-9',
+                          help="default value to indicate missing phenotype")
+        config.add_option("--default_trait_type", action="store", default='A',
+                          help="type of default trait (col 6): A or T")
+        config.add_option("--default_trait_name", action="store", default='PLINKTrait',
+                          help="name for default trait (col 6) default: PLINKTrait")
+
+        config.add_option("--stat", action="store_true", default=False,
+                          help="statistics for trait columns")
+        config.add_option("--nostat", action="store_true", default=False,
+                          help="no statistics for trait columns")
+
+    def prolog(self, dbi, options):
+        options.columns = [ options.trait ]
+        options.titles =  [ options.default_trait_name ]
+        options.types  =  [ options.default_trait_type ]
+        super(FAMTrait, self).prolog(dbi, options)
+
+    def header(self, File, dbi, options):
+        super(FAMTrait, self).header(None, dbi, options)

@@ -117,13 +117,11 @@ class DBTable(Validate):
             File = gzopen(FILE)
 
         log.push(self.tags)
+        self._line_no = 0
         doHeader = getattr(self, 'header', None)
         if doHeader:
-            self._line_no = 1
             doHeader(File, dbi, options)
             log.endheader()
-        else:
-            self._line_no = 0
 
         for self._line_no, self._line, fields in read_fields(FILE, File=File, cnt=self._line_no, sep=options.sep, field_cnt=self._fields):
 

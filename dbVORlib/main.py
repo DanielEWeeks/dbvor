@@ -41,7 +41,7 @@ DBVOR_VERSION = "1.01"
 
 class Main(object):
     TimeFmt = "%m/%d/%Y %H:%M:%S"
-    def __init__(self, Task, action=None, cmd=None):
+    def __init__(self, Task, action=None, cmd=None, sub=None):
         self.check_version()
 
         if action:
@@ -59,7 +59,7 @@ class Main(object):
         self._Log      = None      # pylint forward reference
         self._LogName  = None      # pylint forward reference
         self._cmd      = cmd       # pylint forward reference
-
+        self._sub      = sub
 
         config.add_option("--config", action="store", type="string",
                           help="configuration file; default: None")
@@ -229,7 +229,7 @@ class Main(object):
     def log_open(self, options):
         directory, logname, expr = options.dir, options.log, getattr(options, 'cfgroot', None)
         if logname != '':
-            FILE = directory + logname
+            FILE = directory + logname.replace('%', self._sub if self._sub else '')
             options.logroot = FILE
             self._LogName = FILE
             return file(FILE, "w")
@@ -237,6 +237,8 @@ class Main(object):
 #       z = time.strftime("_%Y%m%d_%H:%M.log.txt")    # sigh ...
         z = time.strftime("_%Y%m%d_%H_%M_%S")
         FILE = directory + prefix + z
+        if self._sub:
+            FILE += self._sub
         options.logroot = FILE
         FILE += ".log.txt"
         self._LogName = FILE
@@ -263,3 +265,4 @@ class Main(object):
             printnl("\nFAILURE: {0:d} Errors, dbVOR version {1}".format(options.error, DBVOR_VERSION), tag=True)
         printnl("\nEND {0}, DURATION {1:.3f} sec".format(time.strftime(self.TimeFmt), time.time()-self._Time), tag=True)
         self._Log.close()
+        logs_set()
