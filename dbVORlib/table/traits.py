@@ -223,6 +223,8 @@ class TTrait(PreTrait):
                           help="database title for trait columns")
         config.add_option("--types", action="append", default=[],
                           help="type for trait columns")
+        config.add_option("--missing_phenotype", action="store", default='-9',
+                          help="default value to indicate missing phenotype")
         config.add_option("--record", action="replay",
                           default=['columns', 'titles', 'types'],
                           help="spread data out to column, titles, type")
