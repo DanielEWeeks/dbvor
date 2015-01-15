@@ -5346,7 +5346,7 @@ ARGUMENTS
 
 \begin_layout Quote
 \begin_inset Tabular
-<lyxtabular version="3" rows="7" columns="2">
+<lyxtabular version="3" rows="8" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
 <column alignment="left" valignment="top" width="1.2in">
 <column alignment="left" valignment="top" width="4.6in">
@@ -5566,6 +5566,45 @@ column number
 mother
 \series default
  field.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-noheader
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+(boolean) indicates that the input file does not have a header line
+\emph on
+.
+ If unspecified, use default value False.
 \end_layout
 
 \end_inset
@@ -6102,6 +6141,716 @@ column number
 \emph default
 \noun default
  of marker name in the input file
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+dbvor plink
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+dbvor plink
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This program reads a PLINK .fam
+\emph on
+ 
+\emph default
+file
+\emph on
+ 
+\emph default
+and loads the pedigree and person data including the father, mother, and
+ gender for a list of people into the Member table.
+ Then it reprocesses the same data to populate the Sample table.
+ Finally, if a trait column is available, these data are used to create
+ an entry in the Trait table for each person.
+\end_layout
+
+\begin_layout Subsubsection
+NAME
+\end_layout
+
+\begin_layout Quote
+
+\series bold
+dbvor plink - 
+\series default
+loads pedigree data, sample data, and trait data from PLINK 
+\emph on
+.fam
+\emph default
+ file
+\end_layout
+
+\begin_layout Subsubsection
+SYNOPSIS
+\end_layout
+
+\begin_layout Quote
+dbvor plink
+\emph on
+ {ConfigFile.cfg and/or arguments}
+\end_layout
+
+\begin_layout Subsubsection
+ARGUMENTS
+\end_layout
+
+\begin_layout Quote
+\begin_inset Tabular
+<lyxtabular version="3" rows="9" columns="2">
+<features rotate="0" islongtable="true" longtabularalignment="center">
+<column alignment="left" valignment="top" width="1.2in">
+<column alignment="left" valignment="top" width="4.6in">
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-active
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+(int) 
+\series bold
+active
+\series default
+ flag value to store in database for this entry
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-gender
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the gender field (optional).
+ If unspecified, use default value of the database 
+\series bold
+gender
+\series default
+ field.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-input
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+the input file
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-father
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the father field (optional).
+ If unspecified, use default value of the database 
+\series bold
+father
+\series default
+ field.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-mother
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the mother field (optional).
+ If unspecified, use default value of the database 
+\series bold
+mother
+\series default
+ field.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-noheader
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+(boolean) indicates that the input file does not have a header line
+\emph on
+.
+ If unspecified, use default value False.
+
+\series bold
+\emph default
+ NOTE: This argument should always be TRUE for .fam files.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-pedigree
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the pedigree field
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-person
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the person field
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-trait
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the trait field 
+\emph on
+(optional
+\emph default
+).
+ This argument causes the indicated column to be loaded into the Trait table
+ of 
+\series bold
+dbvor
+\series default
+.
+ 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection
+ADDITIONAL TRAIT ARGUMENTS
+\end_layout
+
+\begin_layout Standard
+If a 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-trait
+\series default
+\emph on
+ 
+\emph default
+column is specified, the additional arguments below may be added:
+\end_layout
+
+\begin_layout Quote
+\begin_inset Tabular
+<lyxtabular version="3" rows="5" columns="2">
+<features rotate="0" islongtable="true" longtabularalignment="center">
+<column alignment="left" valignment="top" width="1.75in">
+<column alignment="left" valignment="top" width="4.6in">
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang american
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-missing_phenotype
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang american
+trait value that indicates the trait is missing (default -9 or 0)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang american
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-default_trait_type
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang american
+type to use for trait column (default 'A' (for affection status); use 'T'
+ for quantitative value)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang american
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-default_trait_name
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang american
+name to use for trait column (default 'PLINKTrait')
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang american
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-stat
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang american
+generate statistics for the trait
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\lang american
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-nostat
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\lang american
+do not generate statistics for the trait
 \end_layout
 
 \end_inset
@@ -11325,6 +12074,987 @@ ilmn (This constant is required.)
 
 \begin_layout Verse
 \begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Genok
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+genok
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Processing a GWAS format file requires two steps.
+ The first step builds an index that will provide an offset, block number,
+ and chromosome for every marker.
+ This step is invoked by supplying the argument, 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-make-snps
+\series default
+, to the 
+\series bold
+genok 
+\series default
+command.
+ The second step reads all the genotypes and places the allele data for
+ each marker into the appropriate block and offset.
+\end_layout
+
+\begin_layout Subsubsection
+NAME
+\end_layout
+
+\begin_layout Quote
+
+\series bold
+genok -
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-make-snps -
+\series default
+ load marker names and marker position data
+\end_layout
+
+\begin_layout Quote
+
+\series bold
+genok -
+\series default
+ load genotype data
+\end_layout
+
+\begin_layout Subsubsection
+SYNOPSIS
+\end_layout
+
+\begin_layout Quote
+genok -
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-make-snps 
+\emph on
+{ConfigFile.cfg and/or arguments}
+\end_layout
+
+\begin_layout Quote
+genok 
+\emph on
+{ConfigFile.cfg and/or arguments}
+\end_layout
+
+\begin_layout Subsubsection
+ARGUMENTS
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+genok -
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-make-snps 
+\series default
+program invocation indicates how to find the marker information in the 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-plinkbim
+\series default
+ file.
+ 
+\end_layout
+
+\begin_layout Paragraph
+make-snps marker data
+\end_layout
+
+\begin_layout Quote
+\begin_inset Tabular
+<lyxtabular version="3" rows="10" columns="2">
+<features rotate="0" islongtable="true" longtabularalignment="center">
+<column alignment="left" valignment="top" width="1.5in">
+<column alignment="left" valignment="top" width="4.3in">
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-active ????
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+(int) value for 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-active
+\series default
+ field of each marker record
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-build
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+build id to use in marker_info table for markers.
+ If 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-build
+\series default
+ is present, the available chromosome and position data will be copied from
+ the 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-ilmnmap
+\series default
+ file into the marker_info table.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-experiment
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+experiment name 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-inputdir
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+directory containing the 
+\emph on
+.bim
+\emph default
+ file
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-make-snps
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+(present/true) (No value should be specified.)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-plinkbim
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+the name of the input 
+\emph on
+.bim
+\emph default
+ file
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-project
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+project name
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-snp_db_output
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+(boolean) True (
+\series bold
+True must be specified
+\series default
+.) The SNP to block index should be written to the database.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\emph on
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-snp_file_output
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+file name to store SNP to block index into for debugging.
+ If this argument is not present, the index is not written.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-technology
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+technology name
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Paragraph
+genotype data
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+genok 
+\series default
+program will read all the genotype data from the 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-input bed
+\series default
+ file and load it into the GWAS blocks.
+\end_layout
+
+\begin_layout Quote
+\begin_inset Tabular
+<lyxtabular version="3" rows="9" columns="2">
+<features rotate="0" islongtable="true" longtabularalignment="center">
+<column alignment="left" valignment="top" width="1.5in">
+<column alignment="left" valignment="top" width="4.3in">
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-db_output
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+(present/true) 
+\series bold
+required to be set.
+
+\series default
+ This value indicates that the genotype data blocks should be written to
+ the database.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-experiment
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+experiment name 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-inputdir
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+the directory for the PLINK 
+\emph on
+.bed
+\emph default
+, 
+\emph on
+.fam
+\emph default
+, and 
+\emph on
+.bim
+\emph default
+ files.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-input
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+the name of the input 
+\emph on
+.bed
+\emph default
+ file
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-plinkfam
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+the name of the input 
+\emph on
+.fam
+\emph default
+ file
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-plinkbim
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+the name of the input 
+\emph on
+.bim
+\emph default
+ file
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-project
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+project name
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-snp_db_input
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+(present/true) 
+\series bold
+required to be set
+\series default
+.
+ This value indicates that the assay to block/offset mapping should be read
+ from the database.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-technology
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+technology name
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
 \end_inset
 
 
