@@ -6199,7 +6199,7 @@ NAME
 \series bold
 dbvor plink - 
 \series default
-loads pedigree data, sample data, and trait data from PLINK 
+loads pedigree data, sample data, and trait data from a PLINK 
 \emph on
 .fam
 \emph default
@@ -6656,7 +6656,7 @@ status collapsed
 \emph on
  
 \emph default
-column is specified, the additional arguments below may be added:
+column is specified, the additional arguments below may be supplied:
 \end_layout
 
 \begin_layout Quote
@@ -6697,7 +6697,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \lang american
-trait value that indicates the trait is missing (default -9 or 0)
+a trait value that indicates the trait is missing (default -9 or 0)
 \end_layout
 
 \end_inset
@@ -6735,8 +6735,8 @@ status collapsed
 \begin_layout Plain Layout
 
 \lang american
-type to use for trait column (default 'A' (for affection status); use 'T'
- for quantitative value)
+a type to use for trait column (default 'A' (for affection status); use
+ 'T' for quantitative value)
 \end_layout
 
 \end_inset
@@ -6812,7 +6812,7 @@ status collapsed
 \begin_layout Plain Layout
 
 \lang american
-generate statistics for the trait
+generate statistics for the trait: show values and counts
 \end_layout
 
 \end_inset
@@ -12094,7 +12094,7 @@ genok
 \end_layout
 
 \begin_layout Standard
-Processing a GWAS format file requires two steps.
+Processing GWAS PLINK binary data requires two steps.
  The first step builds an index that will provide an offset, block number,
  and chromosome for every marker.
  This step is invoked by supplying the argument, 
@@ -12119,8 +12119,12 @@ status collapsed
 genok 
 \series default
 command.
- The second step reads all the genotypes and places the allele data for
- each marker into the appropriate block and offset.
+ The second step reads all the genotypes from the 
+\emph on
+.bed
+\emph default
+ file and places the allele data for each marker into the appropriate block
+ and offset.
 \end_layout
 
 \begin_layout Subsubsection
@@ -12207,7 +12211,7 @@ status collapsed
 
 -make-snps 
 \series default
-program invocation indicates how to find the marker information in the 
+program invocation processes the marker information in the 
 \series bold
 -
 \begin_inset ERT
@@ -12258,7 +12262,7 @@ status collapsed
 
 \end_inset
 
--active ????
+-active
 \end_layout
 
 \end_inset
@@ -12284,7 +12288,7 @@ status collapsed
 
 -active
 \series default
- field of each marker record
+ field of each marker block
 \end_layout
 
 \end_inset
@@ -12356,7 +12360,7 @@ status collapsed
 
 \end_inset
 
--ilmnmap
+-plinkbim
 \series default
  file into the marker_info table.
 \end_layout
@@ -12619,7 +12623,7 @@ status collapsed
 
 \emph on
 file name to store SNP to block index into for debugging.
- If this argument is not present, the index is not written.
+ If this argument is not present, the block index is not written.
 \end_layout
 
 \end_inset
@@ -12676,7 +12680,25 @@ genotype data
 \series bold
 genok 
 \series default
-program will read all the genotype data from the 
+program will read all the genotype data from the PLINK 
+\series bold
+bed
+\series default
+ file and load it into the GWAS blocks.
+\end_layout
+
+\begin_layout Quote
+\begin_inset Tabular
+<lyxtabular version="3" rows="10" columns="2">
+<features rotate="0" islongtable="true" longtabularalignment="center">
+<column alignment="left" valignment="top" width="1.5in">
+<column alignment="left" valignment="top" width="4.3in">
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
 \series bold
 -
 \begin_inset ERT
@@ -12691,17 +12713,38 @@ status collapsed
 
 \end_inset
 
--input bed
-\series default
- file and load it into the GWAS blocks.
+-active
 \end_layout
 
-\begin_layout Quote
-\begin_inset Tabular
-<lyxtabular version="3" rows="9" columns="2">
-<features rotate="0" islongtable="true" longtabularalignment="center">
-<column alignment="left" valignment="top" width="1.5in">
-<column alignment="left" valignment="top" width="4.3in">
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+(int) value for 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-active
+\series default
+ field of each data block
+\end_layout
+
+\end_inset
+</cell>
+</row>
 <row interlinespace="10pt">
 <cell alignment="center" valignment="top" usebox="none">
 \begin_inset Text
@@ -13011,8 +13054,8 @@ status collapsed
 required to be set
 \series default
 .
- This value indicates that the assay to block/offset mapping should be read
- from the database.
+ This value indicates that the block/offset mapping should be read from
+ the database.
 \end_layout
 
 \end_inset

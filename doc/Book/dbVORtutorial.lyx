@@ -20736,7 +20736,7 @@ reference "sub:db-spec"
  A small Affymetrix GWAS with 11457 markers measured on 1673 samples representin
 g 19 million person/marker records loads in 1 hour and 25 minutes
 \begin_inset Foot
-status open
+status collapsed
 
 \begin_layout Plain Layout
 The measurements were performed on an iMac with a 3.33Ghz Intel Core 2 Duo
@@ -20793,13 +20793,14 @@ reference "sub:GWAS-Example"
 
 \end_inset
 
-), we show the steps to load Illumina data (or Affymetrix data) into 
+), we show the steps to load Illumina data (and/or Affymetrix data) into
+ 
 \series bold
 dbVOR
 \series default
- and illustrate them with real Illumina data.
- We will introduce two new processing steps to define samples and to define
- blocks of markers.
+ and illustrate the process with real Illumina data.
+ We introduce two new processing steps to define samples and to define blocks
+ of markers for GWAS DATA.
  Next, we show an alternative mechanism for loading Affymetrix data.
  Finally, we show how to load PLINK data into the GWAS 
 \series bold
@@ -20826,8 +20827,8 @@ http://pngu.mgh.harvard.edu/~purcell/plink/
 
  is a very popular program for filtering, analyzing, and processing large
  scale genomic data.
- It supports several data formats; in particular, it has a binary format
- that provides a very succinct way to store and share data.
+ It supports several data formats; of note, it has a binary format that
+ provides a very succinct way to store and share genotype data.
  We support the PLINK binary format only.
  PLINK can easily convert any of its other data formats to binary format.
 \end_layout
@@ -26723,7 +26724,18 @@ name "sub:Plink-Bed-Data"
 \end_layout
 
 \begin_layout Standard
-The PLINK binary data representation is composed of three files: a 
+The PLINK binary data representation (
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+http://pngu.mgh.harvard.edu/~purcell/plink/data.shtml#bed
+\end_layout
+
+\end_inset
+
+) is composed of three files: a 
 \begin_inset Quotes sld
 \end_inset
 
@@ -26739,8 +26751,8 @@ fam
 \emph on
 .fam
 \emph default
-) which describes the pedigree (family, person, father, mother, gender,
- trait/case/control), a 
+) which defines the pedigree (family, person, father, mother, gender, trait/case
+/control), a 
 \begin_inset Quotes sld
 \end_inset
 
@@ -26772,7 +26784,7 @@ bed
 \emph on
 .bed
 \emph default
-) which contains the genotype data.
+) which contains the genotype data in a compressed format.
  (Technically, there are two different internal organizations to the 
 \series bold
 bed
@@ -26781,16 +26793,16 @@ bed
 \end_layout
 
 \begin_layout Standard
-As we have shown in the Illumina example (
+As we did in the Illumina example (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:GWAS-Prerequisites"
 
 \end_inset
 
-), we need to define the members and samples.
+), we need to define the members and samples from the PLINK information.
  Unfortunately, in the PLINK data representation, there is no place to store
- the plate, well, and miscellaneous data.
+ the plate, the well, and miscellaneous data.
  Rather than, again, manually creating an ad hoc sample file (See Create
  Samples for Example [Section 
 \begin_inset CommandInset ref
@@ -26804,6 +26816,7 @@ reference "sub:Create-Samples-for"
 fam
 \series default
  file.
+ We also gather trait information from this file.
 \end_layout
 
 \begin_layout Subsubsection
@@ -26815,10 +26828,10 @@ The PLINK
 \emph on
 .fam
 \emph default
- file contains the family, person, father, mother, gender, and a final column
- that can be a trait or a case/control indicator.
- All the fields do not have to be present but they will appear in the order
- shown when they exist.
+ file can contain the family, person, father, mother, gender, and a final
+ column that can be a trait or a case/control indicator.
+ All the fields do not have to be present but they appear in the order shown
+ when they exist.
  The 
 \series bold
 dbvor
@@ -26856,7 +26869,20 @@ reference "sub:Trait-Data"
 \end_layout
 
 \begin_layout Standard
-Then let us type on the command line:
+To be concrete we will assume the three PLINK files are named: 
+\emph on
+myplink.fam
+\emph default
+, 
+\emph on
+myplink.bim
+\emph default
+ and 
+\emph on
+myplink.bed
+\emph default
+.
+ So let us type on the command line:
 \begin_inset Index idx
 status open
 
@@ -27042,7 +27068,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-directory for everything
+directory for inputs and outputs
 \end_layout
 
 \end_inset
@@ -27324,7 +27350,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-active value to store with member (default 1)
+active value to store with member data (default 1)
 \end_layout
 
 \end_inset
@@ -27381,7 +27407,11 @@ If the
 \series bold
 parents
 \series default
- or 
+, 
+\series bold
+gender
+\series default
+, or 
 \series bold
 trait
 \series default
@@ -27427,7 +27457,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-trait value that indicates the trait is missing (default -9 or 0)
+a trait value that indicates the trait is missing (default -9 or 0)
 \end_layout
 
 \end_inset
@@ -27462,8 +27492,8 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-type to use for trait column (default 'A' (for affection status); use 'T'
- for quantitative value)
+type to use for the trait column (default 'A' (for affection status); use
+ 'T' for quantitative values)
 \end_layout
 
 \end_inset
@@ -27498,7 +27528,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-name to use for trait column (default 'PLINKTrait')
+name to use for the trait column (default 'PLINKTrait')
 \end_layout
 
 \end_inset
@@ -27533,7 +27563,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-generate statistics for the trait
+generate statistics for the trait: values and counts
 \end_layout
 
 \end_inset
@@ -27584,14 +27614,14 @@ do not generate statistics for the trait
 \begin_layout Standard
 We label the first column of the input file: column 1 and subsequent columns
  are assigned consecutive integer values.
- Thus the 
+ Thus a 
 \series bold
 \emph on
 Members.cfg
 \series default
  
 \emph default
-file will look like:
+file might look like:
 \end_layout
 
 \begin_layout Quotation
@@ -27622,6 +27652,11 @@ dir:         .
 \begin_layout Plain Layout
 
 input:    myplink.fam
+\end_layout
+
+\begin_layout Plain Layout
+
+log:      myplink.Members%.log.txt
 \end_layout
 
 \begin_layout Plain Layout
@@ -27686,15 +27721,15 @@ dbvor famsample
 dbvor famtrait
 \series default
 ).
- Each of these programs generates the expected 
+ Each of these three programs generates the standard 
 \series bold
 dbvor
 \series default
- program output on the console and into a log file.
- It is very possible that each of the three logfiles will have the same
+ program output on the console and in log files.
+ It is very possible that each of the three log files will have the same
  name and hence overwrite each other.
  This problem is mitigated by adding a trailing .M, .S, or .T, respectively,
- to the time stamp in the log name.
+ after the time stamp in the log name.
  If the log name is user specified, a 
 \begin_inset Quotes sld
 \end_inset
@@ -27703,7 +27738,8 @@ dbvor
 \begin_inset Quotes srd
 \end_inset
 
- in the name will be replaced by the indicator characters.
+ in the name will be replaced by the indicator character as each subprogram
+ is run.
 \end_layout
 
 \begin_layout Subsubsection
@@ -27716,7 +27752,7 @@ The PLINK
 .bim
 \emph default
  file contains the name, chromosome, position and two alleles for each marker.
- (Note: the PLINK binary representation can only contain bialleleic markers.)
+ (Note: the PLINK binary representation can only contain biallelic markers.)
  The field layout is specified by PLINK and is fixed.
  All the flexibility that was necessary for Illumina markers (Section Simple
  GWAS Markers 
@@ -28052,7 +28088,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the working directory
+the working directory for most input and all output
 \end_layout
 
 \end_inset
@@ -28314,7 +28350,7 @@ plinkbim:    myplink.bim
 \end_layout
 
 \begin_layout Subsubsection
-PLINK BED GWAS DATA
+PLINK BED GWAS GENOTYPE DATA
 \end_layout
 
 \begin_layout Standard
@@ -28565,7 +28601,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-directory for everything but the input file
+directory for everything but the input files
 \end_layout
 
 \end_inset
@@ -28600,24 +28636,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the directory for the 
-\series bold
--
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--input
-\series default
- file
+the directory for the PLINK BED inputsfiles
 \end_layout
 
 \end_inset
@@ -28786,7 +28805,7 @@ status collapsed
 \emph on
 .bed
 \emph default
- data file (and other PLINK files) is located.
+ data file and other PLINK files are located.
  The 
 \emph on
 .bim
@@ -28804,12 +28823,12 @@ status collapsed
 \emph on
 .bed
 \emph default
- file.
+ file (or possibly the transpose).
 \end_layout
 
 \begin_layout Standard
 The example of a configuration file, shown below, is rather similar to that
- above:
+ just given above:
 \end_layout
 
 \begin_layout Quotation
