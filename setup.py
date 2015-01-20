@@ -69,7 +69,7 @@ else:
 }
 
 setup(
-    name             = 'dbVOR',
+    name             = 'dbvor',
     version          = '1.00',
     description      = 'dbVOR',
     long_description = """dbVOR: A database system for importing pedigree, phenotype and genotype data and exporting selected subsets.""",
@@ -92,7 +92,7 @@ setup(
     include_package_data = True,
     package_data         = {'' : ['doc/*/*.{pdf,jpg,png}', 'sql/*']},
 #   package_data        = {'dbVORlib' : ['*.BAK']}, # this atleast works; does what it says
-    data_files           = [('', ['README.md', 'LicenseDbVOR.txt', 'LicenseGNUGplv3.txt'])],
+#   data_files           = [('', ['README.md', 'LicenseDbVOR.txt', 'LicenseGNUGplv3.txt'])],
 
     license          = 'GPLv3+',
 

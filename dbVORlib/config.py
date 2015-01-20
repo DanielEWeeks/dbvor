@@ -124,7 +124,7 @@ class Config(object):
 #6/1        if oops and not self._check_home_dir:    raise Exception, oops
             if oops and not self._check_home_dir:
                 self.help()
-                raise NoTrace(oops)
+                raise NoTrace(oops if FILE != 'No.cfg' else '')
 
         self.source_files(options)
         self.merge_options(options)

@@ -49,13 +49,14 @@ from dbVORlib.table.active        import Active
 
 def main():
     if len(sys.argv) == 1 or (len(sys.argv) == 2 and sys.argv[1].lower() in ('help', '--help', '-h')):
-        print "sub-commands:"
+        print "subcommands:"
         print "\tnewmarker,", "missingmarkerinfo,", "allelemap,"
         print "\tmarkerinfo,", "markeralias,", "gmimarker,", "gmimarkeralias,", "sample,"
         print "\ttrait,", "member,", "plink", "memberalias,"
         print "\tcreate_experiment(CreateExperiment),", "set_experiment_date(SetExperimentDate),"
         print "\tdelete_experiment(DeleteExperiment),"
         print "\tactive(set_active),", "createdb,"
+        print "\ntype \"dbvor <subcommand> -h\" for more information about each subcommand."
         sys.exit(0)
 
     cmd = " ".join(sys.argv)
