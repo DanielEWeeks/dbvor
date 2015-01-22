@@ -139,8 +139,9 @@ class NotePgm(Note):
     NO_DIR = True
 
     def hint(self):
-        print "dump database: --list, --view, or --fetch (with keyword/comment/file/date{le,ge}/time{le,ge} fetch modes)"
-        print "store options: --keywords(k), --comment(c), --file(f), --storefile(s), --note, --text, --date"
+        print "dump database: --list, --view, or --fetch"
+        print "\t\twith selector: --keyword, --comment, --file, --date{le,ge}, or --time{le,ge}"
+        print "store metadata: --keywords(k), --comment(c), --file(f), --storefile(s), --note, --text, --date"
         print "administrative commands: --delete, --drop, or --create"
 
     def add_options(self, config):
