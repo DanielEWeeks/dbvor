@@ -122,7 +122,7 @@ class Config(object):
 
             oops = self.read(FILE)
 #6/1        if oops and not self._check_home_dir:    raise Exception, oops
-            if oops and not self._check_home_dir:
+            if oops and not options.version and not self._check_home_dir:
                 self.help()
                 raise NoTrace(oops if FILE != 'No.cfg' else '')
 

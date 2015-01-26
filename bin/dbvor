@@ -33,7 +33,7 @@
 
 import sys
 
-from dbVORlib.main                import Main
+from dbVORlib.main                import Main, Version
 #from dbVORlib.table              import Trait
 from dbVORlib.table.allelemap     import AlleleMap
 from dbVORlib.table.createdb      import CreateDB
@@ -55,7 +55,7 @@ def main():
         print "\ttrait,", "member,", "plink", "memberalias,"
         print "\tcreate_experiment(CreateExperiment),", "set_experiment_date(SetExperimentDate),"
         print "\tdelete_experiment(DeleteExperiment),"
-        print "\tactive(set_active),", "createdb,"
+        print "\tactive(set_active),", "createdb,", "version"
         print "\ntype \"dbvor <subcommand> -h\" for more information about each subcommand."
         sys.exit(0)
 
@@ -107,6 +107,10 @@ def main():
             command = Main(Active, action=action, cmd=cmd)
         elif action in ('createdb'):
             command = Main(CreateDB, action=action, cmd=cmd)
+        elif action in ('version', '--version'):
+            command = Version()
+            command.pr()
+            command = None
         else:
             raise Exception("dbVor: Unknown subcommand requested (\"{0}\").  Aborting!!".format(action))
 
