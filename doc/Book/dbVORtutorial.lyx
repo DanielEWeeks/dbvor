@@ -219,7 +219,7 @@ status open
 
 \begin_layout Plain Layout
 
-http://watson.hgen.pitt.edu/register/docs/dbvor.html
+https://watson.hgen.pitt.edu/register/docs/dbvor.html
 \end_layout
 
 \end_inset
@@ -315,7 +315,7 @@ status open
 
 \begin_layout Plain Layout
 
-http://watson.hgen.pitt.edu/register/docs/dbvor.html
+https://watson.hgen.pitt.edu/register/docs/dbvor.html
 \end_layout
 
 \end_inset
@@ -489,7 +489,18 @@ Python
 
 \begin_layout Plain Layout
 Python is one of several popular interpreted object oriented languages.
- See http://www.python.org/download/ You must use Python version 2.6 or 2.7.
+ See 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+http://www.python.org/download/
+\end_layout
+
+\end_inset
+
+ You must use Python version 2.6 or 2.7.
  We have not transitioned all of dbVOR to the Python 3.x series yet.
 \end_layout
 
@@ -511,7 +522,18 @@ MySQL
 
 \begin_layout Plain Layout
 MySQL is a popular open source database package.
- See http://www.mysql.com/downloads/mysql.
+ See 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+http://www.mysql.com/downloads/mysql
+\end_layout
+
+\end_inset
+
+.
  We assume that you have created a database and also established a root
  password for the database.
 \end_layout
@@ -551,14 +573,34 @@ pip install MySQL-python
 \end_layout
 
 \begin_layout Plain Layout
-In necessary, you can load the installer from https://pip.pypa.io/en/latest/instal
-ling.html.
+In necessary, you can load the installer from 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+https://pip.pypa.io/en/latest/installing.html
+\end_layout
+
+\end_inset
+
+.
  
 \end_layout
 
 \begin_layout Plain Layout
-For more information about the MySQLdb software, see http://sourceforge.net/proje
-cts/mysql-python/, click download and read the README in the 
+For more information about the MySQLdb software, see 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+http://sourceforge.net/projects/mysql-python/
+\end_layout
+
+\end_inset
+
+, click download and read the README in the 
 \begin_inset Quotes eld
 \end_inset
 
@@ -588,7 +630,18 @@ GMI
 
 \begin_layout Plain Layout
 This program fetches position and chromosome information for SNPs.
- See http://watson.hgen.pitt.edu/register/.
+ See 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+https://watson.hgen.pitt.edu/register/
+\end_layout
+
+\end_inset
+
+.
  Click 
 \begin_inset Quotes eld
 \end_inset
@@ -646,7 +699,7 @@ status open
 
 \begin_layout Plain Layout
 
-http://watson.hgen.pitt.edu/register/
+https://watson.hgen.pitt.edu/register/
 \end_layout
 
 \end_inset
@@ -674,7 +727,7 @@ Install prerequisites
 \end_layout
 
 \begin_layout Standard
-First install all of the prerequisites as listed in Section 
+First install all of the prerequisites as listed in above Section 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Prerequisites"
@@ -695,7 +748,7 @@ status open
 
 \begin_layout Plain Layout
 
-http://watson.hgen.pitt.edu/register/
+https://watson.hgen.pitt.edu/register/
 \end_layout
 
 \end_inset
@@ -908,6 +961,24 @@ reference "tab:Programs-add-genotype-data"
 
  give an overview of some of the programs that are used to populate the
  database tables.
+ Note that there are two ways of storing data in dbVOR: the first is best
+ for storing targetted small-scale data, while the second is best for storing
+ genome-wide scale data.
+ The Tutorial in Chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Tutorial"
+
+\end_inset
+
+ initially focusses on how to enter small-scale data, while Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Genome-wide-data"
+
+\end_inset
+
+ describes how to enter and store genome-wide data.
 \end_layout
 
 \begin_layout Section
@@ -954,7 +1025,7 @@ status open
 
 \begin_layout Plain Layout
 
-http://watson.hgen.pitt.edu
+https://watson.hgen.pitt.edu
 \end_layout
 
 \end_inset
@@ -1101,7 +1172,7 @@ status open
 
 \begin_layout Plain Layout
 
-http://watson.hgen.pitt.edu
+https://watson.hgen.pitt.edu
 \end_layout
 
 \end_inset
@@ -5499,7 +5570,7 @@ log
 \end_layout
 
 \begin_layout Subsection
-Adding Marker Data using geno
+Adding targeted marker data using geno
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:db-spec"
@@ -6689,7 +6760,17 @@ plink
 status collapsed
 
 \begin_layout Plain Layout
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
 http://pngu.mgh.harvard.edu/~purcell/plink/index.shtml
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -6708,11 +6789,31 @@ mega2
 status collapsed
 
 \begin_layout Plain Layout
-http://watson/hgen.pitt.edu/docs/mega2_html/mega2.html,
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+https://watson/hgen.pitt.edu/docs/mega2_html/mega2.html
+\end_layout
+
+\end_inset
+
+,
 \end_layout
 
 \begin_layout Plain Layout
-http://watson.hgen.pitt.edu/docs/mega2_html/Mega2_Documentation.pdf
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+https://watson.hgen.pitt.edu/docs/mega2_html/Mega2_Documentation.pdf
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -7151,7 +7252,18 @@ gmi.pl
 status collapsed
 
 \begin_layout Plain Layout
- http://watson.hgen.pitt.edu/register/doc/gmi.html
+ 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+https://watson.hgen.pitt.edu/register/doc/gmi.html
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -7168,7 +7280,17 @@ gmi.pl
 status collapsed
 
 \begin_layout Plain Layout
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
 http://www.ensembl.org
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -15041,7 +15163,7 @@ genout
 \end_layout
 
 \begin_layout Section
-Data Extraction: genout
+genout: Data Extraction 
 \begin_inset Index idx
 status open
 
@@ -20721,7 +20843,25 @@ status collapsed
 \end_layout
 
 \begin_layout Section
-GWAS DATA
+Genome-wide data
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Genome-wide-data"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+We describe here how to enter genome-wide data, taking advantages of the
+ efficiencies implemented in dbVOR to store such large-scale data in blocks
+ of genotypes.
+ As an examples, we use some data from some genome-wide association studies
+ (GWAS).
+ While strictly speaking, GWAS data is not necessarily the same thing as
+ genome-wide data, we use these terms here exchangeably.
+ 
 \end_layout
 
 \begin_layout Standard
@@ -20732,7 +20872,8 @@ reference "sub:db-spec"
 
 \end_inset
 
-) will work for only the smallest of GWAS data sets.
+) will work for only the smallest of genome-wide association study (GWAS)
+ data sets.
  A small Affymetrix GWAS with 11457 markers measured on 1673 samples representin
 g 19 million person/marker records loads in 1 hour and 25 minutes
 \begin_inset Foot
@@ -20748,11 +20889,12 @@ The measurements were performed on an iMac with a 3.33Ghz Intel Core 2 Duo
 .
  A hypothetical data set of 1,000,000 markers and 1000 samples is 51 times
  larger and should be that many times slower to load.
- Thus, we are forced to take a different approach in handling GWAS data.
+ Thus, we are forced to take a different approach in handling genome-wide
+ data by storing blocks of genotypes in the database.
  Using this approach, for the small GWAS example, the load time drops to
  2 minutes and 7 seconds and the physical database adds 61722 records vs
  19 million records.
- You may combine GWAS and non GWAS data in the same database.
+ You may combine genome-wide and targetted data in the same database.
  All the mechanisms for allele conflict resolutions and data extraction
  discussed earlier (Sections 
 \begin_inset CommandInset ref
@@ -20834,7 +20976,7 @@ http://pngu.mgh.harvard.edu/~purcell/plink/
 \end_layout
 
 \begin_layout Subsection
-GWAS Example
+Genome-wide Example
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:GWAS-Example"
@@ -20845,8 +20987,9 @@ name "sub:GWAS-Example"
 \end_layout
 
 \begin_layout Standard
-Not only is GWAS data voluminous but in our case it contains real patient
- data and its release is controlled by HIPPA and hence not publicly available.
+Not only is genome-wide data voluminous but in our case the test Affymetrix
+ data set we were using internally contains real patient data and its release
+ is controlled by HIPPA and hence not publicly available.
  Fortunately, Faheem Mitha, the author of the SNPpy program
 \begin_inset Foot
 status collapsed
@@ -20869,11 +21012,10 @@ Mitha F, Herodotou H, Borisov N, Jiang C, Yoder J, et al.
  (CHB+JPT), and GSE17207 (YRI).
  We give instructions below how to download these data.
  The subsequent sections show how to manipulate these data.
- If you have your own data or are not interested in following along with
- the GWAS exercise, skip section 
+ If you have your own data, skip to Section 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:GWAS-Example"
+reference "sub:GWAS-Prerequisites"
 
 \end_inset
 
@@ -21131,7 +21273,7 @@ CHBJPT
 \end_layout
 
 \begin_layout Subsection
-GWAS Prerequisites
+Genome-wide Prerequisites
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:GWAS-Prerequisites"
@@ -21142,8 +21284,8 @@ name "sub:GWAS-Prerequisites"
 \end_layout
 
 \begin_layout Standard
-You may have a database that contains only GWAS data or it may contain both
- simple marker data and GWAS data.
+You may have a database that contains only genome-wide GWAS data or it may
+ contain both simple targeted marker data and genome-wide GWAS data.
  In both cases, you may need to add the new samples to the table that describes
  the pedigree members (Section 
 \begin_inset CommandInset ref
@@ -21612,7 +21754,7 @@ We will not add any phenotypes for these members.
 \end_layout
 
 \begin_layout Subsection
-GWAS Samples
+Genome-wide Samples
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:GWAS-Samples"
@@ -22501,7 +22643,7 @@ commit
 \end_layout
 
 \begin_layout Subsection
-Simple GWAS Data (Illumina)
+genoi: Simple genome-wide data (Illumina)
 \begin_inset Index idx
 status open
 
@@ -24837,7 +24979,7 @@ should be used to load the other data sets; the yriData.cfg and chbjptData.cfg
 \end_layout
 
 \begin_layout Subsection
-GWAS Data (Affymetrix)
+genoa: Genome-wide Data (Affymetrix)
 \begin_inset Index idx
 status open
 
@@ -24848,10 +24990,6 @@ Affymetrix
 \end_inset
 
 
-\end_layout
-
-\begin_layout Standard
-THIS FEATURE IS DEPRECATED AND MAY NOT BE SUPPORTED IN THE FUTURE.
 \end_layout
 
 \begin_layout Standard
@@ -24869,7 +25007,10 @@ simple
 \end_inset
 
  data described in the previous section.
- But there was the old way of processing Affymetrix data.
+ But there was the old way of processing Affymetrix data, which we describe
+ here.
+ While this code works, we recommend breaking the data into separate files
+ and using the approaches above to process the files.
 \end_layout
 
 \begin_layout Subsubsection
@@ -26713,7 +26854,7 @@ no_cache_file:
 \end_layout
 
 \begin_layout Subsection
-Plink Bed Data Files 
+genok: PLINK binary (bed) data files 
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:Plink-Bed-Data"
@@ -26789,11 +26930,11 @@ bed
 \series bold
 bed
 \series default
- file, since we support both, we will subsequently ignore this detail.)
+ file - since we support both, we will subsequently ignore this detail.)
 \end_layout
 
 \begin_layout Standard
-As we did in the Illumina example (
+As we did in the Illumina example (Section 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:GWAS-Prerequisites"
@@ -26802,9 +26943,12 @@ reference "sub:GWAS-Prerequisites"
 
 ), we need to define the members and samples from the PLINK information.
  Unfortunately, in the PLINK data representation, there is no place to store
- the plate, the well, and miscellaneous data.
- Rather than, again, manually creating an ad hoc sample file (See Create
- Samples for Example [Section 
+ the plate, the well, and other miscellaneous data.
+ Rather than manually creating an 
+\shape italic
+ad hoc
+\shape default
+ sample file (See Create Samples for Example [Section 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Create-Samples-for"
@@ -27754,8 +27898,7 @@ The PLINK
  file contains the name, chromosome, position and two alleles for each marker.
  (Note: the PLINK binary representation can only contain biallelic markers.)
  The field layout is specified by PLINK and is fixed.
- All the flexibility that was necessary for Illumina markers (Section Simple
- GWAS Markers 
+ All the flexibility that was necessary for Illumina markers (Section 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Simple-GWAS-Markers"
