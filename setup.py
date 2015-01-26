@@ -87,7 +87,7 @@ setup(
     packages         = ['dbVORlib', 'dbVORlib.select', 'dbVORlib.table'],
 
     scripts          = ['bin/dbvor', 'bin/geno',   'bin/genout', 'bin/genoi',
-                        'bin/genoa', 'bin/genote', 'bin/genox'],
+                        'bin/genoa', 'bin/genote', 'bin/genox', 'bin/genok'],
 
     include_package_data = True,
     package_data         = {'' : ['doc/*/*.{pdf,jpg,png}', 'sql/*']},
