@@ -39,6 +39,18 @@ from notes    import NoteMain
 
 DBVOR_VERSION = "1.01"
 
+class Version(object):
+    NO_DIR = True
+    NO_LOG = True
+    NO_DB  = True
+    activities = ('run',)
+    def __init__(self):
+        pass
+    def pr(self):
+        print "dbVor version: {0}".format(DBVOR_VERSION)
+    def get(self):
+        return DBVOR_VERSION
+
 class Main(object):
     TimeFmt = "%m/%d/%Y %H:%M:%S"
     def __init__(self, Task, action=None, cmd=None, sub=None):
@@ -83,6 +95,7 @@ class Main(object):
         config.add_option("-d", "--debug", action="count", default=0, help="Debug Flag")
         config.add_option("-v", "--verbose", action="count", default=0, help="Verbose Flag")
         config.add_option("-z", "--pdb", action="store_true", default=False, help="pdb Flag")
+        config.add_option("-V", "--version", action="store_true", default=False, help="Show version number")
 
 
     def hint(self):
@@ -91,6 +104,10 @@ class Main(object):
             print "No information available; try adding the --help flag"
         else:
             fn()
+
+    def print_version(self):
+        Version().pr()
+
 
     def __call__(self):
         dbi     = self._dbi_
@@ -103,6 +120,10 @@ class Main(object):
             (options, args) = self._config_.parse_args()
         except Exception, error:
             print error
+            return
+
+        if options.version:
+            self.print_version()
             return
 
         if not getattr(self._task_, 'NO_DIR', False):
