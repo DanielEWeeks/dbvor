@@ -9967,6 +9967,13 @@ genoi
 \end_inset
 
 
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Genoi"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -12091,6 +12098,13 @@ genok
 \end_inset
 
 
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Genok"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -13111,6 +13125,13 @@ status open
 \begin_layout Plain Layout
 genoa
 \end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Genoa"
 
 \end_inset
 
