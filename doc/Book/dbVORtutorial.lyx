@@ -28931,7 +28931,7 @@ plinkbim:    myplink.bim
 \end_layout
 
 \begin_layout Subsubsection
-PLINK BED GWAS GENOTYPE DATA
+PLINK bed GWAS genotype data
 \begin_inset Index idx
 status open
 
@@ -29253,7 +29253,7 @@ status collapsed
 
 \end_inset
 
--input
+-plinkbed
 \end_layout
 
 \end_inset
@@ -29464,7 +29464,7 @@ inputdir:    .
 
 \begin_layout Plain Layout
 
-input:       myplink.bed
+plinkbed:       myplink.bed
 \end_layout
 
 \begin_layout Plain Layout
