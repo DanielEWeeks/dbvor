@@ -767,7 +767,7 @@ https://watson.hgen.pitt.edu/register/
 
  and download the 
 \series bold
-dbvor.1.00.tgz
+dbvor.1.10.tgz
 \series default
  archive file.
  After downloading the file, you should extract this file into an empty
@@ -777,14 +777,14 @@ dbvor.1.00.tgz
 \begin_layout Quote
 
 \series bold
-tar xvzf dbvor.1.00.tgz
+tar xvzf dbvor.1.10.tgz
 \end_layout
 
 \begin_layout Standard
 This will create a dbVOR source tree in the current directory in a folder
  named 
 \series bold
-dbvor.1.00
+dbvor.1.10
 \series default
 .
 \end_layout
@@ -842,7 +842,7 @@ To install dbVOR as a Python module with binaries into the customary locations,
 
 
 \emph on
-dbvor.1.00
+dbvor.1.10
 \begin_inset Quotes srd
 \end_inset
 
@@ -890,7 +890,7 @@ sql
 \series default
  directory in the 
 \series bold
-dbvor.1.00
+dbvor.1.10
 \series default
  folder for later use.
  We will refer to it as SQLPATH and use it in section 
@@ -974,7 +974,7 @@ reference "tab:Programs-add-genotype-data"
  give an overview of some of the programs that are used to populate the
  database tables.
  Note that there are two ways of storing data in dbVOR: the first is best
- for storing targetted small-scale data, while the second is best for storing
+ for storing targeted small-scale data, while the second is best for storing
  genome-wide scale data.
  The Tutorial in Chapter 
 \begin_inset CommandInset ref
@@ -983,7 +983,7 @@ reference "chap:Tutorial"
 
 \end_inset
 
- initially focusses on how to enter small-scale data, while Section 
+ initially focuses on how to enter small-scale data, while Section 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Genome-wide-data"
@@ -1026,11 +1026,11 @@ Submitted.
 
 \begin_layout Standard
 as well as citing the web site and the version that you used.
- For example, the web site citation for version 1.01 should be: 
+ For example, the web site citation for version 1.10 should be: 
 \end_layout
 
 \begin_layout Quote
-Baron RV, Conley YC, Gorin MB, Weeks DE (2015) dbVOR (Version 1.01).
+Baron RV, Conley YC, Gorin MB, Weeks DE (2015) dbVOR (Version 1.10).
  
 \begin_inset Flex URL
 status open
@@ -1193,7 +1193,7 @@ https://watson.hgen.pitt.edu
 \end_layout
 
 \begin_layout Section
-Acknowledgements
+Acknowledgments
 \end_layout
 
 \begin_layout Standard
@@ -2824,7 +2824,7 @@ home
 status collapsed
 
 \begin_layout Plain Layout
-On Unix and MacOS X, there is a long standing tradition that files that
+On Unix and Mac OS X, there is a long standing tradition that files that
  begin with 
 \begin_inset Quotes eld
 \end_inset
@@ -6910,6 +6910,18 @@ status collapsed
 \series default
 .
 \end_layout
+
+\end_inset
+
+.
+ A table listing all of the possible 
+\series bold
+type
+\series default
+ values can be found in Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:genout-Type-values"
 
 \end_inset
 
@@ -14179,9 +14191,11 @@ dataset2.txt
  will account for 3 of the 5 conflict entries in the first case and 5 of
  the 9 in the second.
  This is not very good agreement.
- The diagonal of the matrix indicates a mapping of 1 to A and 2 to G.
- On the other hand, if you look at the transpose line [from (22.
- AA) to (11,GG)] of the matrix, there is perfect agreement.
+ The diagonal of the first concordance matrix indicates a mapping of 1 to
+ A and 2 to G.
+ On the other hand, if you look at the transposed diagonal line [sloping
+ up from left (22, AA) to right (11, GG)] of the matrix, there is perfect
+ agreement.
  We can be fairly confident that 1 was coded for G and 2 for A for this
  new data.
  Now, in practice, the counts representing samples are much larger and there
@@ -15219,6 +15233,13 @@ genout
 \end_inset
 
 
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:genout:-Data-Extraction"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
@@ -15494,7 +15515,7 @@ ped
 \begin_inset Text
 
 \begin_layout Plain Layout
-plink ped format
+PLINK ped format
 \end_layout
 
 \end_inset
@@ -15514,7 +15535,7 @@ tped
 \begin_inset Text
 
 \begin_layout Plain Layout
-plink tped format
+PLINK tped format
 \end_layout
 
 \end_inset
@@ -15534,7 +15555,7 @@ lgen
 \begin_inset Text
 
 \begin_layout Plain Layout
-plink lgen format: one pedigree/person/marker allele per line
+PLINK lgen format: one pedigree/person/marker allele per line
 \end_layout
 
 \end_inset
@@ -15554,7 +15575,26 @@ bed
 \begin_inset Text
 
 \begin_layout Plain Layout
-plink binary format, snp-major order
+PLINK binary format
+\lang english
+, normally snp-major order but 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-person_order
+\series default
+ forces individual-major order.
 \end_layout
 
 \end_inset
@@ -15574,7 +15614,7 @@ long
 \begin_inset Text
 
 \begin_layout Plain Layout
-like plink lgen format, each line specifies a pedigree/person/marker and
+like PLINK lgen format, each line specifies a pedigree/person/marker and
  one allele pair
 \end_layout
 
@@ -20307,7 +20347,7 @@ turns off statistics and other processing so as to minimize the memory footprint
  After all the markers for each person are processed, all data and meta
  data is purged.
  It is compatible with bed, ped, lgen, and mega2 formats.
- It will cause plink bed to produce a 
+ It will cause PLINK bed to produce a 
 \begin_inset Quotes eld
 \end_inset
 
@@ -20546,7 +20586,7 @@ NOTE
 \begin_inset Text
 
 \begin_layout Plain Layout
-These last 3 option perform exactly like the same named plink options.
+These last 3 option perform exactly like the same named PLINK options.
 \end_layout
 
 \end_inset
@@ -20947,7 +20987,7 @@ status collapsed
 
 \begin_layout Plain Layout
 The measurements were performed on an iMac with a 3.33Ghz Intel Core 2 Duo
- processor having 8 GB memory and running macOS 10.6.8.
+ processor having 8 GB memory and running OS X 10.6.8.
 \end_layout
 
 \end_inset
@@ -20964,7 +21004,7 @@ The measurements were performed on an iMac with a 3.33Ghz Intel Core 2 Duo
 \end_layout
 
 \begin_layout Standard
-You may combine genome-wide and targetted data in the same database.
+You may combine genome-wide and targeted data in the same database.
  All the mechanisms for allele conflict resolutions and data extraction
  discussed earlier (Sections 
 \begin_inset CommandInset ref
@@ -20998,21 +21038,21 @@ reference "sub:Unresolved-Disagreements"
 \end_layout
 
 \begin_layout Standard
-There are two general workflows for adding genome-wide data, which depend
+There are two general work flows for adding genome-wide data, which depend
  on the input format.
- The first workflow is applicable to Illumina-format and Affymetrix-format
- data, while the second workflow is applicable to PLINK binary (bed) format
+ The first work flow is applicable to Illumina-format and Affymetrix-format
+ data, while the second work flow is applicable to PLINK binary (bed) format
  data.
 \end_layout
 
 \begin_layout Standard
 
 \series bold
-First genome-wide workflow:
+First genome-wide work flow:
 \end_layout
 
 \begin_layout Standard
-Begining in the immediately following section (
+Beginning in the immediately following section (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:GWAS-Example"
@@ -21029,7 +21069,7 @@ dbVOR
  We introduce two new processing steps to define samples and to define blocks
  of markers for GWAS data.
  Next, we show an alternative mechanism for loading Affymetrix data.
- The essential steps in this workflow are:
+ The essential steps in this work flow are:
 \end_layout
 
 \begin_layout Enumerate
@@ -21051,7 +21091,7 @@ Add genome-wide genotype data
 \begin_layout Standard
 
 \series bold
-Second genome-wide workflow:
+Second genome-wide work flow:
 \series default
  For PLINK binary (bed) format data files.
 \end_layout
@@ -21086,7 +21126,7 @@ http://pngu.mgh.harvard.edu/~purcell/plink/
  provides a very succinct way to store and share genotype data.
  We support the PLINK binary format only.
  PLINK can easily convert any of its other data formats to binary format.
- The essential steps in the PLINK workflow are:
+ The essential steps in the PLINK work flow are:
 \end_layout
 
 \begin_layout Enumerate
@@ -21099,6 +21139,22 @@ Add marker data
 
 \begin_layout Enumerate
 Add genome-wide genotype data
+\end_layout
+
+\begin_layout Standard
+After the genome-wide data have been successfully read into the database,
+ it can then be extracted into a variety of formats using the 
+\series bold
+genout
+\series default
+ command as described above in Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:genout:-Data-Extraction"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
@@ -22041,7 +22097,7 @@ name "sub:GWAS-Samples"
 
 \begin_layout Standard
 GWAS data sets typically contain more elaborate names for samples that include
- a filename prefix, date, and retry identifier.
+ a file name prefix, date, and retry identifier.
  In addition, for quality control it is desirable to record the plate position,
  well information, and other details describing the sample.
  The 
@@ -24867,7 +24923,7 @@ status collapsed
 \series default
  indicates where the GWAS data files are located.
  In our Example case, all the data are in one file.
- This is indicated by suppling the argument 
+ This is indicated by supplying the argument 
 \series bold
 -
 \begin_inset ERT
@@ -25260,6 +25316,22 @@ should be used to load the other data sets; the yriData.cfg and chbjptData.cfg
  
 \end_layout
 
+\begin_layout Standard
+After the genome-wide data have been successfully read into the database,
+ it can then be extracted into a variety of formats using the 
+\series bold
+genout
+\series default
+ command as described above in Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:genout:-Data-Extraction"
+
+\end_inset
+
+.
+\end_layout
+
 \begin_layout Subsection
 genoa: Genome-wide Data (Affymetrix)
 \begin_inset Index idx
@@ -25315,7 +25387,7 @@ sample_id
 \series bold
 dbvor sample
 \series default
- subprogram was the sample filename.
+ subprogram was the sample file name.
  This is no longer possible since a data file can contain multiple samples.
  Thus, the sample_id is just the sample's identifier.
  The latter is best defined by looking at the contents of the data file.
@@ -26233,7 +26305,7 @@ Marker_info
 \end_layout
 
 \begin_layout Subsubsection
-Affymetrtix GWAS Data
+Affymetrix GWAS Data
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:Affymetrtix-GWAS-Data"
@@ -27158,6 +27230,22 @@ no_cache_file:
 
 \end_layout
 
+\begin_layout Standard
+After the genome-wide data have been successfully read into the database,
+ it can then be extracted into a variety of formats using the 
+\series bold
+genout
+\series default
+ command as described above in Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:genout:-Data-Extraction"
+
+\end_inset
+
+.
+\end_layout
+
 \begin_layout Subsection
 genok: PLINK binary (bed) data files 
 \begin_inset CommandInset label
@@ -27369,7 +27457,22 @@ input!PLINK family data
 \series bold
 dbvor plink 
 \emph on
-Members.cfg
+Members.cfg 
+\emph default
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-commit -v
 \end_layout
 
 \begin_layout Standard
@@ -28095,7 +28198,7 @@ project:     project
 
 \begin_layout Plain Layout
 
-teechnology: myplinktech
+technology: myplinktech
 \end_layout
 
 \begin_layout Plain Layout
@@ -28784,7 +28887,7 @@ project:     project
 
 \begin_layout Plain Layout
 
-teechnology: myplinktech
+technology: myplinktech
 \end_layout
 
 \begin_layout Plain Layout
@@ -29124,7 +29227,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-the directory for the PLINK BED inputsfiles
+the directory for the PLINK BED input files
 \end_layout
 
 \end_inset
@@ -29331,7 +29434,7 @@ project:     project
 
 \begin_layout Plain Layout
 
-teechnology: myplinktech
+technology: myplinktech
 \end_layout
 
 \begin_layout Plain Layout
@@ -29377,6 +29480,22 @@ plinkbim:    myplink.bim
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+After the genome-wide data have been successfully read into the database,
+ it can then be extracted into a variety of formats using the 
+\series bold
+genout
+\series default
+ command as described above in Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:genout:-Data-Extraction"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
@@ -31838,7 +31957,7 @@ This will ask for your secret password and will log the user
 exampledb
 \series default
 .
- As I said before you can use Google to lookup the details.
+ As I said before you can use Google to look up the details.
  At this point, you will get a prompt 
 \begin_inset Quotes eld
 \end_inset

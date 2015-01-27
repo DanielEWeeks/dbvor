@@ -13139,7 +13139,8 @@ name "sub:Genoa"
 \end_layout
 
 \begin_layout Standard
-THIS FEATURE IS DEPRECATED AND MAY NOT BE SUPPORTED IN THE FUTURE.
+While this feature works as described, THIS FEATURE IS DEPRECATED AND MAY
+ NOT BE SUPPORTED IN THE FUTURE.
 \end_layout
 
 \begin_layout Standard
@@ -15448,11 +15449,7 @@ status collapsed
 \end_layout
 
 \begin_layout Section
-Output Command
-\end_layout
-
-\begin_layout Subsection
-Genout
+Data extraction using genout
 \begin_inset Index idx
 status open
 
@@ -15477,7 +15474,7 @@ genout
  It also allows you to select only a subset of people and markers.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 NAME
 \end_layout
 
@@ -15489,7 +15486,7 @@ genout -
  selects different subsets of the data from the dbVOR database
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 SYNOPSIS
 \end_layout
 
@@ -15499,11 +15496,11 @@ genout
 {ConfigFile.cfg and/or arguments}
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 ARGUMENTS
 \end_layout
 
-\begin_layout Paragraph
+\begin_layout Subsubsection
 Formatting Arguments
 \end_layout
 
@@ -16555,8 +16552,15 @@ active
 
 \end_layout
 
-\begin_layout Paragraph
-type values
+\begin_layout Subsubsection
+Type values
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:genout-Type-values"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Quotation
@@ -16774,8 +16778,8 @@ each allele is placed in a separate column of the output file
 
 \end_layout
 
-\begin_layout Paragraph
-heterozygote values
+\begin_layout Subsubsection
+Heterozygote values
 \end_layout
 
 \begin_layout Quotation
@@ -16887,7 +16891,7 @@ lexical
 \begin_inset Text
 
 \begin_layout Plain Layout
-sort the alleles alphabetically
+sort the alleles alphabetically.
 \end_layout
 
 \end_inset
@@ -16907,7 +16911,7 @@ unchanged
 \begin_inset Text
 
 \begin_layout Plain Layout
-use order presented from the database
+use order presented from the database.
 \end_layout
 
 \end_inset
