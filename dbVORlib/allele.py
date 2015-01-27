@@ -484,7 +484,8 @@ class Allele(object):
             for row, col in zip(L0[1:], L2):
                 transposediag +=  Mat.get(row, {}).get(col, 0)
 #           printnl("diagonal {0:.4f}, transposediagonal {1:.4f}".format(diag/Sum if Sum else 0, transposediag/Sum if Sum else 0))
-            if L0a == L1a or snp is None:
+#           if (L0a == L1a and diag > transposediag) or snp is None:
+            if L0a == L1a  or snp is None:
                 printnl("diagonal  {0:5d}, rest {1:5d}".format(diag, Sum - diag))
 
                 printnl("transpose {0:5d}, rest {1:5d}".format(transposediag, Sum - transposediag))

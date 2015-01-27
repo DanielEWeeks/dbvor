@@ -83,6 +83,7 @@ class PreTrait(MemTable):
         meankey = cntkey = 0
         na = value_cnt.pop('NA', 0)
         mt = value_cnt.pop('', 0)
+        if not value_cnt.keys(): return
         for value in sorted(value_cnt.keys(), key=float, reverse=True):
             cnt  = value_cnt[value]
             printnl("\t{0:>12} {1:6d}".format(repr(value), cnt, tag=traitrec[1]))
@@ -117,12 +118,15 @@ class PreTrait(MemTable):
                     printnl("not enough type values for trait {0}".format(title))
                     continue
                 ttype = options.types[i]
-                dbi.insert("insert into traitmeta (name, projectid, type) VALUES (?, ?, ?)" ,
-                           [(title, options.project_id, ttype)])
-                select = dbi.select_one("select id, type from traitmeta where name = ?", title)
-                if select is None:
-                    printnl("db insert of {0} failed. trait will not be loaded !!".format(title))
-                    continue
+                if options.commit:
+                    dbi.insert("insert into traitmeta (name, projectid, type) VALUES (?, ?, ?)" ,
+                               [(title, options.project_id, ttype)])
+                    select = dbi.select_one("select id, type from traitmeta where name = ?", title)
+                    if select is None:
+                        printnl("db insert of {0} failed. trait will not be loaded !!".format(title))
+                        continue
+                else:
+                    select = (0, ttype)
             trait_id, ttype = select
             rec = [column-self.ORIGIN, title, trait_id, ttype]
             self._data.append(rec)
@@ -251,10 +255,14 @@ class FAMTrait(FAMParse, PreTrait):
                           help="no statistics for trait columns")
 
     def prolog(self, dbi, options):
-        options.columns = [ options.trait ]
-        options.titles =  [ options.default_trait_name ]
-        options.types  =  [ options.default_trait_type ]
-        super(FAMTrait, self).prolog(dbi, options)
+        if options.trait:
+            options.columns = [ options.trait ]
+            options.titles =  [ options.default_trait_name ]
+            options.types  =  [ options.default_trait_type ]
+            return super(FAMTrait, self).prolog(dbi, options)
+        else:
+            printnl("\nNO trait column was specified.  Not storing a trait.")
+            return False
 
     def header(self, File, dbi, options):
         super(FAMTrait, self).header(None, dbi, options)

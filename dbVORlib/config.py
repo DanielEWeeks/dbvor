@@ -296,11 +296,16 @@ class Config(object):
 
     def convert(self, key, conv, value):
         if conv == 'int':
-            try:
-                value = int(value)
-            except Exception, error:
-                print "Conversion of {0} to an integer failed: {1}".format(value, error)
-                raise
+            if value.lower() in ('true', ''):
+                value = 1
+            elif value.lower() in ('false', ):
+                value = 0
+            else:
+                try:
+                    value = int(value)
+                except Exception, error:
+                    print "Conversion of {0} to an integer failed: {1}".format(value, error)
+                    raise
         elif conv == 'boolean':
             if value.lower() in  ('true',  '1'):
                 value = True
@@ -374,7 +379,8 @@ class Config(object):
         if 'password' in keys:
             keys.remove('password')
         for key in keys:
-            if key in self._syn: continue
+#1/23       if key in self._syn: continue
+            key = self._syn.get(key, key)
             if self._append.get(key, None) == 'replay': continue
 #1127            if key == 'password': continue
             if key == 'experiments': continue

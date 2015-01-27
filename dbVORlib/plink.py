@@ -59,6 +59,11 @@ class Plink(GWAS):
                           help="stem for PLINK files")
 
 
+    def prolog(self, dbi, options):
+        if options.input is None and options.plinkbed is not None:
+            options.input = options.plinkbed
+        return super(Plink, self).prolog(dbi, options)
+
     def make_snps(self, dbi, options):
         if options.plinkbim is None:
             raise Exception("No PLINK BIM Map specified.")

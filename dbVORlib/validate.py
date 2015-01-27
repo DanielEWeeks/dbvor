@@ -57,9 +57,10 @@ class ValidateProject(object):
             options.project_id = mid[0]
             return
         if create:
-            if options.commit: printnl("Adding project name \"{0}\" to database".format(options.project))
-            self.commit_project(options)
-            return
+            if options.commit:
+                printnl("Adding project name \"{0}\" to database".format(options.project))
+                self.commit_project(options)
+                return
         if required:
             printnl("Project name \"{0}\" not found in database".format(options.project))
             options.error += 1
@@ -100,9 +101,10 @@ class Validate(ValidateProject):
             options.tech_id = mid[0]
             return
         if create:
-            if options.commit: printnl("Adding technology name \"{0}\" to database".format(options.technology))
-            self.commit_technology(options)
-            return
+            if options.commit:
+                printnl("Adding technology name \"{0}\" to database".format(options.technology))
+                self.commit_technology(options)
+                return
         if required:
             printnl("Technology name \"{0}\" not found in database".format(options.technology))
             options.error += 1
@@ -129,9 +131,10 @@ class Validate(ValidateProject):
             return
 
         if create:
-            self.commit_experiment(options)
-            if options.commit: printnl("Adding experiment name \"{0}\" to database".format(options.experiment))
-            return
+            if options.commit:
+                printnl("Adding experiment name \"{0}\" to database".format(options.experiment))
+                self.commit_experiment(options)
+                return
         if required:
             printnl("Experiment name \"{0}\" not found in database with project = {1} (id#{2:d}) and technology = {3} (id#{4:d})".format(options.experiment, options.project, options.project_id, options.technology, options.tech_id))
             raise NoTrace("Bad experiment name \"{0}\"".format(options.experiment))

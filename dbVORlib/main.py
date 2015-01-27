@@ -220,6 +220,8 @@ class Main(object):
             else:
                 printnl("Committing Changes to the Database.", tag=True)
                 dbi.commit()
+        else:
+            dbi._dbd_.close()
 
     def check_version(self):
         ver = sys.version_info

@@ -235,7 +235,7 @@ class GWAS(BlockSnp, Glob):
                     printnl(r)
 
         self.insert_blocks(subject, options)
-        self._dbi_.endbatch(options)
+#1/23   self._dbi_.endbatch(options)
         self.clean()
         if options.debug and options.error > 0:
             printnl("postinsert: CUMULATIVE ERROR COUNT {0:d}".format(options.error))

@@ -160,15 +160,15 @@ class DBI(object):
     def endbatch(self, options, commit=False):
         if options.commit or commit:
             if options.error:
-                printnl("Aborting Database Operations for Errors.")
+                printnl("\nAborting Database Operations for Errors.")
                 printnl("The Database will be restored to its state before the program was run.")
                 self.rollback()
             elif not commit and options.rollback:
-                printnl("Aborting Database Operations Rollback Requested.")
+                printnl("\nAborting Database Operations Rollback Requested.")
                 printnl("The Database will be restored to its state before the program was run.")
                 self.rollback()
             else:
-                printnl("Committing Changes to the Database.")
+                printnl("\nCommitting Changes to the Database.")
                 self.commit()
 
     def select_one(self, stmnt, *tupl):

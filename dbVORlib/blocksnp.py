@@ -210,6 +210,7 @@ class BlockSnp(Snp):
         for lst in sorted(self._snp_hash.itervalues(), key=itemgetter(10, 4, 5)):
             print >>File, (hfs2.format(t9=lst[2:]))
         File.close()
+        return False
 
 ################################################################
 # Class sample
