@@ -52,7 +52,7 @@ def main():
         print "subcommands:"
         print "\tnewmarker,", "missingmarkerinfo,", "allelemap,"
         print "\tmarkerinfo,", "markeralias,", "gmimarker,", "gmimarkeralias,", "sample,"
-        print "\ttrait,", "member,", "plink", "memberalias,"
+        print "\ttrait,", "member,", "plink,", "memberalias,"
         print "\tcreate_experiment(CreateExperiment),", "set_experiment_date(SetExperimentDate),"
         print "\tdelete_experiment(DeleteExperiment),"
         print "\tactive(set_active),", "createdb,", "version"
