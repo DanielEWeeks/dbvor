@@ -9,6 +9,18 @@
 \newcommand{\rvb}[1]{{\color{orange}[rvb: #1]}}
 
 \newcommand{\rcheck}[1]{}
+
+% To avoid indentation in the LyX Code environment:
+\renewenvironment{lyxcode}
+{\par\begin{list}{}{
+\setlength{\leftmargin}{0pt}
+\setlength{\listparindent}{0pt}% needed for AMS classes
+\raggedright
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+\normalfont\ttfamily}%
+\item[]}
+{\end{list}}
 \end_preamble
 \use_default_options true
 \maintain_unincluded_children false
@@ -1213,7 +1225,7 @@ Introduction
 
 \begin_layout Standard
 This chapter is a tutorial.
- The tutorial works through a small, toy example to illustrate the features
+ The tutorial works through a small toy example to illustrate the features
  of dbVOR.
  Some of the features of most of the dbVOR commands are shown.
  The next chapter 
@@ -1225,6 +1237,30 @@ reference "chap:Manual"
 
  explains all the options and all the commands in excruciating detail.
  
+\end_layout
+
+\begin_layout Standard
+There are two ways to store genotype data within the database.
+ The first stores one genotype per record, and is appropriate for small-scale
+ data sets such as those obtained when typing a modest number of markers
+ in a targeted follow-up experiment.
+ The second stores genotypes in blocks, and so is appropriate for genome-wide
+ data sets with large numbers of markers.
+ The tutorial first works through a small-scale data set before describing
+ how to enter in genome-wide scale data in Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Genome-wide-data"
+
+\end_inset
+
+.
+ Note that even if you only have a genome-wide data set, to fully understand
+ how 
+\series bold
+dbVOR
+\series default
+ works, it still would be helpful to take the time to work through the tutorial.
 \end_layout
 
 \begin_layout Section
@@ -2541,6 +2577,15 @@ reference "sub:Note-SQLPATH"
 \end_inset
 
  for details).
+ This is the path to the 
+\series bold
+sql
+\series default
+ directory of the 
+\series bold
+dbvor.100
+\series default
+ folder.
  
 \end_layout
 
@@ -5637,7 +5682,7 @@ input!marker data
 status open
 
 \begin_layout Plain Layout
-marker data!input
+marker data!input targeted data
 \end_layout
 
 \end_inset
@@ -20843,10 +20888,30 @@ status collapsed
 \end_layout
 
 \begin_layout Section
-Genome-wide data
+Adding genome-wide data
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:Genome-wide-data"
+
+\end_inset
+
+ 
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+input!genome-wide marker data
+\end_layout
+
+\end_inset
+
+
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+marker data!input genome-wide data
+\end_layout
 
 \end_inset
 
@@ -20865,7 +20930,8 @@ We describe here how to enter genome-wide data, taking advantages of the
 \end_layout
 
 \begin_layout Standard
-The previously illustrated technique for data entry (Section 
+The previously illustrated technique for entry of small-scale marker data
+ (Section 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:db-spec"
@@ -20874,8 +20940,8 @@ reference "sub:db-spec"
 
 ) will work for only the smallest of genome-wide association study (GWAS)
  data sets.
- A small Affymetrix GWAS with 11457 markers measured on 1673 samples representin
-g 19 million person/marker records loads in 1 hour and 25 minutes
+ A small Affymetrix GWAS with 11,457 markers measured on 1,673 samples represent
+ing 19 million person/marker records loads in 1 hour and 25 minutes
 \begin_inset Foot
 status collapsed
 
@@ -20887,14 +20953,18 @@ The measurements were performed on an iMac with a 3.33Ghz Intel Core 2 Duo
 \end_inset
 
 .
- A hypothetical data set of 1,000,000 markers and 1000 samples is 51 times
+ A hypothetical data set of 1,000,000 markers and 1,000 samples is 51 times
  larger and should be that many times slower to load.
  Thus, we are forced to take a different approach in handling genome-wide
  data by storing blocks of genotypes in the database.
  Using this approach, for the small GWAS example, the load time drops to
- 2 minutes and 7 seconds and the physical database adds 61722 records vs
+ 2 minutes and 7 seconds and the physical database adds 61,722 records vs
  19 million records.
- You may combine genome-wide and targetted data in the same database.
+ 
+\end_layout
+
+\begin_layout Standard
+You may combine genome-wide and targetted data in the same database.
  All the mechanisms for allele conflict resolutions and data extraction
  discussed earlier (Sections 
 \begin_inset CommandInset ref
@@ -20928,7 +20998,21 @@ reference "sub:Unresolved-Disagreements"
 \end_layout
 
 \begin_layout Standard
-In the immediately following section (
+There are two general workflows for adding genome-wide data, which depend
+ on the input format.
+ The first workflow is applicable to Illumina-format and Affymetrix-format
+ data, while the second workflow is applicable to PLINK binary (bed) format
+ data.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+First genome-wide workflow:
+\end_layout
+
+\begin_layout Standard
+Begining in the immediately following section (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:GWAS-Example"
@@ -20940,15 +21024,44 @@ reference "sub:GWAS-Example"
 \series bold
 dbVOR
 \series default
- and illustrate the process with real Illumina data.
+ and illustrate the process with an example HapMap GWAS data set in Illumina
+ format.
  We introduce two new processing steps to define samples and to define blocks
- of markers for GWAS DATA.
+ of markers for GWAS data.
  Next, we show an alternative mechanism for loading Affymetrix data.
- Finally, we show how to load PLINK data into the GWAS 
+ The essential steps in this workflow are:
+\end_layout
+
+\begin_layout Enumerate
+Add member data
+\end_layout
+
+\begin_layout Enumerate
+Add sample data
+\end_layout
+
+\begin_layout Enumerate
+Add marker data
+\end_layout
+
+\begin_layout Enumerate
+Add genome-wide genotype data
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Second genome-wide workflow:
+\series default
+ For PLINK binary (bed) format data files.
+\end_layout
+
+\begin_layout Standard
+We show how to load PLINK data into the GWAS 
 \series bold
 dbVOR
 \series default
- representation
+ representation in Section 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Plink-Bed-Data"
@@ -20973,10 +21086,23 @@ http://pngu.mgh.harvard.edu/~purcell/plink/
  provides a very succinct way to store and share genotype data.
  We support the PLINK binary format only.
  PLINK can easily convert any of its other data formats to binary format.
+ The essential steps in the PLINK workflow are:
+\end_layout
+
+\begin_layout Enumerate
+Add member, sample, trait data
+\end_layout
+
+\begin_layout Enumerate
+Add marker data
+\end_layout
+
+\begin_layout Enumerate
+Add genome-wide genotype data
 \end_layout
 
 \begin_layout Subsection
-Genome-wide Example
+Genome-wide HapMap Example
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:GWAS-Example"
@@ -20992,9 +21118,9 @@ Not only is genome-wide data voluminous but in our case the test Affymetrix
  is controlled by HIPPA and hence not publicly available.
  Fortunately, Faheem Mitha, the author of the SNPpy program
 \begin_inset Foot
-status collapsed
+status open
 
-\begin_layout Quote
+\begin_layout Plain Layout
 
 \lang english
 Mitha F, Herodotou H, Borisov N, Jiang C, Yoder J, et al.
@@ -21048,7 +21174,7 @@ An annotation file, Human610-Quadv1_B.csv, is available from Illumina by
 \begin_layout LyX-Code
 \align left
 
-\size footnotesize
+\size scriptsize
 wget -c --ftp-user=guest --ftp-password=illumina ftp://ftp.illumina.com//Whole%20G
 enome%20Genotyping%20Files/
 \end_layout
@@ -21056,7 +21182,7 @@ enome%20Genotyping%20Files/
 \begin_layout LyX-Code
 \align left
 
-\size footnotesize
+\size scriptsize
 Archived_Human_Products/Human610-Quad_v1_product_files/Human610-Quadv1_B%20files
 /Human610-Quadv1_B.csv
 \end_layout
@@ -21128,6 +21254,8 @@ You should calculate these md5 checksums for the files:
 
 \begin_layout LyX-Code
 \align left
+
+\size footnotesize
 9654f79def058020b7e2c41ce8e891a1 GSE17205_Human610-Quadv1_CEU_Final_Call_Report.c
 sv.gz
 \end_layout
@@ -21138,6 +21266,8 @@ sv.gz
 
 \begin_layout LyX-Code
 \align left
+
+\size footnotesize
 6846fcce6fb8940e840121c7d26e76e4 GSE17206_Human610-Quadv1_CHB+JPT_Final_Call_Rep
 ort.csv.gz
 \end_layout
@@ -21148,6 +21278,8 @@ ort.csv.gz
 
 \begin_layout LyX-Code
 \align left
+
+\size footnotesize
 a97ab3f7b043de603603b9faba76a260 GSE17207_Human610-Quadv1_YRI_Final_Call_Report.c
 sv.gz
 \end_layout
@@ -21163,6 +21295,8 @@ The compressed file sizes are almost 1 Gigabyte and listed below:
 
 \begin_layout LyX-Code
 \align left
+
+\size footnotesize
 967509110 GSE17205_Human610-Quadv1_CEU_Final_Call_Report.csv.gz
 \end_layout
 
@@ -21172,6 +21306,8 @@ The compressed file sizes are almost 1 Gigabyte and listed below:
 
 \begin_layout LyX-Code
 \align left
+
+\size footnotesize
 992630807 GSE17206_Human610-Quadv1_CHB+JPT_Final_Call_Report.csv.gz
 \end_layout
 
@@ -21181,6 +21317,8 @@ The compressed file sizes are almost 1 Gigabyte and listed below:
 
 \begin_layout LyX-Code
 \align left
+
+\size footnotesize
 1022864215 GSE17207_Human610-Quadv1_YRI_Final_Call_Report.csv.gz
 \end_layout
 
@@ -21218,7 +21356,7 @@ These resulting uncompressed files have a format that is reminiscent of
 \begin_layout LyX-Code
 \align left
 
-\size footnotesize
+\size scriptsize
 SNP Name,Sample ID,Allele1 - Forward,Allele2 - Forward,GC Score,X,Y,X Raw,Y
  Raw,Log R Ratio,B Allele Freq
 \end_layout
@@ -21307,7 +21445,133 @@ reference "sub:Trait-Data"
 \end_layout
 
 \begin_layout Subsubsection
-Add Members for Example
+Create a database
+\end_layout
+
+\begin_layout Standard
+If you have not already done so, before attempting to enter data you must
+ create a MySQL database.
+ To do so, following the instructions in Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Creating-a-database"
+
+\end_inset
+
+ issue a command similar to this:
+\end_layout
+
+\begin_layout Quote
+
+\series bold
+dbvor createdb -
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-db=
+\emph on
+exampledb
+\emph default
+ -
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-host=
+\emph on
+localhost
+\emph default
+ -
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-user
+\emph on
+=example 
+\emph default
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-root=
+\emph on
+root
+\emph default
+ -
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-sqlpath=<SQLPATH>
+\end_layout
+
+\begin_layout Standard
+where <SQLPATH> is replaced by the complete path to the directory containing
+ the SQL table definitions (See Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Note-SQLPATH"
+
+\end_inset
+
+ for details).
+ This is the path to the 
+\series bold
+sql
+\series default
+ directory of the 
+\series bold
+dbvor.100
+\series default
+ folder.
+ 
+\end_layout
+
+\begin_layout Subsubsection
+Add Members for the HapMap Example
 \end_layout
 
 \begin_layout Standard
@@ -21690,6 +21954,17 @@ commit
 
 \begin_layout Standard
 \align left
+Note that 
+\series bold
+dbVOR
+\series default
+ subcommands are not case-sensitive, so we could have typed 'member' instead
+ of 'Member'.
+ 
+\end_layout
+
+\begin_layout Standard
+\align left
 The related command should be repeated for the other data sets:
 \end_layout
 
@@ -21765,10 +22040,10 @@ name "sub:GWAS-Samples"
 \end_layout
 
 \begin_layout Standard
-GWAS systems typically have more elaborate names for samples that include
+GWAS data sets typically contain more elaborate names for samples that include
  a filename prefix, date, and retry identifier.
- In addition, for quality control it is desirable to record the plate, well
- and other details of the sample.
+ In addition, for quality control it is desirable to record the plate position,
+ well information, and other details describing the sample.
  The 
 \series bold
 dbvor
@@ -22471,7 +22746,7 @@ column names
 \end_layout
 
 \begin_layout Subsubsection
-Create Samples for Example
+Create Samples for the HapMap Example
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:Create-Samples-for"
@@ -22561,7 +22836,7 @@ pedigree
 \end_layout
 
 \begin_layout Subsubsection
-Add Samples for Example
+Add Samples for the HapMap Example
 \end_layout
 
 \begin_layout Standard
@@ -22740,7 +23015,18 @@ As a prerequisite for this step, we will need the plate assay id, chromosome
 \end_layout
 
 \begin_layout Standard
-The program to load 
+The program 
+\series bold
+genoi
+\series default
+ (further described in Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Genoi"
+
+\end_inset
+
+) to load 
 \begin_inset Quotes eld
 \end_inset
 
@@ -23632,7 +23918,7 @@ reference "sub:Marker-Position-Data"
 \end_layout
 
 \begin_layout Paragraph
-Add Markers for Example
+Add Markers for the HapMap Example
 \end_layout
 
 \begin_layout Standard
@@ -24695,7 +24981,7 @@ reference "sub:GWAS-Samples"
 \end_layout
 
 \begin_layout Paragraph
-Add Data for Example
+Add Data for the HapMap Example
 \end_layout
 
 \begin_layout Standard
@@ -24708,14 +24994,10 @@ As we previously looked at the annotations file to decide where the fields
 \align left
 
 \size footnotesize
-SNP Name,Sample ID,Allele1 - Forward,Allele2 - Forward,
-\end_layout
-
-\begin_layout LyX-Code
-\align left
-
-\size footnotesize
-GC Score,X,Y,X Raw,Y Raw,Log R Ratio,B Allele Freq
+S
+\size scriptsize
+NP Name,Sample ID,Allele1 - Forward,Allele2 - Forward,GC Score,X,Y,X Raw,Y
+ Raw,Log R Ratio,B Allele Freq
 \end_layout
 
 \begin_layout Standard
@@ -25063,7 +25345,11 @@ genoa
 \end_layout
 
 \begin_layout Standard
-The program to load 
+The program 
+\series bold
+genoa
+\series default
+ to load 
 \begin_inset Quotes eld
 \end_inset
 
@@ -25719,6 +26005,18 @@ reference "sub:Marker-Position-Data"
 )
 \emph default
  table associating it with the selected build name.
+ For more details about 
+\series bold
+genoa
+\series default
+'s options, see Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Genoa"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
@@ -25950,8 +26248,15 @@ The
 \series bold
 genoa 
 \series default
-program also loads the genotype data using a few (more) different arguments
- than we have seen previously:
+program, described in more detail in Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Genoa"
+
+\end_inset
+
+, also loads the genotype data using a few (more) different arguments than
+ we have seen previously:
 \end_layout
 
 \begin_layout Quote
@@ -26862,6 +27167,16 @@ name "sub:Plink-Bed-Data"
 \end_inset
 
 
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+PLINK format data!reading in
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -26937,7 +27252,7 @@ bed
 As we did in the Illumina example (Section 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:GWAS-Prerequisites"
+reference "sec:Creating-a-database"
 
 \end_inset
 
@@ -27041,7 +27356,7 @@ dbvor plink
 status open
 
 \begin_layout Plain Layout
-input!PLINK pedigree data
+input!PLINK family data
 \end_layout
 
 \end_inset
@@ -27888,6 +28203,16 @@ dbvor
 
 \begin_layout Subsubsection
 PLINK GWAS Markers
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+input!PLINK marker data
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -27913,8 +28238,18 @@ reference "sub:Simple-GWAS-Markers"
 \end_layout
 
 \begin_layout Standard
-The program to load PLINK GWAS marker data is similar in name and spirit
- to the 
+The program 
+\series bold
+genok
+\series default
+, described in more detail in Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Genok"
+
+\end_inset
+
+, to load PLINK GWAS marker data is similar in name and spirit to the 
 \series bold
 genoi
 \series default
@@ -28459,7 +28794,7 @@ experiment:  myplinkexp
 
 \begin_layout Plain Layout
 
-make_snp:
+make_snps:
 \end_layout
 
 \begin_layout Plain Layout
@@ -28494,6 +28829,16 @@ plinkbim:    myplink.bim
 
 \begin_layout Subsubsection
 PLINK BED GWAS GENOTYPE DATA
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+input!PLINK genotype data
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
