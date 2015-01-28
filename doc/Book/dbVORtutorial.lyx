@@ -92,11 +92,12 @@
 \papercolumns 1
 \papersides 1
 \paperpagestyle fancy
-\tracking_changes false
+\tracking_changes true
 \output_changes false
 \html_math_output 0
 \html_css_as_file 0
 \html_be_strict false
+\author -1820302391 "Robert V. Baron" 
 \end_header
 
 \begin_body
@@ -585,7 +586,13 @@ pip install MySQL-python
 \end_layout
 
 \begin_layout Plain Layout
-In necessary, you can load the installer from 
+I
+\change_inserted -1820302391 1422465898
+f
+\change_deleted -1820302391 1422465898
+n
+\change_unchanged
+ necessary, you can load the installer from 
 \begin_inset Flex URL
 status open
 
@@ -1324,7 +1331,7 @@ name "tab:Programs-for-populating"
 
 \lang english
 \begin_inset Tabular
-<lyxtabular version="3" rows="17" columns="3">
+<lyxtabular version="3" rows="18" columns="3">
 <features rotate="0" tabularvalignment="middle">
 <column alignment="left" valignment="top" width="1.5in">
 <column alignment="left" valignment="top" width="1.2in">
@@ -1747,7 +1754,7 @@ store trait values for members
 </cell>
 </row>
 <row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1759,7 +1766,7 @@ dbvor member
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1779,6 +1786,51 @@ members
 
 \lang english
 store pedigree information
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1422465954
+
+\series bold
+\lang english
+dbvor plink
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1422465977
+
+\series bold
+\emph on
+\lang english
+members, samples, traits and traitmeta
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1422466011
+
+\lang english
+store pedigree and sample information and optionally, trait and traitmeta
+ data
 \end_layout
 
 \end_inset
@@ -2033,7 +2085,7 @@ name "tab:Programs-add-genotype-data"
 
 \lang english
 \begin_inset Tabular
-<lyxtabular version="3" rows="4" columns="3">
+<lyxtabular version="3" rows="5" columns="3">
 <features rotate="0" tabularvalignment="middle">
 <column alignment="left" valignment="top" width="1in">
 <column alignment="left" valignment="top" width="1.1in">
@@ -2177,7 +2229,7 @@ marker_info
 </cell>
 </row>
 <row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -2189,7 +2241,7 @@ genoa
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -2202,7 +2254,7 @@ genotypeblocks, snpblocks, marker_info
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -2227,6 +2279,68 @@ marker_info
 \series default
 \emph default
  tables from Affymetrix data
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1422466044
+
+\series bold
+\lang english
+genok
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1422466040
+
+\series bold
+\emph on
+\lang english
+genotypeblocks, snpblocks, marker_info
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1422466057
+
+\lang english
+populate 
+\series bold
+\emph on
+Genotypeblocks
+\series default
+\emph default
+, 
+\series bold
+\emph on
+snpblocks
+\series default
+\emph default
+, and 
+\series bold
+\emph on
+marker_info
+\series default
+\emph default
+ tables from PLINK binary data
 \end_layout
 
 \end_inset
@@ -2892,7 +3006,13 @@ password
 .dbvor
 \series default
 \emph default
- file should allow only the user to read the file since it contains a password.
+ file should allow only the 
+\change_deleted -1820302391 1422465029
+user
+\change_inserted -1820302391 1422465030
+owner
+\change_unchanged
+ to read the file since it contains a password.
 \end_layout
 
 \begin_layout Standard
@@ -14524,6 +14644,29 @@ reference "sub:Resolving-Data-Conflicts"
 \end_inset
 
 ) are resolved.
+\change_inserted -1820302391 1422465553
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1422467966
+4 -> like 1 but the allele mapping is reversed .
+ The example above would be processed as G->1 and A->2.
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1422465751
+5 -> like 2 but the allele mapping is reversed.
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1422465748
+6 -> line 3, but the allele mapping is reversed.
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -20962,8 +21105,11 @@ marker data!input genome-wide data
 We describe here how to enter genome-wide data, taking advantages of the
  efficiencies implemented in dbVOR to store such large-scale data in blocks
  of genotypes.
- As an examples, we use some data from some genome-wide association studies
- (GWAS).
+ As an examples, we use 
+\change_deleted -1820302391 1422466203
+some
+\change_unchanged
+ data from some genome-wide association studies (GWAS).
  While strictly speaking, GWAS data is not necessarily the same thing as
  genome-wide data, we use these terms here exchangeably.
  
@@ -20998,8 +21144,13 @@ The measurements were performed on an iMac with a 3.33Ghz Intel Core 2 Duo
  Thus, we are forced to take a different approach in handling genome-wide
  data by storing blocks of genotypes in the database.
  Using this approach, for the small GWAS example, the load time drops to
- 2 minutes and 7 seconds and the physical database adds 61,722 records vs
- 19 million records.
+ 2 minutes and 7 seconds and the physical database 
+\change_deleted -1820302391 1422466226
+adds
+\change_inserted -1820302391 1422468008
+grows only
+\change_unchanged
+ 61,722 records vs 19 million records.
  
 \end_layout
 
@@ -21210,8 +21361,11 @@ Family Data
 
 \begin_layout Standard
 \align left
-SNPpy also has a set of phenotypes that we have copied to our Data/ directory:
- ceupheno.csv, chbjptpheno.csv and yripheno.csv.
+SNPpy also has a set of phenotypes that we have copied to our 
+\change_inserted -1820302391 1422466604
+tutorial 
+\change_unchanged
+Data/ directory: ceupheno.csv, chbjptpheno.csv and yripheno.csv.
  We have been granted permissions from Faheem Mitha, its author, to use
  these files for dbVOR.
  Each file looks like a PLINK .fam file with an additional ‘race’ column.
@@ -21638,8 +21792,11 @@ We will need to load the new members.
  set.) The ceupheno.csv file is a standard .fam file with an extra column.
  (The yripheno.csv and chbjptpheno.csv have the same format as ceupheno.csv.)
  We need the pedigree, person and sex columns.
- We would like the father and mother but as we currently do not understand
- the semantics of the values used, we will ignore them.
+ We would like the father and mother but as we 
+\change_deleted -1820302391 1422466712
+currently
+\change_unchanged
+ do not understand the semantics of the values used, we will ignore them.
  To setup a .cfg file, we supply: 
 \end_layout
 
@@ -22990,7 +23147,17 @@ Illumina
 \begin_layout Standard
 We are not intimating that Illumina Processing is simple, rather its data
  appear to be presented in a format that is simple to process, i.e.
- it is the data that is simple.
+ 
+\change_deleted -1820302391 1422466944
+it is 
+\change_unchanged
+the data 
+\change_deleted -1820302391 1422466951
+that
+\change_inserted -1820302391 1422466952
+format
+\change_unchanged
+ is simple.
  Loading the GWAS data into the database is a two step process.
  First, the markers must be identified and then the data need to be specified.
  For GWAS data, 
@@ -27024,7 +27191,17 @@ status collapsed
 \series default
  turns this feature off for large files.
  And as noted earlier, a better solution is to split each Affymetrix data
- file into multiple samples.
+ file into 
+\change_deleted -1820302391 1422467361
+multiple
+\change_inserted -1820302391 1422468067
+one file per
+\change_unchanged
+ samples
+\change_deleted -1820302391 1422467365
+.
+
+\change_unchanged
  
 \series bold
 -
@@ -29464,7 +29641,7 @@ inputdir:    .
 
 \begin_layout Plain Layout
 
-plinkbed:       myplink.bed
+plinkbed:    myplink.bed
 \end_layout
 
 \begin_layout Plain Layout
