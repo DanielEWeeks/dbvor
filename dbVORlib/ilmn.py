@@ -228,7 +228,8 @@ class Ilmn(GWAS):
                 samplel = sample.lower()
                 if Sample != samplel:
                     if Sample is not None:
-                        self.store_sample(Sample, options)
+                        if not self.store_sample(Sample, options):
+                            cnti = 0
                         if options.verbose:
                             printnl("#{0:2d} Sample {1}: defined snps {2:d}; unknown snps {3:d}; {4:.3f} sec".format(self._process_count, Sample, cnti, cnto, time.time()-stime))
                         if samplel in sampled:

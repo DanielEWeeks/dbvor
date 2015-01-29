@@ -335,7 +335,8 @@ class Affy(GWAS):
                 printnl("")
                 continue
 
-            self.store_sample(sample, options)
+            if not self.store_sample(sample, options):
+                cnti = 0
             if options.verbose:
                 printnl("Defined snps {0:d}; unknown snps {1:d}; {2:.3f} sec".format(cnti, cnto, time.time()-stime))
 

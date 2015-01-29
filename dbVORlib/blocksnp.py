@@ -84,11 +84,11 @@ class BlockSnp(Snp):
         samplemapped = self.sample_map(sample, options)
         if samplemapped[2][0] is None:
             printnl("Sample \"{0}\" is not in the samples table.  It will be now ignored.".format(sample))
-            return
+            return 0
         if samplemapped[2][5] is not None:
-            printnl("Sample \"{0}\" was previously loaded by file \"{1}\".  It will be now ignored.".format(sample, samplemapped[2][5]))
-            printnl("It may not be loaded again.  Ignoring sample \"{0}\"\n".format(sample))
-            return
+            printnl("Sample \"{0}\" was previously loaded by file \"{1}\".  ".format(sample, samplemapped[2][5]))
+            printnl("It will now be ignored; it may not be loaded again.  Ignoring sample \"{0}\"".format(sample))
+            return 0
         if options.commit:
             self._dbi_.execute(self.cmdu, options.input, samplemapped[2][0])
         ooff = chrm = b = None
@@ -145,6 +145,8 @@ class BlockSnp(Snp):
                     r[Snp.cnt] += 1
         if ooff is not None and ooff != self._block_size:
             self.db_block(samplemapped, sample, chrm, b, ooff, pairs, options)
+
+        return 1
 
     def db_block(self, samplemapped, sample, chrm, blk, ooff, data, options):
 #       dbi = self._dbi_

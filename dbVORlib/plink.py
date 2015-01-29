@@ -215,7 +215,8 @@ class Plink(GWAS):
                         r[Snp.cll] = val[i] # 0. 2sec
                     if options.debug:
                         printnl("{1} Snp.cll {0:.3f} sec".format(time.time()-btime, s))
-                    self.store_sample(s, options) # 2.5
+                    if not self.store_sample(s, options): # 2.5
+                        cnti = 0
                     self._process_count += 1
                     if options.debug:
                         printnl("{1} store {0:.3f} sec".format(time.time()-btime, s))
@@ -254,7 +255,8 @@ class Plink(GWAS):
                         if r[Snp.chr] == 24:
                             printnl("{0} {1} {2} {3} ".format(by, r[Snp.cll], name, r[Snp.ab])) #r
                     printnl("")  #r
-                self.store_sample(Sample, options)
+                if not self.store_sample(Sample, options):
+                    cnti = 0
                 if options.verbose:
                     printnl("#{0:2d} Sample {1}: defined snps {2:d}; unknown snps {3:d}; {4:.3f} sec".format(self._process_count, Sample, cnti, cnto, time.time()-stime))
                 self._process_count += 1
