@@ -78,11 +78,19 @@ class BlockSnp(Snp):
 #was but see Snp class for "named" constants
 #           0        1    2   3        4        5   6  7    8    9   10
 #   r = [CALL, quality, snp, rs, int(chrm), int(bp), a, b, blk, off, cnt
+
+    cmdu = "update samples set filename = ? where id = ?"
     def insert_blocks(self, sample, options):
         samplemapped = self.sample_map(sample, options)
         if samplemapped[2][0] is None:
-            printnl("Sample \"{0}\" is not in the samples table.  It will be ignored.".format(sample))
+            printnl("Sample \"{0}\" is not in the samples table.  It will be now ignored.".format(sample))
             return
+        if samplemapped[2][5] is not None:
+            printnl("Sample \"{0}\" was previously loaded by file \"{1}\".  It will be now ignored.".format(sample, samplemapped[2][5]))
+            printnl("It may not be loaded again.  Ignoring sample \"{0}\"\n".format(sample))
+            return
+        if options.commit:
+            self._dbi_.execute(self.cmdu, options.input, samplemapped[2][0])
         ooff = chrm = b = None
 #       pairs = []
         pairs = bytearray(self._block_size * 2)
@@ -144,7 +152,7 @@ class BlockSnp(Snp):
         active   = samplemapped[1]
         sampleid = samplemapped[2][0]
 #       content = ''.join(data).ljust(2*self._block_size, 'Z')
-        data.replace('\x00', 'Z')
+        data = data.replace('\x00', 'Z')
         content = str(data)
         if options.file_output:
             print >>options.File, "{0} {1} {2} {3} {4} {5} {6}".format(member, sampleid, sample, chrm, blk, self._seqlock, content)
@@ -215,7 +223,7 @@ class BlockSnp(Snp):
 ################################################################
 # Class sample
     def sample_select(self, dbi, options):
-        cmd = "select id, activefwd, subject, pedigree, person, well, misc, sample, time_stamp from samples where active = ?"
+        cmd = "select id, activefwd, subject, pedigree, person, filename, well, misc, sample, time_stamp from samples where active = ?"
         cnt = 0
         self._samplemap_count = 0
         for record in dbi.select_all(cmd, options.active):
