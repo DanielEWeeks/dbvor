@@ -1,6 +1,8 @@
 V=1.10
 # also update version in setup.py and dVORlib/main.py
 
+echo If you are building the tar archive on a mac, first type xattr -rc .
+
 /usr/bin/tar cvzfn dbvor.$V.tgz -s "%^%dbvor.$V/%" \
 --exclude *.pyc  --exclude doc/Book/dbVORtutorial.toc.html \
 bin/dbvor bin/geno bin/geno{i,a,x,k} bin/genout bin/genote \
@@ -14,3 +16,6 @@ doc/Book/data/{active*,allelemap*,cmd_notes.txt,dataset*,example*,out*,pedigree3
 # Remember to remove Mac extended attributes
 #  xattr -l dbVORtutorial.pdf
 #  xattr -d com.apple.FinderInfo dbVORtutorial.pdf
+
+# OR flush all
+#  xattr -rc .
