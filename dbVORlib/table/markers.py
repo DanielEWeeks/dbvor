@@ -109,7 +109,7 @@ class BaseMMarker(DBTable):
     cmds = "select marker, 'bldstr', chromosome, avg, male, female, pos, extrapolation, active, id from marker_info where marker = ? and build = ?"
     cmd1 = "select marker, 'bldstr', chromosome, avg, male, female, pos, extrapolation, active, id from marker_info where chromosome = ? and build = ?"
     _MT = []
-    def select(self, fields):
+    def select(self, fields, options):
         bld = self._builds[fields[1].lower()]
         if self._use_cache:
             if not self._cache:
@@ -138,7 +138,7 @@ class BaseMMarker(DBTable):
         fields[1] = self._builds[fields[1].lower()]
         self._dbi_.insert(self.cmdi, [fields])
 
-    def cmp(self, rec, fields):
+    def cmp(self, rec, fields, options):
         return cmp(rec[0], fields[0]) or \
                cmp(rec[1], fields[1]) or cmp(rec[2], fields[2]) or \
                cmp(rec[3], fields[3]) or cmp(rec[4], fields[4]) or \

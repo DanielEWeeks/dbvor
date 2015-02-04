@@ -130,7 +130,7 @@ class MMember(FAMParse):
             return "project id:{0[0]}, father:{0[1]!r}, mother:{0[2]!r}, gender:{0[3]}, active:{0[4]}, pedigree:{0[5]!r}, person:{0[6]!r}".format(fields)
 
     cmds = "select projectid, father, mother, gender, active, pedigree, person from members where pedigree = ? and person = ? and projectid = ?"
-    def select(self, fields):
+    def select(self, fields, options):
         return self._dbi_.select_all(self.cmds, self._pedigree, self._person, self._project_id)
 
     cmdd = "delete from members where pedigree = ? and person = ?"
@@ -163,7 +163,7 @@ class MMember(FAMParse):
             values.append(fields[-1])    # person
             self._dbi_.execute_tuple(cmd, values)
 
-    def cmp(self, rec, fields):
+    def cmp(self, rec, fields, options):
         return cmp(rec[0], fields[0]) or \
             (cmp(rec[1], fields[1]) if fields[1] is not None else 0) or \
             (cmp(rec[2], fields[2]) if fields[2] is not None else 0) or \

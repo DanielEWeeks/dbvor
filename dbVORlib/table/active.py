@@ -117,7 +117,7 @@ class Active(MemTable):
         return cmd.format(fields)
 
     cmds = "select active, id from genotypes where member = ? and marker = ? and projectid = ? and technology = ? and experiment = ?"
-    def select(self, fields):
+    def select(self, fields, options):
         if self._all_entries:
             return tuple()
         ans = []
@@ -144,7 +144,7 @@ class Active(MemTable):
             return
         self._dbi_.execute(self.cmdu, fields[-1], check[0][-1])
 
-    def cmp(self, rec, fields):
+    def cmp(self, rec, fields, options):
         return cmp(rec[0], fields[0]) or cmp(rec[1], fields[1]) or \
             cmp(rec[2], fields[2]) or cmp(rec[8], fields[8])
 

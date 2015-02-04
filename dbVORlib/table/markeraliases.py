@@ -88,7 +88,7 @@ class MarkerAlias(DBTable):
         self.row_util(new, self._name, dbi, options)
 
     cmds = "select marker from markers where id = ?"
-    def select(self, fields):
+    def select(self, fields, options):
         alias  = self._aliases.get(fields[0].lower(), None)
         if alias:
             marker = self._dbi_.select_one(self.cmds, alias[1])
@@ -133,7 +133,7 @@ class MarkerAlias(DBTable):
             printnl("MarkerAlias: disappeared {0}".format(fields), tag=True)
 
 
-    def cmp(self, rec, fields):
+    def cmp(self, rec, fields, options):
         return cmp(rec[0], fields[0]) or cmp(rec[1], fields[1])
 
     def validate(self, fields, name, options):

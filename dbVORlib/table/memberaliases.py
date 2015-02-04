@@ -118,7 +118,7 @@ class MemberAlias(DBTable):
         return cmd.format(fields)
 
     cmds = "select pedigree, person from members where id = ?"
-    def select(self, fields):
+    def select(self, fields, options):
         alias  = self._aliases.get(fields[3].lower(), None)      # person
         if alias is not None: alias = alias.get(fields[2].lower(), None) # pedigree
         if alias:
@@ -143,7 +143,7 @@ class MemberAlias(DBTable):
             self._dbi_.insert(self.cmdi, [(fields[2], fields[3], Mid, options.project_id)])
 
 
-    def cmp(self, rec, fields):
+    def cmp(self, rec, fields, options):
         return cmp(rec[0], fields[0]) or cmp(rec[1], fields[1]) or cmp(rec[2], fields[2]) or cmp(rec[3], fields[3])
 
     def validate(self, fields, name, options):

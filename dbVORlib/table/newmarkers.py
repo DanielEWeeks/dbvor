@@ -64,7 +64,7 @@ class NewMMarker(DBTable):
             return "marker:{0[0]!r} active:{0[1]}".format(fields)
 
     cmds = "select marker, active, id from markers where marker = ?"
-    def select(self, fields):
+    def select(self, fields, options):
         return self._dbi_.select_all(self.cmds, fields[0])
 
     cmdd = "delete from markers where id = ?"
@@ -75,7 +75,7 @@ class NewMMarker(DBTable):
     def insert(self, fields, options):
         self._dbi_.insert(self.cmdi, [fields])
 
-    def cmp(self, rec, fields):
+    def cmp(self, rec, fields, options):
         return cmp(rec[0], fields[0]) or cmp(rec[1], fields[1])
 
     def validate(self, fields, name, options):

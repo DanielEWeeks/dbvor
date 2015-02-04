@@ -157,7 +157,7 @@ class PreTrait(MemTable):
                 self._traitstat[trait][field] = self._traitstat[trait][field] + 1
 
     cmds = "select member, trait, value, id from traits where member = ? and trait = ? and projectid = ?"
-    def select(self, fields):
+    def select(self, fields, options):
         return self._dbi_.select_all(self.cmds, self._member, self._trait, self._project_id)
 
     cmdd = "delete from traits where id = ?"
@@ -186,7 +186,7 @@ class PreTrait(MemTable):
         else:
             return ans
 
-    def cmp(self, rec, fields):
+    def cmp(self, rec, fields, options):
         return cmp(rec[0], fields[0]) or cmp(rec[1], fields[1]) or cmp(rec[2], fields[2])
 
     NUMBER = re.compile(r"^-?((\d+)|(\d+.\d+)|(.\d+))$")

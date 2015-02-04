@@ -128,7 +128,7 @@ class AlleleMap(DBTable):
     cmds = "select marker, experiment, allelemap, maptype, active, id from allele_map where marker = ? and experiment = ? and maptype = ? and active = ?"
     _MT = []
     MT_HASH = {}
-    def select(self, fields):
+    def select(self, fields, options):
         rec = self._dbi_.select_all(self.cmds, fields[0], fields[1], fields[-2], fields[-1])
         return rec
 
@@ -149,7 +149,7 @@ class AlleleMap(DBTable):
 
         self._im(fields)
 
-    def cmp(self, rec, fields):
+    def cmp(self, rec, fields, options):
         return cmp(rec[0], fields[0]) or cmp(rec[1], fields[1]) or \
                cmp(rec[2], fields[2]) or cmp(rec[3], fields[3]) or \
                cmp(rec[4], fields[4])

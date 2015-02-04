@@ -139,7 +139,7 @@ class DBTable(Validate):
 
     def do_row(self, fields, dbi, options):    # pylint
         raise Exception("do_row: Don't call me")
-    def select(self, fields):                  # pylint
+    def select(self, fields, options):         # pylint
         raise Exception("select: Don't call me")
     def delete(self, rec, options):            # pylint
         raise Exception("delete: Don't call me")
@@ -147,7 +147,7 @@ class DBTable(Validate):
         raise Exception("insert: Don't call me")
     def update(self, fields, db, options):     # pylint
         raise Exception("update: Don't call me")
-    def cmp(self, rec, fields):                # pylint
+    def cmp(self, rec, fields, options):       # pylint
         raise Exception("cmp: Don't call me")
     def validate(self, fields, name, options): # pylint
         raise Exception("Don't call me")
@@ -171,7 +171,8 @@ class DBTable(Validate):
         if tagv:    log.endgroup(tag=tagv)
 
     def row_util(self, fields, name, dbi, options):
-        check = self.select(fields)
+
+        check = self.select(fields, options)
 
         if not self.validate(fields, name, options):
             return
@@ -207,7 +208,8 @@ class DBTable(Validate):
         if len(check) == 0:
             self.pr_context("\"{0}\" not found in database. new record: {1}".format(name, xfields), tag='compare')
         for rec in check:
-            if self.cmp(rec, fields):
+
+            if self.cmp(rec, fields, options):
 
                 msg = "\"{0}\" has a different value than database:\n  new\t{1} vs \n   db\t{2}".format(name, xfields, self.pr_rec(rec, options, db=True))
                 self.pr_context(msg, tag='compare')
@@ -230,10 +232,10 @@ class DBTable(Validate):
                     printnl("  new value = {0}; database value = {1}\n".format(fields, rec), tag='update')
                 return True
             else:
-                return not self.cmp(check[0], fields)
+                return not self.cmp(check[0], fields, options)
 
         for rec in check:
-            if self.cmp(rec, fields):
+            if self.cmp(rec, fields, options):
                 if not options.delete:
                     self.pr_context('IGNORING NEW VALUE' if not options.replace else 'REPLACING EXISTING VALUE',
                                     " new value = {0}\ndatabase value = {1}\n".format(self.pr_rec(fields, options), self.pr_rec(rec, options, db=True)), tag='update')
