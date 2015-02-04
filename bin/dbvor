@@ -46,15 +46,17 @@ from dbVORlib.table.members       import MMember
 from dbVORlib.table.memberaliases import MemberAlias
 from dbVORlib.table.experiments   import DeleteExperiment, CreateExperiment, SetExperimentDate
 from dbVORlib.table.active        import Active
+from dbVORlib.table.block         import DeleteSnpBlockMap, DeleteBlockAllSamples, DeleteBlockMember, DeleteBlockSample, ShowSamples
 
 def main():
     if len(sys.argv) == 1 or (len(sys.argv) == 2 and sys.argv[1].lower() in ('help', '--help', '-h')):
         print "subcommands:"
         print "\tnewmarker,", "missingmarkerinfo,", "allelemap,"
         print "\tmarkerinfo,", "markeralias,", "gmimarker,", "gmimarkeralias,", "sample,"
-        print "\ttrait,", "member,", "plink,", "memberalias,"
+        print "\ttrait,", "member,", "plink,", "plinksample,", "memberalias,"
         print "\tcreate_experiment(CreateExperiment),", "set_experiment_date(SetExperimentDate),"
         print "\tdelete_experiment(DeleteExperiment),"
+        print "\tDeleteSnpBlockMap,", "DeleteBlockAllSamples,", "DeleteBlockMember,", "DeleteBlockSample,", "ShowSamples,"
         print "\tactive(set_active),", "createdb,", "version"
         print "\ntype \"dbvor <subcommand> -h\" for more information about each subcommand."
         sys.exit(0)
@@ -83,14 +85,16 @@ def main():
             command = Main(AlleleMap, action=action, cmd=cmd)
         elif action == 'sample':
             command = Main(SSample, action=action, cmd=cmd)
+        elif action == 'plinksample':
+            command = Main(FAMSample, action=action, cmd=cmd)
         elif action == 'plink':
             action = 'member'
             command1 = Main(MMember, action=action, cmd=cmd.replace('plink', action), sub=".M")
             command1()
-            action = 'famsample'
+            action = 'plinksample'
             command2 = Main(FAMSample, action=action, cmd=cmd.replace('plink', action), sub=".S")
             command2()
-            action = 'famtrait'
+            action = 'plinktrait'
             command3 = Main(FAMTrait, action=action, cmd=cmd.replace('plink', action), sub=".T")
             command3()
         elif action == 'member':
@@ -105,11 +109,26 @@ def main():
             command = Main(SetExperimentDate, action=action, cmd=cmd)
         elif action in ('set_active', 'setactive', 'active'):
             command = Main(Active, action=action, cmd=cmd)
-        elif action in ('createdb'):
+        elif action in ('deletesnpblockmap', ):
+            command = Main(DeleteSnpBlockMap, action=action, cmd=cmd)
+        elif action in ('deleteblockallsamples', ):
+            command = Main(DeleteBlockAllSamples, action=action, cmd=cmd)
+        elif action in ('deleteblockmember', ):
+            command = Main(DeleteBlockMember, action=action, cmd=cmd)
+        elif action in ('deleteblocksample', ):
+            command = Main(DeleteBlockSample, action=action, cmd=cmd)
+        elif action in ('showsamples', 'showblocksamples'):
+            command = Main(ShowSamples, action=action, cmd=cmd)
+        elif action in ('createdb',):
             command = Main(CreateDB, action=action, cmd=cmd)
+#        elif action in ('exec',):
+#            cls = sys.argv.pop(1) if sys.argv else None
+#            mod = sys.argv.pop(1) if sys.argv else 'dbVORlib.table.block'
+#            act = getattr(sys.modules[mod], cls)
+#            command = Main(act, action=action, cmd=cmd)
         elif action in ('version', '--version'):
             command = Version()
-            command.pr()
+            command.prnt()
             command = None
         else:
             raise Exception("dbVor: Unknown subcommand requested (\"{0}\").  Aborting!!".format(action))

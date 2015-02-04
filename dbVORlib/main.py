@@ -46,7 +46,7 @@ class Version(object):
     activities = ('run',)
     def __init__(self):
         pass
-    def pr(self):
+    def prnt(self):
         print "dbVor version: {0}".format(DBVOR_VERSION)
     def get(self):
         return DBVOR_VERSION
@@ -106,7 +106,7 @@ class Main(object):
             fn()
 
     def print_version(self):
-        Version().pr()
+        Version().prnt()
 
 
     def __call__(self):
@@ -220,8 +220,9 @@ class Main(object):
             else:
                 printnl("Committing Changes to the Database.", tag=True)
                 dbi.commit()
-        else:
-            dbi._dbd_.close()
+        elif dbi.db_expect_commit():
+            printnl("No Database Commit Requested.", tag=True)
+        dbi.close()
 
     def check_version(self):
         ver = sys.version_info

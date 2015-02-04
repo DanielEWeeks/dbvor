@@ -50,24 +50,9 @@ class ExperimentCommon(Validate):
                           help="force all database operations to be aborted")
 
     def prolog(self, dbi, options):
-        self.validate_project(options)
-        if options.error:    raise NoTrace("Try again!")
-
-        self.validate_technology(options)
-        if options.error:    raise NoTrace("Try again!")
-
-        self.validate_experiment(options, required=True)
-        if options.error:    raise NoTrace("Try again!")
-
-        self.show_projtechexp(options)
-        return True
-
-    def epilog(self, dbi, options):
-        if options.commit:
-            printnl("performing database change")
-        else:
-            printnl("database commit not requested")
-        return True
+        dbi.db_might_commit()
+        self.validate_required(options, experiment=True)
+        return False if options.error else True
 
 class CreateExperiment(ExperimentCommon):
 

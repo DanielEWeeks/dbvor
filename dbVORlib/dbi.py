@@ -94,9 +94,10 @@ class DBI(object):
             pass
 
     def __init__(self, strict=True):
-        self._strict = strict
-        self._dbd_   = None
-        self._MySQL  = True
+        self._strict   = strict
+        self._dbd_     = None
+        self._db_might = False
+        self._MySQL    = True
 
     def add_options(self, config):
         config.add_option("--host", action="store", type="string", help="database server")
@@ -148,6 +149,16 @@ class DBI(object):
 #       except Exception, error:
 #           s = "CANNOT CONNECT TO DATABASE: HOST \"{0}\", DATABASE \"{1}\", USER \"{2}\"\nError: {3}".format(options.host, options.db, options.user, error)
 #           raise error.__class__(s)
+
+    def db_expect_commit(self):
+        return self._db_might
+
+    def db_might_commit(self, action=True):
+        self._db_might = action
+
+    def close(self):
+        if self._dbd_:
+            self._dbd_.close()
 
     def commit(self):
         if self._dbd_:

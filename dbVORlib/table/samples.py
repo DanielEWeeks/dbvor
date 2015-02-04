@@ -51,8 +51,8 @@ class PreSample(DBTable):
         self.validate_experiment(options, create=options.commit)
         if options.error == 0:
             if options.commit:
-                cmd  = 'insert into samples (projectid, techid, active, subject, activefwd, pedigree, person, plate, well, misc, sample)'
-                fmt  = "({0:d}, {1:d}, {2:d}, ".format(options.project_id, options.tech_id, options.active)
+                cmd  = 'insert into samples (projectid, techid, experiment, active, subject, activefwd, pedigree, person, plate, well, misc, sample)'
+                fmt  = "({0:d}, {1:d}, {2:d}, {3:d}, ".format(options.project_id, options.tech_id, options.experiment_id, options.active)
                 fmt += "'{0}', {1}, '{2}', '{3}', '{4}', '{5}', '{6}', '{7}')"
                 self._im = self._dbi_.insert_many(cmd, fmt, 100)
             return True
@@ -72,24 +72,26 @@ class PreSample(DBTable):
             printnl(header)
 
     def do_row(self, fields, dbi, options):
+        fields = fields[:8]  # ... truncate
         self._name = fields[-1]
         self.row_util(fields, fields[-1], dbi, options)
 
-    cmds = "select projectid, techid, active, subject, activefwd, pedigree, person, plate, well, misc, sample from samples where sample = ?"
-    def select(self, fields):
-        return self._dbi_.select_all(self.cmds, fields[-1])
+    cmds = "select projectid, techid, experiment, active, subject, activefwd, pedigree, person, plate, well, misc, sample from samples where sample = ? and experiment = ?"
+    def select(self, fields, options):
+#        import pdb;pdb.set_trace()
+        return self._dbi_.select_all(self.cmds, fields[-1], options.experiment_id)
 
-    cmdd = "delete from samples where sample = ?"
+    cmdd = "delete from samples where sample = ? and experiment = ?"
     def delete(self, fields_pylint, options):
-        self._dbi_.execute(self.cmdd, fields_pylint[-1])
+        self._dbi_.execute(self.cmdd, fields_pylint[-1], options.experiment_id)
 
     def insert(self, fields_pylint, options):
         self._im(fields_pylint)
 
-    def cmp(self, rec, fields):
-        return cmp(rec[3], fields[0]) or cmp(rec[4], int(fields[1])) or cmp(rec[5], fields[2]) \
-            or cmp(rec[6], fields[3]) or cmp(rec[7], fields[4]) \
-            or cmp(rec[8], fields[5]) or cmp(rec[9], fields[6]) or cmp(rec[10], fields[7])
+    def cmp(self, rec, fields, options):
+        return cmp(rec[4], fields[0])  or cmp(rec[5], int(fields[1])) or cmp(rec[6], fields[2]) \
+            or cmp(rec[7], fields[3])  or cmp(rec[8], fields[4])  or cmp(rec[9], fields[5]) \
+            or cmp(rec[10], fields[6]) or cmp(rec[11], fields[7])
 
 #   NUMBER = re.compile(r"^-?((\d+)|(\d+.\d+)|(.\d+))$")
     def validate(self, fields, name, options):
@@ -121,13 +123,15 @@ class FAMSample(FAMParse, PreSample):
     def pr_rec(self, fields, options, db=False):
         if db:
             if options.verbose:
-                return "sample: {0[10]!r}, pedigree: {0[5]}, person: {0[6]}".format(fields)
+                return "sample: {0[10]!r}, experiment: {1}, pedigree: {0[5]}, person: {0[6]}".format(fields, options.experiment_id)
             return "debug sample: {0[10]!r} {0}".format(fields)
         else:
             if options.verbose:
-                return "sample: {0[7]!r}, pedigree: {0[2]}, person: {0[3]}".format(fields)
+                return "sample: {0[7]!r}, experiment: {1}, pedigree: {0[2]}, person: {0[3]}".format(fields, options.experiment_id)
             return "debug sample: {0[7]!r} {0}".format(fields)
 
-    def cmp(self, rec, fields):
-        return cmp(rec[3], fields[0]) or cmp(rec[4], int(fields[1])) or cmp(rec[5], fields[2]) \
-            or cmp(rec[6], fields[3]) or cmp(rec[-1], fields[-1])
+    def cmp(self, rec, fields, options):
+        import pdb;pdb.set_trace()
+        return cmp(rec[4], fields[0]) or cmp(rec[5], int(fields[1])) or cmp(rec[6], fields[2]) \
+            or cmp(rec[7], fields[3]) or cmp(rec[-1], fields[-1]) \
+            or rec[2] != options.experiment_id

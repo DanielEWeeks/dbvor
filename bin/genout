@@ -41,7 +41,7 @@
 
 from   dbVORlib.main     import Main
 from   dbVORlib.chrbp    import ChrBp
-from   dbVORlib.util     import printnl
+#from  dbVORlib.util     import printnl
 
 from   dbVORlib.select.select   import Select
 

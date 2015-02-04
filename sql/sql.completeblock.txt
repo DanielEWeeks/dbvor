@@ -227,9 +227,12 @@ CREATE TABLE genotypeblocks (
   CONSTRAINT `genotypeblocks_ibfk_1` FOREIGN KEY (`projectid`) REFERENCES `projects` (`id`),
   CONSTRAINT `genotypeblocks_ibfk_2` FOREIGN KEY (`experiment`) REFERENCES `experiments` (`id`) ON UPDATE CASCADE,
   CONSTRAINT `genotypeblocks_ibfk_3` FOREIGN KEY (`technology`) REFERENCES `technologies` (`id`) ON UPDATE CASCADE,
-  CONSTRAINT `genotypeblocks_ibfk_4` FOREIGN KEY (`member`) REFERENCES `members` (`id`) ON UPDATE CASCADE
+  CONSTRAINT `genotypeblocks_ibfk_4` FOREIGN KEY (`member`) REFERENCES `members` (`id`) ON UPDATE CASCADE,
+  CONSTRAINT `genotypeblocks_ibfk_5` FOREIGN KEY (`sampleid`) REFERENCES `samples` (`id`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
-
+/*
+  alter table genotypeblocks add CONSTRAINT `genotypeblocks_ibfk_5` FOREIGN KEY (`sampleid`) REFERENCES `samples` (`id`) ON UPDATE CASCADE;
+ */
 CREATE TABLE snpblocks (
   id         int(10) unsigned NOT NULL AUTO_INCREMENT,
   projectid  int(10) unsigned NOT NULL,
@@ -259,6 +262,7 @@ CREATE TABLE samples (
   id         int(10) unsigned NOT NULL AUTO_INCREMENT,
   projectid  int(10) unsigned NOT NULL,
   techid     int(10) unsigned NOT NULL,
+  experiment int(10) unsigned NOT NULL,
   filename   varchar(255) DEFAULT NULL,
   subject    varchar(30) NOT NULL,
   pedigree   varchar(30) NOT NULL,
@@ -272,9 +276,15 @@ CREATE TABLE samples (
   active     tinyint DEFAULT '1',
   time_stamp timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
-  UNIQUE KEY `sample` (`sample`)
+  UNIQUE KEY `sampleexpr` (`sample`, `experiment`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
-
+/*
+  alter table samples add  experiment int(10) unsigned;
+  add experiments
+  alter table samples change experiment to  experiment int(10) unsigned NOT NULL;
+  alter table samples delete UNIQUE KEY `sample` (`sample`);
+  alter table samples add UNIQUE KEY `sampleexpr` (`sample`, `experiment`);
+ */
 CREATE TABLE notes (
     id integer unsigned NOT NULL AUTO_INCREMENT,
     time_stamp timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,

@@ -83,11 +83,11 @@ class BlockSnp(Snp):
     def insert_blocks(self, sample, options):
         samplemapped = self.sample_map(sample, options)
         if samplemapped[2][0] is None:
-            printnl("Sample \"{0}\" is not in the samples table.  It will be now ignored.".format(sample))
+            printnl("Sample \"{0}\", experiment {1} is not in the samples table.  It will be now ignored.".format(sample, samplemapped[2][-3]))
             return 0
         if samplemapped[2][5] is not None:
             printnl("Sample \"{0}\" was previously loaded by file \"{1}\".  ".format(sample, samplemapped[2][5]))
-            printnl("It will now be ignored; it may not be loaded again.  Ignoring sample \"{0}\"".format(sample))
+            printnl("It will now be ignored; it may not be loaded again.  Ignoring sample \"{0}\", experiment {1}.".format(sample, samplemapped[2][-3]))
             return 0
         if options.commit:
             self._dbi_.execute(self.cmdu, options.input, samplemapped[2][0])
@@ -225,16 +225,16 @@ class BlockSnp(Snp):
 ################################################################
 # Class sample
     def sample_select(self, dbi, options):
-        cmd = "select id, activefwd, subject, pedigree, person, filename, well, misc, sample, time_stamp from samples where active = ?"
+        cmd = "select id, activefwd, subject, pedigree, person, filename, plate, well, misc, experiment, sample, time_stamp from samples where active = ?"
         cnt = 0
         self._samplemap_count = 0
         for record in dbi.select_all(cmd, options.active):
             cnt += 1
-            sample = record[-2].lower()
-            self._samplemap[sample] = record
+            sample = record[-2]
+            self._samplemap[(sample, record[-3])] = record
             self._samplemap_count += 1
             if options.debug > 2:
-                printnl("{0}: {1}".format(sample, record))
+                printnl("{0}, {1}: {2}".format(sample, record[-3], record))
 # 'samples'
         if cnt == 0:
             printnl('\nThe subjects table in the database is empty.  Please load it by specifying the --samplemap parameter.')
@@ -247,9 +247,9 @@ class BlockSnp(Snp):
     def sample_map(self, sample, options):
         def pr_context(x):
             pass
-        samplerec = self._samplemap.get(sample.lower(), (None, None, sample, None, None, 0, None))
+        samplerec = self._samplemap.get((sample, options.experiment_id), (None, None, sample, None, None, 0, None))
         if samplerec[0] is None:
-            printnl("sample \"{0}\" not in samples table".format(sample))
+#2/2        printnl("sample \"{0}\" not in samples table".format(sample))
             return 'Null', 0, samplerec
 # NULL NULL means ??? don't look up
         if (samplerec[3] and (samplerec[3] != 'UNUSED')) or (samplerec[4] and (samplerec[4] != 'UNUSED')):
@@ -297,6 +297,7 @@ class BlockSnp(Snp):
         File.close()
         printnl('File: {0}, {1:d} samples (new {2:d}, old {3:d})'.format(FILE, self._samplemap_count, new, old))
 
+##r defunct !!
     def sample_insert(self, dbi, options):
         cmd  = 'insert into samples (projectid, techid, subject, activefwd, pedigree, person, well, misc, sample, active)'
         fmt  = "({0:d}, {1:d}, ".format(options.project_id, options.tech_id)

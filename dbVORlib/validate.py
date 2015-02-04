@@ -161,6 +161,19 @@ class Validate(ValidateProject):
         self.validate_technology(options, required=True)
         self.validate_experiment(options, required=True)
 
+    def validate_required(self, options, project=False, technology=False, experiment=False):
+        self.validate_project(options, required=project)
+        if options.error:    raise NoTrace("Try again!")
+
+        self.validate_technology(options, required=technology)
+        if options.error:    raise NoTrace("Try again!")
+
+        self.validate_experiment(options, required=experiment)
+        if options.error:    raise NoTrace("Try again!")
+
+        self.show_projtechexp(options)
+
+
     def show_projtechexp(self, options):
         printnl('')
         printnl("project: {0}, id {1:d}"   .format(options.project, options.project_id))
