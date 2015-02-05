@@ -203,6 +203,34 @@ CREATE TABLE `genotypes` (
   CONSTRAINT `genotypes_ibfk_5` FOREIGN KEY (`technology`) REFERENCES `technologies` (`id`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
+CREATE TABLE samples (
+  id         int(10) unsigned NOT NULL AUTO_INCREMENT,
+  projectid  int(10) unsigned NOT NULL,
+  techid     int(10) unsigned NOT NULL,
+  experiment int(10) unsigned NOT NULL,
+  filename   varchar(255) DEFAULT NULL,
+  subject    varchar(30) NOT NULL,
+  pedigree   varchar(30) NOT NULL,
+  person     varchar(30) NOT NULL,
+  plate      varchar(30),
+  well       char(4),
+  misc       varchar(128),
+  sample     varchar(128) NOT NULL,
+  generated  date             NOT NULL DEFAULT '0000-00-00',
+  activefwd  tinyint DEFAULT '1',
+  active     tinyint DEFAULT '1',
+  time_stamp timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY `sampleexpr` (`sample`, `experiment`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+/*
+  alter table samples add  experiment int(10) unsigned;
+  add experiments
+  alter table samples change experiment to  experiment int(10) unsigned NOT NULL;
+  alter table samples delete UNIQUE KEY `sample` (`sample`);
+  alter table samples add UNIQUE KEY `sampleexpr` (`sample`, `experiment`);
+ */
+
 CREATE TABLE genotypeblocks (
   id         int(10) unsigned NOT NULL AUTO_INCREMENT,
   projectid  int(10) unsigned NOT NULL,
@@ -258,33 +286,6 @@ CREATE TABLE snpblocks (
   CONSTRAINT `snpblocks_ibfk_3` FOREIGN KEY (`experiment`) REFERENCES `experiments` (`id`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
-CREATE TABLE samples (
-  id         int(10) unsigned NOT NULL AUTO_INCREMENT,
-  projectid  int(10) unsigned NOT NULL,
-  techid     int(10) unsigned NOT NULL,
-  experiment int(10) unsigned NOT NULL,
-  filename   varchar(255) DEFAULT NULL,
-  subject    varchar(30) NOT NULL,
-  pedigree   varchar(30) NOT NULL,
-  person     varchar(30) NOT NULL,
-  plate      varchar(30),
-  well       char(4),
-  misc       varchar(128),
-  sample     varchar(128) NOT NULL,
-  generated  date             NOT NULL DEFAULT '0000-00-00',
-  activefwd  tinyint DEFAULT '1',
-  active     tinyint DEFAULT '1',
-  time_stamp timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (id),
-  UNIQUE KEY `sampleexpr` (`sample`, `experiment`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
-/*
-  alter table samples add  experiment int(10) unsigned;
-  add experiments
-  alter table samples change experiment to  experiment int(10) unsigned NOT NULL;
-  alter table samples delete UNIQUE KEY `sample` (`sample`);
-  alter table samples add UNIQUE KEY `sampleexpr` (`sample`, `experiment`);
- */
 CREATE TABLE notes (
     id integer unsigned NOT NULL AUTO_INCREMENT,
     time_stamp timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,

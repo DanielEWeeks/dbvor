@@ -98,13 +98,19 @@ class DeleteSnpBlockMap(BlockCommon):
 
     def run(self, dbi, options):
 
-        cmd = "delete from snpblocks where projectid = {0} and experiment = {1} and technology = {2}"
-        cmdQ = cmd.format('?', '?', '?')
+#        cmd = "delete from snpblocks where projectid = {0} and experiment = {1} and technology = {2}"
+#        cmdQ = cmd.format('?', '?', '?')
+#        printnl(cmd.format(repr(options.project), repr(options.experiment), repr(options.technology)))
+#        if options.commit:
+#            dbi.execute(cmdQ, options.project_id, options.experiment_id, options.tech_id)
 
-        printnl(cmd.format(repr(options.project), repr(options.experiment), repr(options.technology)))
+        cmd = "delete from snpblocks where projectid = {0} and technology = {1}"
+        cmdQ = cmd.format('?', '?')
+
+        printnl(cmd.format(repr(options.project), repr(options.technology)))
 
         if options.commit:
-            dbi.execute(cmdQ, options.project_id, options.experiment_id, options.tech_id)
+            dbi.execute(cmdQ, options.project_id, options.tech_id)
 
         return True
 
@@ -218,12 +224,12 @@ class DeleteBlockSample(BlockCommon):
             sample_id = self._samples[(sample, options.experiment_id)][0]
 
             printnl("")
+            self.reset_filename(None, sample, sample_id, options)
+
             printnl(cmd.format(repr(options.project), repr(options.experiment), repr(options.technology), repr(sample)))
 
             if options.commit:
                 dbi.execute(cmdQ, options.project_id, options.experiment_id, options.tech_id, sample_id)
-
-            self.reset_filename(None, sample, sample_id, options)
 
         return True
 

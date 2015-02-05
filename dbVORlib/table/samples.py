@@ -82,9 +82,9 @@ class PreSample(DBTable):
 #       import pdb;pdb.set_trace()
         return self._dbi_.select_all(self.cmds, fields[-1], options.experiment_id)
 
-    cmdd = "delete from samples where sample = ? and experiment = ?"
+    cmdd = "delete from samples where id = ?"
     def delete(self, fields_pylint, options):
-        self._dbi_.execute(self.cmdd, fields_pylint[-1], options.experiment_id)
+        self._dbi_.execute(self.cmdd, fields_pylint[-1])
 
     cols = (("subject",0,4), ("activefwd",1,5), ("pedigree",2,6), ("person",3,7),
             ("plate",4,8),   ("well",5,9),      ("misc",6,10),    ("sample",7,11),
@@ -130,7 +130,7 @@ class FAMSample(FAMParse, PreSample):
     def pr_rec(self, fields, options, db=False):
         if db:
             if options.verbose:
-                return "sample: {0[10]!r}, experiment: {1}, pedigree: {0[5]}, person: {0[6]}".format(fields, options.experiment_id)
+                return "sample: {0[11]!r}, experiment: {1}, pedigree: {0[6]}, person: {0[7]}".format(fields, options.experiment_id)
             return "debug sample: {0[10]!r} {0}".format(fields)
         else:
             if options.verbose:
@@ -138,7 +138,6 @@ class FAMSample(FAMParse, PreSample):
             return "debug sample: {0[7]!r} {0}".format(fields)
 
     def cmp(self, rec, fields, options):
-        import pdb;pdb.set_trace()
         return cmp(rec[4], fields[0]) or cmp(rec[5], int(fields[1])) or cmp(rec[6], fields[2]) \
-            or cmp(rec[7], fields[3]) or cmp(rec[-1], fields[-1]) \
+            or cmp(rec[7], fields[3]) or cmp(rec[-2], fields[-1]) \
             or rec[2] != options.experiment_id
