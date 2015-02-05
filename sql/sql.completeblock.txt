@@ -225,9 +225,15 @@ CREATE TABLE samples (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 /*
   alter table samples add  experiment int(10) unsigned;
-  add experiments
+
+  hapmap:
+    update samples set experiment = 1 where id between 1 and 73;
+    update samples set experiment = 2 where id between 74 and 150;
+    update samples set experiment = 3 where id between  151 and 225;
+
   alter table samples change experiment to  experiment int(10) unsigned NOT NULL;
-  alter table samples delete UNIQUE KEY `sample` (`sample`);
+
+  alter table samples drop index `sample`;
   alter table samples add UNIQUE KEY `sampleexpr` (`sample`, `experiment`);
  */
 
