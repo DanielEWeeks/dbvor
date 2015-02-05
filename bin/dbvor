@@ -56,7 +56,7 @@ def main():
         print "\ttrait,", "member,", "plink,", "plinksample,", "memberalias,"
         print "\tcreate_experiment(CreateExperiment),", "set_experiment_date(SetExperimentDate),"
         print "\tdelete_experiment(DeleteExperiment),"
-        print "\tDeleteSnpBlockMap,", "DeleteBlockAllSamples,", "DeleteBlockMember,", "DeleteBlockSample,", "ShowSamples,"
+        print "\tdeletesnpblockmap,", "deleteblockallsamples,", "deleteblockmember,", "deleteblocksample,", "showsamples,"
         print "\tactive(set_active),", "createdb,", "version"
         print "\ntype \"dbvor <subcommand> -h\" for more information about each subcommand."
         sys.exit(0)

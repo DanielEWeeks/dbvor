@@ -249,3 +249,20 @@ class DBTable(Validate):
                     self.delete(rec, options)
                     ret = ret and False
         return ret
+
+    def update_util(self, fields, db, cols, table, key, options):
+        columns = []
+        values  = []
+        for (col, fldi, dbi) in cols:
+            if fldi == -1:
+                if db[0][dbi] != getattr(options, col):
+                    columns.append("{0} = ?".format(col))
+                    values.append(getattr(options, col))
+            elif fields[fldi] is not None and fields[fldi] != db[0][dbi]:
+                columns.append("{0} = ?".format(col))
+                values.append(fields[fldi])
+        if columns:
+            cmdu = 'update ' + table + ' set '
+            cmd = cmdu + ", ".join(columns) + " where id = ?"
+            values.append(key)
+            self._dbi_.execute_tuple(cmd, values)

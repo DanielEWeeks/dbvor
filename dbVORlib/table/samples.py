@@ -73,17 +73,24 @@ class PreSample(DBTable):
 
     def do_row(self, fields, dbi, options):
         fields = fields[:8]  # ... truncate
+        fields[1] = int(fields[1])
         self._name = fields[-1]
         self.row_util(fields, fields[-1], dbi, options)
 
-    cmds = "select projectid, techid, experiment, active, subject, activefwd, pedigree, person, plate, well, misc, sample from samples where sample = ? and experiment = ?"
+    cmds = "select projectid, techid, experiment, active, subject, activefwd, pedigree, person, plate, well, misc, sample, id from samples where sample = ? and experiment = ?"
     def select(self, fields, options):
-#        import pdb;pdb.set_trace()
+#       import pdb;pdb.set_trace()
         return self._dbi_.select_all(self.cmds, fields[-1], options.experiment_id)
 
     cmdd = "delete from samples where sample = ? and experiment = ?"
     def delete(self, fields_pylint, options):
         self._dbi_.execute(self.cmdd, fields_pylint[-1], options.experiment_id)
+
+    cols = (("subject",0,4), ("activefwd",1,5), ("pedigree",2,6), ("person",3,7),
+            ("plate",4,8),   ("well",5,9),      ("misc",6,10),    ("sample",7,11),
+            ("active",-1,3))
+    def update(self, fields, db, options):
+        self.update_util(fields, db, self.cols, "samples", db[0][12], options)
 
     def insert(self, fields_pylint, options):
         self._im(fields_pylint)

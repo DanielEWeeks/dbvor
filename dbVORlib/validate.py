@@ -176,7 +176,7 @@ class Validate(ValidateProject):
 
     def show_projtechexp(self, options):
         printnl('')
-        printnl("project: {0}, id {1:d}"   .format(options.project, options.project_id))
-        printnl("technology: {0}, id {1:d}".format(options.technology, options.tech_id))
+        printnl("project:    \"{0}\", id {1:d}"   .format(options.project, options.project_id))
+        printnl("technology: \"{0}\", id {1:d}".format(options.technology, options.tech_id))
         printnl("experiment: \"{0}\", id {1:d}".format(options.experiment, options.experiment_id))
         printnl('')
