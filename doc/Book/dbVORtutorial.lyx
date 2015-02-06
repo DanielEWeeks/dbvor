@@ -21263,6 +21263,10 @@ Add genome-wide genotype data
 \end_layout
 
 \begin_layout Standard
+
+\series bold
+Data extraction: 
+\series default
 After the genome-wide data have been successfully read into the database,
  it can then be extracted into a variety of formats using the 
 \series bold
@@ -21279,6 +21283,10 @@ reference "sec:genout:-Data-Extraction"
 \end_layout
 
 \begin_layout Standard
+
+\series bold
+Limitations: 
+\series default
 Note that while when entering small-scale targeted data we have options
  for merging new genotype data into the database while comparing the new
  data to the already existing data (see Section 
@@ -21290,6 +21298,15 @@ reference "sub:Merging-Experiments"
 
 ).
  With genome-wide scale data, such operations are not currently available.
+ Furthermore, currently you can only load the genome-wide data for a particular
+ sample/experiment combination once - subsequent attempts to load what appears
+ to be duplicate genome-wide data for the same sample from the same experiment
+ will be ignored.
+ Soon we hope to revise 
+\series bold
+dbVOR
+\series default
+ to relax these restrictions and enhance handling of genome-wide scale data.
 \end_layout
 
 \begin_layout Subsection
