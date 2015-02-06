@@ -6872,6 +6872,281 @@ do not generate statistics for the trait
 \end_layout
 
 \begin_layout Subsection
+
+\change_inserted -1820302391 1423244969
+dbvor plinksample
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423244973
+dbvor plinksample
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423245376
+This program reads a PLINK .fam
+\emph on
+ 
+\emph default
+file
+\emph on
+ 
+\emph default
+and processes the data to populate the Sample table.
+ Each row added will contain the experiment name specified in the configuration
+ file, because the sample name generated from a .fam file, <pedigree>_<person>
+ may not by itself be unique.
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423244930
+NAME
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423245033
+
+\series bold
+dbvor plinksample - 
+\series default
+loads sample data from a PLINK 
+\emph on
+.fam
+\emph default
+ file
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423244930
+SYNOPSIS
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423245061
+dbvor plinksample
+\emph on
+ {ConfigFile.cfg and/or arguments}
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423244930
+ARGUMENTS
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423244930
+\begin_inset Tabular
+<lyxtabular version="3" rows="4" columns="2">
+<features rotate="0" islongtable="true" longtabularalignment="center">
+<column alignment="left" valignment="top" width="1.2in">
+<column alignment="left" valignment="top" width="4.6in">
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423244930
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423244930
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-active
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423244930
+(int) 
+\series bold
+active
+\series default
+ flag value to store in database for this entry
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423245489
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423245489
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-experiment
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423245489
+name of the experiment
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423244930
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423244930
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-input
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423244930
+the input file
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423244930
+
+\series bold
+\emph on
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423244930
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-noheader
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423244930
+(boolean) indicates that the input file does not have a header line
+\emph on
+.
+ If unspecified, use default value False.
+
+\series bold
+\emph default
+ NOTE: This argument should always be TRUE for .fam files.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423244930
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
 dbvor sample
 \begin_inset Index idx
 status open
@@ -6882,6 +7157,17 @@ dbvor sample
 
 \end_inset
 
+
+\change_inserted -1820302391 1423251078
+
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:dbvor-sample"
+
+\end_inset
+
+
+\change_unchanged
 
 \end_layout
 
@@ -7047,12 +7333,16 @@ project name
 
 \begin_layout Plain Layout
 
+\change_inserted -1820302391 1423246186
+
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
+
+\change_inserted -1820302391 1423246186
 
 
 \backslash
@@ -7061,7 +7351,7 @@ status collapsed
 
 \end_inset
 
--technology
+-experiment
 \end_layout
 
 \end_inset
@@ -7070,7 +7360,9 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-technology
+
+\change_inserted -1820302391 1423246186
+name of the experiment
 \end_layout
 
 \end_inset
@@ -7365,6 +7657,17 @@ the laboratory name of the sample
 
 \end_inset
 
+
+\change_inserted -1820302391 1423244749
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423244781
+Note: Only the first 8 columns of each line are examined; any additional
+ columns are not processed.
+\change_unchanged
 
 \end_layout
 
@@ -8038,6 +8341,1026 @@ T
 \begin_inset Newpage pagebreak
 \end_inset
 
+
+\change_inserted -1820302391 1423245591
+
+\end_layout
+
+\begin_layout Subsection
+
+\change_inserted -1820302391 1423252899
+dbvor DeleteBlockAllSamples
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423251501
+dbvor deleteblockallsamples
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:dbvor-DeleteBlockAllSamples"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423251501
+Deletes all the rows in the 
+\emph on
+GenotypeBlocks
+\emph default
+ table for the specified experiment.
+ It also clears the filename column of the 
+\emph on
+Samples
+\emph default
+ table which generally indicates where the data for the sample came from.
+ (These data structures are used to store GWAS data and are explained more
+ fully in sections: 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Genoi"
+
+\end_inset
+
+, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Genok"
+
+\end_inset
+
+, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Genoa"
+
+\end_inset
+
+,  
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:dbvor-sample"
+
+\end_inset
+
+, and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Genome-wide-data"
+
+\end_inset
+
+.)
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423251501
+NAME
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423252173
+
+\series bold
+dbvor DeleteBlockAllSamples - 
+\series default
+deletes GWAS style information for experiments
+\change_unchanged
+
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423251501
+SYNOPSIS
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423251501
+dbvor DeleteBlockAllSamples
+\emph on
+ {ConfigFile.cfg and/or arguments}
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423251501
+ARGUMENTS
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423251501
+\begin_inset Tabular
+<lyxtabular version="3" rows="1" columns="2">
+<features rotate="0" islongtable="true" longtabularalignment="center">
+<column alignment="left" valignment="top" width="1.2in">
+<column alignment="left" valignment="top" width="4.6in">
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423251501
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423251501
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-experiment
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423251501
+name of the experiment
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423251501
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+
+\change_inserted -1820302391 1423252919
+dbvor DeleteBlockMember
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423251637
+dbvor deleteblockMember
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:dbvor-DeleteBlockMember"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423252116
+Deletes the rows in the 
+\emph on
+GenotypeBlocks
+\emph default
+ table for the specified member(s) from all experiments.
+ It also clears the filename column of the 
+\emph on
+Samples
+\emph default
+ table which generally indicates where the data for the sample came from.
+ (These data structures are used to store GWAS data and are explained more
+ fully in sections: 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Genoi"
+
+\end_inset
+
+, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Genok"
+
+\end_inset
+
+, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Genoa"
+
+\end_inset
+
+,  
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:dbvor-sample"
+
+\end_inset
+
+, and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Genome-wide-data"
+
+\end_inset
+
+.)
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423251620
+NAME
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423251990
+
+\series bold
+dbvor DeleteBlockMember - 
+\series default
+deletes GWAS style information for members
+\change_unchanged
+
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423251620
+SYNOPSIS
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423251650
+dbvor DeleteBlockMember
+\emph on
+ {ConfigFile.cfg and/or arguments}
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423251620
+ARGUMENTS
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423252124
+\begin_inset Tabular
+<lyxtabular version="3" rows="1" columns="2">
+<features rotate="0" islongtable="true" longtabularalignment="center">
+<column alignment="left" valignment="top" width="1.2in">
+<column alignment="left" valignment="top" width="4.6in">
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423251660
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423251620
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-member
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423252079
+(list) the name of a person (pedigree:person) whose data should be deleted
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423252153
+Note: This command deletes all data from any experiments involving the specified
+ persons.
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423251620
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423252943
+dbvor DeleteBlockSample
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423251704
+dbvor deleteblocksample
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:dbvor-DeleteBlockSample"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423251811
+Deletes the rows in the 
+\emph on
+GenotypeBlocks
+\emph default
+ table for the specified experiment and the given samples.
+ It also clears the filename column of the 
+\emph on
+Samples
+\emph default
+ table which generally indicates where the data for the sample came from.
+ (These data structures are used to store GWAS data and are explained more
+ fully in sections: 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Genoi"
+
+\end_inset
+
+, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Genok"
+
+\end_inset
+
+, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Genoa"
+
+\end_inset
+
+,  
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:dbvor-sample"
+
+\end_inset
+
+, and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Genome-wide-data"
+
+\end_inset
+
+.)
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423251606
+NAME
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423251857
+
+\series bold
+dbvor DeleteBlockSample - 
+\series default
+deletes GWAS style information for samples
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423251606
+SYNOPSIS
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423251606
+dbvor DeleteBlockSample
+\emph on
+ {ConfigFile.cfg and/or arguments}
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423251606
+ARGUMENTS
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423251606
+\begin_inset Tabular
+<lyxtabular version="3" rows="2" columns="2">
+<features rotate="0" islongtable="true" longtabularalignment="center">
+<column alignment="left" valignment="top" width="1.2in">
+<column alignment="left" valignment="top" width="4.6in">
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423251606
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423251606
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-experiment
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423251606
+name of the experiment
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423251606
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423251606
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-sample
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423251957
+(list) the name of a sample whose data should be deleted
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423251606
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+
+\change_inserted -1820302391 1423252962
+dbvor DeleteSnpBlockMap
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423252477
+dbvor deletesnpblockmap
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:dbvor-DeleteSnpBlockMap"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423252705
+Deletes all the rows in the 
+\emph on
+SnpBlocks
+\emph default
+ table for the specified technology.
+ This undoes the 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423252667
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-make-snps
+\series default
+ operation that loads marker names and marker position data to this table.
+ (These data structures are used to store GWAS data and are explained more
+ fully in sections: 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Genoi"
+
+\end_inset
+
+, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Genok"
+
+\end_inset
+
+, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Genoa"
+
+\end_inset
+
+,  
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:dbvor-sample"
+
+\end_inset
+
+, and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Genome-wide-data"
+
+\end_inset
+
+.)
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423252407
+NAME
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423252732
+
+\series bold
+dbvor DeleteSnpBlockMap - 
+\series default
+deletes GWAS style information for the technology
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423252407
+SYNOPSIS
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423252504
+dbvor DeleteSnpBlockMap
+\emph on
+ {ConfigFile.cfg and/or arguments}
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423252407
+ARGUMENTS
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423252407
+\begin_inset Tabular
+<lyxtabular version="3" rows="1" columns="2">
+<features rotate="0" islongtable="true" longtabularalignment="center">
+<column alignment="left" valignment="top" width="1.2in">
+<column alignment="left" valignment="top" width="4.6in">
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423252746
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423252407
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-technology
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423252768
+name of the technology to forget
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423252407
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+
+\change_inserted -1820302391 1423252975
+dbvor ShowSamples
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423245639
+dbvor showsamples
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:dbvor-ShowSamples"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423249960
+Displays the contents of the samples table.
+ The table maps a sample name to the pedigree/person.
+ It also indicates where the data for each sample was loaded from and what
+ experiment name is.
+ To allow for maximum flexibility the same sample name may appear in several
+ rows iff the experiment name is different.
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423245592
+NAME
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423252350
+
+\series bold
+dbvor ShowSample - 
+\series default
+displays the sample table
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423245592
+SYNOPSIS
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423252355
+dbvor ShowSample
+\emph on
+ {ConfigFile.cfg and/or arguments}
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423245592
+ARGUMENTS
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423245770
+\begin_inset Tabular
+<lyxtabular version="3" rows="2" columns="2">
+<features rotate="0" islongtable="true" longtabularalignment="center">
+<column alignment="left" valignment="top" width="1.2in">
+<column alignment="left" valignment="top" width="4.6in">
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423249879
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423245592
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-sample
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423250030
+(list) a sample name to display info for (
+\emph on
+Optional
+\emph default
+)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423249873
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423249873
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-output
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423249873
+the stem for the output file
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423250039
+If 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423245794
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-output
+\series default
+ is specified, a unique named output file is generated for each experiment.
+ The file contains the sample entries for the particular experiment.
+ The file name is <stem>.<experiment>.txt.
+ <stem> comes from the 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423245908
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-output
+\series default
+ argument while <experiment> comes from the column in the samples table.
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423250062
+If no sample items are specified, then the entire sample table is displayed.
+\change_unchanged
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423245592
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\change_unchanged
 
 \end_layout
 
@@ -10005,6 +11328,55 @@ genoi
 command.
  The second step reads all the genotypes and places the allele data for
  each marker into the appropriate block and offset.
+
+\change_inserted -1820302391 1423253309
+ There are 
+\series bold
+dbvor
+\series default
+ commands to delete these data are: 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:dbvor-DeleteSnpBlockMap"
+
+\end_inset
+
+, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:dbvor-DeleteBlockAllSamples"
+
+\end_inset
+
+, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:dbvor-DeleteBlockMember"
+
+\end_inset
+
+, and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:dbvor-DeleteBlockSample"
+
+\end_inset
+
+ and and the command to show the relevant sample entries is: 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:dbvor-ShowSamples"
+
+\end_inset
+
+.
+ They were presented earlier in the 
+\series bold
+dbvor
+\series default
+ section.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Subsubsection
@@ -12140,6 +13512,55 @@ command.
 \emph default
  file and places the allele data for each marker into the appropriate block
  and offset.
+
+\change_inserted -1820302391 1423253372
+ There are 
+\series bold
+dbvor
+\series default
+ commands to delete these data are: 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:dbvor-DeleteSnpBlockMap"
+
+\end_inset
+
+, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:dbvor-DeleteBlockAllSamples"
+
+\end_inset
+
+, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:dbvor-DeleteBlockMember"
+
+\end_inset
+
+, and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:dbvor-DeleteBlockSample"
+
+\end_inset
+
+ and and the command to show the relevant sample entries is: 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:dbvor-ShowSamples"
+
+\end_inset
+
+.
+ They were presented earlier in the 
+\series bold
+dbvor
+\series default
+ section.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Subsubsection
@@ -12906,8 +14327,6 @@ status collapsed
 -
 \change_inserted -1820302391 1422468367
 plinkbed
-\change_deleted -1820302391 1422468363
-input
 \change_unchanged
 
 \end_layout
@@ -13178,6 +14597,55 @@ genoa
 command.
  The second step reads all the genotypes and places the allele data for
  each marker into the appropriate block and offset.
+
+\change_inserted -1820302391 1423253384
+ There are 
+\series bold
+dbvor
+\series default
+ commands to delete these data are: 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:dbvor-DeleteSnpBlockMap"
+
+\end_inset
+
+, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:dbvor-DeleteBlockAllSamples"
+
+\end_inset
+
+, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:dbvor-DeleteBlockMember"
+
+\end_inset
+
+, and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:dbvor-DeleteBlockSample"
+
+\end_inset
+
+ and and the command to show the relevant sample entries is: 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:dbvor-ShowSamples"
+
+\end_inset
+
+.
+ They were presented earlier in the 
+\series bold
+dbvor
+\series default
+ section.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Subsubsection
