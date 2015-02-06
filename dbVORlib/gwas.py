@@ -163,7 +163,7 @@ class GWAS(BlockSnp, Glob):
     def run(self, dbi, options):
 
         if options.filter_samples:
-            sample = options.input.lower()
+            sample = options.input
             sample_map = self.sample_map(sample, options)
             member, active = sample_map[0:2]
             printnl("Sample \"{0}\": member {1}, active {2}.".format(sample, member, active))

@@ -205,7 +205,7 @@ class Ilmn(GWAS):
         if options.multi:
             Sample = None
         else:
-            Sample = FILE.rsplit('.', 1)[0].lower()
+            Sample = FILE.rsplit('.', 1)[0]
 
         self._process_count += 1
         cnti = cnto = 0
@@ -225,7 +225,7 @@ class Ilmn(GWAS):
             allele2 = line[options.allele2 - self.ORIGIN]
 
             if options.multi:
-                samplel = sample.lower()
+                samplel = sample
                 if Sample != samplel:
                     if Sample is not None:
                         if not self.store_sample(Sample, options):
@@ -242,7 +242,7 @@ class Ilmn(GWAS):
                         stime = time.time()                    # showtime
                     Sample = samplel
             else:
-                if not Sample.endswith(sample.lower()):
+                if not Sample.endswith(sample):
                     printnl("Line {0} sample {1} does not belong in file {2}".format(Line, sample, options.input))
                     printnl("{0} {1} {2} {3} {4}".format(name, sample, call, allele1, allele2))
                     continue
@@ -274,7 +274,7 @@ class Ilmn(GWAS):
             if options.verbose:
                 printnl("#{0:2d} Sample {1}: defined snps {2:d}; unknown snps {3:d}; {4:.3f} sec".format(self._process_count, Sample, cnti, cnto, time.time()-stime))
         else:
-            self.store_sample(options.input.lower(), options)
+            self.store_sample(options.input, options)
             if options.verbose:
                 printnl("Defined snps {0:d}; unknown snps {1:d}; {2:.3f} sec".format(cnti, cnto, time.time()-stime))
 

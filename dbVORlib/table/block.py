@@ -246,9 +246,10 @@ class ShowSamples(BlockCommon):
     def prolog(self, dbi, options):
         self.get_samples(options)
         self.get_experiments(options)
-        ret = super(ShowSamples, self).prolog(dbi, options)
+#       ret = super(ShowSamples, self).prolog(dbi, options)
         dbi.db_might_commit(False)
-        return ret
+        self.validate_required(options)
+        return False if options.error else True
 
     def run(self, dbi, options):
 

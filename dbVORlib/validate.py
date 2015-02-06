@@ -93,8 +93,12 @@ class Validate(ValidateProject):
 
     def validate_technology(self, options, required=False, create=False):
         if options.technology == None:
-            printnl("No technology was specified")
-            options.error += 1
+            if required:
+                printnl("No technology was specified")
+                options.error += 1
+            else:
+                options.technology = 'Missing'
+                options.tech_id    = 0
             return
         mid = self._dbi_.select_one("select id from technologies where technology = ?", options.technology)
         if mid:
@@ -120,8 +124,12 @@ class Validate(ValidateProject):
 
     def validate_experiment(self, options, required=False, create=False):
         if options.experiment == None:
-            printnl("No experiment was specified")
-            options.error += 1
+            if required:
+                printnl("No experiment was specified")
+                options.error += 1
+            else:
+                options.experiment    = 'Missing'
+                options.experiment_id = 0
             return
         mid = self._dbi_.select_one("""select id from experiments where filename = ? and
                                          projectid = ? and techid = ?""",
