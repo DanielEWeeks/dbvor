@@ -8713,7 +8713,7 @@ Note: This command deletes all data from any experiments involving the specified
 
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 
 \change_inserted -1820302391 1423252943
 dbvor DeleteBlockSample

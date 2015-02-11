@@ -84,11 +84,11 @@ class BlockSnp(Snp):
     def insert_blocks(self, sample, options):
         samplemapped = self.sample_map(sample, options)
         if samplemapped[2][0] is None:
-            expr = samplemapped[2][-3]
+            expr = options.experiment_id
             printnl("Sample \"{0}\", experiment \"{1}\" ({2}) is not in the samples table.  It will be now ignored.".format(sample, self._experiments[expr], expr))
             return 0
         if samplemapped[2][5] is not None:
-            expr = samplemapped[2][-3]
+            expr = options.experiment_id
             printnl("Sample \"{0}\" was previously loaded by file \"{1}\".  ".format(sample, samplemapped[2][5]))
             printnl("It will now be ignored; it may not be loaded again.  Ignoring sample \"{0}\", experiment \"{1}\" ({2}).".format(sample, self._experiments[expr], expr))
             return 0
@@ -252,7 +252,7 @@ class BlockSnp(Snp):
     def sample_map(self, sample, options):
         def pr_context(x):
             pass
-        samplerec = self._samplemap.get((sample, options.experiment_id), (None, None, sample, None, None, 0, None))
+        samplerec = self._samplemap.get((sample, options.experiment_id), (None, None, sample, None, None, 'MissingExperiment'))
         if samplerec[0] is None:
 #2/2        printnl("sample \"{0}\" not in samples table".format(sample))
             return 'Null', 0, samplerec

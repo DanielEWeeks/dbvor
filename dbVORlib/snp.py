@@ -115,7 +115,8 @@ class Snp(Chrm):
         self._chr_list[r[Snp.chr]].append(r)     # record in list by chr
 
         rsx = r[Snp.rs]
-        rs, sfx = rsx.split('_', 1) if rsx.find('_') != -1 else (rsx, None)
+#0211
+        rs, sfx = rsx.split('_', 1) if (not rsx.startswith('chr')) and rsx.find('_') != -1 else (rsx, None)
         sib = self._rs_hash.setdefault(rs, [])
 #        if rs not in self._rs_hash:
 #            self._rs_hash[rs] = []
@@ -197,17 +198,17 @@ class Snp(Chrm):
 #       import pdb;pdb.set_trace()
         Time = time.time()
         cnt = 0
-        cmdb = "select max(block) from snpblocks where chromosome = ? and active = ?"
-        cmd = "select snp, rs, chromosome, bp, cm, block, offset, allele from snpblocks where chromosome = ? and block = ? and active = ? order by offset, time_stamp"
+        cmdb = "select max(block) from snpblocks where technology = ? and chromosome = ? and active = ?"
+        cmd = "select snp, rs, chromosome, bp, cm, block, offset, allele from snpblocks where technology = ? and chromosome = ? and block = ? and active = ? order by offset, time_stamp"
         for chrm, unused in enumerate(self._chr_list):
-            blocks = self._dbi_.select_one(cmdb, chrm, options.active)
+            blocks = self._dbi_.select_one(cmdb, options.tech_id, chrm, options.active)
             if blocks == None:
                 continue
             else:
                 blocks = blocks[0]
                 if blocks == None: continue  # i.e. (None, )
             for b in range(0, blocks + 1):
-                lst = self._dbi_.select_all(cmd, chrm, b, options.active)
+                lst = self._dbi_.select_all(cmd, options.tech_id, chrm, b, options.active)
                 for t in lst:
                     rec = list(t)
                     rec.append(0)
