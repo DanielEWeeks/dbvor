@@ -399,7 +399,7 @@ class Select(object):
                     allekey = data[2*offset-2:2*offset] # offset starts at 1 vs 0
                     remap = self._allele_map_gwas and self._allele_map_gwas.get(expr, self.MT_HASH).get(marker_id, self.MT_HASH)
                     if remap:
-                        allekey = remap.get(allekey[0], '0') + remap.get(allekey[1], '0'),
+                        allekey = remap.get(allekey[0], '0') + remap.get(allekey[1], '0')
 
                     if allekey in allehsh:
                         alleles = allehsh[allekey]

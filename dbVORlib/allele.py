@@ -484,11 +484,17 @@ class Allele(object):
             for row, col in zip(L0[1:], L2):
                 transposediag +=  Mat.get(row, {}).get(col, 0)
 #           printnl("diagonal {0:.4f}, transposediagonal {1:.4f}".format(diag/Sum if Sum else 0, transposediag/Sum if Sum else 0))
-#           if (L0a == L1a and diag > transposediag) or snp is None:
-            if L0a == L1a  or snp is None:
+            if (L0a == L1a and diag >= transposediag) or snp is None:
+#           if L0a == L1a  or snp is None:
                 printnl("diagonal  {0:5d}, rest {1:5d}".format(diag, Sum - diag))
 
                 printnl("transpose {0:5d}, rest {1:5d}".format(transposediag, Sum - transposediag))
+            elif (L0a == L1a and diag < transposediag) or snp is None:
+                ps = "diagonal  {0:5d}, flip {1:5d} map {2}:{3} {4}:{5} marker {6} exp {7}"
+                printnl(ps.format(diag, transposediag,
+                                  L0a[0],L1a[1], L0a[1],L1a[0],
+                                  snp, self._expr2name[expr1] )
+                       )
             elif snp is not None:
 #               ps = "diagonal  {0:5d}, rest {1:5d} [{2}:{3}, {4}:{5}], marker {6} ({7}), exp {8:d}:{9:d} ({10}:{11})"
                 ps = "diagonal  {0:5d}, rest {1:5d} map {2}:{3} {4}:{5} marker {6} exp {7} vs {8}"
