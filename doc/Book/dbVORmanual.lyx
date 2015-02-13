@@ -6888,6 +6888,17 @@ dbvor plinksample
 \end_inset
 
 
+\change_inserted 1332494340 1423869336
+
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:dbvor-plinksample"
+
+\end_inset
+
+
+\change_inserted -1820302391 1423244969
+
 \end_layout
 
 \begin_layout Standard
@@ -6951,7 +6962,7 @@ ARGUMENTS
 
 \change_inserted -1820302391 1423244930
 \begin_inset Tabular
-<lyxtabular version="3" rows="5" columns="2">
+<lyxtabular version="3" rows="7" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
 <column alignment="left" valignment="top" width="1.2in">
 <column alignment="left" valignment="top" width="4.6in">
@@ -7076,7 +7087,11 @@ status collapsed
 \begin_layout Plain Layout
 
 \change_inserted -1820302391 1423244930
-the input file
+the input 
+\change_inserted 1332494340 1423869510
+PLINK fam 
+\change_inserted -1820302391 1423244930
+file
 \end_layout
 
 \end_inset
@@ -7167,6 +7182,100 @@ status collapsed
 
 \change_inserted -1820302391 1423866131
 name of the technology use by the experiment
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted 1332494340 1423869497
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted 1332494340 1423869497
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-pedigree
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted 1332494340 1423869528
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the pedigree field in the PLINK fam file
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted 1332494340 1423869497
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted 1332494340 1423869497
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-person
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted 1332494340 1423869534
+the 
+\series bold
+\noun on
+column number
+\series default
+\noun default
+ of the person field in the PLNK fam file
 \end_layout
 
 \end_inset

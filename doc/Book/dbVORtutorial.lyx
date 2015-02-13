@@ -29904,23 +29904,13 @@ genok
 
 \begin_layout Enumerate
 
-\change_inserted 1332494340 1423863635
-Use 
-\series bold
-dbvor create_experiment
-\series default
- to add the name of the new genotyping experiment.
-\end_layout
-
-\begin_layout Enumerate
-
-\change_inserted 1332494340 1423863776
+\change_inserted 1332494340 1423869399
 Add another list of samples (which are specific to each genotyping experiment).
  The easiest way to do this would be to run 
 \series bold
-dbvor plink 
+dbvor plinksample
 \series default
-again with the same configuration file used above while supplying new 
+ using the original PLINK fam file as input while supplying new 
 \series bold
 -
 \begin_inset ERT
@@ -29959,6 +29949,14 @@ status collapsed
 -technology 
 \series default
 names.
+ See Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:dbvor-plinksample"
+
+\end_inset
+
+ for more details.
  
 \end_layout
 
@@ -30642,7 +30640,9 @@ status collapsed
 
 \end_inset
 
--member, -
+-member
+\change_deleted 1332494340 1423867518
+, -
 \begin_inset ERT
 status collapsed
 
@@ -30658,6 +30658,8 @@ status collapsed
 \end_inset
 
 -sample
+\change_inserted -1820302391 1423841120
+
 \series default
  and 
 \series bold
@@ -30679,7 +30681,15 @@ status collapsed
 -experiment
 \series default
  is deleted.
- There could be a main sample and a control, etc mapping to a single member.
+ There could be a main sample and a control
+\change_inserted 1332494340 1423867539
+ sample
+\change_inserted -1820302391 1423841120
+, etc 
+\change_inserted 1332494340 1423867566
+from the specified experiment 
+\change_inserted -1820302391 1423841120
+mapping to a single member.
 \end_layout
 
 \begin_layout Subsubsection
