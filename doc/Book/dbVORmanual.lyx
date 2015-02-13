@@ -6951,7 +6951,7 @@ ARGUMENTS
 
 \change_inserted -1820302391 1423244930
 \begin_inset Tabular
-<lyxtabular version="3" rows="4" columns="2">
+<lyxtabular version="3" rows="5" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
 <column alignment="left" valignment="top" width="1.2in">
 <column alignment="left" valignment="top" width="4.6in">
@@ -7126,6 +7126,47 @@ status collapsed
 \series bold
 \emph default
  NOTE: This argument should always be TRUE for .fam files.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423866092
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423866084
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-technology
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423866131
+name of the technology use by the experiment
 \end_layout
 
 \end_inset
@@ -8453,7 +8494,7 @@ reference "sub:Genoa"
 
 \end_inset
 
-,  
+, 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:dbvor-sample"
