@@ -92,16 +92,17 @@
 \papercolumns 1
 \papersides 1
 \paperpagestyle fancy
-\tracking_changes false
+\tracking_changes true
 \output_changes false
 \html_math_output 0
 \html_css_as_file 0
 \html_be_strict false
+\author -1820302391 "Robert V. Baron" 
 \end_header
 
 \begin_body
 
-\begin_layout Title
+\begin_layout Paragraph*
 dbVOR: A database system for importing pedigree, phenotype and genotype
  data and exporting selected subsets
 \end_layout
@@ -767,7 +768,13 @@ https://watson.hgen.pitt.edu/register/
 
  and download the 
 \series bold
-dbvor.1.10.tgz
+dbvor.
+\change_deleted -1820302391 1423843690
+1.10
+\change_inserted -1820302391 1423843690
+1.11
+\change_unchanged
+.tgz
 \series default
  archive file.
  After downloading the file, you should extract this file into an empty
@@ -777,14 +784,26 @@ dbvor.1.10.tgz
 \begin_layout Quote
 
 \series bold
-tar xvzf dbvor.1.10.tgz
+tar xvzf dbvor.
+\change_deleted -1820302391 1423843693
+1.10
+\change_inserted -1820302391 1423843693
+1.11
+\change_unchanged
+.tgz
 \end_layout
 
 \begin_layout Standard
 This will create a dbVOR source tree in the current directory in a folder
  named 
 \series bold
-dbvor.1.10
+dbvor.
+\change_deleted -1820302391 1423843694
+1.10
+\change_inserted -1820302391 1423843694
+1.11
+\change_unchanged
+
 \series default
 .
 \end_layout
@@ -842,7 +861,13 @@ To install dbVOR as a Python module with binaries into the customary locations,
 
 
 \emph on
-dbvor.1.10
+dbvor.
+\change_deleted -1820302391 1423843696
+1.10
+\change_inserted -1820302391 1423843696
+1.11
+\change_unchanged
+
 \begin_inset Quotes srd
 \end_inset
 
@@ -890,7 +915,13 @@ sql
 \series default
  directory in the 
 \series bold
-dbvor.1.10
+dbvor.
+\change_deleted -1820302391 1423843697
+1.10
+\change_inserted -1820302391 1423843697
+1.11
+\change_unchanged
+
 \series default
  folder for later use.
  We will refer to it as SQLPATH and use it in section 
@@ -1026,11 +1057,23 @@ Submitted.
 
 \begin_layout Standard
 as well as citing the web site and the version that you used.
- For example, the web site citation for version 1.10 should be: 
+ For example, the web site citation for version 
+\change_deleted -1820302391 1423843720
+1.10
+\change_inserted -1820302391 1423843720
+1.11
+\change_unchanged
+ should be: 
 \end_layout
 
 \begin_layout Quote
-Baron RV, Conley YC, Gorin MB, Weeks DE (2015) dbVOR (Version 1.10).
+Baron RV, Conley YC, Gorin MB, Weeks DE (2015) dbVOR (Version 
+\change_deleted -1820302391 1423843722
+1.10
+\change_inserted -1820302391 1423843722
+1.11
+\change_unchanged
+).
  
 \begin_inset Flex URL
 status open
@@ -29844,6 +29887,1388 @@ reference "sec:genout:-Data-Extraction"
 \end_inset
 
 .
+\change_inserted -1820302391 1423837748
+
+\end_layout
+
+\begin_layout Subsection
+
+\change_inserted -1820302391 1423837751
+GWAS Data Errors
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423838765
+The data entered for a single sample or a member may be incomplete or erroneous
+ and need to be removed and reentered.
+ On a larger scale, all the data for an experiment might need to be reentered
+ and so might the marker data.
+ The 
+\series bold
+dbvor
+\series default
+ program with the options: 
+\series bold
+DeleteBlockSample, DeleteBlockMember, DeleteBlockAllSamples,
+\series default
+ and 
+\series bold
+DeleteSnpBlockMap
+\series default
+ will handle these cases.
+ In addition, the option, 
+\series bold
+ShowSample
+\series default
+, displays and/or prints to a file all the sample data.
+\change_unchanged
+
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423837981
+
+\series bold
+dbvor
+\emph on
+ 
+\series default
+\emph default
+DeleteBlockSample
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423840805
+The 
+\series bold
+dbvor DeleteBlockSample
+\series default
+ deletes the genotype data for a list of samples.
+ Each 
+\series bold
+sample
+\series default
+ must have the indicated 
+\series bold
+experiment
+\series default
+ and 
+\series bold
+technology
+\series default
+.
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423837962
+
+\series bold
+dbvor
+\emph on
+ DeleteBlockSample dbvor.cfg
+\series default
+\emph default
+ 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423837912
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-commit -v
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423837912
+The configuration file needs to supply:
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423837912
+\begin_inset Tabular
+<lyxtabular version="3" rows="4" columns="2">
+<features rotate="0" tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="left" valignment="top" width="0pt">
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423837912
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423837912
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-project
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423837912
+project name
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423837912
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423837912
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-technology
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423837912
+technology used
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423837912
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423837912
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-experiment
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423837912
+experiment name 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423838634
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423837912
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-sample
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423838664
+a list of samples names to delete
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423841018
+Notes: Only one sample for each 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840323
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-sample
+\series default
+ and 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840343
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-experiment
+\series default
+ is deleted.
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423840432
+
+\series bold
+dbvor
+\emph on
+ 
+\series default
+\emph default
+DeleteBlockMember
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423840799
+The 
+\series bold
+dbvor DeleteBlockMember
+\series default
+ deletes the genotype data for a list of members.
+ Each 
+\series bold
+member
+\series default
+ must have the indicated 
+\series bold
+experiment
+\series default
+ and 
+\series bold
+technology
+\series default
+.
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423840464
+
+\series bold
+dbvor
+\emph on
+ DeleteBlockMember dbvor.cfg
+\series default
+\emph default
+ 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840419
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-commit -v
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423840419
+The configuration file needs to supply:
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423840419
+\begin_inset Tabular
+<lyxtabular version="3" rows="4" columns="2">
+<features rotate="0" tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="left" valignment="top" width="0pt">
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840419
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840419
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-project
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840419
+project name
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840419
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840419
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-technology
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840419
+technology used
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840419
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840419
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-experiment
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840419
+experiment name 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840603
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840419
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-member
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840607
+a list of member names to delete
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423841120
+Notes: All samples for each 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423841054
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-member, -
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423841070
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-sample
+\series default
+ and 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840419
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-experiment
+\series default
+ is deleted.
+ There could be a main sample and a control, etc mapping to a single member.
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423840513
+
+\series bold
+dbvor
+\emph on
+ 
+\series default
+\emph default
+DeleteBlockAllSamples
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423841423
+The 
+\series bold
+dbvor DeleteBlockAllSamples
+\series default
+ deletes all the genotype data for all samples and members of the indicated
+ 
+\series bold
+experiment
+\series default
+ and 
+\series bold
+technology
+\series default
+.
+\change_unchanged
+
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423841343
+
+\series bold
+dbvor
+\emph on
+ DeleteBlockAllSamples dbvor.cfg
+\series default
+\emph default
+ 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840484
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-commit -v
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423840484
+The configuration file needs to supply:
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423840484
+\begin_inset Tabular
+<lyxtabular version="3" rows="3" columns="2">
+<features rotate="0" tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="left" valignment="top" width="0pt">
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840484
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840484
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-project
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840484
+project name
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840484
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840484
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-technology
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840484
+technology used
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840484
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840484
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-experiment
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840484
+experiment name 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423841532
+
+\series bold
+dbvor
+\emph on
+ 
+\series default
+\emph default
+DeleteSnpBlockMap
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423842251
+The 
+\series bold
+dbvor DeleteSnpBlockMap
+\series default
+ deletes all the marker data for the indicated 
+\series bold
+technology
+\series default
+.
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423841554
+
+\series bold
+dbvor
+\emph on
+ DeleteSnpBlockMap dbvor.cfg
+\series default
+\emph default
+ 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423841492
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-commit -v
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423841492
+The configuration file needs to supply:
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423842297
+\begin_inset Tabular
+<lyxtabular version="3" rows="2" columns="2">
+<features rotate="0" tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="left" valignment="top" width="0pt">
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423841492
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423841492
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-project
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423841492
+project name
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423841492
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423841492
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-technology
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423841492
+technology used
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423842766
+Note: The genotype data for the experiments in this 
+\series bold
+technology
+\series default
+ will be in the database, but will not be useable until the marker data
+ is reloaded with a 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423842379
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-make-snps
+\series default
+ option of a GWAS data entry command.
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted -1820302391 1423842782
+
+\series bold
+dbvor
+\emph on
+ 
+\series default
+\emph default
+ShowSamples
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423843364
+The 
+\series bold
+dbvor ShowSamples
+\series default
+ lists all of samples or specifically requested samples from the 
+\series bold
+\emph on
+samples
+\series default
+\emph default
+ table.
+ This data includes the file name that the sample came from which might
+ not be know when the table was originally created.
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423843015
+
+\series bold
+dbvor
+\emph on
+ ShowSamples dbvor.cfg
+\series default
+\emph default
+ 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423842768
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-commit -v
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423842768
+The configuration file needs to supply:
+\end_layout
+
+\begin_layout Quote
+
+\change_inserted -1820302391 1423842768
+\begin_inset Tabular
+<lyxtabular version="3" rows="4" columns="2">
+<features rotate="0" tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="left" valignment="top" width="0pt">
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423842768
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423842768
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-project
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423842768
+project name
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423842768
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423842768
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-experiment
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423843418
+experiment name to be used iff 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423843411
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-sample
+\series default
+ is specified
+\change_unchanged
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423842768
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423842768
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-sample
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423843054
+a list of samples to display
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423842912
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423842905
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-output
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423843532
+prefix for the output filename
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423843119
+
+\lang english
+If 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423842856
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-output
+\series default
+ is specified, a unique named output file is generated for each experiment
+ found in the 
+\series bold
+\emph on
+samples
+\series default
+\emph default
+ table.
+ Each file contains the sample entries for the particular experiment.
+ The file name is <stem>.<experiment>.txt.
+ <stem> comes from the 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423842856
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-output
+\series default
+ argument while <experiment> comes from the 
+\emph on
+experiment
+\emph default
+ column in the 
+\series bold
+\emph on
+samples
+\series default
+\emph default
+ table.
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -1820302391 1423842856
+
+\lang english
+If no sample items are specified, then the entire sample table is displayed.
 \end_layout
 
 \begin_layout Standard

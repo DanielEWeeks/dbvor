@@ -8373,7 +8373,7 @@ name "sub:dbvor-DeleteBlockAllSamples"
 
 \begin_layout Standard
 
-\change_inserted -1820302391 1423251501
+\change_inserted -1820302391 1423842452
 Deletes all the rows in the 
 \emph on
 GenotypeBlocks
@@ -8384,8 +8384,8 @@ GenotypeBlocks
 Samples
 \emph default
  table which generally indicates where the data for the sample came from.
- (These data structures are used to store GWAS data and are explained more
- fully in sections: 
+ (The data structures used to store GWAS data are explained more fully in
+ sections: 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Genoi"
@@ -8465,7 +8465,7 @@ ARGUMENTS
 
 \change_inserted -1820302391 1423251501
 \begin_inset Tabular
-<lyxtabular version="3" rows="1" columns="2">
+<lyxtabular version="3" rows="2" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
 <column alignment="left" valignment="top" width="1.2in">
 <column alignment="left" valignment="top" width="4.6in">
@@ -8505,6 +8505,47 @@ status collapsed
 
 \change_inserted -1820302391 1423251501
 name of the experiment
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423842497
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423842497
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-technology
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423842497
+name of the technology
 \end_layout
 
 \end_inset
@@ -8558,14 +8599,14 @@ Deletes the rows in the
 \emph on
 GenotypeBlocks
 \emph default
- table for the specified member(s) from all experiments.
+ table for the specified member(s).
  It also clears the filename column of the 
 \emph on
 Samples
 \emph default
  table which generally indicates where the data for the sample came from.
- (These data structures are used to store GWAS data and are explained more
- fully in sections: 
+ (The data structures used to store GWAS data are explained more fully in
+ sections: 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Genoi"
@@ -8645,7 +8686,7 @@ ARGUMENTS
 
 \change_inserted -1820302391 1423252124
 \begin_inset Tabular
-<lyxtabular version="3" rows="1" columns="2">
+<lyxtabular version="3" rows="3" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
 <column alignment="left" valignment="top" width="1.2in">
 <column alignment="left" valignment="top" width="4.6in">
@@ -8655,7 +8696,7 @@ ARGUMENTS
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423251660
+\change_inserted -1820302391 1423840923
 
 \series bold
 -
@@ -8664,7 +8705,89 @@ status collapsed
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423251620
+\change_inserted -1820302391 1423840923
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-experiment
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840923
+name of the experiment
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840923
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840923
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-technology
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840923
+name of the technology
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840846
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840846
 
 
 \backslash
@@ -8683,7 +8806,7 @@ status collapsed
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423252079
+\change_inserted -1820302391 1423840846
 (list) the name of a person (pedigree:person) whose data should be deleted
 \end_layout
 
@@ -8695,13 +8818,6 @@ status collapsed
 \end_inset
 
 
-\end_layout
-
-\begin_layout Standard
-
-\change_inserted -1820302391 1423252153
-Note: This command deletes all data from any experiments involving the specified
- persons.
 \end_layout
 
 \begin_layout Standard
@@ -8751,8 +8867,8 @@ GenotypeBlocks
 Samples
 \emph default
  table which generally indicates where the data for the sample came from.
- (These data structures are used to store GWAS data and are explained more
- fully in sections: 
+ (The data structures used to store GWAS data are explained more fully in
+ sections: 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Genoi"
@@ -8828,9 +8944,10 @@ ARGUMENTS
 
 \begin_layout Quote
 
-\change_inserted -1820302391 1423251606
+\change_inserted -1820302391 1423840240
+√
 \begin_inset Tabular
-<lyxtabular version="3" rows="2" columns="2">
+<lyxtabular version="3" rows="3" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
 <column alignment="left" valignment="top" width="1.2in">
 <column alignment="left" valignment="top" width="4.6in">
@@ -8870,6 +8987,47 @@ status collapsed
 
 \change_inserted -1820302391 1423251606
 name of the experiment
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840251
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840243
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-technology
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423840261
+name of the technology
 \end_layout
 
 \end_inset
@@ -8985,8 +9143,8 @@ status collapsed
 -make-snps
 \series default
  operation that loads marker names and marker position data to this table.
- (These data structures are used to store GWAS data and are explained more
- fully in sections: 
+ (The data structures used to store GWAS data are explained more fully in
+ sections: 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Genoi"
@@ -9201,7 +9359,7 @@ ARGUMENTS
 
 \change_inserted -1820302391 1423245770
 \begin_inset Tabular
-<lyxtabular version="3" rows="2" columns="2">
+<lyxtabular version="3" rows="3" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
 <column alignment="left" valignment="top" width="1.2in">
 <column alignment="left" valignment="top" width="4.6in">
@@ -9211,7 +9369,7 @@ ARGUMENTS
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423249879
+\change_inserted -1820302391 1423843462
 
 \series bold
 -
@@ -9221,6 +9379,66 @@ status collapsed
 \begin_layout Plain Layout
 
 \change_inserted -1820302391 1423245592
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-experiment
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423843503
+an experiment name for use with 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423843499
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-sample
+\series default
+ (below)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row interlinespace="10pt">
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423843455
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -1820302391 1423843455
 
 
 \backslash
@@ -9239,7 +9457,7 @@ status collapsed
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423250030
+\change_inserted -1820302391 1423843455
 (list) a sample name to display info for (
 \emph on
 Optional
@@ -9284,8 +9502,10 @@ status collapsed
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423249873
-the stem for the output file
+\change_inserted -1820302391 1423843556
+the stem for the output file 
+\emph on
+(Optional)
 \end_layout
 
 \end_inset
