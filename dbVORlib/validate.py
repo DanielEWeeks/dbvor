@@ -144,8 +144,8 @@ class Validate(ValidateProject):
                 self.commit_experiment(options)
                 return
         if required:
-            printnl("Experiment name \"{0}\" not found in database with project = {1} (id#{2:d}) and technology = {3} (id#{4:d})".format(options.experiment, options.project, options.project_id, options.technology, options.tech_id))
-            raise NoTrace("Bad experiment name \"{0}\"".format(options.experiment))
+            printnl("Experiment name \"{0}\" not found in database with project = \"{1}\" (id#{2:d}) and technology = \"{3}\" (id#{4:d})".format(options.experiment, options.project, options.project_id, options.technology, options.tech_id))
+            raise NoTrace("Check experiment name \"{0}\" and technology name \"{1}\" for compatibility.".format(options.experiment, options.technology))
         options.experiment_id = 0
 
     def commit_experiment(self, options):

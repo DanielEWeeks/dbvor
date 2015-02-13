@@ -96,6 +96,11 @@ class BlockCommon(Validate):
 
 class DeleteSnpBlockMap(BlockCommon):
 
+    def prolog(self, dbi, options):
+        dbi.db_might_commit(True)
+        self.validate_required(options, technology=True)
+        return False if options.error else True
+
     def run(self, dbi, options):
 
 #        cmd = "delete from snpblocks where projectid = {0} and experiment = {1} and technology = {2}"
@@ -248,7 +253,7 @@ class ShowSamples(BlockCommon):
         self.get_experiments(options)
 #       ret = super(ShowSamples, self).prolog(dbi, options)
         dbi.db_might_commit(False)
-        self.validate_required(options)
+        self.validate_required(options, experiment=True if options.sample else False)
         return False if options.error else True
 
     def run(self, dbi, options):
@@ -263,6 +268,10 @@ class ShowSamples(BlockCommon):
         cmdo = "{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10}"
 
         if options.sample:
+            if not options.experiment_id:
+                printnl("Experiment \"{0}\" is not in the database for technology \"{1}\" and project \"{2}\".".format(options.experiment, options.technology, options.project))
+                printnl("Perhaps it is misspelt.")
+                return
             samples = sorted( ((x, options.experiment_id) for x in options.sample) )
         else:
             samples = sorted(self._samples.iterkeys())

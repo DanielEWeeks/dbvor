@@ -47,8 +47,8 @@ class PreSample(DBTable):
 
     def prolog(self, dbi, options):
         super(PreSample, self).prolog(dbi, options)
-        self.validate_technology(options, create=options.commit)
-        self.validate_experiment(options, create=options.commit)
+        self.validate_technology(options, create=options.commit, required=True)
+        self.validate_experiment(options, create=options.commit, required=True)
         if options.error == 0:
             if options.commit:
                 cmd  = 'insert into samples (projectid, techid, experiment, active, subject, activefwd, pedigree, person, plate, well, misc, sample)'
