@@ -1,4 +1,4 @@
-V=1.10
+V=1.11
 # also update version in setup.py and dVORlib/main.py
 
 echo If you are building the tar archive on a mac, first type xattr -rc .
