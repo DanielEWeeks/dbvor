@@ -98,11 +98,12 @@
 \html_css_as_file 0
 \html_be_strict false
 \author -1820302391 "Robert V. Baron" 
+\author 1332494340 "Daniel E. Weeks" 
 \end_header
 
 \begin_body
 
-\begin_layout Paragraph*
+\begin_layout Title
 dbVOR: A database system for importing pedigree, phenotype and genotype
  data and exporting selected subsets
 \end_layout
@@ -768,13 +769,7 @@ https://watson.hgen.pitt.edu/register/
 
  and download the 
 \series bold
-dbvor.
-\change_deleted -1820302391 1423843690
-1.10
-\change_inserted -1820302391 1423843690
-1.11
-\change_unchanged
-.tgz
+dbvor.1.11.tgz
 \series default
  archive file.
  After downloading the file, you should extract this file into an empty
@@ -784,26 +779,14 @@ dbvor.
 \begin_layout Quote
 
 \series bold
-tar xvzf dbvor.
-\change_deleted -1820302391 1423843693
-1.10
-\change_inserted -1820302391 1423843693
-1.11
-\change_unchanged
-.tgz
+tar xvzf dbvor.1.11.tgz
 \end_layout
 
 \begin_layout Standard
 This will create a dbVOR source tree in the current directory in a folder
  named 
 \series bold
-dbvor.
-\change_deleted -1820302391 1423843694
-1.10
-\change_inserted -1820302391 1423843694
-1.11
-\change_unchanged
-
+dbvor.1.11
 \series default
 .
 \end_layout
@@ -861,13 +844,7 @@ To install dbVOR as a Python module with binaries into the customary locations,
 
 
 \emph on
-dbvor.
-\change_deleted -1820302391 1423843696
-1.10
-\change_inserted -1820302391 1423843696
-1.11
-\change_unchanged
-
+dbvor.1.11
 \begin_inset Quotes srd
 \end_inset
 
@@ -915,13 +892,7 @@ sql
 \series default
  directory in the 
 \series bold
-dbvor.
-\change_deleted -1820302391 1423843697
-1.10
-\change_inserted -1820302391 1423843697
-1.11
-\change_unchanged
-
+dbvor.1.11
 \series default
  folder for later use.
  We will refer to it as SQLPATH and use it in section 
@@ -1057,23 +1028,11 @@ Submitted.
 
 \begin_layout Standard
 as well as citing the web site and the version that you used.
- For example, the web site citation for version 
-\change_deleted -1820302391 1423843720
-1.10
-\change_inserted -1820302391 1423843720
-1.11
-\change_unchanged
- should be: 
+ For example, the web site citation for version 1.11 should be: 
 \end_layout
 
 \begin_layout Quote
-Baron RV, Conley YC, Gorin MB, Weeks DE (2015) dbVOR (Version 
-\change_deleted -1820302391 1423843722
-1.10
-\change_inserted -1820302391 1423843722
-1.11
-\change_unchanged
-).
+Baron RV, Conley YC, Gorin MB, Weeks DE (2015) dbVOR (Version 1.11).
  
 \begin_inset Flex URL
 status open
@@ -28696,7 +28655,13 @@ dbvor
 \end_layout
 
 \begin_layout Subsubsection
-PLINK GWAS Markers
+PLINK 
+\change_deleted 1332494340 1423863736
+GWAS
+\change_inserted 1332494340 1423863738
+genome-wide
+\change_unchanged
+ Markers
 \begin_inset Index idx
 status open
 
@@ -28706,6 +28671,17 @@ input!PLINK marker data
 
 \end_inset
 
+
+\change_inserted 1332494340 1423863940
+
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:PLINK-GWASgenome-wide-Markers"
+
+\end_inset
+
+
+\change_unchanged
 
 \end_layout
 
@@ -29322,7 +29298,13 @@ plinkbim:    myplink.bim
 \end_layout
 
 \begin_layout Subsubsection
-PLINK bed GWAS genotype data
+PLINK bed 
+\change_deleted 1332494340 1423863728
+GWAS
+\change_inserted 1332494340 1423863730
+genome-wide
+\change_unchanged
+ genotype data
 \begin_inset Index idx
 status open
 
@@ -29332,6 +29314,17 @@ input!PLINK genotype data
 
 \end_inset
 
+
+\change_inserted 1332494340 1423863918
+
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:PLINK-bed-GWASgenome-wide"
+
+\end_inset
+
+
+\change_unchanged
 
 \end_layout
 
@@ -29887,14 +29880,132 @@ reference "sec:genout:-Data-Extraction"
 \end_inset
 
 .
-\change_inserted -1820302391 1423837748
+\change_inserted 1332494340 1423863026
 
+\end_layout
+
+\begin_layout Subsubsection
+
+\change_inserted 1332494340 1423864010
+Adding additional genome-wide data
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 1332494340 1423864016
+After using 
+\series bold
+genok
+\series default
+ to import genome-wide PLINK data, one may wish to add additional genome-wide
+ data for the same individuals.
+ This may require several steps:
+\end_layout
+
+\begin_layout Enumerate
+
+\change_inserted 1332494340 1423863635
+Use 
+\series bold
+dbvor create_experiment
+\series default
+ to add the name of the new genotyping experiment.
+\end_layout
+
+\begin_layout Enumerate
+
+\change_inserted 1332494340 1423863776
+Add another list of samples (which are specific to each genotyping experiment).
+ The easiest way to do this would be to run 
+\series bold
+dbvor plink 
+\series default
+again with the same configuration file used above while supplying new 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted 1332494340 1423863307
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-experiment 
+\series default
+and
+\series bold
+ -
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted 1332494340 1423863330
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-technology 
+\series default
+names.
+ 
+\end_layout
+
+\begin_layout Enumerate
+
+\change_inserted 1332494340 1423864020
+If the set of markers differs from the initial set, then you will need to
+ use 
+\series bold
+genok
+\series default
+ to add in the new markers, using the approach described above in Section
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:PLINK-GWASgenome-wide-Markers"
+
+\end_inset
+
+..
+\end_layout
+
+\begin_layout Enumerate
+
+\change_inserted 1332494340 1423863999
+Add in the new genotypes using 
+\series bold
+genok
+\series default
+, using the approach described above in Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:PLINK-bed-GWASgenome-wide"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
 
-\change_inserted -1820302391 1423837751
+\change_deleted 1332494340 1423844798
 GWAS Data Errors
+\change_inserted 1332494340 1423860901
+Deleting and reentering genome-wide data
+\change_inserted -1820302391 1423837751
+
 \end_layout
 
 \begin_layout Standard
@@ -29916,12 +30027,51 @@ DeleteBlockSample, DeleteBlockMember, DeleteBlockAllSamples,
 \series bold
 DeleteSnpBlockMap
 \series default
- will handle these cases.
- In addition, the option, 
+ will handle these cases
+\change_inserted 1332494340 1423845238
+ (Note that the 'Block' term in the names of these options indicates these
+ commands are applicable to genome-wide data stored using the genotype blocks
+ approach - e.g., as entered by 
+\series bold
+genoi
+\series default
+, 
+\series bold
+genoa
+\series default
+, or 
+\series bold
+genok
+\series default
+)
+\change_inserted -1820302391 1423838765
+.
+ In addition, the option
+\change_deleted 1332494340 1423844997
+,
+\change_inserted -1820302391 1423838765
+ 
 \series bold
 ShowSample
+\change_deleted 1332494340 1423845000
+
 \series default
-, displays and/or prints to a file all the sample data.
+,
+\change_inserted -1820302391 1423838765
+ displays and/or 
+\change_deleted 1332494340 1423846958
+prints to a file all the sample data
+\change_inserted 1332494340 1423846976
+lists all of samples or specifically requested samples from the 
+\series bold
+\emph on
+samples
+\series default
+\emph default
+ tables - this is a good way to get an overview of what genome-wide data
+ has been entered for each sample
+\change_inserted -1820302391 1423838765
+.
 \change_unchanged
 
 \end_layout
@@ -30927,7 +31077,13 @@ status collapsed
 
 -make-snps
 \series default
- option of a GWAS data entry command.
+ option of a 
+\change_deleted 1332494340 1423844906
+GWAS
+\change_inserted 1332494340 1423844908
+genome-wide
+\change_inserted -1820302391 1423842766
+ data entry command.
 \end_layout
 
 \begin_layout Subsubsection
@@ -31001,7 +31157,7 @@ The configuration file needs to supply:
 
 \change_inserted -1820302391 1423842768
 \begin_inset Tabular
-<lyxtabular version="3" rows="4" columns="2">
+<lyxtabular version="3" rows="5" columns="2">
 <features rotate="0" tabularvalignment="middle">
 <column alignment="center" valignment="top">
 <column alignment="left" valignment="top" width="0pt">
@@ -31081,7 +31237,17 @@ status collapsed
 \begin_layout Plain Layout
 
 \change_inserted -1820302391 1423843418
-experiment name to be used iff 
+experiment name
+\change_inserted 1332494340 1423860697
+,
+\change_inserted -1820302391 1423843418
+ to be used 
+\change_deleted 1332494340 1423860674
+iff
+\change_inserted 1332494340 1423860676
+whenever
+\change_inserted -1820302391 1423843418
+ 
 \series bold
 -
 \begin_inset ERT
@@ -31150,6 +31316,68 @@ a list of samples to display
 </cell>
 </row>
 <row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted 1332494340 1423860509
+
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted 1332494340 1423860505
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-technology
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted 1332494340 1423860691
+the technology name, to be used whenever 
+\series bold
+-
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted 1332494340 1423860691
+
+
+\backslash
+/
+\end_layout
+
+\end_inset
+
+-sample
+\series default
+ is specified
+\change_unchanged
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
@@ -31184,7 +31412,13 @@ status collapsed
 \begin_layout Plain Layout
 
 \change_inserted -1820302391 1423843532
-prefix for the output filename
+prefix for the output 
+\change_deleted 1332494340 1423844922
+filename
+\change_inserted 1332494340 1423844922
+file name
+\change_inserted -1820302391 1423843532
+
 \end_layout
 
 \end_inset
