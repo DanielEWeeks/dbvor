@@ -86,8 +86,6 @@
 \html_math_output 0
 \html_css_as_file 0
 \html_be_strict false
-\author -1820302391 "Robert V. Baron" 
-\author 1332494340 "Daniel E. Weeks" 
 \end_header
 
 \begin_body
@@ -108,7 +106,7 @@ Introduction
 \end_layout
 
 \begin_layout Standard
-This chapter is focussed on documenting each command in detail.
+This chapter is focused on documenting each command in detail.
  To learn how to use the commands, please see the detailed tutorial in Chapter
  
 \begin_inset CommandInset ref
@@ -3060,7 +3058,7 @@ status collapsed
 \begin_inset Newline newline
 \end_inset
 
-2 -> indicates that the mapping applies to GWAS data.
+2 -> indicates that the mapping applies to genome-wide data.
 \begin_inset Newline newline
 \end_inset
 
@@ -6190,6 +6188,9 @@ and loads the pedigree and person data including the father, mother, and
  Then it reprocesses the same data to populate the Sample table.
  Finally, if a trait column is available, these data are used to create
  an entry in the Trait table for each person.
+ Typical usage requires the specification of at least the pedigree and person
+ column numbers.
+ 
 \end_layout
 
 \begin_layout Subsubsection
@@ -6873,22 +6874,16 @@ do not generate statistics for the trait
 \end_layout
 
 \begin_layout Subsection
-
-\change_inserted -1820302391 1423244969
 dbvor plinksample
 \begin_inset Index idx
 status open
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423244973
 dbvor plinksample
 \end_layout
 
 \end_inset
 
-
-\change_inserted 1332494340 1423869336
 
 \begin_inset CommandInset label
 LatexCommand label
@@ -6897,13 +6892,9 @@ name "sub:dbvor-plinksample"
 \end_inset
 
 
-\change_inserted -1820302391 1423244969
-
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423245376
 This program reads a PLINK .fam
 \emph on
  
@@ -6916,17 +6907,16 @@ and processes the data to populate the Sample table.
  Each row added will contain the experiment name specified in the configuration
  file, because the sample name generated from a .fam file, <pedigree>_<person>
  may not by itself be unique.
+ Typical usage requires specifying both the pedigree and person column numbers.
+ If only the person column is specified, the sample names generated will
+ be in the form UNUSED_<person>.
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted -1820302391 1423244930
 NAME
 \end_layout
 
 \begin_layout Quote
-
-\change_inserted -1820302391 1423245033
 
 \series bold
 dbvor plinksample - 
@@ -6939,28 +6929,20 @@ loads sample data from a PLINK
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted -1820302391 1423244930
 SYNOPSIS
 \end_layout
 
 \begin_layout Quote
-
-\change_inserted -1820302391 1423245061
 dbvor plinksample
 \emph on
  {ConfigFile.cfg and/or arguments}
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted -1820302391 1423244930
 ARGUMENTS
 \end_layout
 
 \begin_layout Quote
-
-\change_inserted -1820302391 1423244930
 \begin_inset Tabular
 <lyxtabular version="3" rows="7" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
@@ -6972,16 +6954,12 @@ ARGUMENTS
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423244930
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423244930
 
 
 \backslash
@@ -6999,8 +6977,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423244930
 (int) 
 \series bold
 active
@@ -7017,16 +6993,12 @@ active
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423245489
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423245489
 
 
 \backslash
@@ -7044,8 +7016,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423245489
 name of the experiment
 \end_layout
 
@@ -7058,16 +7028,12 @@ name of the experiment
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423244930
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423244930
 
 
 \backslash
@@ -7085,13 +7051,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423244930
-the input 
-\change_inserted 1332494340 1423869510
-PLINK fam 
-\change_inserted -1820302391 1423244930
-file
+the input PLINK fam file
 \end_layout
 
 \end_inset
@@ -7103,8 +7063,6 @@ file
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423244930
-
 \series bold
 \emph on
 -
@@ -7112,8 +7070,6 @@ file
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423244930
 
 
 \backslash
@@ -7131,8 +7087,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423244930
 (boolean) indicates that the input file does not have a header line
 \emph on
 .
@@ -7152,16 +7106,12 @@ status collapsed
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423866092
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423866084
 
 
 \backslash
@@ -7179,8 +7129,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423866131
 name of the technology use by the experiment
 \end_layout
 
@@ -7193,16 +7141,12 @@ name of the technology use by the experiment
 
 \begin_layout Plain Layout
 
-\change_inserted 1332494340 1423869497
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 1332494340 1423869497
 
 
 \backslash
@@ -7220,8 +7164,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted 1332494340 1423869528
 the 
 \series bold
 \noun on
@@ -7240,16 +7182,12 @@ column number
 
 \begin_layout Plain Layout
 
-\change_inserted 1332494340 1423869497
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 1332494340 1423869497
 
 
 \backslash
@@ -7267,15 +7205,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted 1332494340 1423869534
 the 
 \series bold
 \noun on
 column number
 \series default
 \noun default
- of the person field in the PLNK fam file
+ of the person field in the PLINK fam file
 \end_layout
 
 \end_inset
@@ -7289,8 +7225,6 @@ column number
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423244930
 \begin_inset Newpage pagebreak
 \end_inset
 
@@ -7309,16 +7243,12 @@ dbvor sample
 \end_inset
 
 
-\change_inserted -1820302391 1423251078
-
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:dbvor-sample"
 
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -7332,7 +7262,7 @@ The sample table is used to relate a laboratory sample to its meta data
  data will not appear in any output request.
  
 \emph on
-This mechanism is currently only used for GWAS data.
+This mechanism is currently only used for genome-wide data.
 \end_layout
 
 \begin_layout Subsubsection
@@ -7484,16 +7414,12 @@ project name
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423246186
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423246186
 
 
 \backslash
@@ -7511,8 +7437,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423246186
 name of the experiment
 \end_layout
 
@@ -7525,16 +7449,12 @@ name of the experiment
 
 \begin_layout Plain Layout
 
-\change_inserted 1332494340 1423860127
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 1332494340 1423860124
 
 
 \backslash
@@ -7552,8 +7472,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted 1332494340 1423860138
 the technology
 \end_layout
 
@@ -7855,17 +7773,11 @@ the laboratory name of the sample
 \end_inset
 
 
-\change_inserted -1820302391 1423244749
-
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423244781
 Note: Only the first 8 columns of each line are examined; any additional
  columns are not processed.
-\change_unchanged
-
 \end_layout
 
 \begin_layout Standard
@@ -8539,20 +8451,14 @@ T
 \end_inset
 
 
-\change_inserted -1820302391 1423245591
-
 \end_layout
 
 \begin_layout Subsection
-
-\change_inserted -1820302391 1423252899
 dbvor DeleteBlockAllSamples
 \begin_inset Index idx
 status open
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423251501
 dbvor deleteblockallsamples
 \end_layout
 
@@ -8569,20 +8475,18 @@ name "sub:dbvor-DeleteBlockAllSamples"
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423842452
 Deletes all the rows in the 
 \emph on
 GenotypeBlocks
 \emph default
  table for the specified experiment.
- It also clears the filename column of the 
+ It also clears the file name column of the 
 \emph on
 Samples
 \emph default
  table which generally indicates where the data for the sample came from.
- (The data structures used to store GWAS data are explained more fully in
- sections: 
+ (The data structures used to store genome-wide data are explained more
+ fully in sections: 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Genoi"
@@ -8621,46 +8525,32 @@ reference "sec:Genome-wide-data"
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted -1820302391 1423251501
 NAME
 \end_layout
 
 \begin_layout Quote
 
-\change_inserted -1820302391 1423252173
-
 \series bold
 dbvor DeleteBlockAllSamples - 
 \series default
-deletes GWAS style information for experiments
-\change_unchanged
-
+deletes genome-wide style information for experiments
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted -1820302391 1423251501
 SYNOPSIS
 \end_layout
 
 \begin_layout Quote
-
-\change_inserted -1820302391 1423251501
 dbvor DeleteBlockAllSamples
 \emph on
  {ConfigFile.cfg and/or arguments}
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted -1820302391 1423251501
 ARGUMENTS
 \end_layout
 
 \begin_layout Quote
-
-\change_inserted -1820302391 1423251501
 \begin_inset Tabular
 <lyxtabular version="3" rows="2" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
@@ -8672,16 +8562,12 @@ ARGUMENTS
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423251501
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423251501
 
 
 \backslash
@@ -8699,8 +8585,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423251501
 name of the experiment
 \end_layout
 
@@ -8713,16 +8597,12 @@ name of the experiment
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423842497
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423842497
 
 
 \backslash
@@ -8740,8 +8620,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423842497
 name of the technology
 \end_layout
 
@@ -8756,8 +8634,6 @@ name of the technology
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423251501
 \begin_inset Newpage pagebreak
 \end_inset
 
@@ -8765,15 +8641,11 @@ name of the technology
 \end_layout
 
 \begin_layout Subsection
-
-\change_inserted -1820302391 1423252919
 dbvor DeleteBlockMember
 \begin_inset Index idx
 status open
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423251637
 dbvor deleteblockMember
 \end_layout
 
@@ -8790,8 +8662,6 @@ name "sub:dbvor-DeleteBlockMember"
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423252116
 Deletes the rows in the 
 \emph on
 GenotypeBlocks
@@ -8802,8 +8672,8 @@ GenotypeBlocks
 Samples
 \emph default
  table which generally indicates where the data for the sample came from.
- (The data structures used to store GWAS data are explained more fully in
- sections: 
+ (The data structures used to store genome-wide data are explained more
+ fully in sections: 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Genoi"
@@ -8824,7 +8694,7 @@ reference "sub:Genoa"
 
 \end_inset
 
-,  
+, 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:dbvor-sample"
@@ -8842,46 +8712,32 @@ reference "sec:Genome-wide-data"
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted -1820302391 1423251620
 NAME
 \end_layout
 
 \begin_layout Quote
 
-\change_inserted -1820302391 1423251990
-
 \series bold
 dbvor DeleteBlockMember - 
 \series default
-deletes GWAS style information for members
-\change_unchanged
-
+deletes genome-wide style information for members
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted -1820302391 1423251620
 SYNOPSIS
 \end_layout
 
 \begin_layout Quote
-
-\change_inserted -1820302391 1423251650
 dbvor DeleteBlockMember
 \emph on
  {ConfigFile.cfg and/or arguments}
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted -1820302391 1423251620
 ARGUMENTS
 \end_layout
 
 \begin_layout Quote
-
-\change_inserted -1820302391 1423252124
 \begin_inset Tabular
 <lyxtabular version="3" rows="3" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
@@ -8893,16 +8749,12 @@ ARGUMENTS
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423840923
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840923
 
 
 \backslash
@@ -8920,8 +8772,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840923
 name of the experiment
 \end_layout
 
@@ -8934,16 +8784,12 @@ name of the experiment
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423840923
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840923
 
 
 \backslash
@@ -8961,8 +8807,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840923
 name of the technology
 \end_layout
 
@@ -8975,16 +8819,12 @@ name of the technology
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423840846
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840846
 
 
 \backslash
@@ -9002,8 +8842,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840846
 (list) the name of a person (pedigree:person) whose data should be deleted
 \end_layout
 
@@ -9018,8 +8856,6 @@ status collapsed
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423251620
 \begin_inset Newpage pagebreak
 \end_inset
 
@@ -9027,15 +8863,11 @@ status collapsed
 \end_layout
 
 \begin_layout Subsection
-
-\change_inserted -1820302391 1423252943
 dbvor DeleteBlockSample
 \begin_inset Index idx
 status open
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423251704
 dbvor deleteblocksample
 \end_layout
 
@@ -9052,8 +8884,6 @@ name "sub:dbvor-DeleteBlockSample"
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423251811
 Deletes the rows in the 
 \emph on
 GenotypeBlocks
@@ -9064,8 +8894,8 @@ GenotypeBlocks
 Samples
 \emph default
  table which generally indicates where the data for the sample came from.
- (The data structures used to store GWAS data are explained more fully in
- sections: 
+ (The data structures used to store genome-wide data are explained more
+ fully in sections: 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Genoi"
@@ -9086,7 +8916,7 @@ reference "sub:Genoa"
 
 \end_inset
 
-,  
+, 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:dbvor-sample"
@@ -9104,44 +8934,32 @@ reference "sec:Genome-wide-data"
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted -1820302391 1423251606
 NAME
 \end_layout
 
 \begin_layout Quote
 
-\change_inserted -1820302391 1423251857
-
 \series bold
 dbvor DeleteBlockSample - 
 \series default
-deletes GWAS style information for samples
+deletes genome-wide style information for samples
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted -1820302391 1423251606
 SYNOPSIS
 \end_layout
 
 \begin_layout Quote
-
-\change_inserted -1820302391 1423251606
 dbvor DeleteBlockSample
 \emph on
  {ConfigFile.cfg and/or arguments}
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted -1820302391 1423251606
 ARGUMENTS
 \end_layout
 
 \begin_layout Quote
-
-\change_inserted -1820302391 1423840240
 √
 \begin_inset Tabular
 <lyxtabular version="3" rows="3" columns="2">
@@ -9154,16 +8972,12 @@ ARGUMENTS
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423251606
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423251606
 
 
 \backslash
@@ -9181,8 +8995,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423251606
 name of the experiment
 \end_layout
 
@@ -9195,16 +9007,12 @@ name of the experiment
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423840251
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840243
 
 
 \backslash
@@ -9222,8 +9030,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840261
 name of the technology
 \end_layout
 
@@ -9236,16 +9042,12 @@ name of the technology
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423251606
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423251606
 
 
 \backslash
@@ -9263,8 +9065,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423251957
 (list) the name of a sample whose data should be deleted
 \end_layout
 
@@ -9279,8 +9079,6 @@ status collapsed
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423251606
 \begin_inset Newpage pagebreak
 \end_inset
 
@@ -9288,15 +9086,11 @@ status collapsed
 \end_layout
 
 \begin_layout Subsection
-
-\change_inserted -1820302391 1423252962
 dbvor DeleteSnpBlockMap
 \begin_inset Index idx
 status open
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423252477
 dbvor deletesnpblockmap
 \end_layout
 
@@ -9313,8 +9107,6 @@ name "sub:dbvor-DeleteSnpBlockMap"
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423252705
 Deletes all the rows in the 
 \emph on
 SnpBlocks
@@ -9328,8 +9120,6 @@ status collapsed
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423252667
-
 
 \backslash
 /
@@ -9340,8 +9130,8 @@ status collapsed
 -make-snps
 \series default
  operation that loads marker names and marker position data to this table.
- (The data structures used to store GWAS data are explained more fully in
- sections: 
+ (The data structures used to store genome-wide data are explained more
+ fully in sections: 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Genoi"
@@ -9362,7 +9152,7 @@ reference "sub:Genoa"
 
 \end_inset
 
-,  
+, 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:dbvor-sample"
@@ -9380,44 +9170,32 @@ reference "sec:Genome-wide-data"
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted -1820302391 1423252407
 NAME
 \end_layout
 
 \begin_layout Quote
 
-\change_inserted -1820302391 1423252732
-
 \series bold
 dbvor DeleteSnpBlockMap - 
 \series default
-deletes GWAS style information for the technology
+deletes genome-wide style information for the technology
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted -1820302391 1423252407
 SYNOPSIS
 \end_layout
 
 \begin_layout Quote
-
-\change_inserted -1820302391 1423252504
 dbvor DeleteSnpBlockMap
 \emph on
  {ConfigFile.cfg and/or arguments}
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted -1820302391 1423252407
 ARGUMENTS
 \end_layout
 
 \begin_layout Quote
-
-\change_inserted -1820302391 1423252407
 \begin_inset Tabular
 <lyxtabular version="3" rows="1" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
@@ -9429,16 +9207,12 @@ ARGUMENTS
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423252746
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423252407
 
 
 \backslash
@@ -9456,8 +9230,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423252768
 name of the technology to forget
 \end_layout
 
@@ -9472,8 +9244,6 @@ name of the technology to forget
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423252407
 \begin_inset Newpage pagebreak
 \end_inset
 
@@ -9481,15 +9251,11 @@ name of the technology to forget
 \end_layout
 
 \begin_layout Subsection
-
-\change_inserted -1820302391 1423252975
 dbvor ShowSamples
 \begin_inset Index idx
 status open
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423245639
 dbvor showsamples
 \end_layout
 
@@ -9506,8 +9272,6 @@ name "sub:dbvor-ShowSamples"
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423249960
 Displays the contents of the samples table.
  The table maps a sample name to the pedigree/person.
  It also indicates where the data for each sample was loaded from and what
@@ -9517,14 +9281,10 @@ Displays the contents of the samples table.
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted -1820302391 1423245592
 NAME
 \end_layout
 
 \begin_layout Quote
-
-\change_inserted -1820302391 1423252350
 
 \series bold
 dbvor ShowSample - 
@@ -9533,28 +9293,20 @@ displays the sample table
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted -1820302391 1423245592
 SYNOPSIS
 \end_layout
 
 \begin_layout Quote
-
-\change_inserted -1820302391 1423252355
 dbvor ShowSample
 \emph on
  {ConfigFile.cfg and/or arguments}
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted -1820302391 1423245592
 ARGUMENTS
 \end_layout
 
 \begin_layout Quote
-
-\change_inserted -1820302391 1423245770
 \begin_inset Tabular
 <lyxtabular version="3" rows="4" columns="2">
 <features rotate="0" islongtable="true" longtabularalignment="center">
@@ -9566,16 +9318,12 @@ ARGUMENTS
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423843462
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423245592
 
 
 \backslash
@@ -9593,27 +9341,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423843503
-an experiment name
-\change_inserted 1332494340 1423860750
-,
-\change_inserted -1820302391 1423843503
- 
-\change_deleted 1332494340 1423860758
-for use with
-\change_inserted 1332494340 1423860762
-to be used whenever
-\change_inserted -1820302391 1423843503
- 
+an experiment name, to be used whenever 
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423843499
 
 
 \backslash
@@ -9624,11 +9358,7 @@ status collapsed
 
 -sample
 \series default
- (below)
-\change_inserted 1332494340 1423860770
- is specified
-\change_inserted -1820302391 1423843503
-
+ (below) is specified
 \end_layout
 
 \end_inset
@@ -9640,16 +9370,12 @@ status collapsed
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423843455
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423843455
 
 
 \backslash
@@ -9667,8 +9393,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423843455
 (list) a sample name to display info for (
 \emph on
 Optional
@@ -9685,16 +9409,12 @@ Optional
 
 \begin_layout Plain Layout
 
-\change_inserted 1332494340 1423860231
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 1332494340 1423860228
 
 
 \backslash
@@ -9712,8 +9432,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted 1332494340 1423860782
 the technology name, 
 \lang american
 to be used whenever 
@@ -9723,8 +9441,6 @@ to be used whenever
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 1332494340 1423860782
 
 
 \backslash
@@ -9736,8 +9452,6 @@ status collapsed
 -sample
 \series default
  is specified
-\change_unchanged
-
 \end_layout
 
 \end_inset
@@ -9749,16 +9463,12 @@ status collapsed
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423249873
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423249873
 
 
 \backslash
@@ -9776,8 +9486,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423843556
 the stem for the output file 
 \emph on
 (Optional)
@@ -9794,8 +9502,6 @@ the stem for the output file
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423250039
 If 
 \series bold
 -
@@ -9803,8 +9509,6 @@ If
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423245794
 
 
 \backslash
@@ -9826,8 +9530,6 @@ status collapsed
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423245908
-
 
 \backslash
 /
@@ -9841,21 +9543,13 @@ status collapsed
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423250062
 If no sample items are specified, then the entire sample table is displayed.
-\change_unchanged
-
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423245592
 \begin_inset Newpage pagebreak
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -9911,7 +9605,7 @@ geno
 \series default
  loads genotype data from targeted experiments into the database; it stores
  each genotype as a separate table row.
- It should not be used for GWAS data.
+ It should not be used for genome-wide data.
 \end_layout
 
 \begin_layout Subsubsection
@@ -11796,7 +11490,7 @@ name "sub:Genoi"
 \end_layout
 
 \begin_layout Standard
-Processing a GWAS format file requires two steps.
+Processing a genome-wide format file requires two steps.
  The first step builds an index that will provide an offset, block number,
  and chromosome for every marker.
  This step is invoked by supplying the argument, 
@@ -11823,8 +11517,6 @@ genoi
 command.
  The second step reads all the genotypes and places the allele data for
  each marker into the appropriate block and offset.
-
-\change_inserted -1820302391 1423253309
  There are 
 \series bold
 dbvor
@@ -11870,8 +11562,6 @@ reference "sub:dbvor-ShowSamples"
 dbvor
 \series default
  section.
-\change_unchanged
-
 \end_layout
 
 \begin_layout Subsubsection
@@ -11980,8 +11670,8 @@ status collapsed
 \series bold
 ilmnmap
 \series default
- is historical now the program can be used for any type of GWAS marker data
- that is easily describable in a columnar format.
+ is historical now the program can be used for any type of genome-wide marker
+ data that is easily describable in a columnar format.
 \end_layout
 
 \begin_layout Paragraph
@@ -13051,7 +12741,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-ilmn (This constant is required as is.) Note: More than the illumina GWAS
+ilmn (This constant is required as is.) Note: More than the Illumina GWAS
  format is supported by this program.
 \end_layout
 
@@ -13091,7 +12781,7 @@ status collapsed
 
 -input
 \series default
- files and load it into the GWAS blocks.
+ files and load it into the genome-wide blocks.
 \end_layout
 
 \begin_layout Quote
@@ -13976,7 +13666,7 @@ name "sub:Genok"
 \end_layout
 
 \begin_layout Standard
-Processing GWAS PLINK binary data requires two steps.
+Processing genome-wide PLINK binary data requires two steps.
  The first step builds an index that will provide an offset, block number,
  and chromosome for every marker.
  This step is invoked by supplying the argument, 
@@ -14007,8 +13697,6 @@ command.
 \emph default
  file and places the allele data for each marker into the appropriate block
  and offset.
-
-\change_inserted -1820302391 1423253372
  There are 
 \series bold
 dbvor
@@ -14054,8 +13742,6 @@ reference "sub:dbvor-ShowSamples"
 dbvor
 \series default
  section.
-\change_unchanged
-
 \end_layout
 
 \begin_layout Subsubsection
@@ -14615,7 +14301,7 @@ program will read all the genotype data from the PLINK
 \series bold
 bed
 \series default
- file and load it into the GWAS blocks.
+ file and load it into the genome-wide blocks.
 \end_layout
 
 \begin_layout Quote
@@ -14819,11 +14505,7 @@ status collapsed
 
 \end_inset
 
--
-\change_inserted -1820302391 1422468367
-plinkbed
-\change_unchanged
-
+-plinkbed
 \end_layout
 
 \end_inset
@@ -15065,7 +14747,7 @@ While this feature works as described, THIS FEATURE IS DEPRECATED AND MAY
 \end_layout
 
 \begin_layout Standard
-Processing a GWAS format file requires two steps.
+Processing a genome-wide format file requires two steps.
  The first step builds an index that will provide an offset, block number,
  and chromosome for every marker.
  This step is invoked by supplying the argument, 
@@ -15092,8 +14774,6 @@ genoa
 command.
  The second step reads all the genotypes and places the allele data for
  each marker into the appropriate block and offset.
-
-\change_inserted -1820302391 1423253384
  There are 
 \series bold
 dbvor
@@ -15139,8 +14819,6 @@ reference "sub:dbvor-ShowSamples"
 dbvor
 \series default
  section.
-\change_unchanged
-
 \end_layout
 
 \begin_layout Subsubsection
@@ -16454,7 +16132,7 @@ status collapsed
 
 -input
 \series default
- file pattern and load it into the GWAS blocks.
+ file pattern and load it into the genome-wide blocks.
 \end_layout
 
 \begin_layout Quote
@@ -17437,8 +17115,8 @@ The
 \series bold
 genout
 \series default
- program selects target experiment and GWAS experiment genotype data from
- the relevant database tables.
+ program selects target experiment and genome-wide experiment genotype data
+ from the relevant database tables.
  It resolves inconsistencies if there are more than one measurement for
  a given pedigree/person/marker.
  It also allows you to select only a subset of people and markers.
@@ -18278,7 +17956,7 @@ status collapsed
  derived from merging multiple experiments while the data are filtered and
  processed.
  This feature is not on by default because there may not be enough memory
- to save the statistics for a GWAS size 
+ to save the statistics for a genome-wide size 
 \series bold
 dbVOR
 \series default

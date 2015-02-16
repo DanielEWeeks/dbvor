@@ -97,8 +97,6 @@
 \html_math_output 0
 \html_css_as_file 0
 \html_be_strict false
-\author -1820302391 "Robert V. Baron" 
-\author 1332494340 "Daniel E. Weeks" 
 \end_header
 
 \begin_body
@@ -9583,7 +9581,7 @@ BUT,
 \emph on
 rs72921657
 \emph default
- and  
+ and 
 \emph on
 rs1073516
 \emph default
@@ -28655,13 +28653,7 @@ dbvor
 \end_layout
 
 \begin_layout Subsubsection
-PLINK 
-\change_deleted 1332494340 1423863736
-GWAS
-\change_inserted 1332494340 1423863738
-genome-wide
-\change_unchanged
- Markers
+PLINK genome-wide Markers
 \begin_inset Index idx
 status open
 
@@ -28672,16 +28664,12 @@ input!PLINK marker data
 \end_inset
 
 
-\change_inserted 1332494340 1423863940
-
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:PLINK-GWASgenome-wide-Markers"
 
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -29298,13 +29286,7 @@ plinkbim:    myplink.bim
 \end_layout
 
 \begin_layout Subsubsection
-PLINK bed 
-\change_deleted 1332494340 1423863728
-GWAS
-\change_inserted 1332494340 1423863730
-genome-wide
-\change_unchanged
- genotype data
+PLINK bed genome-wide genotype data
 \begin_inset Index idx
 status open
 
@@ -29315,16 +29297,12 @@ input!PLINK genotype data
 \end_inset
 
 
-\change_inserted 1332494340 1423863918
-
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:PLINK-bed-GWASgenome-wide"
 
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -29880,19 +29858,13 @@ reference "sec:genout:-Data-Extraction"
 \end_inset
 
 .
-\change_inserted 1332494340 1423863026
-
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted 1332494340 1423864010
 Adding additional genome-wide data
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 1332494340 1423864016
 After using 
 \series bold
 genok
@@ -29903,8 +29875,6 @@ genok
 \end_layout
 
 \begin_layout Enumerate
-
-\change_inserted 1332494340 1423869399
 Add another list of samples (which are specific to each genotyping experiment).
  The easiest way to do this would be to run 
 \series bold
@@ -29917,8 +29887,6 @@ dbvor plinksample
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 1332494340 1423863307
 
 
 \backslash
@@ -29936,8 +29904,6 @@ and
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 1332494340 1423863330
 
 
 \backslash
@@ -29961,8 +29927,6 @@ reference "sub:dbvor-plinksample"
 \end_layout
 
 \begin_layout Enumerate
-
-\change_inserted 1332494340 1423864020
 If the set of markers differs from the initial set, then you will need to
  use 
 \series bold
@@ -29980,8 +29944,6 @@ reference "sub:PLINK-GWASgenome-wide-Markers"
 \end_layout
 
 \begin_layout Enumerate
-
-\change_inserted 1332494340 1423863999
 Add in the new genotypes using 
 \series bold
 genok
@@ -29997,18 +29959,10 @@ reference "sub:PLINK-bed-GWASgenome-wide"
 \end_layout
 
 \begin_layout Subsection
-
-\change_deleted 1332494340 1423844798
-GWAS Data Errors
-\change_inserted 1332494340 1423860901
 Deleting and reentering genome-wide data
-\change_inserted -1820302391 1423837751
-
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423838765
 The data entered for a single sample or a member may be incomplete or erroneous
  and need to be removed and reentered.
  On a larger scale, all the data for an experiment might need to be reentered
@@ -30025,11 +29979,9 @@ DeleteBlockSample, DeleteBlockMember, DeleteBlockAllSamples,
 \series bold
 DeleteSnpBlockMap
 \series default
- will handle these cases
-\change_inserted 1332494340 1423845238
- (Note that the 'Block' term in the names of these options indicates these
- commands are applicable to genome-wide data stored using the genotype blocks
- approach - e.g., as entered by 
+ will handle these cases (Note that the 'Block' term in the names of these
+ options indicates these commands are applicable to genome-wide data stored
+ using the genotype blocks approach - e.g., as entered by 
 \series bold
 genoi
 \series default
@@ -30041,42 +29993,23 @@ genoa
 \series bold
 genok
 \series default
-)
-\change_inserted -1820302391 1423838765
-.
- In addition, the option
-\change_deleted 1332494340 1423844997
-,
-\change_inserted -1820302391 1423838765
- 
+).
+ In addition, the option 
 \series bold
 ShowSample
-\change_deleted 1332494340 1423845000
-
 \series default
-,
-\change_inserted -1820302391 1423838765
- displays and/or 
-\change_deleted 1332494340 1423846958
-prints to a file all the sample data
-\change_inserted 1332494340 1423846976
-lists all of samples or specifically requested samples from the 
+ displays and/or lists all of samples or specifically requested samples
+ from the 
 \series bold
 \emph on
 samples
 \series default
 \emph default
  tables - this is a good way to get an overview of what genome-wide data
- has been entered for each sample
-\change_inserted -1820302391 1423838765
-.
-\change_unchanged
-
+ has been entered for each sample.
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted -1820302391 1423837981
 
 \series bold
 dbvor
@@ -30088,8 +30021,6 @@ DeleteBlockSample
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423840805
 The 
 \series bold
 dbvor DeleteBlockSample
@@ -30112,8 +30043,6 @@ technology
 
 \begin_layout Quote
 
-\change_inserted -1820302391 1423837962
-
 \series bold
 dbvor
 \emph on
@@ -30128,8 +30057,6 @@ status collapsed
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423837912
-
 
 \backslash
 /
@@ -30141,14 +30068,10 @@ status collapsed
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423837912
 The configuration file needs to supply:
 \end_layout
 
 \begin_layout Quote
-
-\change_inserted -1820302391 1423837912
 \begin_inset Tabular
 <lyxtabular version="3" rows="4" columns="2">
 <features rotate="0" tabularvalignment="middle">
@@ -30160,16 +30083,12 @@ The configuration file needs to supply:
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423837912
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423837912
 
 
 \backslash
@@ -30187,8 +30106,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423837912
 project name
 \end_layout
 
@@ -30201,16 +30118,12 @@ project name
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423837912
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423837912
 
 
 \backslash
@@ -30228,8 +30141,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423837912
 technology used
 \end_layout
 
@@ -30242,16 +30153,12 @@ technology used
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423837912
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423837912
 
 
 \backslash
@@ -30269,8 +30176,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423837912
 experiment name 
 \end_layout
 
@@ -30283,16 +30188,12 @@ experiment name
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423838634
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423837912
 
 
 \backslash
@@ -30310,8 +30211,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423838664
 a list of samples names to delete
 \end_layout
 
@@ -30326,8 +30225,6 @@ a list of samples names to delete
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423841018
 Notes: Only one sample for each 
 \series bold
 -
@@ -30335,8 +30232,6 @@ Notes: Only one sample for each
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840323
 
 
 \backslash
@@ -30355,8 +30250,6 @@ status collapsed
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423840343
-
 
 \backslash
 /
@@ -30371,8 +30264,6 @@ status collapsed
 
 \begin_layout Subsubsection
 
-\change_inserted -1820302391 1423840432
-
 \series bold
 dbvor
 \emph on
@@ -30383,8 +30274,6 @@ DeleteBlockMember
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423840799
 The 
 \series bold
 dbvor DeleteBlockMember
@@ -30407,8 +30296,6 @@ technology
 
 \begin_layout Quote
 
-\change_inserted -1820302391 1423840464
-
 \series bold
 dbvor
 \emph on
@@ -30423,8 +30310,6 @@ status collapsed
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423840419
-
 
 \backslash
 /
@@ -30436,14 +30321,10 @@ status collapsed
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423840419
 The configuration file needs to supply:
 \end_layout
 
 \begin_layout Quote
-
-\change_inserted -1820302391 1423840419
 \begin_inset Tabular
 <lyxtabular version="3" rows="4" columns="2">
 <features rotate="0" tabularvalignment="middle">
@@ -30455,16 +30336,12 @@ The configuration file needs to supply:
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423840419
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840419
 
 
 \backslash
@@ -30482,8 +30359,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840419
 project name
 \end_layout
 
@@ -30496,16 +30371,12 @@ project name
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423840419
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840419
 
 
 \backslash
@@ -30523,8 +30394,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840419
 technology used
 \end_layout
 
@@ -30537,16 +30406,12 @@ technology used
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423840419
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840419
 
 
 \backslash
@@ -30564,8 +30429,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840419
 experiment name 
 \end_layout
 
@@ -30578,16 +30441,12 @@ experiment name
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423840603
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840419
 
 
 \backslash
@@ -30605,8 +30464,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840607
 a list of member names to delete
 \end_layout
 
@@ -30621,8 +30478,6 @@ a list of member names to delete
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423841120
 Notes: All samples for each 
 \series bold
 -
@@ -30630,8 +30485,6 @@ Notes: All samples for each
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423841054
 
 
 \backslash
@@ -30641,25 +30494,6 @@ status collapsed
 \end_inset
 
 -member
-\change_deleted 1332494340 1423867518
-, -
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-\change_inserted -1820302391 1423841070
-
-
-\backslash
-/
-\end_layout
-
-\end_inset
-
--sample
-\change_inserted -1820302391 1423841120
-
 \series default
  and 
 \series bold
@@ -30668,8 +30502,6 @@ status collapsed
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840419
 
 
 \backslash
@@ -30681,20 +30513,11 @@ status collapsed
 -experiment
 \series default
  is deleted.
- There could be a main sample and a control
-\change_inserted 1332494340 1423867539
- sample
-\change_inserted -1820302391 1423841120
-, etc 
-\change_inserted 1332494340 1423867566
-from the specified experiment 
-\change_inserted -1820302391 1423841120
-mapping to a single member.
+ There could be a main sample and a control sample, etc from the specified
+ experiment mapping to a single member.
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted -1820302391 1423840513
 
 \series bold
 dbvor
@@ -30706,8 +30529,6 @@ DeleteBlockAllSamples
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423841423
 The 
 \series bold
 dbvor DeleteBlockAllSamples
@@ -30722,13 +30543,9 @@ experiment
 technology
 \series default
 .
-\change_unchanged
-
 \end_layout
 
 \begin_layout Quote
-
-\change_inserted -1820302391 1423841343
 
 \series bold
 dbvor
@@ -30744,8 +30561,6 @@ status collapsed
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423840484
-
 
 \backslash
 /
@@ -30757,14 +30572,10 @@ status collapsed
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423840484
 The configuration file needs to supply:
 \end_layout
 
 \begin_layout Quote
-
-\change_inserted -1820302391 1423840484
 \begin_inset Tabular
 <lyxtabular version="3" rows="3" columns="2">
 <features rotate="0" tabularvalignment="middle">
@@ -30776,16 +30587,12 @@ The configuration file needs to supply:
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423840484
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840484
 
 
 \backslash
@@ -30803,8 +30610,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840484
 project name
 \end_layout
 
@@ -30817,16 +30622,12 @@ project name
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423840484
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840484
 
 
 \backslash
@@ -30844,8 +30645,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840484
 technology used
 \end_layout
 
@@ -30858,16 +30657,12 @@ technology used
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423840484
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840484
 
 
 \backslash
@@ -30885,8 +30680,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423840484
 experiment name 
 \end_layout
 
@@ -30902,8 +30695,6 @@ experiment name
 
 \begin_layout Subsubsection
 
-\change_inserted -1820302391 1423841532
-
 \series bold
 dbvor
 \emph on
@@ -30914,8 +30705,6 @@ DeleteSnpBlockMap
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423842251
 The 
 \series bold
 dbvor DeleteSnpBlockMap
@@ -30928,8 +30717,6 @@ technology
 \end_layout
 
 \begin_layout Quote
-
-\change_inserted -1820302391 1423841554
 
 \series bold
 dbvor
@@ -30945,8 +30732,6 @@ status collapsed
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423841492
-
 
 \backslash
 /
@@ -30958,14 +30743,10 @@ status collapsed
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423841492
 The configuration file needs to supply:
 \end_layout
 
 \begin_layout Quote
-
-\change_inserted -1820302391 1423842297
 \begin_inset Tabular
 <lyxtabular version="3" rows="2" columns="2">
 <features rotate="0" tabularvalignment="middle">
@@ -30977,16 +30758,12 @@ The configuration file needs to supply:
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423841492
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423841492
 
 
 \backslash
@@ -31004,8 +30781,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423841492
 project name
 \end_layout
 
@@ -31018,16 +30793,12 @@ project name
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423841492
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423841492
 
 
 \backslash
@@ -31045,8 +30816,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423841492
 technology used
 \end_layout
 
@@ -31061,8 +30830,6 @@ technology used
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423842766
 Note: The genotype data for the experiments in this 
 \series bold
 technology
@@ -31076,8 +30843,6 @@ status collapsed
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423842379
-
 
 \backslash
 /
@@ -31087,18 +30852,10 @@ status collapsed
 
 -make-snps
 \series default
- option of a 
-\change_deleted 1332494340 1423844906
-GWAS
-\change_inserted 1332494340 1423844908
-genome-wide
-\change_inserted -1820302391 1423842766
- data entry command.
+ option of a genome-wide data entry command.
 \end_layout
 
 \begin_layout Subsubsection
-
-\change_inserted -1820302391 1423842782
 
 \series bold
 dbvor
@@ -31110,8 +30867,6 @@ ShowSamples
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423843364
 The 
 \series bold
 dbvor ShowSamples
@@ -31129,8 +30884,6 @@ samples
 
 \begin_layout Quote
 
-\change_inserted -1820302391 1423843015
-
 \series bold
 dbvor
 \emph on
@@ -31145,8 +30898,6 @@ status collapsed
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423842768
-
 
 \backslash
 /
@@ -31158,14 +30909,10 @@ status collapsed
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423842768
 The configuration file needs to supply:
 \end_layout
 
 \begin_layout Quote
-
-\change_inserted -1820302391 1423842768
 \begin_inset Tabular
 <lyxtabular version="3" rows="5" columns="2">
 <features rotate="0" tabularvalignment="middle">
@@ -31177,16 +30924,12 @@ The configuration file needs to supply:
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423842768
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423842768
 
 
 \backslash
@@ -31204,8 +30947,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423842768
 project name
 \end_layout
 
@@ -31218,16 +30959,12 @@ project name
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423842768
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423842768
 
 
 \backslash
@@ -31245,27 +30982,13 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423843418
-experiment name
-\change_inserted 1332494340 1423860697
-,
-\change_inserted -1820302391 1423843418
- to be used 
-\change_deleted 1332494340 1423860674
-iff
-\change_inserted 1332494340 1423860676
-whenever
-\change_inserted -1820302391 1423843418
- 
+experiment name, to be used whenever 
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423843411
 
 
 \backslash
@@ -31277,8 +31000,6 @@ status collapsed
 -sample
 \series default
  is specified
-\change_unchanged
-
 \end_layout
 
 \end_inset
@@ -31290,16 +31011,12 @@ status collapsed
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423842768
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423842768
 
 
 \backslash
@@ -31317,8 +31034,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423843054
 a list of samples to display
 \end_layout
 
@@ -31331,16 +31046,12 @@ a list of samples to display
 
 \begin_layout Plain Layout
 
-\change_inserted 1332494340 1423860509
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 1332494340 1423860505
 
 
 \backslash
@@ -31358,8 +31069,6 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted 1332494340 1423860691
 the technology name, to be used whenever 
 \series bold
 -
@@ -31367,8 +31076,6 @@ the technology name, to be used whenever
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 1332494340 1423860691
 
 
 \backslash
@@ -31380,8 +31087,6 @@ status collapsed
 -sample
 \series default
  is specified
-\change_unchanged
-
 \end_layout
 
 \end_inset
@@ -31393,16 +31098,12 @@ status collapsed
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423842912
-
 \series bold
 -
 \begin_inset ERT
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423842905
 
 
 \backslash
@@ -31420,15 +31121,7 @@ status collapsed
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423843532
-prefix for the output 
-\change_deleted 1332494340 1423844922
-filename
-\change_inserted 1332494340 1423844922
-file name
-\change_inserted -1820302391 1423843532
-
+prefix for the output file name
 \end_layout
 
 \end_inset
@@ -31443,8 +31136,6 @@ file name
 
 \begin_layout Standard
 
-\change_inserted -1820302391 1423843119
-
 \lang english
 If 
 \series bold
@@ -31453,8 +31144,6 @@ If
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted -1820302391 1423842856
 
 
 \backslash
@@ -31483,8 +31172,6 @@ status collapsed
 
 \begin_layout Plain Layout
 
-\change_inserted -1820302391 1423842856
-
 
 \backslash
 /
@@ -31508,8 +31195,6 @@ samples
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted -1820302391 1423842856
 
 \lang english
 If no sample items are specified, then the entire sample table is displayed.
