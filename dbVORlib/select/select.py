@@ -429,7 +429,7 @@ class Select(object):
     def select_genotypes_merge(self, member_id, memrec, markers, founder, options):
 # 203 sec
         genotypes = self._member_X_marker[member_id]
-        for marker_id in markers.iterkeys():
+        for marker_id in sorted(markers.iterkeys()):
 #           alleles = self._member_X_marker[member_id][marker_id]
             alleles = genotypes[marker_id]
             if options.allelestat:
