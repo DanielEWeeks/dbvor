@@ -93,7 +93,7 @@ class TraitSelect(object):
         return vals
 
     def first(self):
-        return self.names().next()
+        return next(self.names())
 
     def firstvalue(self, member_id, options):
 #       return self.values(member_id, options).next()  no longer a generator
@@ -118,7 +118,8 @@ class TraitSelect(object):
             member_id = None # stupid pylint !!
             for mem_id, trait, value in dbi.select_all(cmda+cmde):
                 group.setdefault(mem_id, {})[trait] = value
-            for mem_id, trait_hash in group.iteritems():
+#3i
+            for mem_id, trait_hash in group.items():
                 self._member_traits[mem_id] = trait_hash
         else:
             if cmde != '': cmdt += 'and '
@@ -133,7 +134,8 @@ class TraitSelect(object):
         mtrait = self._trait_constraint.get('trait', None)
         if mtrait:
             trait_hash = self._member_traits.get(member_id, {})
-            for trait_id, values in mtrait.iteritems():
+#3i
+            for trait_id, values in mtrait.items():
                 tv = trait_hash.get(trait_id, None)
                 if tv and tv not in values:
                     pedper = pedper_get(member_id)
@@ -172,14 +174,16 @@ class TraitSelect(object):
                                                     ('NA' if ttype == 'A' else 'NA' if ttype == 'T' else 'NA') )
         else:
             self._traitmeta_map     = dict((item[0], item[1:]) for item in dbi.select_all("select id, name, type, ifnull(na_value,'NA'), ifnull(no_value,'NA') from traitmeta"))
-        self._traitmeta_name2id = dict((v[0], k) for (k, v) in self._traitmeta_map.iteritems())
+#3i
+        self._traitmeta_name2id = dict((v[0], k) for (k, v) in self._traitmeta_map.items())
 
     def Lookup_traitmeta(self, dbi, options):
         if options.no_traits:
             self._trait_ids = []
             return True
         elif not options.trait:
-            self._trait_ids = [v for (k, v) in sorted(self._traitmeta_name2id.iteritems(), key=itemgetter(0))]
+#3i
+            self._trait_ids = [v for (k, v) in sorted(self._traitmeta_name2id.items(), key=itemgetter(0))]
             return True
 
         self._trait_ids = []
@@ -191,7 +195,8 @@ class TraitSelect(object):
                 continue
             trait_id = self._traitmeta_name2id.get(constraint[0], None)
             if trait_id is None:
-                raise Exception("invalid traitmeta name \"{0}\"; choose from {1}".format(constraint[0], sorted(self._traitmeta_name2id.iterkeys() )))
+#3i
+                raise Exception("invalid traitmeta name \"{0}\"; choose from {1}".format(constraint[0], sorted(self._traitmeta_name2id.keys() )))
             if trait_id not in self._trait_ids:
                 self._trait_ids.append(trait_id)
 
@@ -213,7 +218,8 @@ class TraitSelect(object):
 
         traits = self._trait_constraint.get('trait', {})
         if len(traits):
-            for k, v in traits.iteritems():
+#3i
+            for k, v in traits.items():
                 traits[k] = tuple(v)
 ##      else:  # just gender and/or linkage but no trait contraints  ... use all
 ##          self._trait_ids = [v for (k, v) in sorted(self._traitmeta_name2id.iteritems(), key=itemgetter(0))]

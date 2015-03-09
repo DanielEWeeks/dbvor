@@ -42,7 +42,7 @@ def main():
         command()
     else:
         command.hint()
-        print
+        print()
         command._config_._parser_.print_help()
 
 main()

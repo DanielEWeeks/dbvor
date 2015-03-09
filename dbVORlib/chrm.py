@@ -33,7 +33,8 @@
 class Chrm(object):
     CHRM = 27
     chrmint    = { 'X': 23, 'Y': 24, 'XY': 25, 'MT': 26, 'M': 26, 'U': 0}
-    intchrm    = dict( (v, k) for k, v in chrmint.iteritems() )
+#3i
+    intchrm    = dict( (v, k) for k, v in chrmint.items() )
     mega2map   = {23:'X', 24:'Y', 25: 'MT', 26: 'MT', 0: 'U'}
     mega2names = {23:'X', 24:'Y'}
 

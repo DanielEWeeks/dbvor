@@ -38,7 +38,7 @@
 
 import types
 
-from   util     import printnl, log
+from   .util     import printnl, log
 
 class Member_Alias(object):
     def __init__(self, dbi):
@@ -184,7 +184,8 @@ class Member(object):
                 return Id
                                            # member lookup
             Idc = []
-            for val in self._db_cache.get(person.lower(), {}).itervalues():  # merge for different pedigree
+#3i
+            for val in self._db_cache.get(person.lower(), {}).values():  # merge for different pedigree
                 Idc.extend(val)
 #            if options.debug:
 #                Ids = self._dbi_.select_all("select id, projectid,pedigree,person,father,mother from members where person = ?", person)
@@ -261,7 +262,7 @@ class Member(object):
 
     def cache2multi(self, Id):
         old = self._revr[Id]
-        if type(old) != types.ListType:
+        if type(old) != list:
             old = [old]
             self._revr[Id] = old
         return old
@@ -293,7 +294,8 @@ class Member(object):
             old.append((pedigree, person))
 
     def list(self):
-        return sorted(self._revr.iterkeys(), key=lambda x: self._revr[x])
+#3i
+        return sorted(self._revr.keys(), key=lambda x: self._revr[x])
 
     def sortedlist(self):
         return self.list().__iter__()
@@ -391,26 +393,30 @@ class Member(object):
                 ppp.setdefault(eles[0], []).append(eles[1])
 
     def stat(self, options):
+#3s
+        from functools import cmp_to_key 
         def pedper_key(ta, tb):
-            return cmp(ta[0], tb[0]) or cmp(ta[1], tb[1])
+#           return cmp(ta[0], tb[0]) or cmp(ta[1], tb[1])
+            return ((ta[0] > tb[0]) - (ta[0] < tb[0])) or ((ta[1] > tb[1]) - (ta[1] < tb[1]))
 
         if getattr(options, 'include', False) or getattr(options, 'exclude', False) or True:
             printnl("\n{0:d} members included; {1:d} members excluded".format(\
                     self._included, self._excluded))
-            self._includedpp.sort(pedper_key)
-            self._excludedpp.sort(pedper_key)
+            self._includedpp.sort(key=cmp_to_key(pedper_key))
+            self._excludedpp.sort(key=cmp_to_key(pedper_key))
             self.pr_pp(options)
 
         if self._missing:
-            self._missing.sort(pedper_key)
+            self._missing.sort(key=cmp_to_key(pedper_key))
             self.pr_missing(options)
 
         if self._aliased:
-            self._aliased.sort(pedper_key)
+            self._aliased.sort(key=cmp_to_key(pedper_key))
             self.pr_alias(options)
 
         if self._multi:
-            self._multi.sort(pedper_key)
+            self._multi.sort(key=cmp_to_key(pedper_key))
+            self._excludedpp.sort(key=cmp_to_key(pedper_key))
             self.pr_multi(options)
 
     def pr_missing(self, options):
@@ -502,9 +508,10 @@ class Member(object):
         log.pop('member_error')
 
     def fmtlen(self, *ls, **ks):
-        if len(ls) and type(ls[0]) in (types.ListType, types.TupleType):
+        if len(ls) and type(ls[0]) in (list, tuple):
             ls = ls[0]
-        ans = map(len, ls)
+#3i
+        ans = list(map(len, ls))
         member = ks.get('member', 0)
         if member is not None:
             ans[member] = max(ans[member], log.member_length)

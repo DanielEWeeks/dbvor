@@ -33,10 +33,10 @@
 import os, os.path
 import time
 
-from   validate import Validate
-from   blocksnp import BlockSnp
-from   snp      import Snp
-from   util     import printnl, input_dir, gzopen, Glob
+from   .validate import Validate
+from   .blocksnp import BlockSnp
+from   .snp      import Snp
+from   .util     import printnl, input_dir, gzopen, Glob
 
 class GWAS(BlockSnp, Glob):
     activities = ('prolog', 'glob', 'stat')

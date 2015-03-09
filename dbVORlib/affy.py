@@ -33,9 +33,9 @@
 import os, os.path
 import csv, time
 
-from   gwas     import GWAS
-from   snp      import Snp
-from   util     import printnl, printn, log, gzopen, zipopen
+from   .gwas     import GWAS
+from   .snp      import Snp
+from   .util     import printnl, printn, log, gzopen, zipopen
 
 class Affy(GWAS):
 
@@ -198,7 +198,7 @@ class Affy(GWAS):
                         gml = gmf.split('///')
                         gm = round(float(gml[gmi].split(None, 1)[0]), 3)
 #                       printnl(gm)
-                except Exception, error:
+                except Exception as error:
                     printnl("Line {0:d}, bad genetic map: {1}".format(Line, gmf))
 
             self.define_snp(snp, rs, chrm, bp, gm, a+b, Line, options)
@@ -211,14 +211,14 @@ class Affy(GWAS):
         FILED = options.dir + options.cfgroot + '.rsDup'
         FileD = gzopen(FILED, "w")
         cnt  = 0
-        print >>FileD, "{0:>19} {1:>12} {2:>3} {3:>10} {4:>8} {5:>2}".format('Affy Probe Id', 'SNP Id', 'chr', 'Position', 'Morgan', 'allele')
-        for rs, lst in self._rs_hash.iteritems():
+        print("{0:>19} {1:>12} {2:>3} {3:>10} {4:>8} {5:>2}".format('Affy Probe Id', 'SNP Id', 'chr', 'Position', 'Morgan', 'allele'), file=FileD)
+        for rs, lst in iter(self._rs_hash.items()):
             if len(lst) > 1:
                 cnt += 1
                 for l in lst:
-                    print >>FileD, ("{t5[0]:>19} {t5[1]:>12} {t5[2]:>3} {t5[3]:10d} {t5[4]:8.3f} ".format(t5=l[2:7])),
-                    print >>FileD, "{0}".format(l[9])
-                print >>FileD, ''
+                    print(("{t5[0]:>19} {t5[1]:>12} {t5[2]:>3} {t5[3]:10d} {t5[4]:8.3f} ".format(t5=l[2:7])), end=' ', file=FileD)
+                    print("{0}".format(l[9]), file=FileD)
+                print('', file=FileD)
         log.pop("problem probe")
         FileD.close()
         if cnt != 0:

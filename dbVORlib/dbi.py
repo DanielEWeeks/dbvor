@@ -53,7 +53,7 @@ import re
 import MySQLdb
 import string
 
-from   util     import NoTrace, printnl
+from   .util     import NoTrace, printnl
 
 class DBI(object):
     class BatchInsert(object):
@@ -129,7 +129,7 @@ class DBI(object):
         try:
             self._dbd_ = SQLdb.connect(host=host, db=db, user=user, passwd=passwd, **k) # NOTE: ALL args are keyword
             return True                                                                 #       NOT positional
-        except Exception, error:
+        except Exception as error:
             s = "ERROR: CANNOT CONNECT TO DATABASE: HOST \"{0}\", DATABASE \"{1}\", USER \"{2}\"\nError: {3}".format(host, db, user, error)
             raise NoTrace(error.__class__(s))
 
@@ -189,7 +189,7 @@ class DBI(object):
         try:
             c = self._dbd_.cursor()
             c.execute(stmnt, tupl)
-        except Exception, error:
+        except Exception as error:
             s = "DATABASE EXECUTE() STATEMENT FAILED: \"{0}\"\nArgs: {1}\nError: {2}".format(stmnt, tupl, error)
             printnl(s)
             if c: c.close()
@@ -198,7 +198,7 @@ class DBI(object):
 
         try:
             row = c.fetchone()
-        except Exception, error:
+        except Exception as error:
             s = "DATABASE FETCHONE() FAILED: \"{0}\"\nArgs: {1}\nError: {2}".format(stmnt, tupl, error)
             printnl(s)
             if self._strict: raise
@@ -213,7 +213,7 @@ class DBI(object):
         try:
             c = self._dbd_.cursor()
             c.execute(stmnt, tupl)
-        except Exception, error:
+        except Exception as error:
             s = "DATABASE EXECUTE() STATEMENT FAILED: \"{0}\"\nArgs: {1}\nError: {2}".format(stmnt, tupl, error)
             printnl(s)
             if c: c.close()
@@ -222,7 +222,7 @@ class DBI(object):
 
         try:
             rows = c.fetchall()
-        except Exception, error:
+        except Exception as error:
             s = "DATABASE FETCHALL() FAILED: \"{0}\"\nArgs: {1}\nError: {2}".format(stmnt, tupl, error)
             printnl(s)
             if self._strict: raise
@@ -245,7 +245,7 @@ class DBI(object):
         try:
             c = self._dbd_.cursor()
             c.execute(stmnt, tupl)
-        except Exception, error:
+        except Exception as error:
             s = "DATABASE EXECUTE() STATEMENT FAILED: \"{0}\"\nArgs: {1}\nError: {2}".format(stmnt, tupl, error)
             printnl(s)
             if c: c.close()
@@ -254,7 +254,7 @@ class DBI(object):
 
         try:
             rows = c.fetchmany(count)
-        except Exception, error:
+        except Exception as error:
             s = "DATABASE FETCHMANY({0:d}) FAILED: \"{1}\"\nArgs: {2}\nError: {3}".format(count, stmnt, tupl, error)
             printnl(s)
             if self._strict: raise
@@ -275,7 +275,7 @@ class DBI(object):
 
 #           if self._MySQL:
 #               printnl("rows {0:d}, errors {1:d}".format(self._dbd_.affected_rows(), self._dbd_.warning_count()))
-        except Exception, error:
+        except Exception as error:
             s = "DATABASE EXECUTE() STATEMENT FAILED: \"{0}\"\nArgs: {1}\nError: {2}".format(stmnt, tupl, error)
             printnl(s)
             if self._strict: raise
@@ -290,7 +290,7 @@ class DBI(object):
         try:
             c = self._dbd_.cursor()
             c.executemany(stmnt, tupls)
-        except Exception, error:
+        except Exception as error:
             s = "DATABASE EXECUTEMANY() STATEMENT FAILED: \"{0}\"\nArgs: {1}\nError: {2}".format(stmnt, tupls, error)
             printnl(s)
             if self._strict: raise

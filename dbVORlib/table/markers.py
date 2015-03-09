@@ -64,7 +64,8 @@ class BaseMMarker(DBTable):
         self._builds = dict(self._dbi_.select_all("select lower(build), id from builds"))
         if options.build is None:
             printn("\n Existing Database names: ", tag=True)
-            for name in sorted(self._builds.iterkeys()):
+#3i
+            for name in sorted(self._builds.keys()):
                 printn("{0}".format(name), tag=True)
             printnl("", tag=True)
             raise NoTrace("ERROR: You must specify a build name: either an existing name or a new name.")

@@ -34,8 +34,8 @@ import os.path
 import hashlib
 import bz2
 
-from validate   import ValidateProject
-from util       import NoTrace, printnl, printn
+from .validate   import ValidateProject
+from .util       import NoTrace, printnl, printn
 
 class Note(ValidateProject):
     def __init__(self, db):
@@ -69,7 +69,7 @@ class Note(ValidateProject):
                 lines = []
                 m = hashlib.md5()
                 if options.storefile: z = bz2.BZ2Compressor()
-                for line in file(options.file):
+                for line in open(options.file):
                     if options.storefile: lines.append(z.compress(line))
                     m.update(line)
                 md5 = m.hexdigest()
@@ -101,7 +101,7 @@ class Note(ValidateProject):
                     m.update(line)
             if options.note:
                 if os.path.isfile(options.note):
-                    for line in file(options.note):
+                    for line in open(options.note):
                         lines.append(line)
                         m.update(line)
                 else:
@@ -139,10 +139,10 @@ class NotePgm(Note):
     NO_DIR = True
 
     def hint(self):
-        print "dump database: --list, --view, or --fetch"
-        print "\t\twith selector: --keyword, --comment, --file, --date{le,ge}, or --time{le,ge}"
-        print "store metadata: --keywords(k), --comment(c), --file(f), --storefile(s), --note, --text, --date"
-        print "administrative commands: --delete, --drop, or --create"
+        print("dump database: --list, --view, or --fetch")
+        print("\t\twith selector: --keyword, --comment, --file, --date{le,ge}, or --time{le,ge}")
+        print("store metadata: --keywords(k), --comment(c), --file(f), --storefile(s), --note, --text, --date")
+        print("administrative commands: --delete, --drop, or --create")
 
     def add_options(self, config):
         super(NotePgm, self).add_options(config)

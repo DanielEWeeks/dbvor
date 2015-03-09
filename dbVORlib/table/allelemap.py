@@ -67,7 +67,8 @@ class AlleleMap(DBTable):
         super(AlleleMap, self).prolog(dbi, options)
         cmde = "select id, filename, projectid, techid from experiments"
         self._experiment_map     = dict((i[0], i[1:]) for i in dbi.select_all(cmde))
-        self._experiment_name2id = dict((v[0], k) for (k, v) in self._experiment_map.iteritems())
+#3i
+        self._experiment_name2id = dict((v[0], k) for (k, v) in self._experiment_map.items())
 
         if 4 <= options.maptype <= 6:
             self._flip = True

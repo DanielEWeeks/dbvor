@@ -41,8 +41,8 @@
 
 import types
 
-from chrm     import Chrm
-from util     import printnl, printn, log
+from .chrm     import Chrm
+from .util     import printnl, printn, log
 
 class Marker_Alias(object):
     def __init__(self, dbi):
@@ -164,7 +164,7 @@ class Marker(Chrm):
             self._revr[Id] = snp
         else:
             old = self._revr[Id]
-            if type(old) != types.ListType:
+            if type(old) != list:
                 old = [old]
                 self._revr[Id] = old
             printn("SNP COLLISION: maps to {0} as do(es) ".format(Id))
@@ -174,26 +174,30 @@ class Marker(Chrm):
             old.append(snp)
 
     def list(self):
-        return sorted(self._revr.iterkeys())
+#3i
+        return sorted(self._revr.keys())
 
     def sortedlist(self):
         return self.list().__iter__()
 
     def stat(self, snp_stat, options):
-        def snp_key(ta, tb):
-            return cmp(ta[0], tb[0])
+#3k
+        def snp_key(ta):
+            return ta[0]
 
         if self._missing:
-            self._missing.sort(snp_key)
+            self._missing.sort(key=snp_key)
             self.pr_missing(options)
 
         if self._multi:
-            self._multi.sort(snp_key)
+            self._multi.sort(key=snp_key)
             self.pr_multi(options)
 
         if snp_stat:
-            snps = snp_stat.keys()
-            snps.sort()
+#3i
+#           snps = list(snp_stat.keys())
+#           snps.sort()
+            snps = sorted(snp_stat.keys())
             log.push('marker_contents')
             printnl("\nCounts for each marker field")
             log.endheader()
@@ -239,14 +243,16 @@ class Marker(Chrm):
     def pr_snp_stat(self, snp, hsh, options):
         from   operator import itemgetter
 
-        korder = [x[1] for x in sorted(((len(k), k) for k in hsh.iterkeys()), key=itemgetter(0, 1))]
+#3i
+        korder = [x[1] for x in sorted(((len(k), k) for k in hsh.keys()), key=itemgetter(0, 1))]
         printn("{0:18}".format(snp))
         for k in korder:
             printn("{0:>5}: {1:4d},".format(repr(k), hsh[k]))
         printnl("")
 
     def fmtlen(self, *ls, **ks):
-        ans = map(len, ls)
+#3i
+        ans = list(map(len, ls))
         marker = ks.get('marker', 0)
         if marker is not None:
             ans[marker] = max(ans[marker], log.marker_length)

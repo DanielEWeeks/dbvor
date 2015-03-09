@@ -43,9 +43,9 @@
 
 import time
 
-from   validate import Validate
-from   allele   import Allele
-from   util     import printnl
+from   .validate import Validate
+from   .allele   import Allele
+from   .util     import printnl
 
 ORIGIN  = 1
 
@@ -178,7 +178,8 @@ class Genotype(Validate):
             pr_file_data()
 
         if options.translate:
-            print"{0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}".format(0, options.project_id, Id, marker_id, options.experiment_id, options.tech_id, allele[0], allele[1], options.quality, options.active)
+#3p
+            print("{0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}".format(0, options.project_id, Id, marker_id, options.experiment_id, options.tech_id, allele[0], allele[1], options.quality, options.active))
             return
 
         if options.verify or options.verify_in or options.compare or options.commit:

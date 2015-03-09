@@ -30,9 +30,9 @@
 # ===========================================================================
 #
 
-from marker   import Marker
-from member   import Member
-from util     import NoTrace, printnl, printn, log, gzopen
+from .marker   import Marker
+from .member   import Member
+from .util     import NoTrace, printnl, printn, log, gzopen
 
 ORIGIN  = 1
 
@@ -319,7 +319,7 @@ class Input(object):
                 Id2Person[self._id] = self._person
 
 #           self._id        = long(data[0])
-            self._marker_id = long(data[1])
+            self._marker_id = int(data[1])
             ab              = data[2:4]
             cmd.process_one(options, self._id, self._marker_id, ab, self.pr_xlong)
         File.close()

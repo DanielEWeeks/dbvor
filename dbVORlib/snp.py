@@ -32,8 +32,8 @@
 
 import time
 
-from   chrm     import Chrm
-from   util     import NoTrace, printnl, printn, gzopen, read_fields
+from   .chrm     import Chrm
+from   .util     import NoTrace, printnl, printn, gzopen, read_fields
 
 class Snp(Chrm):
     cll = 0
@@ -228,9 +228,10 @@ class Snp(Chrm):
         FILE = options.dir + options.rs_file_output
         File = gzopen(FILE, 'w')
         cnt  = 0
-        for rs in self._rs_hash.iterkeys():
+#3i
+        for rs in self._rs_hash.keys():
             if rs != '---' and rs.find('.') == -1:
-                print >>File, rs
+                print(rs, file=File)
                 cnt += 1
         File.close()
         printnl("Wrote RS names ({0:d}) to \"{1}\"".format(cnt, FILE))
@@ -241,7 +242,8 @@ class Snp(Chrm):
         cnt  = 0
         for lst in self._chr_list:
             for r in lst:
-                print >>File, r[Snp.pid], r[Snp.rs], r[Snp.chr], r[Snp.bp], r[Snp.cm], r[Snp.blk], r[Snp.off], r[Snp.ab]
+#3p
+                print(r[Snp.pid], r[Snp.rs], r[Snp.chr], r[Snp.bp], r[Snp.cm], r[Snp.blk], r[Snp.off], r[Snp.ab], file=File)
                 cnt += 1
         File.close()
         printnl("Wrote SNP info ({0:d}) to \"{1}\"".format(cnt, FILE))
@@ -251,7 +253,8 @@ class Snp(Chrm):
         File = gzopen(FILE, 'w')
         U    = self.chrm2int('U')
         cnt  = 1
-        print >>File, "probe.id", "rs.id", "position", "chrom.std", "chrom.int", "int.id"
+#3p
+        print("probe.id", "rs.id", "position", "chrom.std", "chrom.int", "int.id", file=File)
         for lst in self._chr_list:
             for r in lst:
 #               snp2 <- snp[,c("probe.id", "rs.id", "position", "chrom.std", "chrom.int","int.id")]
@@ -259,7 +262,8 @@ class Snp(Chrm):
                 chrmchar = self.int2chrm(chrm)
                 if chrmchar == 'MT': chrmchar = 'M'
                 bp = r[Snp.bp] if chrm != U else -1
-                print >>File, r[Snp.pid], r[Snp.rs], bp, chrmchar, chrm, cnt
+#3p
+                print(r[Snp.pid], r[Snp.rs], bp, chrmchar, chrm, cnt, file=File)
                 cnt += 1
         File.close()
         printnl("Wrote Geneva Clean info ({0:d}) to \"{1}\"".format(cnt-1, FILE))

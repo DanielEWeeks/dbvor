@@ -33,8 +33,8 @@
 
 import types
 
-from allele   import Allele
-from util     import printnl
+from .allele   import Allele
+from .util     import printnl
 
 
 class Output(object):
@@ -46,7 +46,7 @@ class Output(object):
         if Id in self._Hash:
             if marker_id in self._Hash[Id]:
                 cd = self._Hash[Id][marker_id]
-                if type(cd) != types.ListType:
+                if type(cd) != list:
                     cd = [[1, cd]]
                     self._Hash[Id][marker_id] = cd
                 self._allele_.merge_alleles2(cd, ab)
@@ -68,8 +68,8 @@ class Output(object):
             self.create_xlate_stat(options, member, marker)
 
         if options.output:
-            out  = file(options.dir+options.output, "w")
-            spll = file(options.dir+options.output+'.spill', "w")
+            out  = open(options.dir+options.output, "w")
+            spll = open(options.dir+options.output+'.spill', "w")
         else:
             return
     #       out = None
@@ -78,23 +78,28 @@ class Output(object):
             for marker_id in markers:
                 ab = self._Hash[Id].get(marker_id, None)
                 if ab:
-                    if type(ab) != types.TupleType:
+                    if type(ab) != tuple:
                         for cnt, abc in ab:
                             for unused in range(0, cnt):
-                                print >>spll, Id, marker_id, abc[0], abc[1], 0
+#3p
+                                print(Id, marker_id, abc[0], abc[1], 0, file=spll)
 
-                    if type(ab) == types.TupleType:
-                        print >>out, Id, marker_id, ab[0], ab[1]
+                    if type(ab) == tuple:
+#3p
+                        print(Id, marker_id, ab[0], ab[1], file=out)
                     elif len(ab) == 1:  # viz. [[2, ('B', 'B')]]
-                        print >>out,  Id, marker_id, ab[0][1][0], ab[0][1][1]
-                        print >>spll, Id, marker_id, ab[0][1][0], ab[0][1][1], 1
+#3p
+                        print(Id, marker_id, ab[0][1][0], ab[0][1][1], file=out)
+                        print(Id, marker_id, ab[0][1][0], ab[0][1][1], 1, file=spll)
                     elif len(ab) == 2 and ab[0][1][0] == '0' and ab[0][1][1] == '0':
     #                                                  [[1, ('0', '0')], [1, ('A', 'A')]]
-                        print >>out,  Id, marker_id, ab[1][1][0], ab[1][1][1]
-                        print >>spll, Id, marker_id, ab[1][1][0], ab[1][1][1], 1
+#3p
+                        print(Id, marker_id, ab[1][1][0], ab[1][1][1], file=out)
+                        print(Id, marker_id, ab[1][1][0], ab[1][1][1], 1, file=spll)
                     else:
-                        print >>out,  Id, marker_id, 0, 0
-                        print >>spll, Id, marker_id, 0, 0, 1
+#3p
+                        print(Id, marker_id, 0, 0, file=out)
+                        print(Id, marker_id, 0, 0, 1, file=spll)
 
         if out:   out.close()
         if spll: spll.close()
@@ -108,9 +113,11 @@ class Output(object):
             hit = zero = mt = 0
             for marker_id in markers:
                 ab = self._Hash[Id].get(marker_id, None)
+#3p
+                import pdb;pdb.set_trace()
                 if ab is None:
                     mt += 1
-                elif type(ab[0]) == types.StringType and ab[0] == '0' and ab[1] == '0':
+                elif type(ab[0]) == bytes and ab[0] == '0' and ab[1] == '0':
                     zero += 1
                 else:
                     hit += 1

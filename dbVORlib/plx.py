@@ -35,11 +35,11 @@ import re
 
 from operator import itemgetter
 
-from   genotype import Genotype
-from   allele   import Allele
-from   marker   import Marker
-from   member   import Member
-from   util     import printnl, printn, log, gzopen, read_fields
+from   .genotype import Genotype
+from   .allele   import Allele
+from   .marker   import Marker
+from   .member   import Member
+from   .util     import printnl, printn, log, gzopen, read_fields
 
 ORIGIN  = 1
 
@@ -125,7 +125,7 @@ class Plx(object):
         if options.quality_file:
             QFILE = options.dir + options.quality_file
             QFile = gzopen(QFILE, "w")
-            print >>QFile, "{0:>12} {1:>12} {2:>7} {3:>7} {4:>4} {5:>5} {6:>4} {7:>2} {8:>2}".format("sample", "snp", "allele1", "allele2", "plex", "plate", "well", "we", "ll")
+            print("{0:>12} {1:>12} {2:>7} {3:>7} {4:>4} {5:>5} {6:>4} {7:>2} {8:>2}".format("sample", "snp", "allele1", "allele2", "plex", "plate", "well", "we", "ll"), file=QFile)
             QFile.close()
 
         return True
@@ -253,7 +253,7 @@ class Plx(object):
 #               CHS137 rs101   1       1       1     1     A10    1 10
 #               CHS137 rs210   0       0       2     2     B11    2 11
                 well = fields[3]
-                print >>QFile, "{0:>12} {1:>12} {2:>7} {3:>7} {4:>4} {5:>5} {6:>4} {7:>2} {8:>2}".format(sample, rs, dna_a, dna_b, plex, plate, well, ord(well[0].lower()) - ord('a') + 1, well[1:])
+                print("{0:>12} {1:>12} {2:>7} {3:>7} {4:>4} {5:>5} {6:>4} {7:>2} {8:>2}".format(sample, rs, dna_a, dna_b, plex, plate, well, ord(well[0].lower()) - ord('a') + 1, well[1:]), file=QFile)
                 continue
 
             self._sample = sample
@@ -357,15 +357,19 @@ class Plx(object):
     def fix_conflicts(self, dbi, options):
         if options.debug >= 2:
             printnl("EXCLUDED SAMPLE SUMMARY")
+#3i
             for sample in sorted(self._other_sample.keys()):
                 printnl("excluded sample {0}, {1:d} snps".format(sample, self._other_sample[sample]))
 
         if options.debug >= 2:
             printnl("SAMPLE SUMMARY")
+#3i
             for sample in sorted(self._samples.keys()):
                 printnl("sample {0}, {1:d} snps".format(sample, self._samples[sample]))
 
+#3i
         for member in sorted(self._map.keys()):
+#3i
             for marker in sorted(self._map[member].keys()):
                 self._stat_total += 1
                 ls = self._map[member][marker]
@@ -423,8 +427,10 @@ class Plx(object):
 
         if options.commit: log.push('insert', clear='genotype.plx')
         log.push('genotype.plx', 5, newrecord=True)
-        for self._member, rest in sorted(self._map.iteritems(), key=itemgetter(0)):
-            for self._marker, alleles in sorted(rest.iteritems(), key=itemgetter(0)):
+#3i
+        for self._member, rest in sorted(self._map.items(), key=itemgetter(0)):
+#3i
+            for self._marker, alleles in sorted(rest.items(), key=itemgetter(0)):
                 for self._allele in alleles:
                     self._genotype_.process_one(options, self._member, self._marker, self._allele, self.pr_genotype)
         self._genotype_.process_last(options, self._member_, self._marker_)

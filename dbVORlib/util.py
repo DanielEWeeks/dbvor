@@ -80,7 +80,8 @@ class log(object):
     pedigree_name_length = None
     @classmethod
     def sizes(cls, **ks):
-        for k, v in ks.iteritems():
+#3i
+        for k, v in ks.items():
 #           printnl("XXX log.sizes(): {0}: {1}".format(k, v), tag=True)
             setattr(cls, k, v)
 
@@ -136,17 +137,22 @@ class log(object):
     def printnl(cls, s, *l, **k):
         cls.grpinc(**k)
         for f in cls.check(l, **k):
-            if "line" in k: print >>f, ("{0:d}) ".format(k["line"])) ,
-            print >>f, s
+            if "line" in k: print(("{0:d}) ".format(k["line"])), end=' ', file=f)
+            print(s, file=f)
 
     @classmethod
-    def printn(cls, s, *l, **k):
+    def printn(cls, s, end=' ', *l, **k):
         for f in cls.check(l, **k):
-            print >>f, s,
+            print(s, end=end, file=f)
+
+    @classmethod
+    def printx(cls, s, sep='', end='', *l, **k):
+        for f in cls.check(l, **k):
+            print(s, sep=sep, end=end, file=f)
 
     @classmethod
     def push(cls, keys, cnt=10, newrecord=False, clear=None):
-        if type(keys) in (types.ListType, types.TupleType):
+        if type(keys) in (list, tuple):
 #           printnl("\n===== Starting the \"{0}\" subsections".format("\", \"".join(keys)), tag=True) #hack not to count
             keys = list(keys)
             keys.reverse()
@@ -169,22 +175,22 @@ class log(object):
 
     @classmethod
     def pop(cls, keys):
-        for key in keys if type(keys) in (types.ListType, types.TupleType) else (keys, ):
+        for key in keys if type(keys) in (list, tuple) else (keys, ):
             if key in cls.__keys__:
                 cls.__nrec__[key] = 0
                 cls.__keys__.remove(key)
                 cls.popepilog(key)
             else:
-                print "request to pop \"{0}\" where \"{1}\" was not previously pushed".format(key, key)
+                print("request to pop \"{0}\" where \"{1}\" was not previously pushed".format(key, key))
 
     @classmethod
     def popepilog(cls, key):
         if cls.__rcrd__.get(key, 0):
             if key not in cls.__alwy__ and 'all' not in cls.__alwy__:
                 if cls.__hash__.get(key, 0) < cls.__rcrd__.get(key, 0) or cls.__nrec__.get(key, 0):
-                    print >>sys.stderr, "\n===== The text above shows the first {0:d} records from a total of {1:d} records in the log file for the \"{2}\" subsection\n".format(cls.__hash__.get(key, 0) if cls.__hash__.get(key, 0) < cls.__rcrd__.get(key, 0) else  cls.__rcrd__.get(key, 0), cls.__rcrd__.get(key, 0), key)
+                    print("\n===== The text above shows the first {0:d} records from a total of {1:d} records in the log file for the \"{2}\" subsection\n".format(cls.__hash__.get(key, 0) if cls.__hash__.get(key, 0) < cls.__rcrd__.get(key, 0) else  cls.__rcrd__.get(key, 0), cls.__rcrd__.get(key, 0), key), file=sys.stderr)
             else:
-                print >>sys.stderr, "\n===== The text above shows the {0:d} records in the log file for the \"{1}\" subsection\n".format(cls.__rcrd__.get(key, 0), key)
+                print("\n===== The text above shows the {0:d} records in the log file for the \"{1}\" subsection\n".format(cls.__rcrd__.get(key, 0), key), file=sys.stderr)
 
     @classmethod
     def newrecord(cls, **k):
@@ -229,6 +235,9 @@ def printnl(s, *l, **k):
 def printn(s, *l, **k):
     log.printn(s, *l, **k)
 
+def printx(s, *l, **k):
+    log.printx(s, *l, **k)
+
 def logs_set(*logs):
     if len(logs)== 0:
         log.empty()
@@ -259,11 +268,11 @@ def gzopen(FILE, mode='Ur', compr=9):
         try:
             if mode == 'Ur': mode = 'r'
             File = gzip.open(FILE, mode, compr)
-        except Exception, error:
+        except Exception as error:
             printnl("Failed to open gz experiment file {0}\n{1}".format(FILE, error))
             raise
     else:
-        File    = file(FILE, mode)
+        File    = open(FILE, mode)
     return File
 
 
@@ -298,7 +307,7 @@ def zipopen(FILE, member=None, fmode="r", compr=zipfile.ZIP_DEFLATED, z64=True, 
                 printnl("Following member names are available in \"{0}\"\n\t{1}".format(os.path.basename(FILE), Archive.namelist()))
                 raise Exception("No member specified for \"{0}\"".format(FILE))
         File = Archive.open(member, mode, pwd)
-    except Exception, error:
+    except Exception as error:
         printnl("{0}\nFailed to open zip member \"{1}\" in experiment file \n\"{2}\"".format(error, member, FILE))
         raise
 
@@ -323,7 +332,7 @@ class Glob(object):
             else:
                 try:
                     self.run(dbi, options)
-                except Exception, error:
+                except Exception as error:
                     errors += 1
                     printnl("# processing \'{0}' failed\n{1}".format(options.input, error))
 

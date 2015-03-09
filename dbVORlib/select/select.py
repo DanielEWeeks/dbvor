@@ -36,7 +36,7 @@ from   operator               import itemgetter
 
 from   dbVORlib.validate import ValidateProject
 from   dbVORlib.allele   import Allele
-from   dbVORlib.util     import NoTrace, gzopen, printnl, printn, log
+from   dbVORlib.util     import NoTrace, gzopen, printnl, printn, printx, log
 
 from   dbVORlib.select.trait    import TraitSelect
 from   dbVORlib.select.marker   import MarkerSelect
@@ -191,7 +191,8 @@ class Select(object):
             ped = ped.rjust(pedl)
             per = per.rjust(perl)
             return (rec[1][1], ped, per)
-        lst = sorted(self._unobserved.iteritems(), key=unobservedkey)
+#3i
+        lst = sorted(self._unobserved.items(), key=unobservedkey)
         pedl = 7+1 if pedl < 7 else pedl + 2
         perl = 6+1 if perl < 6 else perl + 2
         File.write("{0[0]:>{1}} {0[1]:>{2}} {0[2]:>6} {0[3]:>7} {0[4]:>7}\n".format(("pedigree", "person", "count", "missing", "present"), pedl, perl))
@@ -429,7 +430,8 @@ class Select(object):
     def select_genotypes_merge(self, member_id, memrec, markers, founder, options):
 # 203 sec
         genotypes = self._member_X_marker[member_id]
-        for marker_id in markers.iterkeys():
+#3i
+        for marker_id in sorted(markers.keys()):
 #           alleles = self._member_X_marker[member_id][marker_id]
             alleles = genotypes[marker_id]
             if options.allelestat:
@@ -581,7 +583,8 @@ class Select(object):
 
             self.select_genotypes_from_snps(dbi, member_id, memrec, mxm_hash, mxm_defer, markers, allehsh, options)
 
-            for gwas in gwas_list.iterkeys():
+#3i
+            for gwas in gwas_list.keys():
                 allehsh = {}
                 allehsh['WW'] = ('0', '0', 0, 0, 1)  # W means that no reading for that SNP; has to be a list for cnv
                 self.select_genotypes_from_gwas(dbi, member_id, memrec, gwas, markers, allehsh, membercnt, options)
@@ -657,7 +660,28 @@ class Select(object):
                                     self._selected_markers_.name(marker_id),
                                     marker_id), tag='greater2')
                 if options.allelestat:
-                    printnl(" ... {0}".format(self._allele_stat[marker_id]), tag='greater2')
+#3x
+#                   printnl(" ... {0}".format(self._allele_stat[marker_id]), tag='greater2')
+                    def pr_sort_hash(hsh, fin=False):
+                        printx("{")
+#                       for x in sorted(hsh.keys()):
+                        shk = sorted(hsh.keys())
+                        while shk:
+                            x = shk.pop(0)
+                            if shk:
+                                printx("{0!r}:{1}, ".format(x, hsh[x]))
+                            else:
+                                printx("{0!r}:{1}".format(x, hsh[x]))
+                        if fin:
+                            printx("}")
+                        else:
+                            printn("},")
+                    a_s = self._allele_stat[marker_id]
+                    printn(" ... [{0}, {1},".format(a_s[0], a_s[1]), tag='greater2')
+                    pr_sort_hash(a_s[2])
+                    pr_sort_hash(a_s[3])
+                    pr_sort_hash(a_s[4], fin=True)
+                    printnl("]")
                 else:
                     printnl("", tag='greater2')
 
@@ -670,9 +694,10 @@ class Select(object):
             if '0' in allelecopy:    del allelecopy['0']
 
             if options.heterozygote == 'keep-allele-order':
-                memrec = self._selected_members_.__iter__().next()
+                memrec = next(self._selected_members_.__iter__())
                 first = self._member_X_marker[memrec[0]][marker_id]
-                order = allelecopy.keys()
+#3i
+                order = list(allelecopy.keys())
                 order.remove(first[0])
                 if first[1] in order:   # 1 != 2
                     order.remove(first[1])
@@ -684,9 +709,11 @@ class Select(object):
                 allelecopy = allelefreq.copy()
                 if '0' in allelecopy:
                     del allelecopy['0']
-                order = tuple([x[0] for x in sorted(allelecopy.iteritems(), key=itemgetter(1))])
+#3i
+                order = tuple([x[0] for x in sorted(allelecopy.items(), key=itemgetter(1))])
             elif options.heterozygote == 'allsubjects':
-                order = tuple([x[0] for x in sorted(allelecopy.iteritems(), key=itemgetter(1))])
+#3i
+                order = tuple([x[0] for x in sorted(allelecopy.items(), key=itemgetter(1))])
             self._allele_order[marker_id] = order
             if options.debug >= 3:
                 printnl("allele frequency {0} ({1:d}): {2} {3}".format(self._selected_markers_.name(marker_id), marker_id, allelefreq, order))
@@ -695,8 +722,10 @@ class Select(object):
 
     def heterozygoteorder(self, heterozygote):
 #       log.push('heterozygoteeorder')
-        for member_id, rec in self._member_X_marker.iteritems():
-            for marker_id, alleles in rec.iteritems():
+#3i
+        for member_id, rec in self._member_X_marker.items():
+#3i
+            for marker_id, alleles in rec.items():
                 order = self._allele_order[marker_id]
                 if (alleles[0] != alleles[1]) and \
                         (order.index(alleles[0]) if alleles[0] in order else -1) > \
@@ -729,7 +758,8 @@ class Select(object):
                         del alset['0']
                     if 'order' in alset:
                         del alset['order']
-                    allab = sorted(alset.iterkeys())
+#3i
+                    allab = sorted(alset.keys())
                     if len(allab) == 0:
                         printnl('')
                         continue
@@ -737,7 +767,8 @@ class Select(object):
                         allab.append('?')
                     alhash = tpl[4]
 
-                    observed = sum(alhash.itervalues())
+#3i
+                    observed = sum(alhash.values())
                     zero = alhash.get('00', 0)
                     observed -= zero
                     other = observed
@@ -792,7 +823,8 @@ class Select(object):
         for memrec in self._selected_members_:
             member_id = memrec[0]
             memmissing = memtotal = 0
-            for marker, genotypes in self._member_X_marker[member_id].iteritems():
+#3i
+            for marker, genotypes in self._member_X_marker[member_id].items():
                 total += 1
                 memtotal += 1
                 if genotypes[0] == '0' and genotypes[1] == '0':
@@ -833,7 +865,8 @@ class Select(object):
                 printnl("Bad gender {0:d} in {1}".format(memrec[self.GENDER], memrec))
 
         pedigrees = len(pedigree)
-        for ped in pedigree.iterkeys():
+#3i
+        for ped in pedigree.keys():
             if typed_pedigree.get(ped, False):
                 typed_pedigrees += 1
             else:
@@ -898,8 +931,10 @@ class Select(object):
         memc = 0
         MTH  = {}
         MTT  = ()
-        for mem, v in self._member_X_marker.iteritems():
-            for mar, al5 in v.iteritems():
+#3i
+        for mem, v in self._member_X_marker.items():
+#3i
+            for mar, al5 in v.items():
                 a1, a2, t, e, a = al5
                 ts[t] = ts.get(t, 0) + 1
                 es[e] = es.get(e, 0) + 1
@@ -926,12 +961,14 @@ class Select(object):
         disc  = es.pop(0, 0)
         disc1 = ts.pop(0, 0)
 
-        for m, cnt in mk0.iteritems():
+#3i
+        for m, cnt in mk0.items():
             chrm = self._selected_markers_.chrm(m)
             chhh[chrm] = chhh.get(chrm, 0) + cnt
 
         printnl(" {0} members, {1} markers, {2} untyped markers".format(memc, len(mks), (len(mks)-len(mk0)) ))
-        printnl(" {0} observed genotypes, {1} database genotypes".format(sum(mk0.itervalues()), alscdb))
+#3i
+        printnl(" {0} observed genotypes, {1} database genotypes".format(sum(mk0.values()), alscdb))
         printnl(" {0} discordant genotypes tuples".format(disc))
         printnl(" {0} output technologies, {1} database technologies".format(len(ts), len(tsdb)))
         printnl(" {0} output experiments, {1} database experiments".format(len(es), len(esdb)))

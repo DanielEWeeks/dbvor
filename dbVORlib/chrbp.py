@@ -32,8 +32,8 @@
 
 import time
 
-from   chrm     import Chrm
-from   util     import NoTrace, printn, printnl, log, gzopen, read_fields
+from   .chrm     import Chrm
+from   .util     import NoTrace, printn, printnl, log, gzopen, read_fields
 
 class ChrBp(Chrm):
     def __init__(self, db):
@@ -179,13 +179,15 @@ class ChrBp(Chrm):
             options.build, options.build_id = builds.popitem()
         elif options.build is None:
             printn("\nExisting Build names:", tag=True)
-            for name in sorted(builds.iterkeys()):
+#3i
+            for name in sorted(builds.keys()):
                 printn("{0},".format(name), tag=True)
             printnl("", tag=True)
             raise NoTrace("ERROR: With more than one build name present, a build must be specified!")
         elif options.build.lower() not in builds:
             printn("\nExisting Build names:", tag=True)
-            for name in sorted(builds.iterkeys()):
+#3i
+            for name in sorted(builds.keys()):
                 printn("{0},".format(name), tag=True)
             printnl("", tag=True)
             raise NoTrace("ERROR: The specified build \"{0}\" is not in the list of builds!".format(options.build))
@@ -346,7 +348,8 @@ class ChrBp(Chrm):
         printnl(" {0:6.3f} sec".format(time.time()-Time), tag=True)
 
 #       Time = time.time()
-        for midm in self._genotypes.iteritems():
+#3i
+        for midm in self._genotypes.items():
             self.place_genotypes(tech_chr_list, midm, marker2info)
 #       printnl("geno {0:6.3f} sec".format(time.time()-Time), tag=True)
 

@@ -50,15 +50,15 @@ from dbVORlib.table.block         import DeleteSnpBlockMap, DeleteBlockAllSample
 
 def main():
     if len(sys.argv) == 1 or (len(sys.argv) == 2 and sys.argv[1].lower() in ('help', '--help', '-h')):
-        print "subcommands:"
-        print "\tnewmarker,", "missingmarkerinfo,", "allelemap,"
-        print "\tmarkerinfo,", "markeralias,", "gmimarker,", "gmimarkeralias,", "sample,"
-        print "\ttrait,", "member,", "plink,", "plinksample,", "memberalias,"
-        print "\tcreate_experiment(CreateExperiment),", "set_experiment_date(SetExperimentDate),"
-        print "\tdelete_experiment(DeleteExperiment),"
-        print "\tdeletesnpblockmap,", "deleteblockallsamples,", "deleteblockmember,", "deleteblocksample,", "showsamples,"
-        print "\tactive(set_active),", "createdb,", "version"
-        print "\ntype \"dbvor <subcommand> -h\" for more information about each subcommand."
+        print("subcommands:")
+        print("\tnewmarker,", "missingmarkerinfo,", "allelemap,")
+        print("\tmarkerinfo,", "markeralias,", "gmimarker,", "gmimarkeralias,", "sample,")
+        print("\ttrait,", "member,", "plink,", "plinksample,", "memberalias,")
+        print("\tcreate_experiment(CreateExperiment),", "set_experiment_date(SetExperimentDate),")
+        print("\tdelete_experiment(DeleteExperiment),")
+        print("\tdeletesnpblockmap,", "deleteblockallsamples,", "deleteblockmember,", "deleteblocksample,", "showsamples,")
+        print("\tactive(set_active),", "createdb,", "version")
+        print("\ntype \"dbvor <subcommand> -h\" for more information about each subcommand.")
         sys.exit(0)
 
     cmd = " ".join(sys.argv)
@@ -139,10 +139,10 @@ def main():
             else:
                 command()
 
-    except Exception, error:
+    except Exception as error:
         sys.argv = sysargv    # for debuggung restart
 #       raise
-        print error
+        print(error)
 
 #import cProfile
 #cProfile.run('main()')

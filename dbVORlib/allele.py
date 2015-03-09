@@ -33,7 +33,8 @@
 import types
 from   operator import itemgetter, concat
 
-from util     import printnl, printn, log
+from .util     import printnl, printn, log
+from functools import reduce
 
 class Allele(object):
     def __init__(self, db, runt=1):
@@ -153,13 +154,14 @@ class Allele(object):
         ans.append(max(len(per), log.person_name_length))
         ans.append(max(len(mar), log.marker_length))
         ans.append(max(len(snp), log.snp_name_length))
-        ans.extend(map(len, ls))
+#3i
+        ans.extend(list(map(len, ls)))
         return tuple(ans)
 
     def print_line(self, Id, marker_id, ab, fmtl, options):
         names = self._member_.rev(Id)
         snp   = self._marker_.rev(marker_id)
-        if type(names) != types.ListType:
+        if type(names) != list:
             names = [names]
         for ped, per in names:
             ab = self.prune_alleles(ab, options)
@@ -194,7 +196,7 @@ class Allele(object):
         for Id in self._member_.sortedlist():
             for marker_id in self._marker_.sortedlist():
                 ab = Hash.get(Id, {}).get(marker_id, None)
-                if ab and type(ab) == types.ListType:
+                if ab and type(ab) == list:
                     if len(ab) == 1:
                         self.print_line(Id, marker_id, ab, fmtl, options)
                         cnt += 1
@@ -211,7 +213,7 @@ class Allele(object):
         for Id in self._member_.sortedlist():
             for marker_id in self._marker_.sortedlist():
                 ab = Hash.get(Id, {}).get(marker_id, None)
-                if ab and type(ab) == types.ListType:
+                if ab and type(ab) == list:
                     if len(ab) == 2 and ab[0][1][0] == '0' and ab[0][1][1] == '0':
                         self.print_line(Id, marker_id, ab, fmtl, options)
                         cnt += 1
@@ -228,7 +230,7 @@ class Allele(object):
         for Id in self._member_.sortedlist():
             for marker_id in self._marker_.sortedlist():
                 ab = Hash.get(Id, {}).get(marker_id, None)
-                if ab and type(ab) == types.ListType:
+                if ab and type(ab) == list:
                     if len(ab) <= 1:
                         pass
                     elif len(ab) == 2 and (ab[0][1][0] == '0' and ab[0][1][1] == '0'):
@@ -258,7 +260,7 @@ class Allele(object):
             for marker_id in self._marker_.sortedlist():
                 ab = Hash.get(Id, {}).get(marker_id, None)
                 if ab:
-                    if type(ab) == types.TupleType:
+                    if type(ab) == tuple:
                         pass
                     elif len(ab) == 1:  # viz. [[2, ('B', 'B')]]
                         dup += 1
@@ -291,7 +293,7 @@ class Allele(object):
                 hfs2 = "{0:{fld[0]}} {1:{fld[1]}} {2:>{fld[2]}} {3:{fld[3]}} {4:{fld[4]}} {5:{fld[5]}} {6:{fld[6]}} {7:{fld[7]}}"
                 printnl(hfs2.format('member', 'pedigree', 'person', '  dup', 'missing', 'concordant', 'concordant', 'discordant', fld=fmtl))
                 names = self._member_.rev(Id)
-                if type(names) != types.ListType:
+                if type(names) != list:
                     names = [names]
                 hfs3 = "{0:{fld[0]}} {1:>{fld[1]}} {2:>{fld[2]}} {3:{fld[3]}} {4:{fld[4]}} {5:{fld[5]}} {6:{fld[6]}} {7:{fld[7]}}"
                 for ped, per in names:
@@ -328,7 +330,7 @@ class Allele(object):
                 ab = Hash.get(Id, {}).get(marker_id, None)
                 if ab is None:
                     continue
-                if type(ab) == types.TupleType:
+                if type(ab) == tuple:
                     pass
                 elif len(ab) <= 1:
                     dup += 1
@@ -369,10 +371,10 @@ class Allele(object):
 
     def allele_pair(self, allelelist, alleles, mexp): #, marker, Id):
         la = len(allelelist)
-        for i in xrange(0, la):
+        for i in range(0, la):
             exp = allelelist[i][-2]
             mexp[exp] = mexp[exp] + 1 if exp in mexp else 1
-            for j in xrange(i+1, la):
+            for j in range(i+1, la):
                 ab = (allelelist[i], allelelist[j], 'NEW')
                 k1, k2 = allelelist[i][-2], allelelist[j][-2]
                 if k1 > k2:
@@ -388,8 +390,9 @@ class Allele(object):
     def member_pair_loop(self, Hash, exper, member_id, options):
         pedper = self._member_.rev(member_id)
         fmtl = self._member_.fmtlen('member', 'pedigree', 'person')
-        for expr1, rest in sorted(Hash.iteritems(), key=itemgetter(0)):
-            for expr2, lst in sorted(rest.iteritems(), key=itemgetter(0)):
+#3i
+        for expr1, rest in sorted(iter(Hash.items()), key=itemgetter(0)):
+            for expr2, lst in sorted(iter(rest.items()), key=itemgetter(0)):
                 l = len(lst)
                 hfs1 = "{0:{fld[0]}d} {1:>{fld[1]}} {2:>{fld[2]}} VS: exp {3:d} (cnt {4:d}) & exp {5:d} (cnt {6:d}): below {7:d}; "
                 printnl(hfs1.format(member_id, pedper[0], pedper[1], expr1, exper[expr1], expr2, exper[expr2], l, fld=fmtl))
@@ -404,8 +407,9 @@ class Allele(object):
 
     def marker_pair_loop(self, Hash, exper, marker_id, snp, options):
         fmtl = self._marker_.fmtlen('marker', 'snp name')
-        for expr1, rest in sorted(Hash.iteritems(), key=itemgetter(0)):
-            for expr2, lst in sorted(rest.iteritems(), key=itemgetter(0)):
+#3i
+        for expr1, rest in sorted(iter(Hash.items()), key=itemgetter(0)):
+            for expr2, lst in sorted(iter(rest.items()), key=itemgetter(0)):
                 l = len(lst)
                 hfs1 = "{0:{fld[0]}d} {1:{fld[1]}} VS: exp {2:d} (cnt {3:d}) & exp {4:d} (cnt {5:d}): below {6:d}; "
                 printnl(hfs1.format(marker_id, snp, expr1, exper[expr1], expr2, exper[expr2], l, fld=fmtl))
@@ -455,9 +459,9 @@ class Allele(object):
 #           L.append('y')
 #           ln += 2
             Ll = ['00']
-            for i in xrange(ln):
+            for i in range(ln):
                 Ll.append(L[i]+L[i])
-                for j in xrange(i+1, ln):
+                for j in range(i+1, ln):
                     Ll.append(L[i]+L[j])
             return L, Ll
         L0a, L0 = lxpand(L0)
@@ -540,7 +544,8 @@ class Allele(object):
         def skf(x):
             return x[1]
         zero = TH0.pop('0') if '0' in TH0 else 0
-        S0 = sorted(TH0.iteritems(), key=skf, reverse=True)
+#3i
+        S0 = sorted(iter(TH0.items()), key=skf, reverse=True)
         if len(S0) > 2:
             printnl("ROW [0]  {0}; ('0', {1})".format(S0, zero))
         T0 = [t2[0] for t2 in S0][0:2]
@@ -553,7 +558,8 @@ class Allele(object):
             T0.sort()
 
         zero = TH1.pop('0') if '0' in TH1 else 0
-        S1 = sorted(TH1.iteritems(), key=skf, reverse=True)
+#3i
+        S1 = sorted(iter(TH1.items()), key=skf, reverse=True)
         if len(S1) > 2:
             printnl("COL [1]  {0}; ('0', {1})".format(S1, zero))
         T1 = [t2[0] for t2 in S1][0:2]

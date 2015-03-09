@@ -274,7 +274,8 @@ class ShowSamples(BlockCommon):
                 return
             samples = sorted( ((x, options.experiment_id) for x in options.sample) )
         else:
-            samples = sorted(self._samples.iterkeys())
+#3i
+            samples = sorted(self._samples.keys())
 
         for (sample, eid) in samples:
             if (sample, eid) not in self._samples:
@@ -291,18 +292,18 @@ class ShowSamples(BlockCommon):
                     FILE = os.path.join(options.dir, options.output + '.' + experiment + '.txt')
                     F = gzopen(FILE, "w")
                     File[experiment] = F
-                    print >>F, cmdo.format('subject_id', 'active_value', 'pedigree', 'person', 'plate', 'well', 'misc', 'sample_id', 'filename', 'id', 'experiment')
+                    print(cmdo.format('subject_id', 'active_value', 'pedigree', 'person', 'plate', 'well', 'misc', 'sample_id', 'filename', 'id', 'experiment'), file=F)
                 else:
                     F = File[experiment]
 
-                print >>F, cmdo.format(sample_rec[2],  sample_rec[1], sample_rec[3], sample_rec[4],
-                                       sample_rec[6],  sample_rec[7], sample_rec[8],
-                                       sample_rec[10], sample_rec[5], sample_rec[0],
-                                       experiment)
-
+                print(cmdo.format(sample_rec[2],  sample_rec[1], sample_rec[3], sample_rec[4],
+                                  sample_rec[6],  sample_rec[7], sample_rec[8],
+                                  sample_rec[10], sample_rec[5], sample_rec[0],
+                                  experiment), file=F)
 
         if File:
-            for F in File.itervalues():
+#3i
+            for F in File.values():
                 F.close()
         return True
 

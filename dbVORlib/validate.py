@@ -35,7 +35,7 @@
 #	validate_experiment	-- look up experiment name -> experiment id
 #				-- if --commit flag is set experiment will be added if not present
 
-from   util     import NoTrace, printnl
+from   .util     import NoTrace, printnl
 
 class ValidateProject(object):
     def __init__(self, db):

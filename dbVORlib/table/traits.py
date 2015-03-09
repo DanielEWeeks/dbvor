@@ -83,7 +83,9 @@ class PreTrait(MemTable):
         meankey = cntkey = 0
         na = value_cnt.pop('NA', 0)
         mt = value_cnt.pop('', 0)
-        if not value_cnt.keys(): return
+#3i
+#       if not list(value_cnt.keys()): return
+        if len(value_cnt) == 0: return
         for value in sorted(value_cnt.keys(), key=float, reverse=True):
             cnt  = value_cnt[value]
             printnl("\t{0:>12} {1:6d}".format(repr(value), cnt, tag=traitrec[1]))
@@ -209,7 +211,7 @@ class PreTrait(MemTable):
         elif self._ttype == 'T':
             try:
                 ans = float(fields[2])
-            except Exception, error:
+            except Exception as error:
 #               if not self.NUMBER.match(fields[2]):
                 self.pr_context('\"{0}\" not a float for \"{1}\" type {2}'.format(fields[2], name, self._ttype), tag="BadTypeT")
                 options.error += 1

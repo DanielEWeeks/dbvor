@@ -61,7 +61,7 @@ class FAMParse(MemTable):
                           help="ped file has no header")
 
     def hint(self):
-        print "\nINPUT cfg FORMAT: --pedigree=1 --person=2 --father=3 --mother=4 --gender=5 --trait=6 --input=..."
+        print("\nINPUT cfg FORMAT: --pedigree=1 --person=2 --father=3 --mother=4 --gender=5 --trait=6 --input=...")
 
 
 class MMember(FAMParse):

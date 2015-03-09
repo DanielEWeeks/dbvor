@@ -111,7 +111,7 @@ class SSample(PreSample):
         config.add_option("--active", type="int", default=1, help="value for active flag")
 
     def hint(self):
-        print "\nINPUT FILE FORMAT: subject_id active_value pedigree person plate well misc sample_id"
+        print("\nINPUT FILE FORMAT: subject_id active_value pedigree person plate well misc sample_id")
 
 
 class FAMSample(FAMParse, PreSample):

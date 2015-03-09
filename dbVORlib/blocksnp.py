@@ -31,9 +31,9 @@
 #
 
 from   operator import itemgetter
-from   snp      import Snp
-from   member   import Member
-from   util     import printnl, printn, log, gzopen
+from   .snp      import Snp
+from   .member   import Member
+from   .util     import printnl, printn, log, gzopen
 
 class BlockSnp(Snp):
     def __init__(self, db):
@@ -160,7 +160,8 @@ class BlockSnp(Snp):
         data = data.replace('\x00', 'Z')
         content = str(data)
         if options.file_output:
-            print >>options.File, "{0} {1} {2} {3} {4} {5} {6}".format(member, sampleid, sample, chrm, blk, self._seqlock, content)
+#3p
+            print("{0} {1} {2} {3} {4} {5} {6}".format(member, sampleid, sample, chrm, blk, self._seqlock, content), file=options.File)
         if options.db_output:
             cmd = 'insert into genotypeblocks (projectid, experiment, technology, member, sampleid, chromosome, block, active, seqlock, data) VALUES '
 #           fmt = "({0:d}, {1:d}, {2:d}, {3}, '{4}', {5:d}, {6:d}, {7:d}, {8:d}, '{9}')"
@@ -172,6 +173,7 @@ class BlockSnp(Snp):
                 self._dbi_.execute(cmd + (fmt.format(val)))
 
         if options.debug > 1:
+#3p
             printnl("{0} {1} {2:d} {3:d} {4:d} {5:d} {6}".format(samplemapped, sample, chrm, blk, active, self._seqlock, content))
         else:
             if options.verbose >= 2:
@@ -196,12 +198,14 @@ class BlockSnp(Snp):
         printnl("\n{0:d} snps, {1:d} samples\n".format(self._snp_count, self._process_count))
 
         log.push("NotMember")
-        for sample, rec in sorted(self._untracked_samples.iteritems()):
+#3i
+        for sample, rec in sorted(iter(self._untracked_samples.items())):
             printnl('pedigree:person {0}:{1}" not found in members table; full sample:\n{2}'.format(rec[3], rec[4], rec))
         log.pop("NotMember")
 
         log.push("Undefined SNP")
-        for snp in sorted(self._undefined_snp.keys()):
+#3i
+        for snp in sorted(iter(self._undefined_snp.keys())):
             printnl('snp {0} appeared {1:d} times in sample files but is not in mapping'.format(snp, self._undefined_snp[snp]))
         log.pop("Undefined SNP")
 
@@ -218,10 +222,12 @@ class BlockSnp(Snp):
 
         FILE = options.dir + options.cfgroot + '.probeRs'
         File = gzopen(FILE, "w")
-        print >>File, "{0:>19} {1:>12} {2:>3} {3:>10} {4:>8} {5:>4} {6:>3} {7:>2}".format('Affy Probe Id', 'SNP Id', 'chr', 'Position', 'Morgan', 'blk', 'off', 'allele')
+#3p
+        print("{0:>19} {1:>12} {2:>3} {3:>10} {4:>8} {5:>4} {6:>3} {7:>2}".format('Affy Probe Id', 'SNP Id', 'chr', 'Position', 'Morgan', 'blk', 'off', 'allele'), file=File)
         hfs2 = "{t9[0]:>19} {t9[1]:>12} {t9[2]:3d} {t9[3]:10d} {t9[4]:8.3f} {t9[5]:4d} {t9[6]:3d} {t9[7]:>2} {t9[8]:4d}"
-        for lst in sorted(self._snp_hash.itervalues(), key=itemgetter(10, 4, 5)):
-            print >>File, (hfs2.format(t9=lst[2:]))
+#3i
+        for lst in sorted(iter(self._snp_hash.values()), key=itemgetter(10, 4, 5)):
+            print((hfs2.format(t9=lst[2:])), file=File)
         File.close()
         return False
 
@@ -311,7 +317,8 @@ class BlockSnp(Snp):
 
 #       def skf(item):
 #           return item[0]
-#       for unused, mapping in sorted(self._samplemap.iteritems(), key=skf):
+#3i
+#       for unused, mapping in sorted(iter(self._samplemap.items()), key=skf):
         total = 0
         im = self._dbi_.insert_many(cmd, fmt, self._insert_size)
         for key in self._samplemapnew:

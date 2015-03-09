@@ -34,6 +34,7 @@ from   operator import itemgetter
 
 from   dbVORlib.marker   import Marker
 from   dbVORlib.util     import printnl, printn, log
+from functools import reduce
 
 class MarkerSelect(Marker):
     def __init__(self, db, snp, selected_members):
@@ -115,7 +116,8 @@ class MarkerSelect(Marker):
         return self._tech_chr_list.get(tech, [])
 
     def chrm_keys(self):
-        return self._tech_chr_list.keys()
+#3i
+        return list(self._tech_chr_list.keys())
 
     def exclusion(self):
         return self._experiment_exclusion
@@ -130,7 +132,8 @@ class MarkerSelect(Marker):
         unmap = []
         log.push("marker_prune")
 
-        for marker_id, snp in self._marker_map.iteritems():
+#3i
+        for marker_id, snp in self._marker_map.items():
             if marker_id not in self._marker_cnt:
                 printnl("pruning markers: dropping {0} ({1:d}) -- not sampled".format(self.name(rec=snp), self.snp2id(rec=snp)) )
                 unmap.append(marker_id)
@@ -155,15 +158,18 @@ class MarkerSelect(Marker):
         self._tech_chr_list['fin'] = chr_list
 
         if self._snp_sort_byname:
-            self._marker_ids = self._marker_map.keys()
+#3i
+            self._marker_ids = list(self._marker_map.keys())
             self._marker_ids.sort(key=self.snp_sort)
         else:
-            self._marker_ids = [self.snp2id(snp) for snp in sorted(self._marker_map.itervalues(), key=itemgetter(0, 1))]
+#3i
+            self._marker_ids = [self.snp2id(snp) for snp in sorted(self._marker_map.values(), key=itemgetter(0, 1))]
         self.snp_name_length()
 
     def snp_name_length(self):
+#3i
         snp_name_length = reduce(max,
-                                 (len(self.name(rec=x)) for x in self._marker_map.itervalues() ),
+                                 (len(self.name(rec=x)) for x in self._marker_map.values() ),
                                  log.snp_name_length)
         log.sizes(snp_name_length=snp_name_length)
 
@@ -254,11 +260,13 @@ class MarkerSelect(Marker):
             printnl("Experiment exclusion statistics")
             printnl("type\tcount\tmember\tchromo\tmarker\texperiment\ttag")
 
-            for expr, exclusions in self._experiment_exclusion.iteritems():
+#3i
+            for expr, exclusions in self._experiment_exclusion.items():
                 experiment = self.experiment_name(expr)
 
                 choice = exclusions.get('exclude_marker', {})
-                for marker_id, stuff in choice.iteritems():
+#3i
+                for marker_id, stuff in choice.items():
                     if stuff[0] > 0 or options.debug:
                         name = self.name(marker_id) if self._marker_map.get(marker_id) else 'unknown'
                         printnl("{0}\t{1}\t{2}\t{3}\t{4}\t{5}\t{6}".format('marker', stuff[0], 'ALL', 'ALL', name, experiment, stuff[1]))
@@ -266,7 +274,8 @@ class MarkerSelect(Marker):
                 if 'exclude_marker' in exclusions:
                     exclusions.pop('exclude_marker')
 
-                for member_id, rec in exclusions.iteritems():
+#3i
+                for member_id, rec in exclusions.items():
                     pp = ':'.join(self._selected_members_.name(member_id))
                     if 'person' in rec:
                         stuff = rec['person']
@@ -274,33 +283,40 @@ class MarkerSelect(Marker):
                             printnl("{0}\t{1}\t{2}\t{3}\t{4}\t{5}\t{6}".format('person', stuff[0], pp, 'ALL', 'ALL', experiment, stuff[1]))
 
                     if 'chromosome' in rec:
-                        for chrm, stuff in rec['chromosome'].iteritems():
+#3i
+                        for chrm, stuff in rec['chromosome'].items():
                             if stuff[0] > 0 or options.debug:
                                 printnl("{0}\t{1}\t{2}\t{3}\t{4}\t{5}\t{6}".format('chromo', stuff[0], pp, chrm, 'ALL', experiment, stuff[1]))
 
                     if 'chrrange' in rec:
-                        for chrm, stuff in rec['chrrange'].iteritems():
+#3i
+                        for chrm, stuff in rec['chrrange'].items():
                             if stuff[0] > 0 or options.debug:
                                 printnl("{0}\t{1}\t{2}\t{3}\t{4}\t{5}\t{6}".format('chromo', stuff[0], pp, chrm, 'RANGE', experiment, stuff[1]))
 
                     if 'genotype' in rec:
-                        for marker_id, stuff in rec['genotype'].iteritems():
+#3i
+                        for marker_id, stuff in rec['genotype'].items():
                             if stuff[0] > 0 or options.debug:
                                 printnl("{0}\t{1}\t{2}\t{3}\t{4}\t{5}\t{6}".format('genotype', stuff[0], pp, 'ALL', marker_id, experiment, stuff[1]))
 
     def filter_stat(self, options):
         if options.technologies:
             printnl("Technology statistics")
-            for k in sorted(self._TechIn.iterkeys()):
+#3i
+            for k in sorted(self._TechIn.keys()):
                 printnl("included technology {0} (#{1:d}) for {2:d} samples".format(self._technology_map[k], k, self._TechIn[k]))
-            for k in sorted(self._TechOut.iterkeys()):
+#3i
+            for k in sorted(self._TechOut.keys()):
                 printnl("excluded technology {0} (#{1:d}) for {2:d} samples".format(self._technology_map[k], k, self._TechOut[k]))
 
         if options.experiments:
             printnl("Experiment statistics")
-            for k in sorted(self._ExprIn.iterkeys()):
+#3i
+            for k in sorted(self._ExprIn.keys()):
                 printnl("included experiment {0} (#{1:d}) for {2:d} samples".format(self._experiment_map[k], k, self._ExprIn[k]))
-            for k in sorted(self._ExprOut.iterkeys()):
+#3i
+            for k in sorted(self._ExprOut.keys()):
                 printnl("excluded experiment {0} (#{1:d}) for {2:d} samples".format(self._experiment_map[k], k, self._ExprOut[k]))
 
 
@@ -326,7 +342,8 @@ class MarkerSelect(Marker):
                 if apl[1] > 0 or options.debug:
                     log.newrecord()
                     printn(hfs2.format(mkr, self.name(mkr), tpl[0], tpl[1], tpl[2], tpl[3], tpl[4], apl[1]-apl[4].get('00', 0), fld=fmtl) )
-                    for k, v in sorted(apl[4].iteritems(), key=itemgetter(0)):
+#3i
+                    for k, v in sorted(apl[4].items(), key=itemgetter(0)):
                         printn("{0}: {1:4d} ".format(k, v))
                     printnl('')
             else:
@@ -362,7 +379,8 @@ class MarkerSelect(Marker):
                                    self._marker2info, options)
 
 #       Sort chr list on each tech
-        for key, chr_list in self._tech_chr_list.iteritems():
+#3i
+        for key, chr_list in self._tech_chr_list.items():
             self.Chr_list_sort(chr_list, options)
 
         self.Set_marker_ids(dbi, options)
@@ -375,7 +393,8 @@ class MarkerSelect(Marker):
 
     def Technology(self, dbi, options):
         self._technology_map     = dict(dbi.select_all("select id, technology from technologies"))
-        self._technology_name2id = dict((v, k) for (k, v) in self._technology_map.iteritems())
+#3i
+        self._technology_name2id = dict((v, k) for (k, v) in self._technology_map.items())
 
         log.push("technology_lookup")
         self._technology_ids = []
@@ -383,7 +402,8 @@ class MarkerSelect(Marker):
             constraint = name.split('|')
             tech = self._technology_name2id.get(constraint[0], None)
             if tech is None:
-                raise Exception("invalid technology name \"{0}\"; choose from {1}".format(name, sorted(self._technology_name2id.iterkeys() )))
+#3i
+                raise Exception("invalid technology name \"{0}\"; choose from {1}".format(name, sorted(self._technology_name2id.keys() )))
 
             if tech not in self._technology_ids:
                 self._technology_ids.append(tech)
@@ -392,7 +412,8 @@ class MarkerSelect(Marker):
 
     def Experiment(self, dbi, options):
         self._experiment_map     = dict((i[0], i[1:]) for i in dbi.select_all("select id, filename, projectid, techid from experiments"))
-        self._experiment_name2id = dict((v[0], k) for (k, v) in self._experiment_map.iteritems())
+#3i
+        self._experiment_name2id = dict((v[0], k) for (k, v) in self._experiment_map.items())
 
         log.push("experiment_lookup")
         self._experiment_ids = []
@@ -400,7 +421,8 @@ class MarkerSelect(Marker):
             constraint = name.split('|')
             expr = self._experiment_name2id.get(constraint[0], None)
             if expr is None:
-                raise Exception("invalid experiment name \"{0}\"; choose from {1}".format(name, sorted(self._experiment_name2id.iterkeys() )))
+#3i
+                raise Exception("invalid experiment name \"{0}\"; choose from {1}".format(name, sorted(self._experiment_name2id.keys() )))
 
             if expr not in self._experiment_ids:
                 self._experiment_ids.append(expr)
@@ -429,14 +451,16 @@ class MarkerSelect(Marker):
                     for name in constraint[2:]:
                         expr = self._experiment_name2id.get(name, None)
                         if expr is None:
-                            printnl("unknown experiment name \"{0}\" choose from {1}".format(name, [k for k in self._experiment_name2id.iterkeys()]))
+#3i
+                            printnl("unknown experiment name \"{0}\" choose from {1}".format(name, [k for k in self._experiment_name2id.keys()]))
                             continue
                         self._marker_constraint.setdefault(marker_id, {}).setdefault('experiment', []).append(expr)
                 elif constraint[1] == 'technology':
                     for name in constraint[2:]:
                         tech = self._technology_name2id.get(name, None)
                         if tech is None:
-                            printnl("unknown technology name \"{0}\" choose from {1}".format(name, [k for k in self._technology_name2id.iterkeys()]))
+#3i
+                            printnl("unknown technology name \"{0}\" choose from {1}".format(name, [k for k in self._technology_name2id.keys()]))
                             continue
                         self._marker_constraint.setdefault(marker_id, {}).setdefault('technology', []).append(tech)
                 else:
@@ -581,14 +605,16 @@ class MarkerSelect(Marker):
 
 
     def Chr_list_sort(self, chr_list, options):
-        def chr_bp_key(a, b):                     # sort on bp
-            return cmp(a[1], b[1])
+#3s
+        def chr_bp_key(a):                     # sort on bp
+#            return cmp(a[1], b[1])
+            return a[1]
 
         if options.debug >= 2:
             printnl("CHROMOSOMES")
             printnl("{0:>3} {1:>6}".format('chr', 'snps'))
         for chrm, lst in enumerate(chr_list):
-            lst.sort(chr_bp_key)           # sort
+            lst.sort(key=chr_bp_key)           # sort
             if options.debug >= 2:
                 printnl("{0:3d} {1:6d}".format(chrm, len(lst)))
 
@@ -631,7 +657,8 @@ class MarkerSelect(Marker):
     def Set_marker_ids(self, dbi, options):
         chr_list = self.chrm_mt()
         self._marker_map = {}
-        for key, body in self._tech_chr_list.iteritems():
+#3i
+        for key, body in self._tech_chr_list.items():
             for chrm, snps in enumerate(body):
                 for snp in snps:
 #                   Two issues: 1. in how many tech's is this particular id
@@ -652,14 +679,17 @@ class MarkerSelect(Marker):
 
         self.Chr_list_sort(chr_list, options)
         self._tech_chr_list['fin'] = chr_list
-        for mkr, snp in self._marker_map.iteritems():
+#3i
+        for mkr, snp in self._marker_map.items():
             self.cacheload(self.name(rec=snp), mkr)
 
         if self._snp_sort_byname:
-            self._marker_ids = self._marker_map.keys()
+#3i
+            self._marker_ids = list(self._marker_map.keys())
             self._marker_ids.sort(key=self.snp_sort)
         else:
-            self._marker_ids = [self.snp2id(snp) for snp in sorted(self._marker_map.itervalues(), key=itemgetter(0, 1))]
+#3i
+            self._marker_ids = [self.snp2id(snp) for snp in sorted(self._marker_map.values(), key=itemgetter(0, 1))]
 
         self.snp_name_length()
 
@@ -697,7 +727,8 @@ class MarkerSelect(Marker):
             chrm = self.chrm2int(f[0])
             if chrm not in chrms:
                 chrms[chrm] = True
-        return chrms.keys()
+#3i
+        return list(chrms.keys())
 
     def Chrrange(self, chrrange, chr_list, chr_lookup_list, options):
         bp = 1

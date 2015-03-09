@@ -34,9 +34,9 @@ import os, os.path
 import struct
 import time
 
-from   gwas     import GWAS
-from   snp      import Snp
-from   util     import printnl, gzopen, zipopen, input_dir
+from   .gwas     import GWAS
+from   .snp      import Snp
+from   .util     import printnl, gzopen, zipopen, input_dir
 
 class Plink(GWAS):
 

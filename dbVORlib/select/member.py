@@ -36,6 +36,7 @@ from   operator import itemgetter
 
 from   dbVORlib.member   import Member
 from   dbVORlib.util     import printn, printnl, log
+from functools import reduce
 
 class MemberSelect(Member):
     def __init__(self, db, trait):
@@ -104,12 +105,18 @@ class MemberSelect(Member):
             printnl("pruning members: none pruned - {0:d} entries available".format(len(self._member_map)) )
         else:
             printnl("pruning members: had {0:d} entries pruned to {1:d} entries".format(len(self._member_iterrec), len(self._member_map)), tag=True )
-        self._member_iterrec = sorted(self._member_map.itervalues(), key=itemgetter(1, 2))
+#3i
+        self._member_iterrec = sorted(self._member_map.values(), key=itemgetter(1, 2))
 
     def pp_name_length(self):
-        pp = zip(*[(self.name(rec=x)) for x in self._member_map.itervalues() ])
-        ped_name_length = reduce(max, (len(x) for x in pp[0]))
-        per_name_length = reduce(max, (len(x) for x in pp[1]))
+#3i
+#        pp = list(zip(*[(self.name(rec=x)) for x in self._member_map.values() ]))
+#        ped_name_length = reduce(max, (len(x) for x in pp[0]))
+#        per_name_length = reduce(max, (len(x) for x in pp[1]))
+        pp = list( (self.name(rec=x)) for x in self._member_map.values() )
+        ped_name_length = reduce(max, (len(x[0]) for x in pp))
+        per_name_length = reduce(max, (len(x[1]) for x in pp))
+
         log.sizes(pedigree_name_length=ped_name_length, person_name_length=per_name_length)
 
     def member_filter(self, member_id, memrec, options):
@@ -124,7 +131,8 @@ class MemberSelect(Member):
 
     def run(self, dbi, tech, options):
         self.Lookup_members(dbi, tech, options)
-        self._member_iterrec = sorted(self._member_map.itervalues(), key=itemgetter(1, 2))
+#3i
+        self._member_iterrec = sorted(self._member_map.values(), key=itemgetter(1, 2))
 
     selmem  = "select id, pedigree, person, father, mother, gender, active, type from members"
     _selsnps = "select distinct(member), 1 from genotypes"
@@ -209,9 +217,11 @@ class MemberSelect(Member):
             pass
 
         pedhash = {}
-        for memrec in self._member_map.itervalues():
+#3i
+        for memrec in self._member_map.values():
             pedhash.setdefault(memrec[1], 1)
-        pedigree = pedhash.iterkeys()
+#3i
+        pedigree = pedhash.keys()
 
         log.push('fillped')
         for ped in pedigree:

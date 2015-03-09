@@ -34,9 +34,9 @@ import os, os.path
 import time
 #import csv
 
-from   gwas     import GWAS
-from   snp      import Snp
-from   util     import printnl, log, gzopen, zipopen
+from   .gwas     import GWAS
+from   .snp      import Snp
+from   .util     import printnl, log, gzopen, zipopen
 
 class Ilmn(GWAS):
     ORIGIN = 1

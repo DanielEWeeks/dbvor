@@ -56,8 +56,8 @@ class MarkerAlias(DBTable):
                           help="active value")
 
     def hint(self):
-        print "\neither: dbvor markeralias --old=name --new=name"
-        print "or:     dbvor markeralias --old=column# --new=column# --input=filename\n"
+        print("\neither: dbvor markeralias --old=name --new=name")
+        print("or:     dbvor markeralias --old=column# --new=column# --input=filename\n")
 
     def prolog(self, dbi, options):
         super(MarkerAlias, self).prolog(dbi, options)

@@ -32,12 +32,12 @@
 
 import sys, os, os.path, time
 
-from config   import Config
-from dbi      import DBI
-from util     import NoTrace, printnl, printn, printalways, log, logs_set
-from notes    import NoteMain
+from .config   import Config
+from .dbi      import DBI
+from .util     import NoTrace, printnl, printn, printalways, log, logs_set
+from .notes    import NoteMain
 
-DBVOR_VERSION = "1.11"
+DBVOR_VERSION = "3.11"
 
 class Version(object):
     NO_DIR = True
@@ -47,7 +47,7 @@ class Version(object):
     def __init__(self):
         pass
     def prnt(self):
-        print "dbVor version: {0}".format(DBVOR_VERSION)
+        print("dbVor version: {0}".format(DBVOR_VERSION))
     def get(self):
         return DBVOR_VERSION
 
@@ -101,7 +101,7 @@ class Main(object):
     def hint(self):
         fn = getattr(self._task_, 'hint', None)
         if fn is None:
-            print "No information available; try adding the --help flag"
+            print("No information available; try adding the --help flag")
         else:
             fn()
 
@@ -118,8 +118,8 @@ class Main(object):
 
         try:
             (options, args) = self._config_.parse_args()
-        except Exception, error:
-            print error
+        except Exception as error:
+            print(error)
             return
 
         if options.version:
@@ -150,7 +150,7 @@ class Main(object):
         else:
             try:
                 self.__run(dbi, options)
-            except Exception, error:
+            except Exception as error1:
                 typ, error = sys.exc_info()[:2]
                 if not getattr(typ, 'NoTrace', False):
 #                   printnl("{0}: {1}".format(typ, error), tag=True)
@@ -227,26 +227,26 @@ class Main(object):
     def check_version(self):
         ver = sys.version_info
         if ver[0] <= 2 and ver[0] == 2 and ver[1] <= 5:
-            print "ERROR: Python version must be at least 2.6.  Current version is:"
-            print sys.version
+            print("ERROR: Python version must be at least 2.6.  Current version is:")
+            print(sys.version)
             sys.exit(1)
         if ver[0] >= 3:
-            print "ERROR: Python version 3.x is not supported yet."
-            sys.exit(1)
+            print("ERROR: Python version 3.x is not FULLY supported yet.")
+#           sys.exit(1)
 
     def check_dir(self, options, parser):
         if options.dir is None:
-            print
-            print "ERROR: No data directory specified (value {0})".format(options.dir)
-            print
+            print()
+            print("ERROR: No data directory specified (value {0})".format(options.dir))
+            print()
             parser.help()
             sys.exit(1)
         if not options.dir.endswith("/"): options.dir += "/"
         options.dir = os.path.expanduser(options.dir)
         if not os.path.isdir(options.dir):
-            print
-            print "ERROR: The data repository \"{0}\" is not a directory".format(options.dir)
-            print
+            print()
+            print("ERROR: The data repository \"{0}\" is not a directory".format(options.dir))
+            print()
             parser.help()
             sys.exit(1)
 
@@ -256,7 +256,7 @@ class Main(object):
             FILE = directory + logname.replace('%', self._sub if self._sub else '')
             options.logroot = FILE
             self._LogName = FILE
-            return file(FILE, "w")
+            return open(FILE, "w")
         prefix = expr if expr is not None else 'Log'
 #       z = time.strftime("_%Y%m%d_%H:%M.log.txt")    # sigh ...
         z = time.strftime("_%Y%m%d_%H_%M_%S")
@@ -266,7 +266,7 @@ class Main(object):
         options.logroot = FILE
         FILE += ".log.txt"
         self._LogName = FILE
-        return file(FILE, "w")
+        return open(FILE, "w")
 
     def start_log(self, options, cmd):
 #       self._Log = self.log_open(options.dir, options.log, getattr(options, 'experiment', None))

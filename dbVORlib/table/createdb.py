@@ -63,7 +63,7 @@ class CreateDB(ValidateProject):
 
 
     def hint(self):
-        print "\nINPUT cfg FORMAT: --root=<> --sqlpath=<> --user=<> --db=<> --host=localhost --password=..."
+        print("\nINPUT cfg FORMAT: --root=<> --sqlpath=<> --user=<> --db=<> --host=localhost --password=...")
 
     def prolog(self, dbi, options):
         printnl("This program will ask you for the database root's password.")
@@ -121,17 +121,17 @@ class CreateDB(ValidateProject):
         path = os.path.join(os.path.expanduser("~"), ".dbvorrc")
         if not os.path.isfile(path):
             gfile = open(path, "w")
-            print >>gfile, "#The 3 lines below are included to make it easy to transfer other .cfg files and data to"
-            print >>gfile, "#other users"
-            print >>gfile, "host:     {0}".format(options.host)
-            print >>gfile, "user:     {0}".format(options.user)
-            print >>gfile, "password: {0}".format(options.password)
-            print >>gfile
-            print >>gfile, "#The lines below are added for convenience;  They should be really specified in"
-            print >>gfile, "#individual .cfg files, not here"
-            print >>gfile, "db:       {0}".format(options.db)
-            print >>gfile, "dir:      ."
-            print >>gfile, "project:  project"
+            print("#The 3 lines below are included to make it easy to transfer other .cfg files and data to", file=gfile)
+            print("#other users", file=gfile)
+            print("host:     {0}".format(options.host), file=gfile)
+            print("user:     {0}".format(options.user), file=gfile)
+            print("password: {0}".format(options.password), file=gfile)
+            print(file=gfile)
+            print("#The lines below are added for convenience;  They should be really specified in", file=gfile)
+            print("#individual .cfg files, not here", file=gfile)
+            print("db:       {0}".format(options.db), file=gfile)
+            print("dir:      .", file=gfile)
+            print("project:  project", file=gfile)
             gfile.close()
             import stat
             os.chmod(path, stat.S_IRUSR | stat.S_IWUSR)
