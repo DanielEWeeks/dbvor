@@ -212,7 +212,7 @@ class Affy(GWAS):
         FileD = gzopen(FILED, "w")
         cnt  = 0
         print("{0:>19} {1:>12} {2:>3} {3:>10} {4:>8} {5:>2}".format('Affy Probe Id', 'SNP Id', 'chr', 'Position', 'Morgan', 'allele'), file=FileD)
-        for rs, lst in iter(self._rs_hash.items()):
+        for rs, lst in self._rs_hash.items():
             if len(lst) > 1:
                 cnt += 1
                 for l in lst:

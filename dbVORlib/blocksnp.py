@@ -199,13 +199,13 @@ class BlockSnp(Snp):
 
         log.push("NotMember")
 #3i
-        for sample, rec in sorted(iter(self._untracked_samples.items())):
+        for sample, rec in sorted(self._untracked_samples.items()):
             printnl('pedigree:person {0}:{1}" not found in members table; full sample:\n{2}'.format(rec[3], rec[4], rec))
         log.pop("NotMember")
 
         log.push("Undefined SNP")
 #3i
-        for snp in sorted(iter(self._undefined_snp.keys())):
+        for snp in sorted(self._undefined_snp.keys()):
             printnl('snp {0} appeared {1:d} times in sample files but is not in mapping'.format(snp, self._undefined_snp[snp]))
         log.pop("Undefined SNP")
 
@@ -226,7 +226,7 @@ class BlockSnp(Snp):
         print("{0:>19} {1:>12} {2:>3} {3:>10} {4:>8} {5:>4} {6:>3} {7:>2}".format('Affy Probe Id', 'SNP Id', 'chr', 'Position', 'Morgan', 'blk', 'off', 'allele'), file=File)
         hfs2 = "{t9[0]:>19} {t9[1]:>12} {t9[2]:3d} {t9[3]:10d} {t9[4]:8.3f} {t9[5]:4d} {t9[6]:3d} {t9[7]:>2} {t9[8]:4d}"
 #3i
-        for lst in sorted(iter(self._snp_hash.values()), key=itemgetter(10, 4, 5)):
+        for lst in sorted(self._snp_hash.values(), key=itemgetter(10, 4, 5)):
             print((hfs2.format(t9=lst[2:])), file=File)
         File.close()
         return False
@@ -318,7 +318,7 @@ class BlockSnp(Snp):
 #       def skf(item):
 #           return item[0]
 #3i
-#       for unused, mapping in sorted(iter(self._samplemap.items()), key=skf):
+#       for unused, mapping in sorted(self._samplemap.items(), key=skf):
         total = 0
         im = self._dbi_.insert_many(cmd, fmt, self._insert_size)
         for key in self._samplemapnew:

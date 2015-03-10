@@ -391,8 +391,8 @@ class Allele(object):
         pedper = self._member_.rev(member_id)
         fmtl = self._member_.fmtlen('member', 'pedigree', 'person')
 #3i
-        for expr1, rest in sorted(iter(Hash.items()), key=itemgetter(0)):
-            for expr2, lst in sorted(iter(rest.items()), key=itemgetter(0)):
+        for expr1, rest in sorted(Hash.items(), key=itemgetter(0)):
+            for expr2, lst in sorted(rest.items(), key=itemgetter(0)):
                 l = len(lst)
                 hfs1 = "{0:{fld[0]}d} {1:>{fld[1]}} {2:>{fld[2]}} VS: exp {3:d} (cnt {4:d}) & exp {5:d} (cnt {6:d}): below {7:d}; "
                 printnl(hfs1.format(member_id, pedper[0], pedper[1], expr1, exper[expr1], expr2, exper[expr2], l, fld=fmtl))
@@ -408,8 +408,8 @@ class Allele(object):
     def marker_pair_loop(self, Hash, exper, marker_id, snp, options):
         fmtl = self._marker_.fmtlen('marker', 'snp name')
 #3i
-        for expr1, rest in sorted(iter(Hash.items()), key=itemgetter(0)):
-            for expr2, lst in sorted(iter(rest.items()), key=itemgetter(0)):
+        for expr1, rest in sorted(Hash.items(), key=itemgetter(0)):
+            for expr2, lst in sorted(rest.items(), key=itemgetter(0)):
                 l = len(lst)
                 hfs1 = "{0:{fld[0]}d} {1:{fld[1]}} VS: exp {2:d} (cnt {3:d}) & exp {4:d} (cnt {5:d}): below {6:d}; "
                 printnl(hfs1.format(marker_id, snp, expr1, exper[expr1], expr2, exper[expr2], l, fld=fmtl))
@@ -545,7 +545,7 @@ class Allele(object):
             return x[1]
         zero = TH0.pop('0') if '0' in TH0 else 0
 #3i
-        S0 = sorted(iter(TH0.items()), key=skf, reverse=True)
+        S0 = sorted(TH0.items(), key=skf, reverse=True)
         if len(S0) > 2:
             printnl("ROW [0]  {0}; ('0', {1})".format(S0, zero))
         T0 = [t2[0] for t2 in S0][0:2]
@@ -559,7 +559,7 @@ class Allele(object):
 
         zero = TH1.pop('0') if '0' in TH1 else 0
 #3i
-        S1 = sorted(iter(TH1.items()), key=skf, reverse=True)
+        S1 = sorted(TH1.items(), key=skf, reverse=True)
         if len(S1) > 2:
             printnl("COL [1]  {0}; ('0', {1})".format(S1, zero))
         T1 = [t2[0] for t2 in S1][0:2]

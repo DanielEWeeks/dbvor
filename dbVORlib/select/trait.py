@@ -222,7 +222,7 @@ class TraitSelect(object):
             for k, v in traits.items():
                 traits[k] = tuple(v)
 ##      else:  # just gender and/or linkage but no trait contraints  ... use all
-##          self._trait_ids = [v for (k, v) in sorted(self._traitmeta_name2id.iteritems(), key=itemgetter(0))]
+##          self._trait_ids = [v for (k, v) in sorted(self._traitmeta_name2id.items(), key=itemgetter(0))]
 
     def Linkage_constraint(self, constraint):
         key = constraint[0]

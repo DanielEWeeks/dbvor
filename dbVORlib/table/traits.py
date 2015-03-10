@@ -62,7 +62,7 @@ class PreTrait(MemTable):
         super(PreTrait, self).epilog(dbi, options)
         if options.stat or not options.nostat:
             cnttrait = 0
-#           for trait, value_cnt in self._traitstat.iteritems():
+#           for trait, value_cnt in self._traitstat.items():
             for traitrec in self._data:
                 trait = traitrec[2]
                 value_cnt = self._traitstat[trait]
