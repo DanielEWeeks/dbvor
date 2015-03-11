@@ -151,16 +151,20 @@ class Main(object):
             try:
                 self.__run(dbi, options)
             except Exception as error1:
-                typ, error = sys.exc_info()[:2]
-                if not getattr(typ, 'NoTrace', False):
+#3t             typ, error = sys.exc_info()[:2]
+#3t             if not getattr(typ, 'NoTrace', False):
 #                   printnl("{0}: {1}".format(typ, error), tag=True)
+#3t                 report = traceback.format_exception(*sys.exc_info())
+
+                if not getattr(error1, 'NoTrace', False):
                     import traceback
-                    report = traceback.format_exception(*sys.exc_info())
+                    report = traceback.format_exception(type(error1), error1, error1.__traceback__)
+
                     printnl('', tag=True)
-                    printn(report[-2], tag=True)
-                    printnl(report[-1], tag=True)
+                    printnl(report[-2], tag=True)
+                    printnl('error: {0}'.format(report[-1]), tag=True)
                 else:
-                    printnl("{0}".format(error), tag=True)
+                    printnl("error: {0}: {1}".format(type(error1), error1), tag=True)
                 options.error += 1
 
         if logging:

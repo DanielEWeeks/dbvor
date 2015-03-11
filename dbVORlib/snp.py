@@ -134,8 +134,11 @@ class Snp(Chrm):
         dbi.endbatch(options)
 
     def sort(self, options):
-        def chr_bp_key(a, b):                     # sort on chr then bp
-            return cmp(a[Snp.chr], b[Snp.chr]) or cmp(a[Snp.bp], b[Snp.bp])
+#3s
+#       def chr_bp_key(a, b):                     # sort on chr then bp
+#           return cmp(a[Snp.chr], b[Snp.chr]) or cmp(a[Snp.bp], b[Snp.bp])
+        def chr_bp_key(a):                     # cmp on chr then bp
+            return (a[Snp.chr], a[Snp.bp])
 
         COL_SZ = "select character_maximum_length from information_schema.columns where table_name = 'genotypeblocks' and column_name = 'data' and table_schema = '{0}'"
         bs = self._dbi_.select_one(COL_SZ.format(options.db))
@@ -149,7 +152,7 @@ class Snp(Chrm):
         OFF = self.chrm_0()
 
         for lst in self._chr_list:
-            lst.sort(chr_bp_key)           # sort
+            lst.sort(key=chr_bp_key)           # sort
 
         for chrm, lst in enumerate(self._chr_list):
             for r in lst:               # break chr into blocks of self._block_size
