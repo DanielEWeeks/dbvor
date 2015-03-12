@@ -140,11 +140,11 @@ class BaseMMarker(DBTable):
         self._dbi_.insert(self.cmdi, [fields])
 
     def cmp(self, rec, fields, options):
-        return cmp(rec[0], fields[0]) or \
-               cmp(rec[1], fields[1]) or cmp(rec[2], fields[2]) or \
-               cmp(rec[3], fields[3]) or cmp(rec[4], fields[4]) or \
-               cmp(rec[5], fields[5]) or cmp(rec[6], fields[6]) or \
-               cmp(rec[7], fields[7]) or cmp(rec[8], fields[8])
+        return (rec[0] != fields[0]) or \
+               (rec[1] != fields[1]) or (rec[2] != fields[2]) or \
+               (rec[3] != fields[3]) or (rec[4] != fields[4]) or \
+               (rec[5] != fields[5]) or (rec[6] != fields[6]) or \
+               (rec[7] != fields[7]) or (rec[8] != fields[8])
 
     def validate(self, fields, name, options):
         ret = True

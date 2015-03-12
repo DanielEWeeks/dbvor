@@ -96,9 +96,9 @@ class PreSample(DBTable):
         self._im(fields_pylint)
 
     def cmp(self, rec, fields, options):
-        return cmp(rec[4], fields[0])  or cmp(rec[5], int(fields[1])) or cmp(rec[6], fields[2]) \
-            or cmp(rec[7], fields[3])  or cmp(rec[8], fields[4])  or cmp(rec[9], fields[5]) \
-            or cmp(rec[10], fields[6]) or cmp(rec[11], fields[7])
+        return (rec[4] != fields[0])  or (rec[5] != int(fields[1])) or (rec[6] != fields[2]) \
+            or (rec[7] != fields[3])  or (rec[8] !=      fields[4]) or (rec[9] != fields[5]) \
+            or (rec[10] != fields[6]) or (rec[11] != fields[7])
 
 #   NUMBER = re.compile(r"^-?((\d+)|(\d+.\d+)|(.\d+))$")
     def validate(self, fields, name, options):
@@ -138,6 +138,6 @@ class FAMSample(FAMParse, PreSample):
             return "debug sample: {0[7]!r} {0}".format(fields)
 
     def cmp(self, rec, fields, options):
-        return cmp(rec[4], fields[0]) or cmp(rec[5], int(fields[1])) or cmp(rec[6], fields[2]) \
-            or cmp(rec[7], fields[3]) or cmp(rec[-2], fields[-1]) \
+        return (rec[4] != fields[0]) or (rec[5] != int(fields[1])) or (rec[6] != fields[2]) \
+            or (rec[7] != fields[3]) or (rec[-2] != fields[-1]) \
             or rec[2] != options.experiment_id

@@ -189,7 +189,7 @@ class PreTrait(MemTable):
             return ans
 
     def cmp(self, rec, fields, options):
-        return cmp(rec[0], fields[0]) or cmp(rec[1], fields[1]) or cmp(rec[2], fields[2])
+        return (rec[0] != fields[0]) or (rec[1] != fields[1]) or (rec[2] != fields[2])
 
     NUMBER = re.compile(r"^-?((\d+)|(\d+.\d+)|(.\d+))$")
 # should inherit

@@ -145,8 +145,8 @@ class Active(MemTable):
         self._dbi_.execute(self.cmdu, fields[-1], check[0][-1])
 
     def cmp(self, rec, fields, options):
-        return cmp(rec[0], fields[0]) or cmp(rec[1], fields[1]) or \
-            cmp(rec[2], fields[2]) or cmp(rec[8], fields[8])
+        return (rec[0] != fields[0]) or (rec[1] != fields[1]) or \
+               (rec[2] != fields[2]) or (rec[8] != fields[8])
 
     def validate(self, fields, name, options):
         return True

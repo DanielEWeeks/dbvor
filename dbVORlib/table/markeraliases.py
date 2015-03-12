@@ -134,7 +134,7 @@ class MarkerAlias(DBTable):
 
 
     def cmp(self, rec, fields, options):
-        return cmp(rec[0], fields[0]) or cmp(rec[1], fields[1])
+        return (rec[0] != fields[0]) or (rec[1] != fields[1])
 
     def validate(self, fields, name, options):
         return True

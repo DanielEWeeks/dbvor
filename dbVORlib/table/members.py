@@ -164,13 +164,13 @@ class MMember(FAMParse):
             self._dbi_.execute_tuple(cmd, values)
 
     def cmp(self, rec, fields, options):
-        return cmp(rec[0], fields[0]) or \
-            (cmp(rec[1], fields[1]) if fields[1] is not None else 0) or \
-            (cmp(rec[2], fields[2]) if fields[2] is not None else 0) or \
-            (cmp(rec[3], fields[3]) if fields[3] is not None else 0) or \
-            (cmp(rec[4], fields[4]) if fields[4] is not None else 0) or \
-            (cmp(rec[5], fields[5]) if fields[5] is not None else 0) or \
-            (cmp(rec[6], fields[6]) if fields[6] is not None else 0)
+        return (rec[0] != fields[0]) or \
+            ((rec[1] != fields[1]) if fields[1] is not None else 0) or \
+            ((rec[2] != fields[2]) if fields[2] is not None else 0) or \
+            ((rec[3] != fields[3]) if fields[3] is not None else 0) or \
+            ((rec[4] != fields[4]) if fields[4] is not None else 0) or \
+            ((rec[5] != fields[5]) if fields[5] is not None else 0) or \
+            ((rec[6] != fields[6]) if fields[6] is not None else 0)
 
 
     def validate(self, fields, name, options):

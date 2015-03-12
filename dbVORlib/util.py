@@ -262,17 +262,16 @@ def input_dir(options, name=None):
         FILE = idir + name
     return FILE
 
-def gzopen(FILE, mode='Ur', compr=9):
+def gzopen(FILE, mode='rt', compr=9, encoding='US-ASCII'):
     if FILE.endswith('.gz'):
         import gzip
         try:
-            if mode == 'Ur': mode = 'r'
-            File = gzip.open(FILE, mode, compr)
+            File = gzip.open(FILE, mode, compr, encoding=encoding)
         except Exception as error:
             printnl("Failed to open gz experiment file {0}\n{1}".format(FILE, error))
             raise
     else:
-        File    = open(FILE, mode)
+        File    = open(FILE, mode, encoding=encoding)
     return File
 
 

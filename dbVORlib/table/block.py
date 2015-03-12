@@ -263,7 +263,8 @@ class ShowSamples(BlockCommon):
         cmd = "{0:>10}, {1:>4}, {2:>15}, {3:2}, {4:<15}, {5:<10}"
         printnl(cmd.format("sample", "#id", "experiment", "id", "pedigree:person", "filename"))
 
-        cmd = "{2:>10}, {3:4}, {4:>15}, {5:2}, {1:>15}, {0[5]:10}"
+#       cmd = "{2:>10}, {3:4}, {4:>15}, {5:2}, {1:>15}, {0[5]:10}"
+        cmd = "{2:>10}, {3:4}, {4:>15}, {5:2}, {1:>15},"
 
         cmdo = "{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10}"
 
@@ -286,7 +287,8 @@ class ShowSamples(BlockCommon):
             pedper    = sample_rec[3] + ':' + sample_rec[4]
             experiment = self._experiments[eid]
 
-            printnl(cmd.format(sample_rec, pedper, sample, sample_id, experiment, eid))
+            printn(cmd.format(sample_rec, pedper, sample, sample_id, experiment, eid))
+            printnl("{0:10}".format(sample_rec[5] or ''))
             if options.output:
                 if experiment not in File:
                     FILE = os.path.join(options.dir, options.output + '.' + experiment + '.txt')

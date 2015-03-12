@@ -149,7 +149,7 @@ class Plink(GWAS):
         self.member_marker(options)
         Line = 0
 
-        BED_HDR = "\x6c\x1b"
+        BED_HDR = b"\x6c\x1b"
         hd = File.read(2)
         if hd != BED_HDR:
             printnl("{0} is not a bed file.  Header is {1}".format(FILE, hd))
@@ -177,7 +177,7 @@ class Plink(GWAS):
 #               printnl("stride {0}".format(stride))
                 samples = self._ordered_samples[stride:stride+groupl] # 0:32, 32:64, 64:96
                 vals = [ [] for x in range(0, groupl) ] # 0:32, 0:32
-                File.seek(tell + stride / 4, 0) # 0 8 16
+                File.seek(tell + stride // 4, 0) # 0 8 16
                 for r in self._ordered_markers: # 0, 1, 895103
 ##AAAA              rl = File.readinto(self._bytes) # persons 8
 ##AAAA              File.seek( (memberL-groupl) / 4, 1) # (3124-32)/4 781-8 == 773
@@ -233,7 +233,7 @@ class Plink(GWAS):
             for Sample in self._ordered_samples:
                 rl = File.readinto(bytesread)
                 for i4 in range(0, markerl, 4):
-                    by4 = bytesread[i4/4]
+                    by4 = bytesread[i4//4]
                     printnl("{0} {1}(ex {2}) {3:x}".format(Sample, i4, rl, by4)) #r
                     for i in range(i4, i4+4):
                         if i >= markerl:

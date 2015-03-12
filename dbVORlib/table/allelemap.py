@@ -151,9 +151,9 @@ class AlleleMap(DBTable):
         self._im(fields)
 
     def cmp(self, rec, fields, options):
-        return cmp(rec[0], fields[0]) or cmp(rec[1], fields[1]) or \
-               cmp(rec[2], fields[2]) or cmp(rec[3], fields[3]) or \
-               cmp(rec[4], fields[4])
+        return (rec[0] != fields[0]) or (rec[1] != fields[1]) or \
+               (rec[2] != fields[2]) or (rec[3] != fields[3]) or \
+               (rec[4] != fields[4])
 
     def validate(self, fields, name, options):
         ret = True

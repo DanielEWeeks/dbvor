@@ -481,7 +481,7 @@ class OutputPlink(Output):
         self.output_long_data(File, options)
         File.close()
 
-    BED_HDR = "\x6c\x1b" # 01101100 00011011
+    BED_HDR = b"\x6c\x1b" # 01101100 00011011
     def output_bed(self, options, snp_major=True):
         FILE = options.dir + options.output + '.bed'
         File = gzopen(FILE, 'wb')
@@ -489,12 +489,12 @@ class OutputPlink(Output):
         if snp_major == True:
             if self._bytes is None:
                 self._bytes = bytearray( (self._selected_members_.len() + 3 ) >> 2)
-            File.write("\x01")
+            File.write(b"\x01")
             self.output_bed_snp(File, options)
         else:
             if self._bytes is None:
                 self._bytes = bytearray( (self._selected_markers_.len() + 3 ) >> 2)
-            File.write("\x00")
+            File.write(b"\x00")
             self.output_bed_pp(File, options)
         File.close()
 
@@ -676,7 +676,7 @@ class OutputPlink(Output):
             FILE = options.dir + options.output + '.bed'
             File = gzopen(FILE, 'wb')
             File.write(self.BED_HDR)
-            File.write("\x00")
+            File.write(b"\x00")
         elif options.type == 'lgen':
             FILE = options.dir + options.output + '.lgen'
             File = gzopen(FILE, 'w')
