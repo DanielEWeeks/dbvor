@@ -656,7 +656,8 @@ class Select(object):
             elif allelecopy_len != 2:
                 log.newrecord(tag='greater2')
                 sumry = "unexpected allele count {0:d} ({1}) for snp {2} ({3:d})"
-                printn(sumry.format(len(allelecopy), allelecopy if len(allelecopy) else '',
+                printn(sumry.format(len(allelecopy), 
+                                    sorted(allelecopy) if len(allelecopy) else '',
                                     self._selected_markers_.name(marker_id),
                                     marker_id), tag='greater2')
                 if options.allelestat:
