@@ -126,8 +126,10 @@ class ChrBp(Chrm):
             avg, marker, male, female, pos = fields[1:6]
             marker_id += 1
             if chrm == 0 or fields[5] == 'NA':
-                printnl("marker {0:{4:}} has missing gmi chr/bp == {2:}/{3:}".format(marker, -1, chrm, fields[5],
-                                                                                     log.snp_name_length, log.marker_length))
+#3l             printnl("marker {0:{4:}} has missing gmi chr/bp == {2:}/{3:}".format(marker, -1, chrm, fields[5],
+#3l                                                                                  log.snp_name_length, log.marker_length))
+                printnl("marker {0:{3:}} has missing gmi chr/bp == {1:}/{2:}".format(marker, chrm, fields[5],
+                                                                                     log.snp_name_length))
                 BP += 1
                 rec = (0, BP, 0.0, 0.0, 0.0, marker_id, marker)
             else:

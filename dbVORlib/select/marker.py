@@ -498,7 +498,7 @@ class MarkerSelect(Marker):
                 f = rec['chrrange'][mkrrec[0]]
                 if f[2] <= mkrrec[1] <= f[3]:
                     if options.verbose and rec['chrrange'][mkrrec[0]][0] == 0:
-                        printnl("exclude_chrrange: member {2[1]}:{2[2]} (#{2[0]}), [marker {0}@{3} [{4}]]".format(self.name(marker_id), marker_id, memrec, mkrrec[1], f[1]), tag="exclude_person")
+                        printnl("exclude_chrrange: member {2[1]}:{2[2]} (#{2[0]}), [marker {0} (#{1})@{3} [{4}]]".format(self.name(marker_id), marker_id, memrec, mkrrec[1], f[1]), tag="exclude_person")
                     rec['chrrange'][mkrrec[0]][0] += 1
                     return True
 

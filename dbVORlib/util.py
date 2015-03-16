@@ -31,7 +31,6 @@
 #
 # note: some printnl's worth pushing in glob and maybe read_lines but then again ...
 
-import types
 import sys, os.path
 import re
 
@@ -152,7 +151,8 @@ class log(object):
 
     @classmethod
     def push(cls, keys, cnt=10, newrecord=False, clear=None):
-        if type(keys) in (list, tuple):
+#       if type(keys) in (list, tuple):
+        if isinstance(keys, (list, tuple)):
 #           printnl("\n===== Starting the \"{0}\" subsections".format("\", \"".join(keys)), tag=True) #hack not to count
             keys = list(keys)
             keys.reverse()
@@ -175,7 +175,8 @@ class log(object):
 
     @classmethod
     def pop(cls, keys):
-        for key in keys if type(keys) in (list, tuple) else (keys, ):
+#       for key in keys if type(keys) in (list, tuple) else (keys, ):
+        for key in keys if isinstance(keys, (list, tuple)) else (keys, ):
             if key in cls.__keys__:
                 cls.__nrec__[key] = 0
                 cls.__keys__.remove(key)

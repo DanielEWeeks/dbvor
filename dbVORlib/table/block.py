@@ -62,10 +62,10 @@ class BlockCommon(Validate):
     def add_options(self, config):
         super(BlockCommon, self).add_options(config)
         config.change_default("config", None)    # can operate w/o config file
-        config.add_option("--commit", action="store_true", default=False,
-                          help="commit changes to database")
         config.add_option("--rollback", action="store_true", default=False,
                           help="force all database operations to be aborted")
+        config.add_option("--commit", action="store_true", default=False,
+                          help="commit changes to database")
         config.add_option("--active", action="store", type="int", default=1,
                           help="active value for member; members with 0 are ignored")
 

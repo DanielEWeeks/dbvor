@@ -31,8 +31,6 @@
 # ===========================================================================
 #
 
-import types
-
 from .allele   import Allele
 from .util     import printnl
 
@@ -46,7 +44,8 @@ class Output(object):
         if Id in self._Hash:
             if marker_id in self._Hash[Id]:
                 cd = self._Hash[Id][marker_id]
-                if type(cd) != list:
+#3              if type(cd) != list:
+                if not isinstance(cd, (list,)):
                     cd = [[1, cd]]
                     self._Hash[Id][marker_id] = cd
                 self._allele_.merge_alleles2(cd, ab)
@@ -78,13 +77,15 @@ class Output(object):
             for marker_id in markers:
                 ab = self._Hash[Id].get(marker_id, None)
                 if ab:
-                    if type(ab) != tuple:
+#3                  if type(ab) != tuple:
+                    if not isinstance(ab, (tuple,)):
                         for cnt, abc in ab:
                             for unused in range(0, cnt):
 #3p
                                 print(Id, marker_id, abc[0], abc[1], 0, file=spll)
 
-                    if type(ab) == tuple:
+#3                  if type(ab) == tuple:
+                    if isinstance(ab, (tuple,)):
 #3p
                         print(Id, marker_id, ab[0], ab[1], file=out)
                     elif len(ab) == 1:  # viz. [[2, ('B', 'B')]]
@@ -114,10 +115,10 @@ class Output(object):
             for marker_id in markers:
                 ab = self._Hash[Id].get(marker_id, None)
 #3p
-                import pdb;pdb.set_trace()
                 if ab is None:
                     mt += 1
-                elif type(ab[0]) == bytes and ab[0] == '0' and ab[1] == '0':
+#3              elif type(ab[0]) == bytes and ab[0] == '0' and ab[1] == '0':
+                elif isinstance(ab[0], (str,)) and ab[0] == '0' and ab[1] == '0':
                     zero += 1
                 else:
                     hit += 1

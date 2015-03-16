@@ -36,8 +36,6 @@
 # External Methods
 #	 member	-- look up pedigree/person
 
-import types
-
 from   .util     import printnl, log
 
 class Member_Alias(object):
@@ -262,7 +260,8 @@ class Member(object):
 
     def cache2multi(self, Id):
         old = self._revr[Id]
-        if type(old) != list:
+#3      if type(old) != list:
+        if not isinstance(old, (list,)):
             old = [old]
             self._revr[Id] = old
         return old
@@ -394,7 +393,7 @@ class Member(object):
 
     def stat(self, options):
 #3s
-        from functools import cmp_to_key 
+        from functools import cmp_to_key
         def pedper_key(ta, tb):
 #           return cmp(ta[0], tb[0]) or cmp(ta[1], tb[1])
             return ((ta[0] > tb[0]) - (ta[0] < tb[0])) or ((ta[1] > tb[1]) - (ta[1] < tb[1]))
@@ -508,7 +507,8 @@ class Member(object):
         log.pop('member_error')
 
     def fmtlen(self, *ls, **ks):
-        if len(ls) and type(ls[0]) in (list, tuple):
+#3      if len(ls) and type(ls[0]) in (list, tuple):
+        if len(ls) and isinstance(ls[0], (list, tuple)):
             ls = ls[0]
 #3i
         ans = list(map(len, ls))

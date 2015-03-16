@@ -30,7 +30,6 @@
 # ===========================================================================
 #
 
-import types
 from   operator import itemgetter, concat
 
 from .util     import printnl, printn, log
@@ -161,7 +160,8 @@ class Allele(object):
     def print_line(self, Id, marker_id, ab, fmtl, options):
         names = self._member_.rev(Id)
         snp   = self._marker_.rev(marker_id)
-        if type(names) != list:
+#3      if type(names) != list:
+        if not isinstance(names, (list,)):
             names = [names]
         for ped, per in names:
             ab = self.prune_alleles(ab, options)
@@ -196,7 +196,8 @@ class Allele(object):
         for Id in self._member_.sortedlist():
             for marker_id in self._marker_.sortedlist():
                 ab = Hash.get(Id, {}).get(marker_id, None)
-                if ab and type(ab) == list:
+#3              if ab and type(ab) == list:
+                if ab and isinstance(ab, (list,)):
                     if len(ab) == 1:
                         self.print_line(Id, marker_id, ab, fmtl, options)
                         cnt += 1
@@ -213,7 +214,8 @@ class Allele(object):
         for Id in self._member_.sortedlist():
             for marker_id in self._marker_.sortedlist():
                 ab = Hash.get(Id, {}).get(marker_id, None)
-                if ab and type(ab) == list:
+#3              if ab and type(ab) == list:
+                if ab and isinstance(ab, (list,)):
                     if len(ab) == 2 and ab[0][1][0] == '0' and ab[0][1][1] == '0':
                         self.print_line(Id, marker_id, ab, fmtl, options)
                         cnt += 1
@@ -230,7 +232,8 @@ class Allele(object):
         for Id in self._member_.sortedlist():
             for marker_id in self._marker_.sortedlist():
                 ab = Hash.get(Id, {}).get(marker_id, None)
-                if ab and type(ab) == list:
+#3              if ab and type(ab) == list:
+                if ab and isinstance(ab, (list,)):
                     if len(ab) <= 1:
                         pass
                     elif len(ab) == 2 and (ab[0][1][0] == '0' and ab[0][1][1] == '0'):
@@ -260,7 +263,8 @@ class Allele(object):
             for marker_id in self._marker_.sortedlist():
                 ab = Hash.get(Id, {}).get(marker_id, None)
                 if ab:
-                    if type(ab) == tuple:
+#3                  if type(ab) == tuple:
+                    if isinstance(ab, (tuple,)):
                         pass
                     elif len(ab) == 1:  # viz. [[2, ('B', 'B')]]
                         dup += 1
@@ -293,7 +297,8 @@ class Allele(object):
                 hfs2 = "{0:{fld[0]}} {1:{fld[1]}} {2:>{fld[2]}} {3:{fld[3]}} {4:{fld[4]}} {5:{fld[5]}} {6:{fld[6]}} {7:{fld[7]}}"
                 printnl(hfs2.format('member', 'pedigree', 'person', '  dup', 'missing', 'concordant', 'concordant', 'discordant', fld=fmtl))
                 names = self._member_.rev(Id)
-                if type(names) != list:
+#3              if type(names) != list:
+                if not isinstance(names, (list,)):
                     names = [names]
                 hfs3 = "{0:{fld[0]}} {1:>{fld[1]}} {2:>{fld[2]}} {3:{fld[3]}} {4:{fld[4]}} {5:{fld[5]}} {6:{fld[6]}} {7:{fld[7]}}"
                 for ped, per in names:
@@ -330,7 +335,8 @@ class Allele(object):
                 ab = Hash.get(Id, {}).get(marker_id, None)
                 if ab is None:
                     continue
-                if type(ab) == tuple:
+#3              if type(ab) == tuple:
+                if isinstance(ab, (tuple,)):
                     pass
                 elif len(ab) <= 1:
                     dup += 1

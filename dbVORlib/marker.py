@@ -39,8 +39,6 @@
 
 #import dbi
 
-import types
-
 from .chrm     import Chrm
 from .util     import printnl, printn, log
 
@@ -164,7 +162,8 @@ class Marker(Chrm):
             self._revr[Id] = snp
         else:
             old = self._revr[Id]
-            if type(old) != list:
+#3          if type(old) != list:
+            if not isinstance(old, (list,)):
                 old = [old]
                 self._revr[Id] = old
             printn("SNP COLLISION: maps to {0} as do(es) ".format(Id))

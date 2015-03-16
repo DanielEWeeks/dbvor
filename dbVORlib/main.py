@@ -34,7 +34,7 @@ import sys, os, os.path, time
 
 from .config   import Config
 from .dbi      import DBI
-from .util     import NoTrace, printnl, printn, printalways, log, logs_set
+from .util     import NoTrace, printnl, printalways, log, logs_set
 from .notes    import NoteMain
 
 DBVOR_VERSION = "3.11"
@@ -235,7 +235,7 @@ class Main(object):
             print(sys.version)
             sys.exit(1)
         if ver[0] >= 3:
-            print("WARNING: Python version 3.x is beta quality software.  Let us know of any problems you find.")
+            print("WARNING: Python version {0} is beta quality software.  Let us know if you find any problems.".format(DBVOR_VERSION))
 #           sys.exit(1)
 
     def check_dir(self, options, parser):
