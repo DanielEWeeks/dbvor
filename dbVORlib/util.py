@@ -268,8 +268,10 @@ def gzopen(FILE, mode='rt', compr=9, encoding='US-ASCII'):
         try:
             File = gzip.open(FILE, mode, compr, encoding=encoding)
         except Exception as error:
-            printnl("Failed to open gz experiment file {0}\n{1}".format(FILE, error))
+            printnl("Failed to open gzip file {0}\n{1}".format(FILE, error))
             raise
+    elif 'b' in mode:
+        File    = open(FILE, mode)
     else:
         File    = open(FILE, mode, encoding=encoding)
     return File
