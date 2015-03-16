@@ -235,7 +235,7 @@ class Main(object):
             print(sys.version)
             sys.exit(1)
         if ver[0] >= 3:
-            print("ERROR: Python version 3.x is not FULLY supported yet.")
+            print("WARNING: Python version 3.x is beta quality software.  Let us know of any problems you find.")
 #           sys.exit(1)
 
     def check_dir(self, options, parser):
