@@ -81,7 +81,7 @@ setup(
 
     url              = 'http://watson.hgen.pitt.edu/register/docs/dbvor.html',
 
-#   requires         = ['MySQL-python'],  # syntax currently does not allow -
+    requires         = ['mysqlclient'],
 
     package_dir      = {'' : '.'},
     packages         = ['dbVORlib', 'dbVORlib.select', 'dbVORlib.table'],
