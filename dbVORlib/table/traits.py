@@ -79,6 +79,8 @@ class PreTrait(MemTable):
             printnl('')
             printnl("{0} trait{1} per line read from {2} lines in file {3}".format(cnttrait, ("" if cnttrait == 1 else "s"), self._line_no, options.input))
 
+            self._member_.stat(options)
+
     def trait_sort_numeric(self, value_cnt, traitrec):
         meankey = cntkey = 0
         na = value_cnt.pop('NA', 0)
@@ -108,6 +110,8 @@ class PreTrait(MemTable):
         else:
             header = [ ]
 
+        maxid = dbi.select_one("select max(id) from traitmeta")
+        maxid = (maxid[0] if not ((maxid is None) or (maxid[0] is None)) else 1000000) + 1
         for i, column in enumerate(options.columns):
             title = options.titles[i] if i < len(options.titles) else None
             if title is None:
@@ -126,7 +130,7 @@ class PreTrait(MemTable):
                         printnl("db insert of {0} failed. trait will not be loaded !!".format(title))
                         continue
                 else:
-                    select = (0, ttype)
+                    select = (maxid + i, ttype)
             trait_id, ttype = select
             rec = [column-self.ORIGIN, title, trait_id, ttype]
             self._data.append(rec)
@@ -169,6 +173,11 @@ class PreTrait(MemTable):
     def insert(self, fields, options):
         if fields[-1] is None:    fields[-1] = "NULL"
         self._im(fields)
+
+    def update(self, fields, db, options):
+        cmd = "update traits set value = ? where id = ?"
+        self._dbi_.execute(cmd, fields[2], db[0][-1])
+        
 
     def pr_rec(self, x, options, db=False):
         if options.verbose:

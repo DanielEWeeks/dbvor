@@ -189,13 +189,13 @@ class DBTable(Validate):
             if options.delete:
                 return
 
-            op = "updating" if options.update else "inserting"
+            op = "updating" if (options.update and check) else "inserting"
             if options.debug:
                 self.pr_context("For \"{0}\", {1} {2}".format(name, op, self.pr_rec(fields, options)), tag='debug')
             elif options.verbose:
                 self.pr_context("For \"{0}\", {1} {2}".format(name, op, self.pr_rec(fields, options)))
 
-            if options.update:
+            if options.update and check:
                 self.update(fields, check, options)
             else:
                 self.insert(fields, options)

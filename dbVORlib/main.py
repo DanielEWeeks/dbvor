@@ -162,6 +162,10 @@ class Main(object):
                 else:
                     printnl("{0}".format(error), tag=True)
                 options.error += 1
+## new 3/15/16
+                printnl("Aborting Database Operations.", tag=True)
+                printnl("The Database will be restored to its state before the program was run.", tag=True)
+                dbi.rollback()
 
         if logging:
             self.epi_log(error, options)
