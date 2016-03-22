@@ -301,7 +301,7 @@ CREATE TABLE notes (
     keywords   varchar(256),
     comment    varchar(1024),
 
-    filedate   date         NOT NULL DEFAULT 1000-01-01',
+    filedate   date         NOT NULL DEFAULT '1000-01-01',
     filemd5    char(32),
     filedata   mediumblob,
     file       varchar(256),

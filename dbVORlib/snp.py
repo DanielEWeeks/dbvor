@@ -276,7 +276,8 @@ class Snp(Chrm):
             mi = {}
         else:
             bid = builds[options.build.lower()]
-            mi = dict(self._dbi_.select_all("select lower(marker), id from marker_info where build = ?", bid))
+##          mi = dict(self._dbi_.select_all("select lower(marker), id from marker_info where build = ?", bid))
+            mi = dict(self._dbi_.select_all("select marker, id from marker_info where build = ?", bid))
         return bid, mi
 
     def snp_db_output(self, options):
