@@ -124,7 +124,7 @@ class FAMSample(FAMParse, PreSample):
         super(FAMSample, self).do_row(fields, dbi, options)
         self._name = self._pedigree + ':' + self._person
         sample = self._pedigree + '_' + self._person
-        new = sample, 1, self._pedigree, self._person, '', '', '', sample
+        new = sample, options.activefwd, self._pedigree, self._person, '', '', '', sample
         self.row_util(new, self._name, dbi, options)
 
     def pr_rec(self, fields, options, db=False):
