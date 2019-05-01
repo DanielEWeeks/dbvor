@@ -118,7 +118,7 @@ class ChrBp(Chrm):
         named_marker  = {}
         markerhash = {}
         for marker in markers:
-            markerhash[marker.lower()]=True
+            markerhash[marker]=True
 
         log.push('gmi_position')
         for cnt, line, fields in read_fields(FILE, File=File):
@@ -206,13 +206,13 @@ class ChrBp(Chrm):
 
 # chr bp cm blk off {ab}  marker_id, marker
     def Marker_dealias(self, markers, options):
-        cmdm = "select m.id, lower(m.marker) from markers m where m.alias is NULL and m.active = ?"
+        cmdm = "select m.id, m.marker from markers m where m.alias is NULL and m.active = ?"
         self._marker_pos = {}
         for mid, marker in self._dbi_.select_all(cmdm, options.active):
             self._marker_pos[marker]  = mid
             self._marker_pos_rev[mid] = marker
 
-        cmda = "select lower(alias), marker from marker_aliases"
+        cmda = "select alias, marker from marker_aliases"
         tples = self._dbi_.select_all(cmda)
         self._alias = dict(tples)
         for mid in tples:
@@ -235,7 +235,7 @@ class ChrBp(Chrm):
             if options.build is None:
                 raise Exception("You must specify a build number for markers")
 #           Time = time.time()
-            cmdi = "select chromosome, pos, avg, male, female, id, lower(marker) from marker_info"
+            cmdi = "select chromosome, pos, avg, male, female, id, marker from marker_info"
             if options.build_id != 0:
                 cmdi += " where build = ?"
             else:
@@ -265,7 +265,7 @@ class ChrBp(Chrm):
                 cmdm = cmdi
                 markerhash = {}
                 for marker in markers:
-                    markerhash[marker.lower()]=True
+                    markerhash[marker]=True
                 cmdi += ' and chromosome in '
                 cmdi += '(' + ", ".join((str(x) for x in chrms)) + ')'
                 marker_info = self._dbi_.select_all(cmdi, options.build_id)
