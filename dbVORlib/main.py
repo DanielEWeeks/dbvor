@@ -37,7 +37,7 @@ from dbi      import DBI
 from util     import NoTrace, printnl, printn, printalways, log, logs_set
 from notes    import NoteMain
 
-DBVOR_VERSION = "1.11"
+DBVOR_VERSION = "1.12"
 
 class Version(object):
     NO_DIR = True

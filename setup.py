@@ -70,7 +70,7 @@ else:
 
 setup(
     name             = 'dbvor',
-    version          = '1.11',
+    version          = '1.12',
     description      = 'dbVOR',
     long_description = """dbVOR: A database system for importing pedigree, phenotype and genotype data and exporting selected subsets.""",
 
