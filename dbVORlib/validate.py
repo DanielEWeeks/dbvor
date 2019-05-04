@@ -85,8 +85,8 @@ class Validate(ValidateProject):
 
         config.add_option("-e", "--experiment", type="string",
                           help="experiment name; no default")
-        config.add_option("--experiment_date", type="string", default="0000-00-00",
-                          help="experiment date MM/DD/YYYY; default=0000-00-00")
+        config.add_option("--experiment_date", type="string", default="1000-01-01",
+                          help="experiment date MM/DD/YYYY; default=1000-01-01")
 
         config.add_option("--type", "--file_type", type="string",
                           help="prepDB experiment file type: xlong or long or wide")
@@ -152,7 +152,7 @@ class Validate(ValidateProject):
         date = self._dbi_.dbdate(options.experiment_date.strip())
 
         self._dbi_.insert("""insert into experiments
-                                (projectid, techid, filename, generated, technology) VALUES
+                                (projectid, techid, filename, `generated`, technology) VALUES
                                 (?, ?, ?, ?, ?)""",
                           [(options.project_id, options.tech_id, options.experiment,
                             date, options.technology)])

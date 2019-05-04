@@ -641,7 +641,7 @@ class MarkerSelect(Marker):
                     if marker in named_marker:
                         rec = named_marker[marker]
                     else:
-                        rec = (0, 0, 0, 0, 0, -1, marker.lower()) # chr/pos/avb/male/female/id/marker
+                        rec = (0, 0, 0, 0, 0, -1, marker) # chr/pos/avb/male/female/id/marker
                     chr_list[rec[0]].append(rec)
                 log.pop('markermerge')
 

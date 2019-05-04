@@ -101,6 +101,9 @@ class DBI(object):
 
     def add_options(self, config):
         config.add_option("--host", action="store", type="string", help="database server")
+## 3/15/16 added
+        config.add_option("--hostport", action="store", type="int", default=3306,
+                          help="database server port")
         config.add_option("--db", "--database", type="string", help="database schema")
         config.add_option("--user", type="string", help="database user")
         config.add_option("--password", type="string", help="database users password")
@@ -127,7 +130,7 @@ class DBI(object):
             SQLdb = MySQLdb
 
         try:
-            self._dbd_ = SQLdb.connect(host=host, db=db, user=user, passwd=passwd, **k) # NOTE: ALL args are keyword
+            self._dbd_ = SQLdb.connect(host=host, db=db, user=user, passwd=passwd, port=options.hostport, **k) # NOTE: ALL args are keyword
             return True                                                                 #       NOT positional
         except Exception as error:
             s = "ERROR: CANNOT CONNECT TO DATABASE: HOST \"{0}\", DATABASE \"{1}\", USER \"{2}\"\nError: {3}".format(host, db, user, error)

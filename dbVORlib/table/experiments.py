@@ -96,7 +96,7 @@ class SetExperimentDate(ExperimentCommon):
             raise NoTrace("Empty experiment_date specified")
 
         date = dbi.dbdate(date)
-        if date == "0000-00-00":
+        if date == "1000-01-01":
             raise NoTrace("Bad date format specified for experiment_date (\"{0}\"); expecting MM/DD/YYYY or YYYY-MM-DD".format(edate.strip()))
 
         old = dbi.select_one("""select generated from experiments where

@@ -576,6 +576,7 @@ class Select(object):
 
             if options.person_order:    # reset
                 self._member_X_marker.clear()
+                self._member_X_marker_conflicts.clear()
             self._member_X_marker[member_id] = {}
             self._member_X_marker_conflicts[member_id] = {}
             founder = memrec[3] == '0' and memrec[4] == '0'

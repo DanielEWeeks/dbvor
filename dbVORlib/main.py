@@ -37,7 +37,7 @@ from .dbi      import DBI
 from .util     import NoTrace, printnl, printalways, log, logs_set
 from .notes    import NoteMain
 
-DBVOR_VERSION = "3.11"
+DBVOR_VERSION = "3.12"
 
 class Version(object):
     NO_DIR = True
@@ -166,6 +166,10 @@ class Main(object):
                 else:
                     printnl("error: {0}: {1}".format(type(error1), error1), tag=True)
                 options.error += 1
+## new 3/15/16
+                printnl("Aborting Database Operations.", tag=True)
+                printnl("The Database will be restored to its state before the program was run.", tag=True)
+                dbi.rollback()
 
         if logging:
             self.epi_log(error, options)

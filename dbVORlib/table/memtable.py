@@ -57,6 +57,11 @@ class MemTable(DBTable):
         config.add_option("--member", type="int",
                           help="offset of member id in data; origin is 1")
 
+        config.add_option("--include", action="append",
+                          help="persons only to be processed")
+        config.add_option("--exclude", action="append",
+                          help="persons not to process")
+
 #       config.add_option("--pedigree_size", type="int",
 #                         help="digits in pedigree value in data")
 #       config.add_option("--person_size", type="int",

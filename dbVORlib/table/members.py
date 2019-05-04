@@ -57,6 +57,8 @@ class FAMParse(MemTable):
                           help="choose columns to get trait value from input; named PLINKtrait")
         config.add_option("--active", action="store", type="int", default=1,
                           help="active value for member; members with 0 are ignored")
+        config.add_option("--activefwd", action="store", type="int", default=1,
+                          help="active value for member of sample")
         config.add_option("--noheader", action="store", type="boolean", default=0,
                           help="ped file has no header")
 
